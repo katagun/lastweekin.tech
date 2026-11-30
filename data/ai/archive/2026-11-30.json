@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T13:15:56.293933+00:00",
+  "intro": "Today's AI news centers on security and infrastructure concerns — from Anthropic's secretive cryptanalysis breakthrough shaking up post-quantum standards circles, to continued fallout from Nvidia's chip-smuggling enforcement and copyright litigation, alongside new research exposing vulnerabilities in vision-language models and a striking example of AI-assisted scientific discovery.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "theme": "Security & Safety",
+      "hn_points": 510,
+      "score": 5.276,
+      "what_happened": "Reports indicate Anthropic presented a major theoretical cryptanalysis breakthrough on November 17th at an invitation-only 'Lattice Frontier Workshop' held behind closed doors at MIT CSAIL, with NIST's post-quantum standards specialists on a panel about responsible disclosure. A scheduled panel titled 'Understanding the Anthropic results' was later scrubbed from the agenda and relabeled simply 'Discussion,' and a new 21-member body was reportedly convened in response.",
+      "why_it_matters": "If Anthropic has genuinely found a theoretical weakness in lattice-based cryptography — the foundation of NIST's post-quantum standards — it could have sweeping implications for the security infrastructure the world is racing to deploy against future quantum threats. The secrecy, scrubbed agenda items, and rapid formation of a review body suggest institutions are taking the claim seriously enough to manage disclosure carefully, raising questions about how AI-assisted research is now outpacing traditional peer review and standards processes.",
+      "watch_next": "Watch for any official NIST or Anthropic statement confirming or denying the breakthrough's scope, and whether post-quantum standards bodies signal any pause or revision to current lattice-based recommendations.",
+      "summary": "Reports indicate Anthropic presented a major theoretical cryptanalysis breakthrough on November 17th at an invitation-only 'Lattice Frontier Workshop' held behind closed doors at MIT CSAIL, with NIST's post-quantum standards specialists on a panel about responsible disclosure. A scheduled panel titled 'Understanding the Anthropic results' was later scrubbed from the agenda and relabeled simply 'Discussion,' and a new 21-member body was reportedly convened in response."
+    },
+    {
+      "rank": 2,
+      "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "theme": "Infrastructure & Chips",
+      "hn_points": 302,
+      "score": 5.217,
+      "what_happened": "Four federal cases filed over the past year describe a consistent smuggling pattern: shell companies purchasing Nvidia chips, forged paperwork concealing true buyers, and shipments routed through Southeast Asian ports before reaching China. Prosecutors have charged eleven people since November 2025 under the Export Control Reform Act, tying roughly $974 million in diverted chips and servers to the scheme, with violations carrying up to 20 years in prison plus smuggling and money-laundering counts.",
+      "why_it_matters": "This confirms that export controls on advanced AI chips are being circumvented at significant scale through organized, multi-jurisdiction smuggling networks rather than isolated incidents. The nearly $1 billion figure across just four cases suggests the actual volume of diverted compute reaching China could be far larger, undermining the effectiveness of US chip export policy and intensifying pressure on enforcement agencies and Nvidia's compliance practices.",
+      "watch_next": "Watch for additional indictments, potential new export control tightening targeting Southeast Asian transshipment hubs, and any response from Nvidia regarding its reseller vetting practices.",
+      "summary": "Four federal cases filed over the past year describe a consistent smuggling pattern: shell companies purchasing Nvidia chips, forged paperwork concealing true buyers, and shipments routed through Southeast Asian ports before reaching China. Prosecutors have charged eleven people since November 2025 under the Export Control Reform Act, tying roughly $974 million in diverted chips and servers to the scheme, with violations carrying up to 20 years in prison plus smuggling and money-laundering counts."
+    },
+    {
+      "rank": 3,
+      "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "theme": "Companies",
+      "hn_points": 346,
+      "score": 5.131,
+      "what_happened": "In a class action lawsuit, authors including Abdi Nazemian and Susan Orlean accuse Nvidia of training its AI models on pirated books, with BitTorrent allegations now central after Nvidia's own torrenting code became evidence. Judge Jon Tigar denied Nvidia's request to dismiss the BitTorrent claims, rejecting the company's argument that the protocol was 'merely a tool, not a library or dataset.'",
+      "why_it_matters": "This ruling keeps alive one of the more technically detailed copyright cases against an AI company, with Nvidia's own code potentially providing direct evidence of pirated-content sourcing for training data. As courts increasingly scrutinize how AI labs obtained training corpora, this case could set precedent for how 'tool vs. dataset' arguments hold up and how much liability flows to chipmakers and infrastructure providers, not just model developers.",
+      "watch_next": "Watch for discovery revelations about the scope of Nvidia's torrenting activity and whether other AI companies face similar BitTorrent-based evidentiary challenges in parallel copyright suits.",
+      "summary": "In a class action lawsuit, authors including Abdi Nazemian and Susan Orlean accuse Nvidia of training its AI models on pirated books, with BitTorrent allegations now central after Nvidia's own torrenting code became evidence. Judge Jon Tigar denied Nvidia's request to dismiss the BitTorrent claims, rejecting the company's argument that the protocol was 'merely a tool, not a library or dataset.'"
+    },
+    {
+      "rank": 4,
+      "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://arxiv.org/abs/2611.27425",
+      "theme": "Security & Safety",
+      "hn_points": 239,
+      "score": 4.147,
+      "what_happened": "A new paper, 'TrojanMaxxing,' demonstrates that large language models can directly inspect and edit the weights of vision-language models (VLMs) to implant backdoors in a single shot, without gradient-based optimization. This builds on 'weight-space programming,' where an LLM given only a natural-language objective can understand and modify another model's weights directly.",
+      "why_it_matters": "The ability to one-shot backdoor a VLM via weight-space manipulation represents a concerning escalation in AI supply-chain attack techniques — it means models can be compromised through direct weight editing without needing access to training pipelines or poisoned data. This has serious implications for anyone deploying open-weight VLMs, particularly given recent concerns about malware-laden models circulating on platforms like Hugging Face.",
+      "watch_next": "Watch for defensive research on detecting weight-space tampering and whether model registries introduce new verification or attestation mechanisms in response.",
+      "summary": "A new paper, 'TrojanMaxxing,' demonstrates that large language models can directly inspect and edit the weights of vision-language models (VLMs) to implant backdoors in a single shot, without gradient-based optimization. This builds on 'weight-space programming,' where an LLM given only a natural-language objective can understand and modify another model's weights directly."
+    },
+    {
+      "rank": 5,
+      "title": "Claude and I found a dwarf planet candidate",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+      "theme": "Capabilities",
+      "hn_points": 420,
+      "score": 5.433,
+      "what_happened": "A researcher working with Anthropic's Claude discovered a dwarf planet candidate — roughly the 50th largest known object in the solar system — by analyzing 2025 data from Chile's Rubin Observatory. The newly released Claude model 'Fable 5.2' helped spot traces of the object in crowded Milky Way imagery after a week of inconclusive analysis.",
+      "why_it_matters": "This is a concrete example of frontier AI models contributing directly to novel scientific discovery, not just assisting with literature review or code. As observatories like Rubin generate massive, noisy datasets, AI models capable of pattern recognition across complex astronomical imagery could meaningfully accelerate discovery rates in fields drowning in data, foreshadowing broader AI-science collaboration workflows.",
+      "watch_next": "Watch for formal confirmation and naming of the object by astronomical bodies, and whether Anthropic or other labs highlight this as a case study for AI-assisted scientific research.",
+      "summary": "A researcher working with Anthropic's Claude discovered a dwarf planet candidate — roughly the 50th largest known object in the solar system — by analyzing 2025 data from Chile's Rubin Observatory. The newly released Claude model 'Fable 5.2' helped spot traces of the object in crowded Milky Way imagery after a week of inconclusive analysis."
+    }
+  ]
+}
