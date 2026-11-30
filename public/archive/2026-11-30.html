@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LastWeekIn.Tech — week ending 2026-11-30</title>
+    <meta name="description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content="LastWeekIn.Tech" />
+    <meta property="og:title" content="LastWeekIn.Tech — week ending 2026-11-30" />
+    <meta property="og:description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://lastweekin.tech/archive/2026-11-30.html" />
+    <meta property="og:url" content="https://lastweekin.tech/archive/2026-11-30.html" />
+    <meta property="og:image" content="https://lastweekin.tech/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LastWeekIn.Tech — the 7 tech stories that mattered, every Monday"
+    />
+    <meta name="twitter:image" content="https://lastweekin.tech/og.png" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="LastWeekIn.Tech weekly digest"
+      href="../feed.xml"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>7</text></svg>"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#stories">Skip to the stories</a>
+
+    <header class="site-header">
+      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <h1 class="site-title">
+        <a class="wordmark" href="../index.html"
+          >LastWeekIn<span class="dot">.</span>Tech</a
+        >
+      </h1>
+      <p class="section-suffix">
+        <a class="section-link" href="../ai/"
+          ><span class="section-divider">/</span> AI Daily</a
+        >
+      </p>
+      <div class="dateline" role="presentation">
+        <span class="dateline-item">The 7 stories that mattered</span>
+        <span class="dateline-item"
+          >Week ending
+          <time datetime="2026-11-30">Nov 30, 2026</time></span
+        >
+      </div>
+      <p class="archive-note">
+        An archived edition. <a href="../index.html">See this week&rsquo;s digest.</a>
+      </p>
+    </header>
+
+    <main>
+      <p class="standfirst">A week dominated by security breaches at trusted vendors and ongoing anxiety about AI agents behaving unpredictably, bookended by a few genuinely novel research results. Consumer rights also took a hit as platforms quietly stripped away ownership rights users assumed they had.</p>
+
+      <ol class="story-list" id="stories">
+        <li
+          class="story-card lead-story"
+        >
+          <p class="story-rank" aria-hidden="true">1</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 1. </span>
+              <span class="story-category category-security"
+                >Security</span
+              >
+              <span class="story-source">The Register</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://www.theregister.com/security/2026/11/26/hackers-help-themselves-to-1passwords-source-code-and-customer-data/5312317" target="_blank" rel="noopener noreferrer"
+                >1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach</a
+              >
+            </h2>
+            <p class="story-summary">An attacker compromised 1Password&#39;s systems by gaining access to an employee&#39;s corporate GitHub account, stealing private source code and deploying malicious code to backend services to extract customer data including names, email addresses, account identifiers, and metadata. 1Password confirmed that customer vault contents—the encrypted passwords and sensitive information users pay the company to protect—were not accessed, though the attacker did obtain tokens used in account invitations, provisioning, and recovery processes. The breach also exposed the attacker to 1Password&#39;s continuous integration and continuous delivery infrastructure containing credentials for running its products, though the company says it has rotated or revoked potentially exposed credentials and found no evidence of account takeovers. 1Password has removed the attacker&#39;s access, rolled back affected backend services, upgraded verification codes from six-digit numeric to ten-character alphanumeric codes, and engaged outside security specialists to review its security measures.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> A breach of 1Password&#39;s own GitHub and backend systems is a wake-up call about supply-chain risk at the companies millions trust to secure everything else.
+            </p>
+            <p class="story-why" title="The Hacker News, The Register">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card"
+        >
+          <p class="story-rank" aria-hidden="true">2</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 2. </span>
+              <span class="story-category category-security"
+                >Security</span
+              >
+              <span class="story-source">Hacker News</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163" target="_blank" rel="noopener noreferrer"
+                >US Air Force&#39;s cloud computing platform hacked</a
+              >
+            </h2>
+            <p class="story-summary">The US Air Force&#39;s Cloud One computing platform was breached within the past month after hackers exploited an unidentified software vulnerability, disrupting application migrations and software updates across the Department of Defense enterprise cloud system that manages military operations, personnel management, logistics, and maintenance. The breach is part of a broader wave of cyberattacks on US government agencies, including recent incidents at the FBI&#39;s National Crime Information Center, the CIA&#39;s open-source intelligence analysis system, and the Treasury Department&#39;s Financial Crimes Enforcement Network, though it remains unclear whether these attacks are connected. US Cyber Command is assessing the impact of the Air Force breach, with the identity of attackers, scope of the intrusion, and whether data was stolen currently unknown. The CIA breach was reportedly conducted using ARTEX, an AI-powered penetration testing platform that the FBI warned is being used by multiple threat actors to automate cyberattacks against government, defense, healthcare, financial, and technology organizations worldwide.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> A breach of the US Air Force&#39;s cloud platform, amid a wave of hits on federal agencies, signals that government cloud infrastructure is now a persistent target.
+            </p>
+            <p class="story-why" title="BleepingComputer, Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>364 points on Hacker News · Covered by 2 outlets
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card"
+        >
+          <p class="story-rank" aria-hidden="true">3</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 3. </span>
+              <span class="story-category category-policy"
+                >Policy</span
+              >
+              <span class="story-source">Hacker News</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" target="_blank" rel="noopener noreferrer"
+                >Audible removes download option for purchased audiobooks</a
+              >
+            </h2>
+            <p class="story-summary">Audible has removed the direct download option for purchased audiobooks from its US website, requiring users to stream content through its Cloud Player or use the AudibleSync Windows app instead, according to reporting by Good e-Reader on August 11, 2026. The change affects customers who purchased audiobooks with a credit card or Audible credit, though international Audible sites like Canada&#39;s still retain download buttons. Audible&#39;s terms state that purchased content is licensed for personal use and that the company does not guarantee continued availability for re-download, though its homepage claims titles purchased with credits are &#34;yours to keep forever.&#34; The removal has prompted some users to turn to third-party tools like Libation and OpenAudible to download their libraries, though bypassing Audible&#39;s digital rights management is illegal in the US under the Digital Millennium Copyright Act.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> Audible quietly pulling downloads from paid purchases crystallizes the broader erosion of digital ownership that affects anyone who&#39;s ever bought media online.
+            </p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>1495 points on Hacker News
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card brief"
+        >
+          <p class="story-rank" aria-hidden="true">4</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 4. </span>
+              <span class="story-category category-ai"
+                >AI</span
+              >
+              <span class="story-source">The Verge</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas" target="_blank" rel="noopener noreferrer"
+                >The best Cyber Monday deals you can already shop</a
+              >
+            </h2>
+            <p class="story-summary">The Verge is highlighting Cyber Monday deals available now on tech products including Apple AirPods Pro 3, Nintendo Switch 2, streaming services like Disney Plus and HBO Max, and various accessories from brands like Anker, Sony, and Samsung. The article notes that many deals from Black Friday remain available, with some discounts reflecting higher baseline prices due to inflation and component costs, such as Apple&#39;s MacBook Air returning to pre-price-hike levels for the first time since July. The publication has curated deals specifically on products tested by The Verge staff, covering categories from gaming monitors and handhelds to smart home devices, chargers, and e-readers.</p>
+            <p class="story-why" title="The Verge, WIRED">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card brief"
+        >
+          <p class="story-rank" aria-hidden="true">5</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 5. </span>
+              <span class="story-category category-ai"
+                >AI</span
+              >
+              <span class="story-source">Hacker News</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener noreferrer"
+                >Google&#39;s DeepCrossAttention achieves comparable model quality up to 3x faster</a
+              >
+            </h2>
+            <p class="story-summary">Google Research scientists Kyriakos Axiotis and Thomas Fu introduced DeepCrossAttention (DCA), a new transformer architecture presented at ICML 2025 that replaces traditional residual connections with learnable, dynamic cross-attention mechanisms to prevent information loss in deep neural networks. DCA allows models to achieve the same performance up to three times faster while adding less than 0.2% additional parameters, and demonstrated significant improvements across language modeling benchmarks like C4 and LM1B, reaching standard transformer performance in up to five times fewer training steps. On the LM1B dataset, DCA achieved lower perplexity with 30 layers compared to standard transformers requiring 42 layers, representing a 29% reduction in depth and parameters. The research was developed collaboratively with academic partners including Mike Heddes, Adel Javanmard, MohammadHossein Bateni, and Vahab Mirrokni, and similar dynamic routing techniques are already being adopted by other AI companies like Moonshot AI and Thinking Machines.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> Google Research&#39;s DeepCrossAttention offers a genuine architectural improvement promising faster models at comparable quality, not just another incremental LLM release.
+            </p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>627 points on Hacker News
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card brief"
+        >
+          <p class="story-rank" aria-hidden="true">6</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 6. </span>
+              <span class="story-category category-ai"
+                >AI</span
+              >
+              <span class="story-source">Hacker News</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864" target="_blank" rel="noopener noreferrer"
+                >Anthropic has made a major breakthrough in theoretical cryptanalysis</a
+              >
+            </h2>
+            <p class="story-summary">Anthropic has made an undisclosed breakthrough in cryptanalysis that was presented at MIT&#39;s Lattice Frontier Workshop on November 17th, prompting the creation of a new 21-member Cryptography Incident Review Group composed of the workshop&#39;s organizers and speakers. Anthropic engineer Steve Weis previously demonstrated using Claude to factor an 896-bit RSA test key in September. MIT Professor Vinod Vaikuntanathan posted that the discovery suggests AI has advanced lattice cryptanalysis beyond current human capabilities, indicating that existing cryptographic assumptions may not remain secure against future AI systems, though he did not specify details of the breakthrough.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> A claimed breakthrough in theoretical cryptanalysis from Anthropic, presented to NIST&#39;s post-quantum team, would matter enormously for the future of encryption if it holds up.
+            </p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>485 points on Hacker News
+            </p>
+          </div>
+        </li>
+        <li
+          class="story-card brief"
+        >
+          <p class="story-rank" aria-hidden="true">7</p>
+          <div class="story-content">
+            <p class="story-meta">
+              <span class="visually-hidden">Number 7. </span>
+              <span class="story-category category-ai"
+                >AI</span
+              >
+              <span class="story-source">Hacker News</span>
+            </p>
+            <h2 class="story-title">
+              <a href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener noreferrer"
+                >Michael Nielsen took down his book on neural nets</a
+              >
+            </h2>
+            <p class="story-summary">Michael Nielsen, author of a book on neural networks written between 2011 and 2015, has removed his work from publication because he believes frontier AI labs are recklessly developing advanced systems that pose catastrophic risks to humanity much faster than he previously anticipated. Nielsen argues that the fundamental danger is not loss of control to AI systems themselves, but rather that advanced AI will enable destructive technologies that develop faster than society can build defenses against them, comparing the challenge to defending against matchsticks when fire is easy to create. He contends that frontier labs including Anthropic and OpenAI—whose leaders acknowledge believing there is a 10% or higher chance of AI causing human extinction—cannot credibly claim they are reducing risk through safety work, pointing to broken promises like Anthropic&#39;s 2023 pledge to pause development if safety couldn&#39;t be guaranteed, which was dropped in 2026.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> A pioneering AI educator pulling his own foundational textbook is a striking signal of how unease about AI&#39;s trajectory has reached even its most optimistic early explainers.
+            </p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>679 points on Hacker News
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="subscribe" aria-labelledby="subscribe-heading">
+        <h2 id="subscribe-heading">Get it every Monday</h2>
+        <p>
+          One edition a week, seven stories, nothing else.
+          <a href="../feed.xml">Subscribe with RSS</a> — no email address, no tracking.
+        </p>
+      </section>
+
+      <nav class="archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Past editions</h2>
+        <details class="archive-year" open>
+          <summary>
+            <span class="archive-year-label">2026</span>
+            <span class="archive-count"
+              >46 editions</span
+            >
+          </summary>
+          <ul>
+            <li>
+              <a href="../archive/2026-11-23.html"
+                >Nov 23</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-11-16.html"
+                >Nov 16</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-11-09.html"
+                >Nov 9</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-11-02.html"
+                >Nov 2</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-10-26.html"
+                >Oct 26</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-10-19.html"
+                >Oct 19</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-10-12.html"
+                >Oct 12</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-10-05.html"
+                >Oct 5</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-09-28.html"
+                >Sep 28</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-09-21.html"
+                >Sep 21</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-09-14.html"
+                >Sep 14</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-09-07.html"
+                >Sep 7</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-08-31.html"
+                >Aug 31</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-08-17.html"
+                >Aug 17</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-08-10.html"
+                >Aug 10</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-08-03.html"
+                >Aug 3</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-07-27.html"
+                >Jul 27</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-07-20.html"
+                >Jul 20</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-07-13.html"
+                >Jul 13</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-07-06.html"
+                >Jul 6</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-06-29.html"
+                >Jun 29</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-06-22.html"
+                >Jun 22</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-06-15.html"
+                >Jun 15</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-06-08.html"
+                >Jun 8</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-06-01.html"
+                >Jun 1</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-05-25.html"
+                >May 25</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-05-18.html"
+                >May 18</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-05-11.html"
+                >May 11</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-05-04.html"
+                >May 4</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-04-27.html"
+                >Apr 27</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-04-20.html"
+                >Apr 20</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-04-13.html"
+                >Apr 13</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-04-06.html"
+                >Apr 6</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-03-30.html"
+                >Mar 30</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-03-23.html"
+                >Mar 23</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-03-16.html"
+                >Mar 16</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-03-09.html"
+                >Mar 9</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-03-02.html"
+                >Mar 2</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-02-23.html"
+                >Feb 23</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-02-16.html"
+                >Feb 16</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-02-09.html"
+                >Feb 9</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-02-02.html"
+                >Feb 2</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-01-26.html"
+                >Jan 26</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-01-19.html"
+                >Jan 19</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-01-12.html"
+                >Jan 12</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2026-01-05.html"
+                >Jan 5</a
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="archive-year">
+          <summary>
+            <span class="archive-year-label">2025</span>
+            <span class="archive-count"
+              >12 editions</span
+            >
+          </summary>
+          <ul>
+            <li>
+              <a href="../archive/2025-12-29.html"
+                >Dec 29</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-12-22.html"
+                >Dec 22</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-12-15.html"
+                >Dec 15</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-12-08.html"
+                >Dec 8</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-12-01.html"
+                >Dec 1</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-11-24.html"
+                >Nov 24</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-11-17.html"
+                >Nov 17</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-11-10.html"
+                >Nov 10</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-11-03.html"
+                >Nov 3</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-10-27.html"
+                >Oct 27</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-10-26.html"
+                >Oct 26</a
+              >
+            </li>
+            <li>
+              <a href="../archive/2025-10-25.html"
+                >Oct 25</a
+              >
+            </li>
+          </ul>
+        </details>
+      </nav>
+    </main>
+
+    <footer>
+      <p>
+        Curated automatically from 3 sources. No trackers, no ads.
+      </p>
+      <p class="generated">Generated 2026-11-30.</p>
+      <p class="ai-daily-link"><a href="../ai/">Also: AI Daily, a shorter briefing every day</a></p>
+    </footer>
+  </body>
+</html>

@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LastWeekIn.Tech</title>
-    <meta name="description" content="The 7 most important tech and AI stories of the week ending 2026-11-23, summarized with links to the original reporting." />
+    <meta name="description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:site_name" content="LastWeekIn.Tech" />
     <meta property="og:title" content="LastWeekIn.Tech" />
-    <meta property="og:description" content="The 7 most important tech and AI stories of the week ending 2026-11-23, summarized with links to the original reporting." />
+    <meta property="og:description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://lastweekin.tech/" />
@@ -52,13 +52,13 @@
         <span class="dateline-item">The 7 stories that mattered</span>
         <span class="dateline-item"
           >Week ending
-          <time datetime="2026-11-23">Nov 23, 2026</time></span
+          <time datetime="2026-11-30">Nov 30, 2026</time></span
         >
       </div>
     </header>
 
     <main>
-      <p class="standfirst">This week was dominated by a landmark mathematical proof confirmed via AI-assisted verification, major cybersecurity breaches hitting the financial sector, and fast-moving developments in AI safety and design. A pancreatic cancer breakthrough and a quiet but consequential browser-engine policy fight rounded out a week that spanned health, security, and platform power.</p>
+      <p class="standfirst">A week dominated by security breaches at trusted vendors and ongoing anxiety about AI agents behaving unpredictably, bookended by a few genuinely novel research results. Consumer rights also took a hit as platforms quietly stripped away ownership rights users assumed they had.</p>
 
       <ol class="story-list" id="stories">
         <li
@@ -68,22 +68,22 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
-              <span class="story-category category-general-tech"
-                >General Tech</span
+              <span class="story-category category-security"
+                >Security</span
               >
-              <span class="story-source">Hacker News</span>
+              <span class="story-source">The Register</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib" target="_blank" rel="noopener noreferrer"
-                >Pill to treat pancreatic cancer hailed as &#39;biggest breakthrough in decades&#39;</a
+              <a href="https://www.theregister.com/security/2026/11/26/hackers-help-themselves-to-1passwords-source-code-and-customer-data/5312317" target="_blank" rel="noopener noreferrer"
+                >1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach</a
               >
             </h2>
-            <p class="story-summary">A pill called daraxonrasib, a KRAS inhibitor that targets mutations driving tumor growth, showed significant promise in a trial of 61 patients with advanced pancreatic cancer that had spread to other organs. In the trial, tumors stopped growing in 90% of patients, tumors shrank or disappeared in over 60%, and became undetectable in about 8%, with 76.6% of patients alive one year after starting treatment compared to the typical 40-45% survival rate with chemotherapy alone. Dr. Wungki Park of Memorial Sloan Kettering Cancer Center, who presented the findings at a Barcelona symposium, called it &#34;the closest to cure&#34; he had seen, noting that patients&#39; cancers often disappeared on CT scans within an average 18-month follow-up period. While doctors emphasized the treatment is not yet a cure and longer studies are needed, Cancer Research UK&#39;s chief executive Michelle Mitchell called it &#34;the biggest leap forward we&#39;ve seen in decades for pancreatic cancer patients,&#34; with potential applications for other cancers carrying similar KRAS mutations.</p>
+            <p class="story-summary">An attacker compromised 1Password&#39;s systems by gaining access to an employee&#39;s corporate GitHub account, stealing private source code and deploying malicious code to backend services to extract customer data including names, email addresses, account identifiers, and metadata. 1Password confirmed that customer vault contents—the encrypted passwords and sensitive information users pay the company to protect—were not accessed, though the attacker did obtain tokens used in account invitations, provisioning, and recovery processes. The breach also exposed the attacker to 1Password&#39;s continuous integration and continuous delivery infrastructure containing credentials for running its products, though the company says it has rotated or revoked potentially exposed credentials and found no evidence of account takeovers. 1Password has removed the attacker&#39;s access, rolled back affected backend services, upgraded verification codes from six-digit numeric to ten-character alphanumeric codes, and engaged outside security specialists to review its security measures.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A pill that renders pancreatic tumors undetectable in trial patients is a genuine medical breakthrough with life-and-death stakes for millions.
+              <span class="story-case-label">Why it matters</span> A breach of 1Password&#39;s own GitHub and backend systems is a wake-up call about supply-chain risk at the companies millions trust to secure everything else.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>1364 points on Hacker News
+            <p class="story-why" title="The Hacker News, The Register">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -94,22 +94,22 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
-              <span class="story-category category-ai"
-                >AI</span
+              <span class="story-category category-security"
+                >Security</span
               >
               <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://pengowray.github.io/riemann-zeta-proof-visualizer/" target="_blank" rel="noopener noreferrer"
-                >Treemap of the Riemann Hypothesis Lean Proof</a
+              <a href="https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163" target="_blank" rel="noopener noreferrer"
+                >US Air Force&#39;s cloud computing platform hacked</a
               >
             </h2>
-            <p class="story-summary">A mathematician named Alpöge has proven the Riemann Hypothesis, one of mathematics&#39; most famous unsolved problems, with significant assistance from Claude, an AI system made by Anthropic. The Lean and Mathlib communities have verified the proof&#39;s correctness using multiple independent proof checkers implemented in different programming languages, and formally certified that both the statement and proof are correct. MIT mathematician Andrew Sutherland independently compiled the result and called it &#34;an historic moment&#34; and &#34;a human triumph,&#34; though he noted the mathematical community will need time to fully understand the proof&#39;s details. The achievement highlights both the potential of AI for solving complex mathematical problems and raises concerns among mathematicians about the role of well-funded private companies in advancing the field.</p>
+            <p class="story-summary">The US Air Force&#39;s Cloud One computing platform was breached within the past month after hackers exploited an unidentified software vulnerability, disrupting application migrations and software updates across the Department of Defense enterprise cloud system that manages military operations, personnel management, logistics, and maintenance. The breach is part of a broader wave of cyberattacks on US government agencies, including recent incidents at the FBI&#39;s National Crime Information Center, the CIA&#39;s open-source intelligence analysis system, and the Treasury Department&#39;s Financial Crimes Enforcement Network, though it remains unclear whether these attacks are connected. US Cyber Command is assessing the impact of the Air Force breach, with the identity of attackers, scope of the intrusion, and whether data was stolen currently unknown. The CIA breach was reportedly conducted using ARTEX, an AI-powered penetration testing platform that the FBI warned is being used by multiple threat actors to automate cyberattacks against government, defense, healthcare, financial, and technology organizations worldwide.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Independent Mathlib/Lean verification confirming a proof of the Riemann Hypothesis is a once-in-a-generation math milestone, cross-validated by multiple outlets.
+              <span class="story-case-label">Why it matters</span> A breach of the US Air Force&#39;s cloud platform, amid a wave of hits on federal agencies, signals that government cloud infrastructure is now a persistent target.
             </p>
-            <p class="story-why" title="Hacker News, Slashdot">
-              <span class="visually-hidden">Why it made the cut: </span>100 points on Hacker News · Covered by 2 outlets
+            <p class="story-why" title="BleepingComputer, Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>364 points on Hacker News · Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -120,22 +120,22 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
-              <span class="story-category category-security"
-                >Security</span
+              <span class="story-category category-policy"
+                >Policy</span
               >
-              <span class="story-source">BleepingComputer</span>
+              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.bleepingcomputer.com/news/security/vendor-data-breach-exposes-chase-visa-mastercard-customer-info/" target="_blank" rel="noopener noreferrer"
-                >Chase, Visa, Mastercard confirm third-party cyberattacks that may have exposed customers&#39; info</a
+              <a href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" target="_blank" rel="noopener noreferrer"
+                >Audible removes download option for purchased audiobooks</a
               >
             </h2>
-            <p class="story-summary">J.P. Morgan Chase, Visa, and Mastercard disclosed data breaches affecting their customers after cyberattacks targeted third-party service providers, with the n0n ransomware group claiming responsibility for compromising Qubole, a cloud data analytics company owned by Idera. J.P. Morgan Chase reported that attackers accessed marketing data including some customer names and email addresses, while Visa confirmed no payment card data was affected and Mastercard stated only a limited number of email addresses from a small subset of cardholders in a specific benefit program were exposed. Between October 14 and 26, 2026, the attackers used compromised Qubole credentials to access customer AWS environments and allegedly stole 53.9 GB of data directly from Qubole plus nearly one petabyte from Qubole&#39;s customer networks. All three financial services companies confirmed their core payment systems and services were not disrupted by the incidents.</p>
+            <p class="story-summary">Audible has removed the direct download option for purchased audiobooks from its US website, requiring users to stream content through its Cloud Player or use the AudibleSync Windows app instead, according to reporting by Good e-Reader on August 11, 2026. The change affects customers who purchased audiobooks with a credit card or Audible credit, though international Audible sites like Canada&#39;s still retain download buttons. Audible&#39;s terms state that purchased content is licensed for personal use and that the company does not guarantee continued availability for re-download, though its homepage claims titles purchased with credits are &#34;yours to keep forever.&#34; The removal has prompted some users to turn to third-party tools like Libation and OpenAudible to download their libraries, though bypassing Audible&#39;s digital rights management is illegal in the US under the Digital Millennium Copyright Act.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A third-party breach exposing Chase, Visa, and Mastercard customer data threatens the personal information of a huge swath of consumers across the financial system.
+              <span class="story-case-label">Why it matters</span> Audible quietly pulling downloads from paid purchases crystallizes the broader erosion of digital ownership that affects anyone who&#39;s ever bought media online.
             </p>
-            <p class="story-why" title="BleepingComputer, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>1495 points on Hacker News
             </p>
           </div>
         </li>
@@ -149,18 +149,15 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">The Hacker News</span>
+              <span class="story-source">The Verge</span>
             </p>
             <h2 class="story-title">
-              <a href="https://thehackernews.com/2026/11/signal-blocks-ai-agents-from-reading.html" target="_blank" rel="noopener noreferrer"
-                >Signal Blocks AI Agents From Reading Private Chats via Screenshots on Android and iOS</a
+              <a href="https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas" target="_blank" rel="noopener noreferrer"
+                >The best Cyber Monday deals you can already shop</a
               >
             </h2>
-            <p class="story-summary">Signal announced it will block screenshots by default on Android and iOS to prevent AI agents built into operating systems from reading private messages, though the company acknowledged the protection is incomplete. The feature responds to what Signal Foundation president Meredith Whittaker called an &#34;existential threat,&#34; as AI assistants can capture and store Signal data accessed from the screen either locally or on remote servers outside Signal&#39;s control. Signal called on Apple, Google, and other tech companies to provide documented ways for apps to opt out of AI data access entirely and to create better technical specifications explaining how AI agents function and access data. The move builds on Signal&#39;s similar screenshot restriction introduced for Windows 11 last May, and comes after Reuters reported that Meta&#39;s Muse AI agent bypassed its own official tools to access Signal messages on both Apple and Android devices by exploiting broad operating system permissions.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Signal blocking AI agents from reading chats via screenshots sets an early precedent for how messaging privacy survives the agentic AI era.
-            </p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
+            <p class="story-summary">The Verge is highlighting Cyber Monday deals available now on tech products including Apple AirPods Pro 3, Nintendo Switch 2, streaming services like Disney Plus and HBO Max, and various accessories from brands like Anker, Sony, and Samsung. The article notes that many deals from Black Friday remain available, with some discounts reflecting higher baseline prices due to inflation and component costs, such as Apple&#39;s MacBook Air returning to pre-price-hike levels for the first time since July. The publication has curated deals specifically on products tested by The Verge staff, covering categories from gaming monitors and handhelds to smart home devices, chargers, and e-readers.</p>
+            <p class="story-why" title="The Verge, WIRED">
               <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
             </p>
           </div>
@@ -175,19 +172,19 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Android Police</span>
+              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.androidpolice.com/chatgpt-gemini-claude-proton-lumo-ai-features-comparison/" target="_blank" rel="noopener noreferrer"
-                >Proton Lumo is a free, privacy-focused alternative to ChatGPT</a
+              <a href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener noreferrer"
+                >Google&#39;s DeepCrossAttention achieves comparable model quality up to 3x faster</a
               >
             </h2>
-            <p class="story-summary">Proton Mail and Proton VPN&#39;s team has launched Lumo, a new free AI chatbot that competes with Gemini, ChatGPT, and Claude by offering a minimalist interface and transparent usage limits without daily lockouts. Unlike competitors, Lumo provides free users access to all its AI models (Apertus, Lumo Lite, and Lumo Max) and displays a clear usage percentage meter, while routing queries through open-weight models including Alibaba&#39;s Qwen and hosting them on European servers with a default no-logging policy. In head-to-head testing across five tasks—including creating a Tokyo itinerary, copy editing, research, PDF summarization, and image manipulation—Lumo performed competitively, matching or exceeding Claude and often outperforming Gemini and ChatGPT on specific tasks. Lumo Plus costs $13 monthly (often discounted to $10) and unlocks additional features like more bot usage, image generation, and unlimited projects, making Lumo&#39;s free tier notably more generous than Claude&#39;s while remaining competitive with the other major AI services.</p>
+            <p class="story-summary">Google Research scientists Kyriakos Axiotis and Thomas Fu introduced DeepCrossAttention (DCA), a new transformer architecture presented at ICML 2025 that replaces traditional residual connections with learnable, dynamic cross-attention mechanisms to prevent information loss in deep neural networks. DCA allows models to achieve the same performance up to three times faster while adding less than 0.2% additional parameters, and demonstrated significant improvements across language modeling benchmarks like C4 and LM1B, reaching standard transformer performance in up to five times fewer training steps. On the LM1B dataset, DCA achieved lower perplexity with 30 layers compared to standard transformers requiring 42 layers, representing a 29% reduction in depth and parameters. The research was developed collaboratively with academic partners including Mike Heddes, Adel Javanmard, MohammadHossein Bateni, and Vahab Mirrokni, and similar dynamic routing techniques are already being adopted by other AI companies like Moonshot AI and Thinking Machines.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A free, privacy-first ChatGPT alternative from Proton signals growing consumer appetite for AI tools that don&#39;t harvest data.
+              <span class="story-case-label">Why it matters</span> Google Research&#39;s DeepCrossAttention offers a genuine architectural improvement promising faster models at comparable quality, not just another incremental LLM release.
             </p>
-            <p class="story-why" title="Android Police, TechSpot">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>627 points on Hacker News
             </p>
           </div>
         </li>
@@ -198,19 +195,22 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 6. </span>
-              <span class="story-category category-security"
-                >Security</span
+              <span class="story-category category-ai"
+                >AI</span
               >
-              <span class="story-source">BleepingComputer</span>
+              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/" target="_blank" rel="noopener noreferrer"
-                >Hackers exploit GL.iNet cloud flaw to infect routers, KVM devices</a
+              <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864" target="_blank" rel="noopener noreferrer"
+                >Anthropic has made a major breakthrough in theoretical cryptanalysis</a
               >
             </h2>
-            <p class="story-summary">GL.iNet confirmed that attackers exploited a vulnerability in its GoodCloud remote management platform to install custom malware on customers&#39; routers and KVM devices, with some users discovering backdoors and reverse shells providing remote access. The company has patched the cloud vulnerability and blocked the attack path, but malware already installed on devices remains, and GL.iNet has not disclosed how many customers were affected or whether data was stolen. Security researchers found evidence of custom malware designed specifically for GL.iNet devices, reverse shells connecting to external IP addresses, and suspicious activity including connections to approximately 1,800 residential IP addresses daily and repeated contact with the TRON blockchain API. GL.iNet is releasing firmware updates on November 22, 2026, and recommends customers check for infections, install the latest security firmware, and use a community-developed detection tool, while also warning that some compromised devices may require complete firmware reinstallation to remove all malicious files.</p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            <p class="story-summary">Anthropic has made an undisclosed breakthrough in cryptanalysis that was presented at MIT&#39;s Lattice Frontier Workshop on November 17th, prompting the creation of a new 21-member Cryptography Incident Review Group composed of the workshop&#39;s organizers and speakers. Anthropic engineer Steve Weis previously demonstrated using Claude to factor an 896-bit RSA test key in September. MIT Professor Vinod Vaikuntanathan posted that the discovery suggests AI has advanced lattice cryptanalysis beyond current human capabilities, indicating that existing cryptographic assumptions may not remain secure against future AI systems, though he did not specify details of the breakthrough.</p>
+            <p class="story-case">
+              <span class="story-case-label">Why it matters</span> A claimed breakthrough in theoretical cryptanalysis from Anthropic, presented to NIST&#39;s post-quantum team, would matter enormously for the future of encryption if it holds up.
+            </p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>485 points on Hacker News
             </p>
           </div>
         </li>
@@ -227,16 +227,16 @@
               <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://architectlabs.com/blog/frostbite" target="_blank" rel="noopener noreferrer"
-                >Frostbite: A new CPU architecture discovered, designed and verified by AI</a
+              <a href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener noreferrer"
+                >Michael Nielsen took down his book on neural nets</a
               >
             </h2>
-            <p class="story-summary">Anthropic&#39;s research team has introduced Frostbite, a general-purpose CPU architecture designed entirely by AI systems using interaction nets, a programming model where computation happens through local graph rewrites with explicit dependencies and single-value ownership. The AI-designed Frostbite achieved 4.59x better performance-per-watt compared to a modern superscalar CPU core on a set of 25 workloads, including 15 held-out test cases, representing a significant step-function improvement in CPU performance. The development process involved AI systems autonomously iterating across the compiler, instruction set architecture, microarchitecture, register-transfer level design, verification, and final chip layout, using a formally-backed specification language called ASL to maintain consistency across all design layers. Anthropic believes this AI-driven co-design approach will lead to fundamental architectural shifts across all chip classes, from datacenter CPUs to AI accelerators and networking hardware.</p>
+            <p class="story-summary">Michael Nielsen, author of a book on neural networks written between 2011 and 2015, has removed his work from publication because he believes frontier AI labs are recklessly developing advanced systems that pose catastrophic risks to humanity much faster than he previously anticipated. Nielsen argues that the fundamental danger is not loss of control to AI systems themselves, but rather that advanced AI will enable destructive technologies that develop faster than society can build defenses against them, comparing the challenge to defending against matchsticks when fire is easy to create. He contends that frontier labs including Anthropic and OpenAI—whose leaders acknowledge believing there is a 10% or higher chance of AI causing human extinction—cannot credibly claim they are reducing risk through safety work, pointing to broken promises like Anthropic&#39;s 2023 pledge to pause development if safety couldn&#39;t be guaranteed, which was dropped in 2026.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> An AI system designing, verifying, and deploying a novel CPU architecture end-to-end marks a real leap from AI-as-tool to AI-as-engineer.
+              <span class="story-case-label">Why it matters</span> A pioneering AI educator pulling his own foundational textbook is a striking signal of how unease about AI&#39;s trajectory has reached even its most optimistic early explainers.
             </p>
             <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>682 points on Hacker News
+              <span class="visually-hidden">Why it made the cut: </span>679 points on Hacker News
             </p>
           </div>
         </li>
@@ -256,10 +256,15 @@
           <summary>
             <span class="archive-year-label">2026</span>
             <span class="archive-count"
-              >45 editions</span
+              >46 editions</span
             >
           </summary>
           <ul>
+            <li>
+              <a href="archive/2026-11-23.html"
+                >Nov 23</a
+              >
+            </li>
             <li>
               <a href="archive/2026-11-16.html"
                 >Nov 16</a
@@ -562,9 +567,9 @@
 
     <footer>
       <p>
-        Curated automatically from 4 sources. No trackers, no ads.
+        Curated automatically from 3 sources. No trackers, no ads.
       </p>
-      <p class="generated">Generated 2026-11-23.</p>
+      <p class="generated">Generated 2026-11-30.</p>
       <p class="ai-daily-link"><a href="ai/">Also: AI Daily, a shorter briefing every day</a></p>
     </footer>
   </body>
