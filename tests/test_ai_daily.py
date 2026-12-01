@@ -6,6 +6,7 @@ from pathlib import Path
 
 from conftest import NOW, make_article
 from test_build_digest import entry, feeds_for
+from test_fetch import FakeEntry
 
 from lastweekintech import ai_daily
 from lastweekintech.briefer import BriefPick, BriefVerdict
@@ -73,6 +74,40 @@ def run(config, briefer, **overrides):
 
 
 class TestBuildAiDaily:
+    def test_keeps_dated_and_undated_entries_in_the_same_run(self, config):
+        briefer = FakeBriefer(BriefVerdict(picks=[brief_pick(1), brief_pick(2)]))
+        parse = feeds_for({
+            "ars": [
+                entry("OpenAI ships a new reasoning model", "https://ars.example/current"),
+                FakeEntry(title="Nvidia announces a new GPU", link="https://ars.example/undated"),
+            ]
+        })
+        digest = run(small_config(config), briefer, parse=parse)
+        assert [b.articles[0].url for b in digest.briefs] == [
+            "https://ars.example/current",
+            "https://ars.example/undated",
+        ]
+        assert digest.briefs[1].score == 0
+
+    def test_does_not_extract_the_same_consensus_citation_twice(self, config):
+        briefer = FakeBriefer(BriefVerdict(picks=[brief_pick(1)]))
+        downloads = []
+
+        def download(url):
+            downloads.append(url)
+            return "An article excerpt."
+
+        search = lambda *_: json.dumps([
+            {"headline": "New AI laboratory opens", "urls": ["https://example.test/roundup"]},
+            {
+                "headline": "Researchers release a chip",
+                "urls": ["https://example.test/roundup?utm_source=rss"],
+            },
+        ])
+        digest = run(small_config(config), briefer, search=search, download=download)
+        assert len(digest.briefs) == 1
+        assert downloads == ["https://example.test/roundup"]
+
     def test_produces_the_briefer_verdicts_as_ai_briefs(self, config):
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
         briefer = FakeBriefer(BriefVerdict(picks=[brief_pick(2), brief_pick(1)], intro="A day."))
@@ -305,6 +340,14 @@ def generate(tmp_path, editions):
 
 
 class TestGenerateAiSite:
+    def test_historical_non_web_urls_render_as_plain_headlines(self, tmp_path):
+        archived = ai_edition()
+        archived["stories"][0]["url"] = "mailto:desk@example.com"
+        generate(tmp_path, [archived])
+        page = (tmp_path / "ai" / "index.html").read_text()
+        assert "OpenAI ships a new model" in page
+        assert 'href="mailto:' not in page
+
     def test_writes_the_latest_edition_under_ai(self, tmp_path):
         generate(tmp_path, [ai_edition()])
         page = (tmp_path / "ai" / "index.html").read_text()

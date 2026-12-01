@@ -267,6 +267,8 @@ class Config:
             problems.append("summarizer.model_name is required")
         if self.ai_daily.story_count < 1:
             problems.append("ai_daily.story_count must be at least 1")
+        if self.ai_daily.min_story_count < 1:
+            problems.append("ai_daily.min_story_count must be at least 1")
         if self.ai_daily.min_story_count > self.ai_daily.story_count:
             problems.append("ai_daily.min_story_count cannot exceed ai_daily.story_count")
         if self.ai_daily.candidate_pool < self.ai_daily.story_count:

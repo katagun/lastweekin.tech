@@ -19,7 +19,6 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import feedparser
-import requests
 import trafilatura
 from jinja2 import Environment, FileSystemLoader
 from thefuzz import fuzz
@@ -27,13 +26,16 @@ from thefuzz import fuzz
 from lastweekintech import discovery, hn, syndication
 from lastweekintech import editor as editorial
 from lastweekintech.config import Config
-from lastweekintech.domain import Article, Digest, Story
+from lastweekintech.domain import Article, Digest, Story, as_utc
+from lastweekintech.download import fetch_public
 from lastweekintech.metrics import RunMetrics, summarizer_model
+from lastweekintech.publication import ARCHIVE_DIRNAME, write_json
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
     AI_CATEGORY,
     CATEGORY_PRECEDENCE,
     GENERAL_CATEGORY,
+    article_url,
     contains_category_terms,
     count_category_terms,
     normalize_url,
@@ -41,7 +43,6 @@ from lastweekintech.text import (
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 
-ARCHIVE_DIRNAME = "archive"
 DEFAULT_SITE_URL = "https://lastweekin.tech"
 
 # A title mention is decisive; a body needs several mentions before a story is
@@ -95,8 +96,8 @@ def fetch_articles(
     parse: Callable[[str], Any] | None = None,
 ) -> list[Article]:
     """Fetch articles published inside the window from all configured RSS feeds."""
-    parse = parse or feedparser.parse
-    now = now or datetime.now(UTC)
+    parse = parse or _parse_feed
+    now = as_utc(now or datetime.now(UTC))
     start_date = now - timedelta(days=config.window_days)
 
     articles = []
@@ -108,14 +109,25 @@ def fetch_articles(
             logging.error(f"Failed to fetch or parse feed {feed.name}: {e}")
             continue
 
-        for entry in getattr(parsed_feed, "entries", []) or []:
+        rejected: Counter[str] = Counter()
+        entries = getattr(parsed_feed, "entries", [])
+        if not isinstance(entries, list):
+            logging.warning(f"Ignoring a malformed entry list from {feed.name}.")
+            continue
+        for entry in entries:
             title = _entry_field(entry, "title")
-            url = _entry_field(entry, "link")
+            url = article_url(_entry_field(entry, "link"))
             if not title or not url:
+                rejected["missing title or invalid link"] += 1
                 continue
 
-            published_at = _entry_published(entry)
-            if published_at and published_at < start_date:
+            try:
+                published_at = _entry_published(entry)
+            except (ValueError, TypeError, OverflowError, OSError, IndexError):
+                rejected["invalid publication time"] += 1
+                continue
+            if published_at and not start_date <= published_at <= now:
+                rejected["outside publication window"] += 1
                 continue
 
             articles.append(
@@ -128,9 +140,19 @@ def fetch_articles(
                     aggregator=feed.aggregator,
                 )
             )
+        if rejected:
+            logging.info(f"Skipped entries from {feed.name}: {dict(rejected)}")
 
     logging.info(f"Fetched a total of {len(articles)} articles.")
     return articles
+
+
+def _parse_feed(url: str) -> Any:
+    result = fetch_public(url, user_agent=USER_AGENT, timeout=REQUEST_TIMEOUT)
+    headers = {"content-location": result.url}
+    if result.content_type:
+        headers["content-type"] = result.content_type
+    return feedparser.parse(result.body, response_headers=headers)
 
 
 def _entry_field(entry: Any, name: str) -> str | None:
@@ -207,15 +229,8 @@ class _HostRateLimiter:
 
 def _download_article_text(url: str) -> str:
     """Fetch a page and return its article text."""
-    response = requests.get(
-        url,
-        headers={"User-Agent": USER_AGENT},
-        timeout=REQUEST_TIMEOUT,
-    )
-    response.raise_for_status()
-    # Bytes rather than ``response.text``: the document's own declared encoding
-    # is more reliable than the header requests guesses from.
-    return extract_article_text(response.content, url)
+    result = fetch_public(url, user_agent=USER_AGENT, timeout=REQUEST_TIMEOUT)
+    return extract_article_text(result.body, result.url)
 
 
 # One parse at a time, process-wide. Downloads overlap freely in the thread
@@ -263,7 +278,10 @@ def cluster_articles(articles: list[Article]) -> list[Story]:
     ``token_set_ratio``: that measure scores a strict subset at 100, which would
     merge "Apple" into every Apple headline of the week.
     """
-    ordered = sorted(articles, key=lambda a: (a.published_at or datetime.max, a.url))
+    latest = datetime.max.replace(tzinfo=UTC)
+    ordered = sorted(
+        articles, key=lambda a: (as_utc(a.published_at) if a.published_at else latest, a.url)
+    )
     index = _HeadlineIndex(a.title for a in ordered)
 
     stories: list[Story] = []
@@ -562,7 +580,7 @@ def score_stories(stories: list[Story], config: Config, now: datetime | None = N
     for coverage, which is what keeps a slow news day from ranking on recency
     alone.
     """
-    now = now or datetime.now(UTC)
+    now = as_utc(now or datetime.now(UTC))
     window_hours = config.window_days * 24
 
     for story in stories:
@@ -572,8 +590,8 @@ def score_stories(stories: list[Story], config: Config, now: datetime | None = N
         sources = {a.source for a in story.articles}
         src_score = max(len(sources) - 1, 0) * config.weights.src
 
-        dates = [a.published_at for a in story.articles if a.published_at]
-        age_hours = (now - max(dates)).total_seconds() / 3600 if dates else 0.0
+        dates = [as_utc(a.published_at) for a in story.articles if a.published_at]
+        age_hours = (now - max(dates)).total_seconds() / 3600 if dates else window_hours
         rec_score = _clamp01(1 - age_hours / window_hours) * config.weights.rec
 
         story.score = hn_score + src_score + rec_score
@@ -934,7 +952,7 @@ def build_edition(
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
-            "url": main_article.url if main_article else "",
+            "url": article_url(main_article.url) if main_article else "",
             "category": story.category,
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(story.score, 3),
@@ -969,10 +987,8 @@ def save_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path]:
 
     latest_path = data_dir / "latest.json"
     archive_path = archive_dir / f"{edition['week']}.json"
-    payload = json.dumps(edition, indent=2, ensure_ascii=False) + "\n"
-
-    latest_path.write_text(payload, encoding="utf-8")
-    archive_path.write_text(payload, encoding="utf-8")
+    write_json(latest_path, edition)
+    write_json(archive_path, edition)
     logging.info(f"Saved edition to {latest_path} and {archive_path}")
     return latest_path, archive_path
 
@@ -1058,7 +1074,7 @@ def _render_page(
     week = edition["week"]
     page_title = "LastWeekIn.Tech" if is_latest else f"LastWeekIn.Tech — week ending {week}"
     html = template.render(
-        edition=edition,
+        edition=syndication.with_safe_links(edition),
         past_editions=past_editions,
         root=root,
         is_latest=is_latest,

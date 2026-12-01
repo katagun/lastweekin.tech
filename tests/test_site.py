@@ -57,6 +57,14 @@ def render(**context):
 
 
 class TestGenerateSite:
+    def test_historical_non_web_urls_render_as_plain_headlines(self, tmp_path):
+        archived = edition()
+        archived["stories"][0]["url"] = "mailto:desk@example.com"
+        generate(tmp_path, [archived])
+        page = (tmp_path / "index.html").read_text()
+        assert "Anthropic ships something" in page
+        assert 'href="mailto:' not in page
+
     def test_writes_the_latest_edition_to_the_index(self, tmp_path):
         generate(tmp_path, [edition()])
         assert "Anthropic ships something" in (tmp_path / "index.html").read_text()

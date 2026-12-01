@@ -70,19 +70,7 @@ class Summarizer:
         self._complete = complete or self._complete_via_api
 
         if complete is None:
-            # Credentials are checked before any client is built: the OpenAI
-            # constructor raises its own error for a missing key, which reaches
-            # the user as a traceback instead of a configuration message.
-            self._drop_unusable_models()
-            self._openrouter_client = OpenAI(
-                base_url=OPENROUTER_BASE_URL,
-                api_key=os.getenv("OPENROUTER_API_KEY"),
-            )
-            self._huggingface_client = (
-                OpenAI(base_url=HUGGINGFACE_BASE_URL, api_key=settings.hf_token)
-                if settings.hf_token
-                else None
-            )
+            self._configure_clients()
 
         logging.info(f"Using summarization model: {self.primary_model}")
 
@@ -151,23 +139,37 @@ class Summarizer:
         return Completion(text=choice.message.content or "", finish_reason=choice.finish_reason)
 
     def _client_for(self, model: str) -> OpenAI:
-        if model in self.settings.huggingface_models:
-            if not self._huggingface_client:
-                raise RuntimeError("Hugging Face client not initialized: HF_TOKEN is missing.")
-            return self._huggingface_client
-        return self._openrouter_client
+        return self._clients[self._provider(model)]
 
-    def _drop_unusable_models(self) -> None:
-        """Skip models whose credentials are absent rather than failing per story."""
-        if not self.settings.hf_token:
-            unusable = set(self.settings.huggingface_models)
-            self.fallback_models = [m for m in self.fallback_models if m not in unusable]
-            if self.primary_model in unusable:
-                raise ValueError(f"HF_TOKEN is not set but {self.primary_model} requires it.")
-            if unusable:
-                logging.warning(f"HF_TOKEN not set; skipping {len(unusable)} Hugging Face models.")
+    def _provider(self, model: str) -> str:
+        return (
+            HUGGINGFACE_BASE_URL
+            if model in self.settings.huggingface_models
+            else OPENROUTER_BASE_URL
+        )
 
-        if not os.getenv("OPENROUTER_API_KEY") and self.primary_model not in set(
-            self.settings.huggingface_models
-        ):
-            raise ValueError("OPENROUTER_API_KEY environment variable not set.")
+    def _configure_clients(self) -> None:
+        credentials = {
+            OPENROUTER_BASE_URL: ("OPENROUTER_API_KEY", os.getenv("OPENROUTER_API_KEY")),
+            HUGGINGFACE_BASE_URL: ("HF_TOKEN", self.settings.hf_token),
+        }
+        self._clients: dict[str, OpenAI] = {}
+        eligible = []
+        missing = set()
+        for model in [self.primary_model, *self.fallback_models]:
+            provider = self._provider(model)
+            variable, key = credentials[provider]
+            if not key:
+                missing.add(variable)
+                continue
+            if provider not in self._clients:
+                self._clients[provider] = OpenAI(base_url=provider, api_key=key)
+            eligible.append(model)
+
+        if not eligible:
+            raise ValueError(
+                f"No summarization models have credentials. Set {', '.join(sorted(missing))}."
+            )
+        if missing:
+            logging.warning(f"Skipping summarization models missing {', '.join(sorted(missing))}.")
+        self.primary_model, *self.fallback_models = eligible

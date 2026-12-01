@@ -24,11 +24,16 @@ from typing import Any
 from jinja2 import Environment, FileSystemLoader
 
 from lastweekintech import discovery, hn, syndication
-from lastweekintech.briefer import Briefer, BriefPick, BriefVerdict
-from lastweekintech.config import Config
-from lastweekintech.domain import AiBrief, AiDigest, Article, Story
+from lastweekintech.briefer import (
+    Briefer,
+    BriefPick,
+    BriefVerdict,
+    brief_evidence_problem,
+    brief_source,
+)
+from lastweekintech.config import AiDailySettings, Config
+from lastweekintech.domain import AiBrief, AiDigest, Story
 from lastweekintech.pipeline import (
-    ARCHIVE_DIRNAME,
     PACKAGE_DIR,
     cluster_articles,
     dedupe_articles,
@@ -37,6 +42,8 @@ from lastweekintech.pipeline import (
     fetch_articles,
     score_stories,
 )
+from lastweekintech.publication import ARCHIVE_DIRNAME, write_json
+from lastweekintech.text import article_url
 
 AI_DAILY_SUBDIR = "ai"
 DEFAULT_SITE_URL = "https://lastweekin.tech"
@@ -149,6 +156,17 @@ def _to_ai_brief(story: Story, pick: BriefPick) -> AiBrief:
     )
 
 
+def briefing_problem(briefs: list[AiBrief], settings: AiDailySettings) -> str | None:
+    minimum = settings.min_story_count
+    maximum = settings.story_count
+    if not minimum <= len(briefs) <= maximum:
+        return f"expected {minimum} to {maximum} stories, got {len(briefs)}"
+    return brief_evidence_problem(
+        ((brief.title, brief.articles, brief.what_happened) for brief in briefs),
+        settings.briefing.excerpt_chars,
+    )
+
+
 def build_ai_edition(
     briefs: list[AiBrief],
     date: str,
@@ -160,7 +178,7 @@ def build_ai_edition(
     entries = []
 
     for rank, brief in enumerate(briefs, start=1):
-        main_article = _representative_article(brief.articles)
+        main_article = brief_source(brief.articles)
         sources = sorted({a.source for a in brief.articles})
         entries.append({
             "rank": rank,
@@ -168,7 +186,7 @@ def build_ai_edition(
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
-            "url": main_article.url if main_article else "",
+            "url": article_url(main_article.url) if main_article else "",
             "theme": brief.theme,
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(brief.score, 3),
@@ -188,15 +206,6 @@ def build_ai_edition(
     }
 
 
-def _representative_article(articles: list[Article]) -> Article | None:
-    if not articles:
-        return None
-    return max(
-        articles,
-        key=lambda a: (not a.aggregator, a.hn_points or 0, len(a.content or "")),
-    )
-
-
 def save_ai_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path]:
     """Write the edition to ``data_dir/ai/latest.json`` and its archive copy."""
     ai_dir = data_dir / AI_DAILY_SUBDIR
@@ -205,10 +214,8 @@ def save_ai_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path
 
     latest_path = ai_dir / "latest.json"
     archive_path = archive_dir / f"{edition['date']}.json"
-    payload = json.dumps(edition, indent=2, ensure_ascii=False) + "\n"
-
-    latest_path.write_text(payload, encoding="utf-8")
-    archive_path.write_text(payload, encoding="utf-8")
+    write_json(latest_path, edition)
+    write_json(archive_path, edition)
     logging.info(f"Saved AI Daily edition to {latest_path} and {archive_path}")
     return latest_path, archive_path
 
@@ -371,7 +378,7 @@ def _render_ai_page(
         "LastWeekIn.Tech — AI Daily" if is_latest else f"LastWeekIn.Tech — AI Daily, {edition_date}"
     )
     html = template.render(
-        edition=edition,
+        edition=syndication.with_safe_links(edition),
         past_editions=past_editions,
         root=root,
         is_latest=is_latest,

@@ -408,12 +408,37 @@ _AI_PATTERN = _CATEGORY_PATTERNS[AI_CATEGORY]
 _SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]?(?=\s|$)")  # noqa: RUF001 - curly quotes intended
 
 
+def article_url(value: object) -> str:
+    """Return an absolute HTTP(S) link that is safe to put in an href."""
+    if not isinstance(value, str):
+        return ""
+    url = value.strip()
+    if any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in url) or "\\" in url:
+        return ""
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+        port = parts.port
+    except ValueError:
+        return ""
+    if (
+        parts.scheme not in {"https", "http"}
+        or not host
+        or "%" in host
+        or parts.username is not None
+        or port == 0
+    ):
+        return ""
+    return url
+
+
 def normalize_url(url: str) -> str:
     """Return a canonical form of ``url`` for identity comparisons."""
+    url = article_url(url)
     if not url:
         return ""
 
-    parts = urlsplit(url.strip())
+    parts = urlsplit(url)
     host = parts.netloc.lower().removeprefix("www.")
     path = parts.path.rstrip("/")
     query = urlencode([

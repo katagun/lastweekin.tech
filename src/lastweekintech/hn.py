@@ -7,15 +7,16 @@ never carried them, which left the signal dead.
 """
 
 import logging
+from collections import Counter
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import requests
 
 from lastweekintech.config import Config
-from lastweekintech.domain import Article
-from lastweekintech.text import normalize_url
+from lastweekintech.domain import Article, as_utc
+from lastweekintech.text import article_url, normalize_url
 
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 HN_ITEM_URL = "https://news.ycombinator.com/item?id={}"
@@ -27,34 +28,62 @@ JsonFetcher = Callable[[str, dict[str, Any]], dict[str, Any]]
 
 def build_search_params(config: Config, now: datetime | None = None) -> dict[str, Any]:
     """Build the Algolia query for stories in the window above the point threshold."""
-    now = now or datetime.now(UTC)
-    cutoff = int(now.timestamp()) - config.window_days * 86400
+    now = as_utc(now or datetime.now(UTC))
+    end = int(now.timestamp())
+    cutoff = end - config.window_days * 86400
     return {
         "tags": "story",
-        "numericFilters": f"created_at_i>{cutoff},points>={config.hn.min_points}",
+        "numericFilters": (
+            f"created_at_i>{cutoff},created_at_i<={end},points>={config.hn.min_points}"
+        ),
         "hitsPerPage": config.hn.limit,
     }
 
 
-def parse_hits(hits: list[dict[str, Any]]) -> list[Article]:
+def parse_hits(hits: object) -> list[Article]:
     """Convert Algolia hits into Articles."""
+    if not isinstance(hits, list):
+        logging.warning("Ignoring a malformed Hacker News hit list.")
+        return []
     articles = []
+    rejected: Counter[str] = Counter()
     for item in hits:
-        title = item.get("title")
-        if not title:
+        title = item.get("title") if isinstance(item, dict) else None
+        if not isinstance(title, str) or not title.strip():
+            rejected["missing title or invalid record"] += 1
             continue
 
-        object_id = item.get("objectID", "")
+        url = item.get("url")
+        object_id = item.get("objectID")
+        if not url and isinstance(object_id, str) and object_id.isascii() and object_id.isdigit():
+            url = HN_ITEM_URL.format(object_id)
+        url = article_url(url)
+        if not url:
+            rejected["invalid link"] += 1
+            continue
+
         created = item.get("created_at_i")
+        points = item.get("points")
+        try:
+            if (created is not None and type(created) is not int) or (
+                points is not None and type(points) is not int
+            ):
+                raise ValueError("expected integer metadata")
+            published_at = datetime.fromtimestamp(created, tz=UTC) if created is not None else None
+        except (OverflowError, OSError, ValueError):
+            rejected["invalid timestamp or points"] += 1
+            continue
         articles.append(
             Article(
-                title=title,
-                url=item.get("url") or HN_ITEM_URL.format(object_id),
+                title=title.strip(),
+                url=url,
                 source=HN_SOURCE,
-                published_at=datetime.fromtimestamp(created, tz=UTC) if created else None,
-                hn_points=int(item.get("points") or 0),
+                published_at=published_at,
+                hn_points=points or 0,
             )
         )
+    if rejected:
+        logging.info(f"Skipped Hacker News hits: {dict(rejected)}")
     return articles
 
 
@@ -68,16 +97,19 @@ def fetch_hn_articles(
         return []
 
     fetch = fetch or _get_json
+    now = as_utc(now or datetime.now(UTC))
     try:
         payload = fetch(HN_SEARCH_URL, build_search_params(config, now))
     except Exception as exc:  # noqa: BLE001 - a dead HN API must not kill the run
         logging.error(f"Hacker News lookup failed, continuing without it: {exc}")
         return []
 
+    start = now - timedelta(days=config.window_days)
     articles = [
         article
-        for article in parse_hits(payload.get("hits", []))
+        for article in parse_hits(payload.get("hits") if isinstance(payload, dict) else None)
         if (article.hn_points or 0) >= config.hn.min_points
+        and (article.published_at is None or start <= article.published_at <= now)
     ]
     logging.info(
         f"Fetched {len(articles)} Hacker News stories above {config.hn.min_points} points."

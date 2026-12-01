@@ -28,7 +28,7 @@ def pick(n, theme=THEMES[0]):
     return {
         "n": n,
         "theme": theme,
-        "what_happened": f"Something happened in pick {n}.",
+        "what_happened": "The story describes an independently verified development.",
         "why_it_matters": f"Pick {n} matters because of X.",
         "watch_next": f"Watch for Y after pick {n}.",
     }
@@ -43,7 +43,14 @@ def pool(count=6, source="Example"):
         make_story(
             title=f"story {i}",
             score=100 - i,
-            articles=[make_article(title=f"story {i}", url=f"https://x/{i}", source=source)],
+            articles=[
+                make_article(
+                    title=f"story {i}",
+                    url=f"https://x/{i}",
+                    source=source,
+                    content="The story describes an independently verified development.",
+                )
+            ],
         )
         for i in range(count)
     ]
@@ -56,7 +63,7 @@ class TestBrief:
         assert verdict is not None
         assert [p.n for p in verdict.picks] == [2, 1, 3]
         assert verdict.picks[0].theme == THEMES[0]
-        assert verdict.picks[0].what_happened == "Something happened in pick 2."
+        assert verdict.picks[0].what_happened == pick(2)["what_happened"]
         assert verdict.intro == "A big day for AI."
 
     def test_accepts_a_pick_count_within_the_min_max_range(self):
@@ -69,6 +76,54 @@ class TestBrief:
         briefer = make_briefer(verdict_for(1, 2, 3))
         verdict = briefer.brief(pool(), count=5, min_count=4, max_per_source=0, recent_titles=[])
         assert verdict is None
+
+    def test_does_not_lower_the_configured_floor_when_the_pool_is_sparse(self):
+        def complete(*_):
+            pytest.fail("A sparse pool cannot satisfy the configured floor")
+
+        briefer = Briefer(AiBriefingSettings(), complete=complete)
+        assert briefer.brief(pool(count=1), 5, 4, 2, []) is None
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("n", True),
+            ("what_happened", {"summary": "A report"}),
+            ("why_it_matters", ["A reason"]),
+            ("watch_next", 42),
+        ],
+    )
+    def test_rejects_wrong_json_types(self, field, value):
+        malformed = pick(1) | {field: value}
+        briefer = make_briefer({"picks": [malformed]})
+        assert briefer.brief(pool(count=1), 1, 1, 0, []) is None
+
+    def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):
+        candidates = pool(count=2)
+        candidates[1].articles[0].url = candidates[0].articles[0].url + "?utm_source=rss"
+        assert make_briefer(verdict_for(1, 2)).brief(candidates, 2, 2, 0, []) is None
+
+    def test_tries_the_next_model_after_an_unsupported_figure(self):
+        candidate = pool(count=1)[0]
+        candidate.articles[0].content = "The project completed a successful external review."
+        bad = pick(1) | {
+            "what_happened": "The project completed 731 trials during external review."
+        }
+        good = pick(1) | {"what_happened": "The project completed a successful external review."}
+        answers = iter([bad, good])
+        briefer = Briefer(
+            AiBriefingSettings(model_name="test/primary", fallback_models=["test/backup"]),
+            complete=lambda *_: Completion(text=json.dumps({"picks": [next(answers)]})),
+        )
+        result = briefer.brief([candidate], 1, 1, 0, [])
+        assert result is not None and result.picks[0].what_happened == good["what_happened"]
+        assert briefer.last_model == "test/backup"
+
+    def test_rejects_an_unrelated_article_excerpt(self):
+        candidate = make_story(title="Nvidia introduces an inference accelerator")
+        candidate.articles[0].content = "The city issued a new guide to public parks."
+        proposed = pick(1) | {"what_happened": "Nvidia announced a new inference accelerator."}
+        assert make_briefer({"picks": [proposed]}).brief([candidate], 1, 1, 0, []) is None
 
     def test_truncates_an_overlong_list_to_print_order(self):
         # A model asked for "4-5" that answers with 6 is being generous, not
@@ -221,7 +276,8 @@ class TestBrief:
         seen = {}
 
         def complete(model, messages, max_tokens):
-            seen["prompt"] = messages[0]["content"]
+            seen["system"] = messages[0]["content"]
+            seen["user"] = json.loads(messages[1]["content"])
             return Completion(text=json.dumps(verdict_for(1, 2)))
 
         Briefer(AiBriefingSettings(), complete=complete).brief(
@@ -231,7 +287,8 @@ class TestBrief:
             max_per_source=0,
             recent_titles=["Yesterday's big story"],
         )
-        assert "Yesterday's big story" in seen["prompt"]
+        assert "Yesterday's big story" not in seen["system"]
+        assert seen["user"]["recently_covered"] == ["Yesterday's big story"]
 
     def test_the_prompt_shows_signals_and_marks_missing_bodies(self):
         seen = {}
@@ -243,7 +300,13 @@ class TestBrief:
         rich = make_story(
             title="Covered everywhere",
             score=5,
-            articles=[make_article(title="Covered everywhere", hn_points=400)],
+            articles=[
+                make_article(
+                    title="Covered everywhere",
+                    hn_points=400,
+                    content="The release was covered everywhere.",
+                )
+            ],
         )
         rich.consensus = True
         bare = make_story(
@@ -254,9 +317,10 @@ class TestBrief:
         Briefer(AiBriefingSettings(), complete=complete).brief(
             [rich, bare], count=2, min_count=2, max_per_source=0, recent_titles=[]
         )
-        assert "400 HN points" in seen["prompt"]
-        assert "press consensus" in seen["prompt"]
-        assert "NO ARTICLE TEXT AVAILABLE" in seen["prompt"]
+        first, second = json.loads(seen["prompt"])["candidates"]
+        assert first["hn_points"] == 400 and first["press_consensus"] is True
+        assert first["article_excerpt"] == "The release was covered everywhere."
+        assert second["article_excerpt"] is None
 
     def test_the_prompt_shows_the_exact_source_the_cap_will_enforce(self):
         # Live models tripped the per-source cap on their first try despite
@@ -285,4 +349,4 @@ class TestBrief:
         Briefer(AiBriefingSettings(), complete=complete).brief(
             [multi_source], count=1, min_count=1, max_per_source=0, recent_titles=[]
         )
-        assert f"source: {_story_source(multi_source)}" in seen["prompt"]
+        assert json.loads(seen["prompt"])["candidates"][0]["source"] == _story_source(multi_source)

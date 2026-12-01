@@ -14,11 +14,11 @@ feeds:
   - name: "The Register"
     url: "https://www.theregister.com/headlines.atom"
   - name: "TechCrunch"
-    url: "http://feeds.feedburner.com/TechCrunch/"
+    url: "https://feeds.feedburner.com/TechCrunch/"
   - name: "The Verge"
     url: "https://www.theverge.com/rss/index.xml"
   - name: "Slashdot"
-    url: "http://rss.slashdot.org/Slashdot/slashdot"
+    url: "https://rss.slashdot.org/Slashdot/slashdot"
   - name: "Techmeme"
     url: "https://www.techmeme.com/feed.xml"
     # Techmeme reports on coverage rather than producing it: its presence in a

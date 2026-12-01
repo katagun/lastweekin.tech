@@ -798,7 +798,10 @@ def _complete_via_api(model: str, messages: list[dict[str, str]], max_tokens: in
     """Default judge transport. Imported lazily so no client is built unused."""
     from openai import OpenAI
 
-    client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=os.getenv("OPENROUTER_API_KEY"))
+    key = os.getenv("OPENROUTER_API_KEY")
+    if not key:
+        raise JudgeError("OPENROUTER_API_KEY is not set; the LLM judge cannot run.")
+    client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
     response = client.chat.completions.create(
         model=model,
         messages=messages,  # type: ignore[arg-type]

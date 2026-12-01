@@ -42,7 +42,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Run pipeline
         id: pipeline
@@ -53,7 +53,7 @@ jobs:
         run: |
           log="$RUNNER_TEMP/ai-daily.log"
           set +e
-          uv run lastweekintech ai-daily $FORCE_FLAG 2>&1 | tee "$log"
+          uv run --locked lastweekintech ai-daily $FORCE_FLAG 2>&1 | tee "$log"
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -ne 0 ]; then
