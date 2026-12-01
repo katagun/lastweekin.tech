@@ -38,45 +38,39 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
-      - name: Check configured models against the OpenRouter catalogue
+      - name: Check configured model chains
         id: check
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set +e
-          uv run python tools/check_models.py 2>&1 | tee "$RUNNER_TEMP/models.log"
-          status=${PIPESTATUS[0]}
+          uv run --locked python tools/check_models.py
+          status=$?
           set -e
-          if [ "$status" -ne 0 ]; then
-            delimiter="LWIT_MODELS_$(openssl rand -hex 16)"
-            {
-              printf 'report<<%s\n' "$delimiter"
-              cat "$RUNNER_TEMP/models.log"
-              printf '\n%s\n' "$delimiter"
-            } >> "$GITHUB_OUTPUT"
-          fi
+          printf 'status=%s\n' "$status" >> "$GITHUB_OUTPUT"
           exit "$status"
 
       - name: Open or update the model availability issue
-        if: failure() && steps.check.outputs.report != ''
+        if: failure() && github.ref == 'refs/heads/main' && steps.check.outputs.status != ''
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REPORT: ${{ steps.check.outputs.report }}
+          CHECK_STATUS: ${{ steps.check.outputs.status }}
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         with:
           script: |
             const LABEL = 'model-availability';
             const { owner, repo } = context.repo;
+            const outcomes = {
+              '1': 'A configured model is missing or disabled, and the affected chain has alternatives.',
+              '2': 'A provider catalogue was unavailable. Model availability is unverified.',
+              '3': 'An enabled model chain has no runnable configured models.',
+            };
             const body = [
-              'One or more summarization models in `config.yaml` are no longer offered.',
-              'The pipeline will fall through to the remaining models; if none survive,',
-              'the publish gate will reject the edition.',
+              outcomes[process.env.CHECK_STATUS] || 'The model check failed unexpectedly.',
               '',
               `**Run:** ${process.env.RUN_URL}`,
-              '',
-              '```',
-              (process.env.REPORT || '').trim().slice(0, 5000),
-              '```',
             ].join('\n');
 
             // Same de-duplication as the digest failure notifier: one open issue
@@ -96,13 +90,13 @@ jobs:
             try {
               await github.rest.issues.createLabel({
                 owner, repo, name: LABEL, color: 'd93f0b',
-                description: 'A configured model is no longer available',
+                description: 'An enabled model chain needs review',
               });
             } catch (error) {
               if (error.status !== 422) throw error;
             }
 
             await github.rest.issues.create({
-              owner, repo, title: 'A configured summarization model is unavailable',
+              owner, repo, title: 'Model availability check needs attention',
               labels: [LABEL], body,
             });

@@ -6,7 +6,7 @@ import json
 import logging
 from collections.abc import Callable
 from contextlib import nullcontext
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Any
@@ -26,11 +26,21 @@ app = typer.Typer(add_completion=False)
 
 def _edition_date(value: str | None, now: datetime, option: str) -> str:
     try:
-        return canonical_date(value if value is not None else now.date().isoformat())
+        label = canonical_date(value if value is not None else now.date().isoformat())
     except ValueError as exc:
         raise typer.BadParameter(
             "Expected a calendar date in YYYY-MM-DD format.", param_hint=option
         ) from exc
+    if label > now.date().isoformat():
+        raise typer.BadParameter("Edition dates cannot be in the future.", param_hint=option)
+    return label
+
+
+def _curation_time(publication: Publication, now: datetime) -> datetime:
+    end_of_day = datetime.combine(
+        date.fromisoformat(publication.edition_date), time.max, tzinfo=UTC
+    )
+    return min(now, end_of_day)
 
 
 def _reuse_edition(
@@ -39,8 +49,10 @@ def _reuse_edition(
     config_path: Path | None,
     read_archive: Callable[[], list[dict[str, Any]]],
     render: Callable[..., list[Path]],
+    record: metrics.RunMetrics,
 ) -> bool:
     if not force and publication.complete():
+        record.status = "already_published"
         typer.secho(
             f"The {publication.edition_date} edition is already published "
             f"({publication.archive_path}); use --force to rebuild it.",
@@ -53,10 +65,13 @@ def _reuse_edition(
             return False
         config = get_config(config_path)
     except (ConfigError, ValueError) as exc:
+        record.status = "configuration_error"
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
 
-    publication.publish(edition, read_archive(), partial(render, site_url=config.site_url))
+    with record.stage("recover"):
+        publication.publish(edition, read_archive(), partial(render, site_url=config.site_url))
+    record.status = "recovered"
     typer.secho(f"Recovered publication for {publication.edition_date}.", fg=typer.colors.GREEN)
     return True
 
@@ -103,16 +118,22 @@ def run(
     now = datetime.now(UTC)
     week = _edition_date(week, now, "--week")
     publication = Publication(data_dir, site_dir, "week", week)
-    with nullcontext() if dry_run else publication.lock:
+    with (
+        nullcontext() if dry_run else publication.lock,
+        metrics.track_run(
+            week, data_dir, product="weekly", enabled=not (dry_run or no_metrics)
+        ) as record,
+    ):
         if not dry_run and _reuse_edition(
             publication,
             force,
             config_path,
             partial(pipeline.list_editions, data_dir),
             pipeline.generate_site,
+            record,
         ):
             return
-        _run_weekly(publication, config_path, now, skip_gate, dry_run, no_metrics)
+        _run_weekly(publication, config_path, now, skip_gate, dry_run, record)
 
 
 def _run_weekly(
@@ -121,7 +142,7 @@ def _run_weekly(
     now: datetime,
     skip_gate: bool,
     dry_run: bool,
-    no_metrics: bool,
+    record: metrics.RunMetrics,
 ) -> None:
     data_dir = publication.data_dir
     week = publication.edition_date
@@ -130,35 +151,34 @@ def _run_weekly(
         summarizer = Summarizer(config.summarizer)
         editor = Editor(config.editor) if config.editor.enabled else None
     except (ConfigError, ValueError) as e:
+        record.status = "configuration_error"
         typer.secho(f"Configuration error: {e}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from e
 
-    run_metrics = None if no_metrics else metrics.RunMetrics(week=week)
+    archive = pipeline.list_editions(data_dir)
     digest = pipeline.build_digest(
         config,
         summarizer,
-        now=now,
+        now=_curation_time(publication, now),
         editor=editor,
         # Read before the run so a story still riding a week-old Hacker News
         # thread does not top two editions in a row.
-        editions=pipeline.list_editions(data_dir),
-        metrics=run_metrics,
+        editions=[edition for edition in archive if edition["week"] < week],
+        metrics=record,
     )
     stories = digest.stories
-
-    def save_metrics() -> None:
-        if run_metrics is not None and not dry_run:
-            metrics.write_run_metrics(run_metrics, data_dir)
 
     # The gate runs before anything is written, so a bad week leaves last
     # week's edition live rather than replacing it with something broken. The
     # run record is kept either way: a refused week is exactly the week whose
     # numbers you want to read afterwards.
     try:
-        assert_publishable(stories, config)
+        with record.stage("validate"):
+            assert_publishable(stories, config)
     except DigestValidationError as e:
+        record.validation_reasons = e.reasons
         if not skip_gate:
-            save_metrics()
+            record.status = "rejected"
             typer.secho(str(e), fg=typer.colors.RED, err=True)
             raise typer.Exit(code=1) from e
         logging.warning(f"--skip-gate set; publishing anyway. {e}")
@@ -169,12 +189,11 @@ def _run_weekly(
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
-    save_metrics()
-    publication.publish(
-        edition,
-        pipeline.list_editions(data_dir),
-        partial(pipeline.generate_site, site_url=config.site_url),
-    )
+    with record.stage("publish"):
+        publication.publish(
+            edition, archive, partial(pipeline.generate_site, site_url=config.site_url)
+        )
+    record.status = "published"
     typer.secho(f"Published the edition for {week}.", fg=typer.colors.GREEN)
 
 
@@ -215,45 +234,66 @@ def ai_daily_command(
         date,
         site_section=ai_daily.AI_DAILY_SUBDIR,
     )
-    with nullcontext() if dry_run else publication.lock:
+    with (
+        nullcontext() if dry_run else publication.lock,
+        metrics.track_run(
+            date, publication.data_dir, product="ai_daily", enabled=not dry_run
+        ) as record,
+    ):
         if not dry_run and _reuse_edition(
             publication,
             force,
             config_path,
             partial(ai_daily.list_ai_editions, data_dir),
             ai_daily.generate_ai_site,
+            record,
         ):
             return
-        _run_ai_daily(publication, data_dir, config_path, now, dry_run)
+        _run_ai_daily(publication, data_dir, config_path, now, dry_run, record)
 
 
 def _run_ai_daily(
-    publication: Publication, data_dir: Path, config_path: Path | None, now: datetime, dry_run: bool
+    publication: Publication,
+    data_dir: Path,
+    config_path: Path | None,
+    now: datetime,
+    dry_run: bool,
+    record: metrics.RunMetrics,
 ) -> None:
     try:
         config = get_config(config_path)
     except ConfigError as e:
+        record.status = "configuration_error"
         typer.secho(f"Configuration error: {e}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from e
 
     if not config.ai_daily.enabled:
+        record.status = "disabled"
         typer.secho("AI Daily is disabled in config.yaml.", fg=typer.colors.YELLOW)
         return
 
     try:
         briefer = Briefer(config.ai_daily.briefing)
     except ValueError as e:
+        record.status = "configuration_error"
         typer.secho(f"Configuration error: {e}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from e
 
+    date = publication.edition_date
+    archive = ai_daily.list_ai_editions(data_dir)
     digest = ai_daily.build_ai_daily(
         config,
         briefer,
-        now=now,
-        editions=ai_daily.list_ai_editions(data_dir),
+        now=_curation_time(publication, now),
+        editions=[edition for edition in archive if edition["date"] < date],
+        metrics=record,
     )
 
-    if problem := ai_daily.briefing_problem(digest.briefs, config.ai_daily):
+    with record.stage("validate"):
+        problem = ai_daily.briefing_problem(digest.briefs, config.ai_daily)
+    if problem:
+        record.status = "rejected"
+        record.validation_reasons = [problem]
         typer.secho(
             f"Refusing to publish the AI Daily briefing: {problem}.",
             fg=typer.colors.RED,
@@ -261,18 +301,17 @@ def _run_ai_daily(
         )
         raise typer.Exit(code=1)
 
-    date = publication.edition_date
     edition = ai_daily.build_ai_edition(digest.briefs, date=date, now=now, intro=digest.intro)
 
     if dry_run:
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
-    publication.publish(
-        edition,
-        ai_daily.list_ai_editions(data_dir),
-        partial(ai_daily.generate_ai_site, site_url=config.site_url),
-    )
+    with record.stage("publish"):
+        publication.publish(
+            edition, archive, partial(ai_daily.generate_ai_site, site_url=config.site_url)
+        )
+    record.status = "published"
     typer.secho(f"Published the AI Daily briefing for {date}.", fg=typer.colors.GREEN)
 
 

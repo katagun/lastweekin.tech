@@ -1,0 +1,159 @@
+"""Publication scripts against disposable repositories and a local remote."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+EDITION = "2026-08-10"
+GIT = shutil.which("git")
+BASH = shutil.which("bash")
+
+
+def git(repo, *args):
+    assert GIT is not None
+    return subprocess.run(  # noqa: S603 - fixture-controlled arguments and repository
+        [GIT, *args], cwd=repo, capture_output=True, text=True, check=True
+    )
+
+
+def write(repo, relative, text):
+    path = repo / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def configure(repo):
+    git(repo, "config", "user.name", "Review Test")
+    git(repo, "config", "user.email", "test@example.test")
+
+
+@pytest.fixture
+def checkouts(tmp_path):
+    remote = tmp_path / "upstream"
+    git(tmp_path, "init", "-q", "--bare", "--initial-branch=main", str(remote))
+    first = tmp_path / "first"
+    git(tmp_path, "clone", "-q", str(remote), str(first))
+    configure(first)
+    write(first, ".gitignore", ".publication/\n")
+    for product in ("", "ai/"):
+        write(first, f"public/{product}index.html", "Original")
+        write(first, f"data/{product}latest.json", "{}")
+    for script in ("push_publication.sh", "publish_fallback.sh"):
+        (first / "scripts").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "scripts" / script, first / "scripts" / script)
+    git(first, "add", ".")
+    git(first, "commit", "-qm", "Baseline")
+    git(first, "push", "-q", "origin", "main")
+
+    second = tmp_path / "second"
+    git(tmp_path, "clone", "-q", str(remote), str(second))
+    configure(second)
+    return first, second, remote
+
+
+def script(repo, name, *args, env=None):
+    assert BASH is not None
+    return subprocess.run(  # noqa: S603 - fixture-controlled scripts and arguments
+        [BASH, "scripts/" + name, *args],
+        cwd=repo,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=15,
+    )
+
+
+def test_two_publishers_keep_disjoint_updates_when_main_advances(checkouts, tmp_path):
+    weekly, daily, remote = checkouts
+    receipt = tmp_path / "published.txt"
+    write(weekly, "public/index.html", "Weekly edition")
+    write(daily, "public/ai/index.html", "Daily edition")
+
+    first = script(weekly, "push_publication.sh", "weekly", EDITION)
+    assert first.returncode == 0, first.stderr
+    second = script(
+        daily,
+        "push_publication.sh",
+        "daily",
+        EDITION,
+        env=os.environ | {"LWIT_PUBLISHED_REVISION_FILE": str(receipt)},
+    )
+    assert second.returncode == 0, second.stderr
+    assert git(remote, "show", "main:public/index.html").stdout == "Weekly edition"
+    assert git(remote, "show", "main:public/ai/index.html").stdout == "Daily edition"
+    assert receipt.read_text().strip() == git(remote, "rev-parse", "main").stdout.strip()
+
+
+def test_retry_keeps_a_conflicting_local_publication_for_manual_recovery(checkouts):
+    first, second, remote = checkouts
+    write(first, "public/index.html", "First edition")
+    write(second, "public/index.html", "Second edition")
+    assert script(first, "push_publication.sh", "weekly", EDITION).returncode == 0
+    rejected = script(second, "push_publication.sh", "weekly", EDITION)
+    assert rejected.returncode != 0
+    assert "Concurrent publisher changed public/index.html" in rejected.stderr
+    assert git(remote, "show", "main:public/index.html").stdout == "First edition"
+    assert git(second, "show", "HEAD:public/index.html").stdout == "Second edition"
+
+
+def test_a_noop_publish_does_not_create_a_deployment_receipt(checkouts, tmp_path):
+    weekly, _, _ = checkouts
+    receipt = tmp_path / "receipt.txt"
+    result = script(
+        weekly,
+        "push_publication.sh",
+        "weekly",
+        EDITION,
+        env=os.environ | {"LWIT_PUBLISHED_REVISION_FILE": str(receipt)},
+    )
+    assert result.returncode == 0, result.stderr
+    assert not receipt.exists()
+
+
+def test_manual_push_reuses_the_reviewed_build_and_its_explicit_date(checkouts, tmp_path):
+    weekly, _, remote = checkouts
+    shim = tmp_path / "bin" / "uv"
+    shim.parent.mkdir()
+    invocations = tmp_path / "builds.txt"
+    shim.write_text("""#!/usr/bin/env bash
+set -euo pipefail
+shift 2
+if [[ "$1" == python ]]; then
+  shift
+  exec "$TEST_PYTHON" "$@"
+fi
+[[ "$1 $2 $3" == "lastweekintech run --week" ]]
+edition=$4
+printf '%s\n' "$edition" >> "$BUILD_LOG"
+mkdir -p data/archive public/archive
+printf '{"week":"%s","stories":[]}\n' "$edition" > "data/archive/$edition.json"
+cp "data/archive/$edition.json" data/latest.json
+for output in index.html feed.xml sitemap.xml style.css "archive/$edition.html"; do
+  printf 'Reviewed %s\n' "$edition" > "public/$output"
+done
+""")
+    shim.chmod(0o755)
+    env = os.environ | {
+        "PATH": f"{shim.parent}{os.pathsep}{os.environ['PATH']}",
+        "TEST_PYTHON": sys.executable,
+        "PYTHONPATH": str(ROOT / "src"),
+        "BUILD_LOG": str(invocations),
+    }
+    built = script(weekly, "publish_fallback.sh", "--week", EDITION, env=env)
+    assert built.returncode == 0, built.stderr
+    assert git(weekly, "status", "--porcelain").stdout
+    wrong = script(weekly, "publish_fallback.sh", "--push", "--week", "2026-08-17", env=env)
+    assert wrong.returncode == 2
+
+    result = script(weekly, "publish_fallback.sh", "--push", "--week", EDITION, env=env)
+    assert result.returncode == 0, result.stderr
+    assert invocations.read_text().splitlines() == [EDITION]
+    published = git(remote, "show", f"main:data/archive/{EDITION}.json").stdout
+    assert json.loads(published)["week"] == EDITION

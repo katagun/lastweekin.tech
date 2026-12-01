@@ -7,9 +7,10 @@ digest nobody should read. This module is the one place that says no.
 """
 
 import logging
+from collections import Counter
 
 from lastweekintech.config import Config
-from lastweekintech.domain import Story
+from lastweekintech.domain import Story, representative_article
 from lastweekintech.quality import (
     CONTRACT,
     ENTITY_GROUNDING,
@@ -50,6 +51,10 @@ ADVISORY_CHECKS = frozenset({LENGTH, ENTITY_GROUNDING})
 class DigestValidationError(Exception):
     """Raised when a digest is not fit to publish."""
 
+    def __init__(self, message: str, reasons: list[str] | None = None):
+        super().__init__(message)
+        self.reasons = reasons or []
+
 
 def has_summary(story: Story) -> bool:
     """Return True when a story carries a real summary."""
@@ -59,18 +64,23 @@ def has_summary(story: Story) -> bool:
 
 def validate_digest(stories: list[Story], config: Config) -> list[str]:
     """Return the reasons ``stories`` should not be published, if any."""
+    return [message for _, message in _problems(stories, config)]
+
+
+def _problems(stories: list[Story], config: Config) -> list[tuple[str, str]]:
     problems = []
     expected = config.digest.story_count
 
     if len(stories) != expected:
-        problems.append(f"expected {expected} stories, got {len(stories)}")
+        problems.append(("story_count", f"expected {expected} stories, got {len(stories)}"))
 
     missing = [s.title for s in stories if not has_summary(s)]
     if len(missing) > config.digest.max_missing_summaries:
-        problems.append(
+        problems.append((
+            "missing_summaries",
             f"{len(missing)} stories without a usable summary "
-            f"(limit {config.digest.max_missing_summaries}): {'; '.join(missing[:3])}"
-        )
+            f"(limit {config.digest.max_missing_summaries}): {'; '.join(missing[:3])}",
+        ))
 
     # Present-but-bad is the other half of the problem: of 308 summaries in the
     # archive, 48% were empty and a further 23% were cut off mid-word. The
@@ -86,26 +96,39 @@ def validate_digest(stories: list[Story], config: Config) -> list[str]:
     ]
     if len(weak) > config.digest.max_low_quality_summaries:
         failed_checks = sorted({check for _, checks in weak for check in checks})
-        problems.append(
+        problems.append((
+            "summary_quality",
             f"{len(weak)} summaries failed quality checks "
-            f"(limit {config.digest.max_low_quality_summaries}): {', '.join(failed_checks)}"
-        )
+            f"(limit {config.digest.max_low_quality_summaries}): {', '.join(failed_checks)}",
+        ))
 
-    linkless = [s.title for s in stories if not any(a.url for a in s.articles)]
+    urls = []
+    linkless = []
+    for story in stories:
+        article = representative_article(story.articles)
+        if article is not None and (url := normalize_url(article.url)):
+            urls.append(url)
+        else:
+            linkless.append(story.title)
     if linkless:
-        problems.append(f"{len(linkless)} stories without a link: {'; '.join(linkless[:3])}")
+        problems.append((
+            "missing_links",
+            f"{len(linkless)} stories without a link: {'; '.join(linkless[:3])}",
+        ))
 
-    urls = [normalize_url(s.articles[0].url) for s in stories if s.articles]
-    duplicates = {url for url in urls if urls.count(url) > 1}
+    duplicates = {url for url, count in Counter(urls).items() if count > 1}
     if duplicates:
-        problems.append(f"{len(duplicates)} duplicate stories in the digest")
+        problems.append(("duplicate_links", f"{len(duplicates)} duplicate stories in the digest"))
 
     return problems
 
 
 def assert_publishable(stories: list[Story], config: Config) -> None:
     """Raise :class:`DigestValidationError` unless ``stories`` is fit to publish."""
-    problems = validate_digest(stories, config)
+    problems = _problems(stories, config)
     if problems:
-        raise DigestValidationError("Refusing to publish this digest: " + "; ".join(problems))
+        raise DigestValidationError(
+            "Refusing to publish this digest: " + "; ".join(message for _, message in problems),
+            [code for code, _ in problems],
+        )
     logging.info(f"Publish gate passed: {len(stories)} stories, all with usable summaries.")

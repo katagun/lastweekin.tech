@@ -13,36 +13,64 @@ on:
     paths:
       - "public/**"
       - ".github/workflows/deploy-pages.yml"
-  # The weekly digest commits with the workflow's own GITHUB_TOKEN, and GitHub
-  # deliberately never fires push workflows for such commits — so the Monday
-  # publish would sit undeployed. Completion of that workflow is the trigger
-  # that does fire.
+  # Publisher commits made with GITHUB_TOKEN do not fire the push workflow.
+  # Check the completed run for a successful publication receipt instead.
   workflow_run:
     workflows: ["Weekly Tech Digest", "AI Daily Briefing"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 jobs:
-  deploy:
-    # A digest run that failed or was gate-refused committed nothing; deploying
-    # after it would only republish what is already live.
+  publication:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - id: check
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (!run) {
+              core.setOutput('deploy', context.ref === 'refs/heads/main');
+              return;
+            }
+            if (run.head_repository?.full_name !== process.env.GITHUB_REPOSITORY) {
+              core.setOutput('deploy', false);
+              return;
+            }
+            const {data} = await github.rest.actions.listWorkflowRunArtifacts({
+              ...context.repo, run_id: run.id, name: 'published-revision',
+            });
+            core.setOutput('deploy', data.artifacts.some(a => !a.expired));
+
+  deploy:
+    needs: publication
+    if: needs.publication.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

@@ -23,7 +23,8 @@ from dataclasses import dataclass, field
 from openai import OpenAI
 
 from lastweekintech.config import EditorSettings
-from lastweekintech.domain import Story
+from lastweekintech.domain import Story, representative_article
+from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
 
 SYSTEM_PROMPT = (
@@ -38,7 +39,8 @@ SYSTEM_PROMPT = (
     "- Trust: multi-outlet coverage and press-consensus stories over "
     "single-community popularity.\n"
     "- Mix: avoid gadget reviews, deals and listicles; prefer a spread of "
-    "topics and outlets (at most {max_per_source} per outlet where possible, "
+    "topics and outlets (apply the source cap to each candidate's cap source, "
+    "at most {max_per_source} per outlet when enabled and possible, "
     "and at least {min_ai} AI stories when the pool has that many worth "
     "running).\n"
     "- Never pick a candidate marked as having no article text: it cannot be "
@@ -80,6 +82,7 @@ class Editor:
         # finish_reason='length' is indistinguishable from an outage without
         # these numbers.
         self.max_tokens = settings.max_tokens
+        self.budget = ModelBudget(attempt_seconds=120, stage_seconds=360)
         self.last_completion_tokens: int | None = None
         self.last_reasoning_tokens: int | None = None
         self._complete = complete or self._complete_via_api
@@ -88,7 +91,7 @@ class Editor:
             key = os.getenv("OPENROUTER_API_KEY")
             if not key:
                 raise ValueError("OPENROUTER_API_KEY environment variable not set.")
-            self._client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
+            self._client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key, max_retries=0)
 
     def select(
         self,
@@ -103,6 +106,7 @@ class Editor:
         number of distinct, in-range picks — anything less trustworthy than
         that is not worth overriding the mechanical selection for.
         """
+        self.budget.reset()
         if not candidates:
             return None
         wanted = min(count, len(candidates))
@@ -123,13 +127,17 @@ class Editor:
         for model in self.models:
             try:
                 logging.info(f"Asking {model} to pick the edition...")
-                completion = self._complete(model, messages, self.settings.max_tokens)
+                with self.budget.attempt(OPENROUTER_BASE_URL, model) as attempt:
+                    completion = self._complete(model, messages, self.settings.max_tokens)
+            except BudgetExhausted:
+                break
             except Exception as e:  # noqa: BLE001 - try the next model instead
-                logging.warning(f"Editor model {model} failed: {e}")
+                logging.warning(f"Editor model {model} failed: {type(e).__name__}")
                 continue
 
             verdict = _parse_verdict(completion.text, pool=len(candidates), wanted=wanted)
             if verdict:
+                attempt.outcome = "accepted"
                 self.last_model = model
                 self.last_completion_tokens = completion.completion_tokens
                 self.last_reasoning_tokens = completion.reasoning_tokens
@@ -142,7 +150,7 @@ class Editor:
                 return verdict
             logging.warning(
                 f"Editor model {model} returned an unusable verdict "
-                f"(finish_reason={completion.finish_reason!r}): {completion.text[:200]!r}"
+                f"(finish_reason={completion.finish_reason!r})."
             )
 
         logging.warning("No editor model produced a usable verdict; using the fallback ranking.")
@@ -151,11 +159,14 @@ class Editor:
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int
     ) -> Completion:
-        response = self._client.chat.completions.create(
-            model=model,
-            messages=messages,  # type: ignore[arg-type]
-            max_tokens=max_tokens,
-            temperature=self.settings.temperature,
+        response = self.budget.request(
+            lambda timeout: self._client.chat.completions.create(
+                model=model,
+                messages=messages,  # type: ignore[arg-type]
+                max_tokens=max_tokens,
+                temperature=self.settings.temperature,
+                timeout=timeout,
+            )
         )
         choice = response.choices[0]
         usage = getattr(response, "usage", None)
@@ -172,8 +183,11 @@ def _render_candidates(candidates: list[Story], settings: EditorSettings) -> str
     lines = []
     for n, story in enumerate(candidates, start=1):
         outlets = sorted({a.source for a in story.articles})
+        representative = representative_article(story.articles)
         points = max((a.hn_points or 0) for a in story.articles)
         signals = [f"outlets: {', '.join(outlets)}"]
+        if representative:
+            signals.append(f"cap source: {representative.source}")
         if points:
             signals.append(f"{points} HN points")
         if story.consensus:

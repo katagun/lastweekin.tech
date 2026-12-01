@@ -30,6 +30,8 @@ from thefuzz import fuzz
 
 from lastweekintech.config import Config
 from lastweekintech.domain import Article, Story
+from lastweekintech.metrics import RunMetrics
+from lastweekintech.model_budget import ModelBudget
 from lastweekintech.text import article_url, normalize_url
 
 PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions"
@@ -93,6 +95,7 @@ def fetch_consensus(
     now: datetime | None = None,
     search: SearchFn | None = None,
     prompt_template: str = PROMPT_TEMPLATE,
+    metrics: RunMetrics | None = None,
 ) -> list[ConsensusStory]:
     """Ask the search model for the window's consensus top stories.
 
@@ -108,11 +111,14 @@ def fetch_consensus(
     settings = config.perplexity
     if not settings.enabled:
         return []
+    budget = ModelBudget(attempt_seconds=TIMEOUT, stage_seconds=TIMEOUT)
     if search is None:
         if not settings.api_key:
             logging.info("PERPLEXITY_API_KEY not set; skipping the consensus check.")
             return []
-        search = _searcher(settings.api_key)
+        search = _searcher(settings.api_key, budget)
+    if metrics is not None:
+        metrics.model_attempts["consensus"] = budget.attempts
 
     now = now or datetime.now()
     prompt = prompt_template.format(
@@ -122,27 +128,32 @@ def fetch_consensus(
     )
 
     try:
-        answer = search(settings.model, prompt)
+        with budget.attempt("Perplexity", settings.model) as attempt:
+            answer = search(settings.model, prompt)
     except Exception as e:  # noqa: BLE001 - a lost signal must not end the run
-        logging.warning(f"Consensus search failed: {e}")
+        logging.warning(f"Consensus search failed: {type(e).__name__}")
         return []
 
     stories = parse_consensus(answer)[: settings.story_count]
+    if stories:
+        attempt.outcome = "accepted"
     logging.info(f"Consensus check returned {len(stories)} stories.")
     return stories
 
 
-def _searcher(api_key: str) -> SearchFn:
+def _searcher(api_key: str, budget: ModelBudget) -> SearchFn:
     def search(model: str, prompt: str) -> str:
-        response = requests.post(
-            PERPLEXITY_URL,
-            headers={"Authorization": f"Bearer {api_key}"},
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.1,
-            },
-            timeout=TIMEOUT,
+        response = budget.request(
+            lambda timeout: requests.post(
+                PERPLEXITY_URL,
+                headers={"Authorization": f"Bearer {api_key}"},
+                json={
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.1,
+                },
+                timeout=timeout,
+            )
         )
         response.raise_for_status()
         return str(response.json()["choices"][0]["message"]["content"] or "")

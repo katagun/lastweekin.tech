@@ -13,8 +13,8 @@ every error it can raise — a full disk must not turn a good digest into a
 failed job.
 """
 
-import json
 import logging
+import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
@@ -22,6 +22,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 from typing import Any
+from uuid import uuid4
+
+from lastweekintech.model_budget import ModelAttempt, ModelBudget
+from lastweekintech.publication import write_json
 
 RUNS_DIRNAME = "runs"
 
@@ -37,6 +41,12 @@ class RunMetrics:
 
     week: str = ""
     started_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    attempt_id: str = field(default_factory=lambda: uuid4().hex)
+    product: str = "weekly"
+    status: str = "failed"
+    error_type: str = ""
+    validation_reasons: list[str] = field(default_factory=list)
+    model_attempts: dict[str, list[ModelAttempt]] = field(default_factory=dict)
 
     # Intake.
     articles_from_feeds: int = 0
@@ -76,6 +86,7 @@ class RunMetrics:
     ai_before_promotion: int = 0
     ai_promoted: int = 0
     ai_published: int = 0
+    selection_adjustments: list[str] = field(default_factory=list)
 
     # Editorial selection. ``editor_overridden`` counts final stories the
     # guards substituted for the editor's own picks — a persistently high
@@ -114,6 +125,11 @@ class RunMetrics:
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
+    def record_model_budget(self, stage: str, client: Any) -> None:
+        budget = getattr(client, "budget", None)
+        if isinstance(budget, ModelBudget):
+            self.model_attempts[stage] = budget.attempts
+
 
 def summarizer_model(summarizer: Any) -> str:
     """Best available answer to "which model wrote this summary?".
@@ -139,12 +155,42 @@ def write_run_metrics(metrics: RunMetrics, data_dir: Path) -> Path | None:
     """
     try:
         runs_dir = data_dir / RUNS_DIRNAME
-        runs_dir.mkdir(parents=True, exist_ok=True)
         path = runs_dir / f"{metrics.week or 'unknown'}.json"
-        payload = json.dumps(metrics.to_dict(), indent=2, ensure_ascii=False) + "\n"
-        path.write_text(payload, encoding="utf-8")
+        write_json(path, metrics.to_dict())
         logging.info(f"Wrote run metrics to {path}")
         return path
     except Exception as e:  # noqa: BLE001 - metrics must never cost an edition
         logging.warning(f"Could not write run metrics: {e}")
         return None
+
+
+@contextmanager
+def track_run(week: str, data_dir: Path, *, product: str, enabled: bool) -> Iterator[RunMetrics]:
+    record = RunMetrics(week=week, product=product)
+    try:
+        yield record
+    except BaseException as exc:
+        if record.status not in {"rejected", "configuration_error"}:
+            record.status = "failed"
+        record.error_type = type(exc).__name__
+        raise
+    finally:
+        if enabled:
+            _save_attempt(record, data_dir)
+
+
+def _save_attempt(record: RunMetrics, data_dir: Path) -> None:
+    date_record = data_dir / RUNS_DIRNAME / f"{record.week}.json"
+    failed = record.status in {"rejected", "failed", "configuration_error"}
+    if record.status == "published" or (failed and not date_record.exists()):
+        write_run_metrics(record, data_dir)
+    try:
+        path = data_dir / ".publication" / "attempts" / f"{record.attempt_id}.json"
+        payload = record.to_dict()
+        for field_name in ("consensus_missed", "summary_models"):
+            payload.pop(field_name, None)
+        write_json(path, payload)
+        if artifact_path := os.getenv("LWIT_ATTEMPT_RECORD"):
+            write_json(Path(artifact_path), payload)
+    except Exception as exc:  # noqa: BLE001 - metrics must never cost an edition
+        logging.warning(f"Could not write attempt record: {type(exc).__name__}")

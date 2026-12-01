@@ -23,6 +23,14 @@ def digest(count=7, missing=0, category="AI"):
     return stories
 
 
+def test_duplicate_gate_uses_the_link_readers_will_see(config):
+    stories = digest()
+    shared = "https://example.com/shared"
+    stories[0].articles.append(make_article(url=shared, hn_points=100))
+    stories[1].articles.append(make_article(url=shared + "?utm_source=test", hn_points=100))
+    assert "1 duplicate stories in the digest" in validate_digest(stories, config)
+
+
 class TestValidateDigest:
     def test_accepts_a_complete_digest(self, config):
         assert validate_digest(digest(), config) == []
@@ -176,6 +184,26 @@ class TestSaveEdition:
 
 
 class TestListEditions:
+    def test_ignores_valid_json_with_invalid_archive_shapes(self, tmp_path, caplog):
+        archive = tmp_path / "archive"
+        archive.mkdir()
+        records = {
+            "2026-08-06": {"week": "2026-08-07", "stories": []},
+            "2026-08-07": {"week": "2026-08-07", "stories": 7},
+            "2026-08-08": {
+                "week": "2026-08-08",
+                "stories": [{"title": "Wrong outlets", "source_count": "2"}],
+            },
+            "2026-08-09": {"week": 9, "stories": []},
+            "2026-08-10": {"week": "2026-08-10", "stories": [{"title": "Legacy entry"}]},
+        }
+        for name, payload in records.items():
+            (archive / f"{name}.json").write_text(json.dumps(payload))
+        [legacy] = pipeline.list_editions(tmp_path)
+        assert legacy["week"] == "2026-08-10"
+        assert legacy["generated_at"] == "2026-08-10T00:00:00Z"
+        assert caplog.text.count("Skipping invalid archive entry") == 4
+
     def test_lists_archived_editions_newest_first(self, tmp_path):
         for week in ("2026-07-27", "2026-08-10", "2026-08-03"):
             pipeline.save_edition(

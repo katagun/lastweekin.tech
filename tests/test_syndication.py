@@ -41,6 +41,13 @@ def parse(path):
 
 
 class TestWriteFeed:
+    def test_feed_timestamp_moves_forward_after_rebuilding_an_older_entry(self, tmp_path):
+        newer = edition("2026-08-10", "2026-08-10T08:00:00Z")
+        rebuilt = edition("2026-08-03", "2026-08-11T08:00:00Z")
+        root = parse(syndication.write_feed([newer, rebuilt], tmp_path, SITE))
+        assert root.findtext(f"{ATOM}updated") == "2026-08-11T08:00:00Z"
+        assert root.find(f"{ATOM}entry").findtext(f"{ATOM}title") == "Week ending 2026-08-10"
+
     def test_writes_a_well_formed_atom_feed(self, tmp_path):
         path = syndication.write_feed([edition()], tmp_path, SITE)
         assert path == tmp_path / "feed.xml"

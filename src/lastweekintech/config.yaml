@@ -84,9 +84,8 @@ site_url: "https://lastweekin.tech"
 # How many days back to look.
 window_days: 7
 
-# Relative importance of each ranking signal. Every component is normalised to
-# 0..1 before its weight applies, so these numbers compare directly: breadth of
-# coverage is the strongest signal, recency only breaks ties.
+# Hacker News and recency are normalized to 0..1 before weighing. Each extra
+# distinct outlet adds the full src weight.
 weights:
   hn: 5
   src: 3

@@ -2,6 +2,7 @@
 Domain models for the LastWeekIn.Tech pipeline.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
@@ -28,6 +29,21 @@ class Article:
 
 
 @dataclass
+class SummaryEvidence:
+    url: str
+    excerpt: str
+    model: str
+
+
+def representative_article(articles: Iterable[Article]) -> Article | None:
+    return max(
+        articles,
+        key=lambda a: (not a.aggregator, a.hn_points or 0, len(a.content or "")),
+        default=None,
+    )
+
+
+@dataclass
 class Story:
     """Represents a deduplicated news story."""
 
@@ -41,6 +57,7 @@ class Story:
     # The editor's one-line case for the story; None when the editor did not
     # run or did not pick this story, and the page renders without it.
     why: str | None = None
+    summary_evidence: SummaryEvidence | None = None
 
 
 @dataclass

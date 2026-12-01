@@ -13,7 +13,6 @@ writes split.
 """
 
 import dataclasses
-import json
 import logging
 import shutil
 from collections.abc import Callable
@@ -33,6 +32,7 @@ from lastweekintech.briefer import (
 )
 from lastweekintech.config import AiDailySettings, Config
 from lastweekintech.domain import AiBrief, AiDigest, Story
+from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
     PACKAGE_DIR,
     cluster_articles,
@@ -42,7 +42,7 @@ from lastweekintech.pipeline import (
     fetch_articles,
     score_stories,
 )
-from lastweekintech.publication import ARCHIVE_DIRNAME, write_json
+from lastweekintech.publication import ARCHIVE_DIRNAME, list_archive, save_edition_json
 from lastweekintech.text import article_url
 
 AI_DAILY_SUBDIR = "ai"
@@ -59,6 +59,7 @@ def build_ai_daily(
     search: discovery.SearchFn | None = None,
     delay: float = 0.5,
     editions: list[dict[str, Any]] | None = None,
+    metrics: RunMetrics | None = None,
 ) -> AiDigest:
     """Run the daily AI curation stages and return the day's briefing.
 
@@ -68,6 +69,7 @@ def build_ai_daily(
     material update.
     """
     now = now or datetime.now(UTC)
+    record = metrics if metrics is not None else RunMetrics(product="ai_daily")
     daily_config = dataclasses.replace(
         config,
         window_days=config.ai_daily.window_days,
@@ -75,13 +77,20 @@ def build_ai_daily(
         weights=config.ai_daily.weights,
     )
 
-    feed_articles = fetch_articles(daily_config, now=now, parse=parse)
-    hn_articles = hn.fetch_hn_articles(daily_config, now=now, fetch=hn_fetch)
+    with record.stage("fetch"):
+        feed_articles = fetch_articles(daily_config, now=now, parse=parse)
+        hn_articles = hn.fetch_hn_articles(daily_config, now=now, fetch=hn_fetch)
+    record.articles_from_feeds = len(feed_articles)
+    record.articles_from_hn = len(hn_articles)
+    record.articles_before_dedupe = len(feed_articles) + len(hn_articles)
     articles = dedupe_articles(feed_articles + hn_articles)
     hn.merge_hn_points(articles, hn_articles)
+    record.articles_after_dedupe = len(articles)
 
-    stories = cluster_articles(articles)
-    stories = score_stories(stories, daily_config, now=now)
+    with record.stage("rank"):
+        stories = cluster_articles(articles)
+        record.stories = len(stories)
+        stories = score_stories(stories, daily_config, now=now)
 
     # A 14-feed, 24-hour pool recalls only what those feeds happened to
     # publish in that window — on a day when the best AI stories are niche
@@ -89,10 +98,17 @@ def build_ai_daily(
     # Hacker-News-sourced. Perplexity's live web search corroborates (never
     # replaces) the mechanical ranking, exactly like the weekly digest's own
     # consensus stage, just with an AI-scoped prompt and a 24h window.
-    consensus = discovery.fetch_consensus(
-        daily_config, now=now, search=search, prompt_template=discovery.AI_DAILY_PROMPT_TEMPLATE
-    )
-    missed = discovery.apply_consensus_boost(stories, consensus, daily_config.weights.consensus)
+    with record.stage("consensus"):
+        consensus = discovery.fetch_consensus(
+            daily_config,
+            now=now,
+            search=search,
+            prompt_template=discovery.AI_DAILY_PROMPT_TEMPLATE,
+            metrics=record,
+        )
+        missed = discovery.apply_consensus_boost(stories, consensus, daily_config.weights.consensus)
+    record.consensus_stories = len(consensus)
+    record.consensus_matched = len(consensus) - len(missed)
     # A boost only helps a story already in the pool — most of what the wider
     # web corroborates is genuinely absent from a 14-feed, 24-hour fetch, not
     # just under-ranked in it. Ingest those as real candidates instead of
@@ -105,26 +121,34 @@ def build_ai_daily(
         stories.sort(key=lambda s: s.score, reverse=True)
         logging.info(f"Added {len(new_from_consensus)} consensus-only candidates to the pool.")
 
-    ranked = drop_recently_published(
-        stories,
-        _for_shared_helpers(editions or []),
-        now=now,
-        lookback=timedelta(days=config.ai_daily.repeat_lookback_days),
-        keep_at_least=config.ai_daily.story_count,
-    )
+    with record.stage("exclude_repeats"):
+        ranked = drop_recently_published(
+            stories,
+            editions or [],
+            now=now,
+            lookback=timedelta(days=config.ai_daily.repeat_lookback_days),
+            keep_at_least=config.ai_daily.story_count,
+            date_field="date",
+            metrics=record,
+        )
 
     candidates = ranked[: config.ai_daily.candidate_pool]
+    record.candidate_stories = len(candidates)
     candidate_articles = [a for s in candidates for a in s.articles]
-    extract_content(candidate_articles, download=download, delay=delay)
+    with record.stage("extract"):
+        extract_content(candidate_articles, download=download, delay=delay)
+    record.record_extraction(candidate_articles)
 
     recent_titles = _recent_titles(editions or [], now, config.ai_daily.repeat_lookback_days)
-    verdict = briefer.brief(
-        candidates,
-        count=config.ai_daily.story_count,
-        min_count=config.ai_daily.min_story_count,
-        max_per_source=config.ai_daily.max_per_source,
-        recent_titles=recent_titles,
-    )
+    record.record_model_budget("briefer", briefer)
+    with record.stage("brief"):
+        verdict = briefer.brief(
+            candidates,
+            count=config.ai_daily.story_count,
+            min_count=config.ai_daily.min_story_count,
+            max_per_source=config.ai_daily.max_per_source,
+            recent_titles=recent_titles,
+        )
     if verdict is None:
         logging.error("No AI Daily briefing model produced a usable verdict; nothing to publish.")
         return AiDigest(briefs=[], intro=None)
@@ -208,35 +232,12 @@ def build_ai_edition(
 
 def save_ai_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path]:
     """Write the edition to ``data_dir/ai/latest.json`` and its archive copy."""
-    ai_dir = data_dir / AI_DAILY_SUBDIR
-    archive_dir = ai_dir / ARCHIVE_DIRNAME
-    archive_dir.mkdir(parents=True, exist_ok=True)
-
-    latest_path = ai_dir / "latest.json"
-    archive_path = archive_dir / f"{edition['date']}.json"
-    write_json(latest_path, edition)
-    write_json(archive_path, edition)
-    logging.info(f"Saved AI Daily edition to {latest_path} and {archive_path}")
-    return latest_path, archive_path
+    return save_edition_json(edition, data_dir / AI_DAILY_SUBDIR, "date")
 
 
 def list_ai_editions(data_dir: Path) -> list[dict[str, Any]]:
     """Return every archived AI Daily edition, newest first."""
-    archive_dir = data_dir / AI_DAILY_SUBDIR / ARCHIVE_DIRNAME
-    if not archive_dir.is_dir():
-        return []
-
-    editions = []
-    for path in sorted(archive_dir.glob("*.json")):
-        try:
-            edition = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError) as e:
-            logging.warning(f"Skipping unreadable AI Daily archive entry {path}: {e}")
-            continue
-        if isinstance(edition, dict) and edition.get("date"):
-            editions.append(edition)
-
-    return sorted(editions, key=lambda e: e["date"], reverse=True)
+    return list_archive(data_dir / AI_DAILY_SUBDIR, "date")
 
 
 def _recent_titles(editions: list[dict[str, Any]], now: datetime, lookback_days: int) -> list[str]:
@@ -254,9 +255,12 @@ def _recent_titles(editions: list[dict[str, Any]], now: datetime, lookback_days:
         if not isinstance(edition, dict):
             continue
         published = _parse_date(edition.get("date"))
-        if published is None or published < cutoff:
+        if published is None or not cutoff <= published <= now.date():
             continue
-        for entry in edition.get("stories") or []:
+        entries = edition.get("stories")
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
             if isinstance(entry, dict) and isinstance(entry.get("title"), str):
                 titles.append(entry["title"])
     return titles
