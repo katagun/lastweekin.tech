@@ -133,6 +133,14 @@ class TestApplyConsensusBoost:
         discovery.apply_consensus_boost([first, second], [entry], weight=2.0)
         assert (first.consensus, second.consensus).count(True) == 1
 
+    def test_a_candidate_can_receive_only_one_bonus(self):
+        story = make_story(score=1.0)
+        entries = [
+            ConsensusStory(headline="Different descriptions", urls=[story.articles[0].url])
+        ] * 2
+        assert discovery.apply_consensus_boost([story], entries, weight=4.0) == []
+        assert story.consensus and story.score == 5.0
+
     def test_unmatched_stories_are_returned_for_the_metrics(self):
         story = make_story(title="A quiet week in databases", score=1.0)
         entries = [ConsensusStory(headline="SpaceX Starship reaches orbit")]
@@ -172,3 +180,15 @@ class TestStoriesFromMissed:
         stories = discovery.stories_from_missed(missed, weight=2.0)
         assert len(stories) == 1
         assert stories[0].articles[0].url == "https://a.example/1"
+
+    def test_uses_an_alternate_citation_if_the_first_is_already_claimed(self):
+        entries = [
+            ConsensusStory(headline="First", urls=["https://a.example/roundup"]),
+            ConsensusStory(
+                headline="Second", urls=["https://a.example/roundup#top", "https://b.example/story"]
+            ),
+        ]
+        assert [s.articles[0].url for s in discovery.stories_from_missed(entries, weight=4.0)] == [
+            "https://a.example/roundup",
+            "https://b.example/story",
+        ]

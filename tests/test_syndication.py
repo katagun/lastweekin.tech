@@ -216,11 +216,18 @@ class TestEscaping:
 
     def test_escapes_quotes_so_an_href_cannot_be_broken_out_of(self, tmp_path):
         stories = [story()]
-        stories[0]["url"] = 'https://example.com/a" onmouseover="alert(1)'
+        stories[0]["url"] = 'https://example.com/a?label="news"'
         path = syndication.write_feed([edition(stories=stories)], tmp_path, SITE)
         html = parse(path).find(f"{ATOM}entry/{ATOM}content").text
-        assert 'onmouseover="alert(1)"' not in html
-        assert "&quot;" in html
+        assert 'href="https://example.com/a?label=&quot;news&quot;"' in html
+
+    def test_historical_non_web_urls_render_as_plain_headlines(self, tmp_path):
+        item = story()
+        item["url"] = "mailto:desk@example.com"
+        path = syndication.write_feed([edition(stories=[item])], tmp_path, SITE)
+        html = parse(path).find(f"{ATOM}entry/{ATOM}content").text
+        assert item["title"] in html
+        assert "href=" not in html
 
     def test_strips_characters_that_xml_cannot_represent(self, tmp_path):
         path = syndication.write_feed(

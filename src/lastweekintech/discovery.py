@@ -30,7 +30,7 @@ from thefuzz import fuzz
 
 from lastweekintech.config import Config
 from lastweekintech.domain import Article, Story
-from lastweekintech.text import normalize_url
+from lastweekintech.text import article_url, normalize_url
 
 PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions"
 TIMEOUT = 120
@@ -153,7 +153,7 @@ def _searcher(api_key: str) -> SearchFn:
 def parse_consensus(answer: str) -> list[ConsensusStory]:
     """Read the model's JSON array, tolerating prose and code fences around it.
 
-    Anything unparseable yields an empty list; a malformed element is dropped
+    Anything unparsable yields an empty list; a malformed element is dropped
     rather than sinking the elements that did parse.
     """
     match = re.search(r"\[.*\]", answer or "", re.DOTALL)
@@ -170,15 +170,17 @@ def parse_consensus(answer: str) -> list[ConsensusStory]:
     for entry in raw:
         if not isinstance(entry, dict):
             continue
-        headline = str(entry.get("headline") or "").strip()
-        if not headline:
+        headline = entry.get("headline")
+        if not isinstance(headline, str) or not headline.strip():
             continue
         urls = entry.get("urls")
         stories.append(
             ConsensusStory(
-                headline=headline,
+                headline=headline.strip(),
                 why=str(entry.get("why") or "").strip(),
-                urls=[str(u) for u in urls if u] if isinstance(urls, list) else [],
+                urls=[url for u in urls if (url := article_url(u))]
+                if isinstance(urls, list)
+                else [],
             )
         )
     return stories
@@ -191,8 +193,8 @@ def apply_consensus_boost(
 ) -> list[ConsensusStory]:
     """Raise the score of every story the wider press also led with.
 
-    Each consensus story boosts at most one candidate — its best match — so a
-    cluster cannot collect the same corroboration twice. Returns the consensus
+    Each consensus entry matches at most one candidate, and a candidate receives
+    the bonus only once even if several entries match it. Returns the consensus
     stories that matched nothing, which the caller records: a headline the
     funnel never saw is how a missing feed announces itself.
     """
@@ -202,8 +204,9 @@ def apply_consensus_boost(
         if story is None:
             missed.append(entry)
             continue
-        story.consensus = True
-        story.score += weight
+        if not story.consensus:
+            story.consensus = True
+            story.score += weight
 
     matched = len(consensus) - len(missed)
     logging.info(f"Consensus corroborated {matched}/{len(consensus)} stories in the pool.")
@@ -226,11 +229,13 @@ def stories_from_missed(missed: list[ConsensusStory], weight: float) -> list[Sto
     yields no candidate at all here, same as any other extraction failure.
     """
     stories = []
+    used: set[str] = set()
     for entry in missed:
-        url = entry.urls[0] if entry.urls else None
+        url = next((u for u in entry.urls if (key := normalize_url(u)) and key not in used), None)
         if not url:
             continue
-        source = urlsplit(url).netloc.removeprefix("www.") or "the web"
+        used.add(normalize_url(url))
+        source = (urlsplit(url).hostname or "the web").removeprefix("www.")
         article = Article(title=entry.headline, url=url, source=source)
         stories.append(
             Story(title=entry.headline, articles=[article], score=weight, consensus=True)

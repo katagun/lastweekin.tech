@@ -10,7 +10,7 @@ plays that role: it reads the pool with a rubric and picks the edition, saying
 The editor proposes; the pipeline disposes. Its picks pass through the same
 mechanical guards as the fallback path (the AI floor, the per-source cap, the
 preference for stories with extractable bodies), and any failure — a model
-outage, an unparseable answer, an invalid pick — falls back to the mechanical
+outage, an unparsable answer, an invalid pick — falls back to the mechanical
 selection. The editor can only ever improve an edition, never cost one.
 """
 
@@ -85,12 +85,10 @@ class Editor:
         self._complete = complete or self._complete_via_api
 
         if complete is None:
-            if not os.getenv("OPENROUTER_API_KEY"):
+            key = os.getenv("OPENROUTER_API_KEY")
+            if not key:
                 raise ValueError("OPENROUTER_API_KEY environment variable not set.")
-            self._client = OpenAI(
-                base_url=OPENROUTER_BASE_URL,
-                api_key=os.getenv("OPENROUTER_API_KEY"),
-            )
+            self._client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
 
     def select(
         self,

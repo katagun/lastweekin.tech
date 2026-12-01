@@ -1,6 +1,7 @@
 """Tests for the CLI wiring, especially the publish gate."""
 
 import json
+from pathlib import Path
 
 import pytest
 from conftest import make_article, make_story
@@ -133,16 +134,15 @@ class TestAlreadyPublished:
     a published week must be an explicit decision."""
 
     def test_skips_a_week_that_is_already_published(self, tmp_path, stub_pipeline):
-        archive = tmp_path / "data" / "archive"
-        archive.mkdir(parents=True)
-        (archive / "2026-08-10.json").write_text('{"week": "2026-08-10", "stories": []}')
-        before = (archive / "2026-08-10.json").read_text()
+        assert invoke(tmp_path, "--week", "2026-08-10").exit_code == 0
+        archive = tmp_path / "data" / "archive" / "2026-08-10.json"
+        before = archive.read_text()
+        stub_pipeline["stories"] = []
 
         result = invoke(tmp_path, "--week", "2026-08-10")
         assert result.exit_code == 0
         assert "already published" in result.output
-        assert (archive / "2026-08-10.json").read_text() == before
-        assert not (tmp_path / "index.html").exists()
+        assert archive.read_text() == before
 
     def test_force_rebuilds_a_published_week(self, tmp_path, stub_pipeline):
         archive = tmp_path / "data" / "archive"
@@ -173,9 +173,14 @@ def stub_ai_daily(monkeypatch, config):
         return [
             AiBrief(
                 title=f"AI story {i}",
-                articles=[make_article(url=f"https://example.com/ai/{i}")],
+                articles=[
+                    make_article(
+                        url=f"https://example.com/ai/{i}",
+                        content="The AI report describes a new development in the industry.",
+                    )
+                ],
                 theme="Capabilities",
-                what_happened="It happened.",
+                what_happened="The AI report describes a new development in the industry.",
                 why_it_matters="It matters.",
                 watch_next="Watch this.",
                 score=100 - i,
@@ -215,6 +220,21 @@ class TestAiDailyCommand:
         assert result.exit_code != 0
         assert not (tmp_path / "ai" / "index.html").exists()
 
+    def test_refuses_a_briefing_below_the_configured_floor(self, tmp_path, stub_ai_daily):
+        stub_ai_daily["briefs"] = stub_ai_daily["make"](count=1)
+        result = invoke_ai_daily(tmp_path, "--date", "2026-09-15")
+        assert result.exit_code == 1
+        assert "expected 4 to 5 stories, got 1" in result.output
+        assert not (tmp_path / "data" / "ai" / "latest.json").exists()
+
+    def test_refuses_duplicate_links_at_the_publish_boundary(self, tmp_path, stub_ai_daily):
+        first, second, *_ = stub_ai_daily["briefs"]
+        second.articles[0].url = first.articles[0].url + "?utm_medium=test"
+        result = invoke_ai_daily(tmp_path, "--date", "2026-09-15")
+        assert result.exit_code == 1
+        assert "repeats an article link" in result.output
+        assert not (tmp_path / "ai" / "index.html").exists()
+
     def test_dry_run_writes_nothing(self, tmp_path, stub_ai_daily):
         result = invoke_ai_daily(tmp_path, "--date", "2026-09-15", "--dry-run")
         assert result.exit_code == 0
@@ -223,14 +243,15 @@ class TestAiDailyCommand:
         assert "AI story 0" in result.stdout
 
     def test_skips_a_day_that_is_already_published(self, tmp_path, stub_ai_daily):
-        archive = tmp_path / "data" / "ai" / "archive"
-        archive.mkdir(parents=True)
-        (archive / "2026-09-15.json").write_text('{"date": "2026-09-15", "stories": []}')
+        assert invoke_ai_daily(tmp_path, "--date", "2026-09-15").exit_code == 0
+        archive = tmp_path / "data" / "ai" / "archive" / "2026-09-15.json"
+        before = archive.read_text()
+        stub_ai_daily["briefs"] = []
 
         result = invoke_ai_daily(tmp_path, "--date", "2026-09-15")
         assert result.exit_code == 0
         assert "already published" in result.output
-        assert not (tmp_path / "ai" / "index.html").exists()
+        assert archive.read_text() == before
 
     def test_force_rebuilds_a_published_day(self, tmp_path, stub_ai_daily):
         archive = tmp_path / "data" / "ai" / "archive"
@@ -247,3 +268,138 @@ class TestAiDailyCommand:
         assert result.exit_code == 0
         assert "disabled" in result.output
         assert not (tmp_path / "ai").exists()
+
+
+@pytest.fixture(params=["week", "date"])
+def publisher(request, tmp_path):
+    if request.param == "week":
+        request.getfixturevalue("stub_pipeline")
+        return (
+            invoke,
+            "--week",
+            main.pipeline,
+            "build_digest",
+            "generate_site",
+            tmp_path / "data",
+            tmp_path,
+        )
+    request.getfixturevalue("stub_ai_daily")
+    return (
+        invoke_ai_daily,
+        "--date",
+        main.ai_daily,
+        "build_ai_daily",
+        "generate_ai_site",
+        tmp_path / "data" / "ai",
+        tmp_path / "ai",
+    )
+
+
+class TestPublicationRecovery:
+    def test_pending_forced_rebuild_takes_precedence_over_an_existing_archive(
+        self, tmp_path, monkeypatch, publisher
+    ):
+        command, option, module, build_name, render_name, data_dir, site_dir = publisher
+        edition = "2026-09-15"
+        assert command(tmp_path, option, edition).exit_code == 0
+        archive = data_dir / "archive" / f"{edition}.json"
+        original = archive.read_bytes()
+
+        def fail_render(*args, **kwargs):
+            raise OSError("interrupted rebuild")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(module, render_name, fail_render)
+            assert command(tmp_path, option, edition, "--force").exit_code == 1
+        assert archive.read_bytes() == original
+
+        monkeypatch.setattr(module, build_name, lambda *a, **k: pytest.fail("Unexpected model run"))
+        result = command(tmp_path, option, edition)
+        assert result.exit_code == 0, result.exception
+        assert "Recovered publication" in result.output
+        assert (site_dir / "index.html").exists()
+
+    @pytest.mark.parametrize("failure", ["render", "feed.xml", "latest.json", "2026-09-15.json"])
+    def test_recovers_without_rerunning_models(self, tmp_path, monkeypatch, publisher, failure):
+        command, option, module, build_name, render_name, data_dir, site_dir = publisher
+        previous = "2026-09-14"
+        edition = "2026-09-15"
+        target_archive = data_dir / "archive" / f"{edition}.json"
+        previous_run = command(tmp_path, option, previous)
+        assert previous_run.exit_code == 0, previous_run.exception
+        previous_home = (site_dir / "index.html").read_bytes()
+        previous_latest = (data_dir / "latest.json").read_bytes()
+
+        with monkeypatch.context() as patch:
+            if failure == "render":
+
+                def fail_render(editions, output_dir, **kwargs):
+                    (output_dir / "index.html").write_text("Partial render")
+                    raise OSError("interrupted render")
+
+                patch.setattr(module, render_name, fail_render)
+            else:
+                replace = Path.replace
+                target = site_dir / failure if failure == "feed.xml" else data_dir / failure
+                if failure == target_archive.name:
+                    target = target_archive
+
+                def fail_replace(path, destination):
+                    if destination == target:
+                        raise OSError("interrupted publication")
+                    return replace(path, destination)
+
+                patch.setattr(Path, "replace", fail_replace)
+            assert command(tmp_path, option, edition).exit_code == 1
+
+        assert not target_archive.exists()
+        if failure == "render":
+            assert (site_dir / "index.html").read_bytes() == previous_home
+            assert (data_dir / "latest.json").read_bytes() == previous_latest
+
+        def no_model(*args, **kwargs):
+            pytest.fail("Recovery should reuse the staged edition")
+
+        monkeypatch.setattr(module, build_name, no_model)
+        result = command(tmp_path, option, edition)
+        assert result.exit_code == 0, result.exception
+        assert "Recovered publication" in result.output
+        assert target_archive.read_bytes() == (data_dir / "latest.json").read_bytes()
+        assert (site_dir / "archive" / f"{edition}.html").is_file()
+        assert edition in (site_dir / "feed.xml").read_text()
+        assert "already published" in command(tmp_path, option, edition).output
+
+    def test_repairs_legacy_archive_when_static_files_are_missing(
+        self, tmp_path, monkeypatch, publisher
+    ):
+        command, option, module, build_name, _, data_dir, site_dir = publisher
+        edition = "2026-09-15"
+        assert command(tmp_path, option, edition).exit_code == 0
+        old_archive = (data_dir / "archive" / f"{edition}.json").read_bytes()
+        (site_dir / "feed.xml").unlink()
+        monkeypatch.setattr(module, build_name, lambda *a, **k: pytest.fail("Unexpected model run"))
+        result = command(tmp_path, option, edition)
+        assert result.exit_code == 0, result.exception
+        assert "Recovered publication" in result.output
+        assert (data_dir / "archive" / f"{edition}.json").read_bytes() == old_archive
+        assert (site_dir / "feed.xml").exists()
+
+    def test_invalid_dates_do_not_create_output(self, tmp_path, publisher):
+        command, option, *_ = publisher
+        result = command(tmp_path, option, "2026-02-30")
+        assert result.exit_code == 2
+        assert "calendar date in YYYY-MM-DD format" in result.output
+        assert not (tmp_path / "data").exists()
+
+    def test_repairs_truncated_latest_json_from_the_archive(self, tmp_path, monkeypatch, publisher):
+        command, option, module, build_name, _, data_dir, _ = publisher
+        edition = "2026-09-15"
+        assert command(tmp_path, option, edition).exit_code == 0
+        latest = data_dir / "latest.json"
+        latest.write_text("{")
+        monkeypatch.setattr(module, build_name, lambda *a, **k: pytest.fail("Unexpected model run"))
+
+        result = command(tmp_path, option, edition)
+        assert result.exit_code == 0, result.exception
+        assert "Recovered publication" in result.output
+        assert latest.read_bytes() == (data_dir / "archive" / f"{edition}.json").read_bytes()

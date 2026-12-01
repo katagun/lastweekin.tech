@@ -79,6 +79,20 @@ def run(config, **overrides):
 
 
 class TestBuildDigest:
+    def test_one_undated_entry_does_not_stop_a_dated_entry(self, config):
+        parse = feeds_for({
+            "ars": [
+                entry("SpaceX slips its next Starship flight", "https://ars.example/current"),
+                FakeEntry(title="Nintendo opens a museum", link="https://ars.example/undated"),
+            ]
+        })
+        stories, _ = run(small_config(config, story_count=2, min_ai=0), parse=parse)
+        assert [s.articles[0].url for s in stories] == [
+            "https://ars.example/current",
+            "https://ars.example/undated",
+        ]
+        assert stories[1].score == 0
+
     def test_produces_the_requested_number_of_stories(self, config):
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
         stories, _ = run(small_config(config), parse=parse)

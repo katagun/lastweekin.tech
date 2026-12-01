@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from lastweekintech.text import article_url
+
 ATOM_NS = "http://www.w3.org/2005/Atom"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -170,7 +172,7 @@ def _stories_html(edition: dict[str, Any]) -> str:
     items = []
     for story in _ranked(edition):
         title = _esc(story.get("title")) or "Untitled"
-        url = _esc(story.get("url"))
+        url = _esc(article_url(story.get("url")))
         source = _esc(story.get("source"))
         summary = _esc(story.get("summary"))
 
@@ -183,6 +185,16 @@ def _stories_html(edition: dict[str, Any]) -> str:
         items.append(f"<li>{body}</li>")
 
     return "<ol>" + "".join(items) + "</ol>"
+
+
+def with_safe_links(edition: dict[str, Any]) -> dict[str, Any]:
+    """Render historical story links through the same policy as new intake."""
+    return {
+        **edition,
+        "stories": [
+            {**story, "url": article_url(story.get("url"))} for story in edition["stories"]
+        ],
+    }
 
 
 def _ranked(edition: dict[str, Any]) -> list[dict[str, Any]]:

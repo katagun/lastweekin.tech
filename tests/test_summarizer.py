@@ -3,7 +3,7 @@
 import pytest
 from conftest import make_article, make_story
 
-from lastweekintech import pipeline
+from lastweekintech import pipeline, summarizer
 from lastweekintech.config import SummarizerSettings
 from lastweekintech.summarizer import Completion, Summarizer
 
@@ -136,9 +136,70 @@ class TestCredentialChecks:
 
     def test_a_hugging_face_primary_without_a_token_is_a_configuration_error(self, monkeypatch):
         monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
-        configured = settings(model_name="hf/model", huggingface_models=["hf/model"], hf_token=None)
+        configured = settings(
+            model_name="hf/model",
+            fallback_models=[],
+            huggingface_models=["hf/model"],
+            hf_token=None,
+        )
         with pytest.raises(ValueError, match="HF_TOKEN"):
             Summarizer(configured)
+
+    @pytest.mark.parametrize("unrelated_key", [None, "test-unrelated-key"])
+    def test_hugging_face_only_does_not_build_an_openrouter_client(
+        self, monkeypatch, unrelated_key
+    ):
+        monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        if unrelated_key:
+            monkeypatch.setenv("OPENAI_API_KEY", unrelated_key)
+        configured = settings(
+            model_name="hf/model",
+            fallback_models=["openrouter/backup"],
+            huggingface_models=["hf/model"],
+            hf_token="test-hf-key",
+        )
+        model = Summarizer(configured)
+        assert model.fallback_models == []
+        assert set(model._clients) == {summarizer.HUGGINGFACE_BASE_URL}
+        assert model._client_for("hf/model").api_key == "test-hf-key"
+
+    def test_openrouter_only_does_not_build_an_unused_hugging_face_client(self, monkeypatch):
+        monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+        model = Summarizer(settings(hf_token="test-hf-key", huggingface_models=["hf/unused"]))
+        assert set(model._clients) == {summarizer.OPENROUTER_BASE_URL}
+        assert model._client_for("primary/model").api_key == "test-router-key"
+
+    def test_mixed_chain_sends_each_model_to_its_configured_provider(self, monkeypatch):
+        from types import SimpleNamespace
+
+        calls = []
+
+        def fake_client(*, base_url, api_key):
+            def create(*, model, **kwargs):
+                calls.append((base_url, api_key, model))
+                answer = "" if model == "hf/model" else "A summary from the fallback."
+                return SimpleNamespace(
+                    choices=[
+                        SimpleNamespace(
+                            message=SimpleNamespace(content=answer), finish_reason="stop"
+                        )
+                    ]
+                )
+
+            return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+        monkeypatch.setenv("OPENAI_API_KEY", "test-unrelated-key")
+        monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+        monkeypatch.setattr(summarizer, "OpenAI", fake_client)
+        model = Summarizer(
+            settings(model_name="hf/model", hf_token="test-hf-key", huggingface_models=["hf/model"])
+        )
+        assert model.summarize("Some article text.") == "A summary from the fallback."
+        assert calls == [
+            (summarizer.HUGGINGFACE_BASE_URL, "test-hf-key", "hf/model"),
+            (summarizer.OPENROUTER_BASE_URL, "test-router-key", "backup/model"),
+        ]
 
 
 class TestSummarizeStories:
