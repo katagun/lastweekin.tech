@@ -37,6 +37,22 @@ class TestExpandEnv:
 
 
 class TestFromYaml:
+    @pytest.mark.parametrize(
+        ("body", "field"),
+        [
+            ("digest: {candidate_pool: 2}", "digest.candidate_pool"),
+            ("ai_daily: {window_days: 0}", "ai_daily.window_days"),
+            ("ai_daily: {hn: {points_cap: 0}}", "ai_daily.hn"),
+            ("weights: {src: .nan}", "weights.src"),
+            ("window_days: 'seven'", "window_days"),
+            ("ai_daily: {enabled: 'false'}", "ai_daily.enabled"),
+            ("perplexity: {api_key: 42}", "perplexity.api_key"),
+        ],
+    )
+    def test_rejects_values_that_would_break_a_later_stage(self, tmp_path, body, field):
+        with pytest.raises(ConfigError, match=field):
+            Config.from_yaml(write_config(tmp_path, MINIMAL + body + "\n"))
+
     def test_loads_a_minimal_configuration(self, tmp_path):
         config = Config.from_yaml(write_config(tmp_path, MINIMAL))
         assert config.feeds[0].name == "Example"

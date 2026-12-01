@@ -16,8 +16,9 @@ unattended in GitHub Actions every Monday at 08:00 UTC.
   search API and are matched onto the same story as covered by other outlets.
 - **Story clustering**: fuzzy title matching groups multiple outlets' coverage
   of one event, with exact-URL deduplication first.
-- **Transparent scoring**: breadth of coverage, Hacker News traction and
-  recency, each normalized to 0..1 before its configured weight applies.
+- **Transparent scoring**: Hacker News traction and recency each contribute
+  up to their configured weight. Breadth adds the source weight for every
+  additional distinct outlet.
 - **AI coverage floor**: at least half the digest is AI-related, promoted from
   the ranking only when the week falls short — never capped.
 - **LLM summaries**: any OpenAI-compatible endpoint, with an ordered model
@@ -67,6 +68,11 @@ installed package, so it can be run from any directory.
 | `--week`, `-w`     | Edition date, `YYYY-MM-DD`. Defaults to today in UTC.             |
 | `--dry-run`        | Print the edition as JSON and write nothing.                      |
 | `--skip-gate`      | Publish even if validation fails.                                 |
+| `--force`          | Rebuild an existing edition.                                      |
+
+Historical `--week` and AI Daily `--date` values use the end of that UTC date
+as the curation cutoff. Sources must still make articles from that window
+available. The newest dated edition stays on the homepage.
 
 `--dry-run` is the quickest way to see what a run would publish:
 
@@ -162,3 +168,7 @@ variables → Actions), and optionally `HF_TOKEN`. If the publish gate rejects
 the digest, the job fails and the previous edition stays live; re-run the
 workflow manually with **Publish even if the digest fails validation** to
 override.
+
+For a manual weekly publication, run `scripts/publish_fallback.sh --week YYYY-MM-DD`
+from `main`. Review the dated JSON and HTML, then run `scripts/publish_fallback.sh --push`
+to publish the reviewed build.

@@ -3,7 +3,6 @@ Core data pipeline for LastWeekIn.Tech.
 """
 
 import calendar
-import json
 import logging
 import math
 import re
@@ -14,6 +13,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -26,10 +26,18 @@ from thefuzz import fuzz
 from lastweekintech import discovery, hn, syndication
 from lastweekintech import editor as editorial
 from lastweekintech.config import Config
-from lastweekintech.domain import Article, Digest, Story, as_utc
+from lastweekintech.domain import (
+    Article,
+    Digest,
+    Story,
+    SummaryEvidence,
+    as_utc,
+    representative_article,
+)
 from lastweekintech.download import fetch_public
 from lastweekintech.metrics import RunMetrics, summarizer_model
-from lastweekintech.publication import ARCHIVE_DIRNAME, write_json
+from lastweekintech.publication import ARCHIVE_DIRNAME, list_archive, save_edition_json
+from lastweekintech.quality import assess_summary
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
     AI_CATEGORY,
@@ -40,6 +48,7 @@ from lastweekintech.text import (
     count_category_terms,
     normalize_url,
 )
+from lastweekintech.validation import BLOCKING_CHECKS
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 
@@ -474,6 +483,7 @@ def drop_recently_published(
     lookback: timedelta,
     keep_at_least: int,
     date_field: str = "week",
+    metrics: RunMetrics | None = None,
 ) -> list[Story]:
     """Remove stories the recent archive already published.
 
@@ -515,6 +525,9 @@ def drop_recently_published(
 
     shortfall = keep_at_least - len(fresh)
     restored = repeats[:shortfall] if shortfall > 0 else []
+    if metrics is not None:
+        metrics.repeats_restored = len(restored)
+        metrics.repeats_dropped = len(repeats) - len(restored)
     if restored:
         logging.info(f"Restored {len(restored)} repeats to keep the edition full.")
     logging.info(f"Dropped {len(repeats) - len(restored)} stories published in a recent edition.")
@@ -539,9 +552,12 @@ def _recently_published(
         if not isinstance(edition, dict):
             continue
         published = _edition_date(edition.get(date_field))
-        if published is None or published < cutoff:
+        if published is None or not cutoff <= published <= now.date():
             continue
-        for entry in edition.get("stories") or []:
+        entries = edition.get("stories")
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
             if not isinstance(entry, dict):
                 continue
             key = normalize_url(str(entry.get("url") or ""))
@@ -574,11 +590,8 @@ def _was_published(story: Story, urls: set[str], titles: list[str]) -> bool:
 def score_stories(stories: list[Story], config: Config, now: datetime | None = None) -> list[Story]:
     """Score stories on Hacker News traction, breadth of coverage and recency.
 
-    Each component is normalised to 0..1 before its weight is applied, so the
-    weights in ``config.yaml`` express relative importance directly. Breadth is
-    counted as *additional* sources: a story only one outlet ran earns nothing
-    for coverage, which is what keeps a slow news day from ranking on recency
-    alone.
+    Hacker News and recency are normalized to 0..1 before weighting. Breadth
+    earns the fixed source weight for each additional distinct outlet.
     """
     now = as_utc(now or datetime.now(UTC))
     window_hours = config.window_days * 24
@@ -649,6 +662,8 @@ def select_top_stories(
     count: int = 7,
     min_ai: int = 4,
     max_per_source: int = 0,
+    *,
+    metrics: RunMetrics | None = None,
 ) -> list[Story]:
     """Select the top ``count`` stories, guaranteeing a floor of AI coverage.
 
@@ -665,9 +680,7 @@ def select_top_stories(
     than reordering the digest.
     """
     ranked = sorted(stories, key=lambda s: s.score, reverse=True)
-    preferred = [s for s in ranked if _has_body(s)] + [s for s in ranked if not _has_body(s)]
-    selected = _pick_with_source_cap(preferred, count, max_per_source)
-    selected = _enforce_ai_floor(selected, preferred, min_ai)
+    selected = _select_preferred(ranked, count, min_ai, max_per_source, metrics)
     return sorted(selected, key=lambda s: s.score, reverse=True)
 
 
@@ -677,6 +690,8 @@ def select_edition(
     count: int = 7,
     min_ai: int = 4,
     max_per_source: int = 0,
+    *,
+    metrics: RunMetrics | None = None,
 ) -> list[Story]:
     """Turn the editor's verdict into the edition, guards applied.
 
@@ -696,37 +711,31 @@ def select_edition(
     pool = sorted(
         (s for s in candidates if id(s) not in chosen), key=lambda s: s.score, reverse=True
     )
-    preferred = (
-        [s for s in picks if _has_body(s)]
-        + [s for s in pool if _has_body(s)]
-        + [s for s in picks if not _has_body(s)]
-        + [s for s in pool if not _has_body(s)]
-    )
-    selected = _pick_with_source_cap(preferred, count, max_per_source)
-    return _enforce_ai_floor(selected, preferred, min_ai)
+    return _select_preferred(picks + pool, count, min_ai, max_per_source, metrics)
 
 
-def _enforce_ai_floor(selected: list[Story], preferred: list[Story], min_ai: int) -> list[Story]:
-    """Promote AI stories from ``preferred`` until the floor holds.
-
-    Promotion displaces the weakest general stories — the last non-AI entries
-    of a selection that arrives best-first — and never runs when the pool has
-    nothing to promote.
-    """
-    shortfall = min_ai - sum(s.category == AI_CATEGORY for s in selected)
-    if shortfall <= 0:
-        return selected
-
-    chosen = {id(s) for s in selected}
-    promoted = [s for s in preferred if id(s) not in chosen and s.category == AI_CATEGORY][
-        :shortfall
-    ]
-    if promoted:
-        demoted = {
-            id(s) for s in [s for s in selected if s.category != AI_CATEGORY][-len(promoted) :]
-        }
-        selected = [s for s in selected if id(s) not in demoted] + promoted
-        logging.info(f"Promoted {len(promoted)} AI stories to meet the coverage floor.")
+def _select_preferred(
+    preferred: list[Story], count: int, min_ai: int, cap: int, metrics: RunMetrics | None
+) -> list[Story]:
+    count = min(count, len(preferred))
+    ranked = sorted(preferred, key=_has_body, reverse=True)
+    floor = min(count, min_ai, sum(s.category == AI_CATEGORY for s in ranked))
+    selected, used_cap = _fill_selection(ranked, count, floor, cap)
+    reasons = []
+    if floor < min_ai:
+        reasons.append("ai_floor_unavailable")
+    if cap and used_cap > cap:
+        reasons.append("source_cap_relaxed")
+    if any(not _has_body(s) for s in selected):
+        reasons.append("bodyless_backfill")
+    if reasons:
+        logging.info(f"Selection constraints: {', '.join(reasons)}.")
+    if metrics is not None:
+        baseline, _ = _fill_selection(ranked, count, 0, cap)
+        metrics.ai_before_promotion = sum(s.category == AI_CATEGORY for s in baseline)
+        metrics.ai_published = sum(s.category == AI_CATEGORY for s in selected)
+        metrics.ai_promoted = max(0, metrics.ai_published - metrics.ai_before_promotion)
+        metrics.selection_adjustments = reasons
     return selected
 
 
@@ -739,33 +748,49 @@ def _story_source(story: Story) -> str:
     return article.source if article else ""
 
 
-def _pick_with_source_cap(preferred: list[Story], count: int, max_per_source: int) -> list[Story]:
-    """Take stories in order, deferring any outlet already at the cap.
-
-    Deferred stories return, best first, when the pool cannot otherwise fill
-    the edition: the cap trades slots between outlets, never for empty ones.
-    """
-    if max_per_source < 1:
-        return preferred[:count]
-
+def _fill_selection(
+    ranked: list[Story], count: int, floor: int, cap: int
+) -> tuple[list[Story], int]:
+    """Fill the edition and reachable AI floor, preferring bodies before a cap relaxation."""
+    bodies = [s for s in ranked if _has_body(s)]
+    pool = bodies if _can_fill(bodies, count, floor, count, Counter()) else ranked
+    limit = min(cap or count, count)
+    held: Counter[str] = Counter()
+    # Keep a complete, summarizable edition when the body-only pool can
+    # meet the floor. Relax the cap by the smallest amount needed to fill it.
+    while not _can_fill(pool, count, floor, limit, held):
+        limit += 1
     selected: list[Story] = []
-    deferred: list[Story] = []
-    held = Counter[str]()
-    for story in preferred:
+    for n, story in enumerate(pool):
         if len(selected) == count:
             break
         source = _story_source(story)
-        if held[source] < max_per_source:
-            held[source] += 1
+        if held[source] >= limit:
+            continue
+        held[source] += 1
+        remaining_ai = floor - (story.category == AI_CATEGORY)
+        if _can_fill(pool[n + 1 :], count - len(selected) - 1, remaining_ai, limit, held):
             selected.append(story)
+            floor = remaining_ai
         else:
-            deferred.append(story)
+            held[source] -= 1
+    return selected, limit
 
-    if len(selected) < count and deferred:
-        backfilled = deferred[: count - len(selected)]
-        logging.info(f"Source cap yielded: backfilled {len(backfilled)} over-cap stories.")
-        selected += backfilled
-    return selected
+
+def _can_fill(pool: list[Story], count: int, floor: int, cap: int, held: Counter[str]) -> bool:
+    if floor > count:
+        return False
+    sources: Counter[str] = Counter()
+    ai_sources: Counter[str] = Counter()
+    for story in pool:
+        source = _story_source(story)
+        sources[source] += 1
+        if story.category == AI_CATEGORY:
+            ai_sources[source] += 1
+    return (
+        sum(min(n, cap - held[source]) for source, n in sources.items()) >= count
+        and sum(min(n, cap - held[source]) for source, n in ai_sources.items()) >= floor
+    )
 
 
 def summarize_stories(
@@ -780,6 +805,9 @@ def summarize_stories(
     ``summary`` is left unset when nothing works, so the publish gate can see it.
     """
     record = metrics if metrics is not None else RunMetrics()
+    if isinstance(summarizer, Summarizer):
+        summarizer.budget.reset()
+        record.record_model_budget("summarizer", summarizer)
 
     for story in stories:
         # Original reporting first, richest body first. An aggregator's page is
@@ -791,13 +819,24 @@ def summarize_stories(
             reverse=True,
         )
         story.summary = None
+        story.summary_evidence = None
         for article in candidates:
-            summary = summarizer.summarize(article.content or "")
+            body = article.content or ""
+            excerpt = body
+            if isinstance(summarizer, Summarizer):
+                excerpt = summarizer.excerpt(body)
+                summary = summarizer.summarize(
+                    body, accept=partial(_acceptable_summary, story.title, excerpt)
+                )
+            else:
+                summary = summarizer.summarize(body)
             if summary:
                 story.summary = summary
                 # Read the model straight after the call that answered, so an
                 # implementation reporting its fallback is captured correctly.
-                record.summary_models[story.title] = summarizer_model(summarizer)
+                model = summarizer_model(summarizer)
+                story.summary_evidence = SummaryEvidence(article.url, excerpt, model)
+                record.summary_models[story.title] = model
                 break
         if not story.summary:
             logging.warning(f"No summary produced for: {story.title}")
@@ -806,6 +845,10 @@ def summarize_stories(
     record.summaries_failed = len(stories) - record.summaries
     logging.info(f"Generated summaries for {record.summaries}/{len(stories)} stories.")
     return stories
+
+
+def _acceptable_summary(title: str, excerpt: str, summary: str) -> bool:
+    return BLOCKING_CHECKS.isdisjoint(assess_summary(title, excerpt, summary).failed_checks)
 
 
 def build_digest(
@@ -857,7 +900,7 @@ def build_digest(
         stories = score_stories(stories, config, now=now)
 
     with record.stage("consensus"):
-        consensus = discovery.fetch_consensus(config, now=now, search=search)
+        consensus = discovery.fetch_consensus(config, now=now, search=search, metrics=record)
         missed = discovery.apply_consensus_boost(stories, consensus, config.weights.consensus)
         if consensus:
             stories.sort(key=lambda s: s.score, reverse=True)
@@ -872,8 +915,8 @@ def build_digest(
             now=now,
             lookback=timedelta(weeks=config.digest.repeat_lookback_weeks),
             keep_at_least=config.digest.story_count,
+            metrics=record,
         )
-    record.repeats_dropped = len(stories) - len(ranked)
 
     candidates = ranked[: config.digest.candidate_pool]
     record.candidate_stories = len(candidates)
@@ -888,15 +931,10 @@ def build_digest(
     record.categories = dict(Counter(s.category for s in candidates))
 
     with record.stage("select"):
-        # The natural count is measured before selection so the record can say
-        # whether the ranking met the AI floor on its own or the floor overrode
-        # it. select_top_stories only logs that it promoted, not from what.
-        by_score = sorted(candidates, key=lambda s: s.score, reverse=True)
-        record.ai_before_promotion = sum(
-            s.category == AI_CATEGORY for s in by_score[: config.digest.story_count]
-        )
         verdict = None
+        intro = None
         if editor is not None:
+            record.record_model_budget("editor", editor)
             verdict = editor.select(
                 candidates,
                 count=config.digest.story_count,
@@ -910,27 +948,30 @@ def build_digest(
                 count=config.digest.story_count,
                 min_ai=config.digest.min_ai_stories,
                 max_per_source=config.digest.max_per_source,
+                metrics=record,
             )
             record.editor_used = True
             record.editor_model = editor.last_model or ""
             record.editor_completion_tokens = editor.last_completion_tokens
             record.editor_reasoning_tokens = editor.last_reasoning_tokens
             record.editor_max_tokens = editor.max_tokens
-            picked = {id(candidates[p.n - 1]) for p in verdict.picks}
-            record.editor_overridden = sum(1 for s in selected if id(s) not in picked)
+            picked = [id(candidates[p.n - 1]) for p in verdict.picks]
+            final = [id(story) for story in selected]
+            record.editor_overridden = len(set(final) - set(picked))
+            if final == picked:
+                intro = verdict.intro or None
         else:
             selected = select_top_stories(
                 candidates,
                 count=config.digest.story_count,
                 min_ai=config.digest.min_ai_stories,
                 max_per_source=config.digest.max_per_source,
+                metrics=record,
             )
-    record.ai_published = sum(s.category == AI_CATEGORY for s in selected)
-    record.ai_promoted = max(record.ai_published - record.ai_before_promotion, 0)
 
     with record.stage("summarize"):
         summarized = summarize_stories(selected, summarizer, metrics=record)
-    return Digest(stories=summarized, intro=(verdict.intro or None) if verdict else None)
+    return Digest(stories=summarized, intro=intro)
 
 
 def build_edition(
@@ -972,25 +1013,12 @@ def build_edition(
 def _representative_article(story: Story) -> Article | None:
     """Pick the article to link to: original reporting over an aggregator's
     rewrite, then the most traction, then the fullest body."""
-    if not story.articles:
-        return None
-    return max(
-        story.articles,
-        key=lambda a: (not a.aggregator, a.hn_points or 0, len(a.content or "")),
-    )
+    return representative_article(story.articles)
 
 
 def save_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path]:
     """Write the edition to ``latest.json`` and to a permanent archive copy."""
-    archive_dir = data_dir / ARCHIVE_DIRNAME
-    archive_dir.mkdir(parents=True, exist_ok=True)
-
-    latest_path = data_dir / "latest.json"
-    archive_path = archive_dir / f"{edition['week']}.json"
-    write_json(latest_path, edition)
-    write_json(archive_path, edition)
-    logging.info(f"Saved edition to {latest_path} and {archive_path}")
-    return latest_path, archive_path
+    return save_edition_json(edition, data_dir, "week")
 
 
 def generate_site(
@@ -1092,18 +1120,4 @@ def _render_page(
 
 def list_editions(data_dir: Path) -> list[dict[str, Any]]:
     """Return every archived edition, newest first."""
-    archive_dir = data_dir / ARCHIVE_DIRNAME
-    if not archive_dir.is_dir():
-        return []
-
-    editions = []
-    for path in sorted(archive_dir.glob("*.json")):
-        try:
-            edition = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError) as e:
-            logging.warning(f"Skipping unreadable archive entry {path}: {e}")
-            continue
-        if isinstance(edition, dict) and edition.get("week"):
-            editions.append(edition)
-
-    return sorted(editions, key=lambda e: e["week"], reverse=True)
+    return list_archive(data_dir, "week")

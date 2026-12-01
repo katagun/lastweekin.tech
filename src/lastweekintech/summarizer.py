@@ -12,6 +12,7 @@ from typing import Any
 from openai import OpenAI
 
 from lastweekintech.config import SummarizerSettings
+from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.text import trim_to_sentence
 
 # Leading markdown furniture some models wrap a summary in: heading lines
@@ -67,6 +68,7 @@ class Summarizer:
         # this per story, and on a week where the primary is rate-limited the
         # configured name would be a lie.
         self.last_model: str | None = None
+        self.budget = ModelBudget(attempt_seconds=60, stage_seconds=720)
         self._complete = complete or self._complete_via_api
 
         if complete is None:
@@ -74,18 +76,28 @@ class Summarizer:
 
         logging.info(f"Using summarization model: {self.primary_model}")
 
-    def summarize(self, text: str) -> str:
+    def excerpt(self, text: str) -> str:
+        return text.strip()[: self.settings.max_input_chars]
+
+    def summarize(self, text: str, *, accept: Callable[[str], bool] | None = None) -> str:
         """Summarize ``text``, returning "" when no model produces a usable answer."""
-        text = (text or "").strip()
+        text = self.excerpt(text or "")
         self.last_model = None
         if not text:
             return ""
 
         for model in [self.primary_model, *self.fallback_models]:
-            summary = self._summarize_with_model(model, text)
-            if summary:
-                self.last_model = model
-                return summary
+            try:
+                with self.budget.attempt(self._provider(model), model) as attempt:
+                    summary = self._summarize_with_model(model, text)
+                    if summary and (accept is None or accept(summary)):
+                        attempt.outcome = "accepted"
+                        self.last_model = model
+                        return summary
+            except BudgetExhausted:
+                break
+            except Exception as exc:  # noqa: BLE001 - try the next model instead
+                logging.warning(f"Model {model} failed: {type(exc).__name__}")
 
         logging.error("All summarization models failed.")
         return ""
@@ -95,15 +107,11 @@ class Summarizer:
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
-                "content": f"Summarize this article:\n\n{text[: self.settings.max_input_chars]}",
+                "content": f"Summarize this article:\n\n{text}",
             },
         ]
-        try:
-            logging.info(f"Generating summary with {model}...")
-            completion = self._complete(model, messages, self.settings.max_tokens)
-        except Exception as e:  # noqa: BLE001 - try the next model instead
-            logging.warning(f"Model {model} failed: {e}")
-            return ""
+        logging.info(f"Generating summary with {model}...")
+        completion = self._complete(model, messages, self.settings.max_tokens)
 
         summary = _MARKDOWN_PREAMBLE.sub("", (completion.text or "").strip()).strip()
         if not summary:
@@ -129,11 +137,14 @@ class Summarizer:
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int
     ) -> Completion:
-        response = self._client_for(model).chat.completions.create(
-            model=model,
-            messages=messages,  # type: ignore[arg-type]
-            max_tokens=max_tokens,
-            temperature=self.settings.temperature,
+        response = self.budget.request(
+            lambda timeout: self._client_for(model).chat.completions.create(
+                model=model,
+                messages=messages,  # type: ignore[arg-type]
+                max_tokens=max_tokens,
+                temperature=self.settings.temperature,
+                timeout=timeout,
+            )
         )
         choice: Any = response.choices[0]
         return Completion(text=choice.message.content or "", finish_reason=choice.finish_reason)
@@ -163,7 +174,7 @@ class Summarizer:
                 missing.add(variable)
                 continue
             if provider not in self._clients:
-                self._clients[provider] = OpenAI(base_url=provider, api_key=key)
+                self._clients[provider] = OpenAI(base_url=provider, api_key=key, max_retries=0)
             eligible.append(model)
 
         if not eligible:

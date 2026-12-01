@@ -5,8 +5,16 @@ on:
     - cron: "0 8 * * 1" # Runs every Monday at 8:00 AM UTC
   workflow_dispatch: # Allows manual triggering
     inputs:
+      edition_date:
+        description: "Edition date in UTC (YYYY-MM-DD, defaults to today)"
+        type: string
+        required: false
       skip_gate:
         description: "Publish even if the digest fails validation"
+        type: boolean
+        default: false
+      force:
+        description: "Rebuild an already-published week"
         type: boolean
         default: false
 
@@ -20,6 +28,7 @@ concurrency:
 
 jobs:
   build-digest:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # The run downloads article bodies for the candidate pool and calls a model
     # per story; anything beyond this is stuck, not slow.
@@ -28,14 +37,11 @@ jobs:
     permissions:
       contents: write
 
-    outputs:
-      # Carries the tail of the pipeline log to notify-failure, which runs in a
-      # separate job and so cannot read the workspace.
-      failure_reason: ${{ steps.pipeline.outputs.failure_reason }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -49,50 +55,46 @@ jobs:
         id: pipeline
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          SKIP_GATE_FLAG: ${{ inputs.skip_gate && '--skip-gate' || '' }}
-        # The publish gate fails the job rather than committing a broken digest,
-        # which leaves last week's edition live on the site. Its message goes to
-        # stderr, so the log tail is captured here and handed to notify-failure.
+          EDITION_DATE: ${{ inputs.edition_date }}
+          FORCE: ${{ inputs.force }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SKIP_GATE: ${{ inputs.skip_gate }}
+          LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
         run: |
-          # The log lives outside the workspace so it can never be committed.
-          log="$RUNNER_TEMP/pipeline.log"
-          set +e
-          uv run --locked lastweekintech run $SKIP_GATE_FLAG 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          set -e
-          if [ "$status" -ne 0 ]; then
-            # A random delimiter: log lines come from feeds we do not control and
-            # must not be able to close the heredoc and forge further outputs.
-            delimiter="LWIT_LOG_$(openssl rand -hex 16)"
-            {
-              printf 'failure_reason<<%s\n' "$delimiter"
-              tail -n 30 "$log" | sed 's/\x1b\[[0-9;]*m//g'
-              printf '\n%s\n' "$delimiter"
-            } >> "$GITHUB_OUTPUT"
-          fi
-          exit "$status"
+          edition="$EDITION_DATE"
+          if [[ -z "$edition" ]]; then edition=$(date -u +%Y-%m-%d); fi
+          args=()
+          if [[ "$FORCE" == true ]]; then args+=(--force); fi
+          if [[ "$SKIP_GATE" == true ]]; then args+=(--skip-gate); fi
+          uv run --locked lastweekintech run --week "$edition" "${args[@]}"
+          printf 'edition=%s\n' "$edition" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push changes
+        env:
+          EDITION: ${{ steps.pipeline.outputs.edition }}
+          LWIT_PUBLISHED_REVISION_FILE: ${{ runner.temp }}/published-revision.txt
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          # Stage only generated output. The site lives in public/ because the
-          # Pages deploy uploads that directory verbatim; the repository root
-          # holds source that must not be fetchable from the published site.
-          generated=(data public)
-          present=()
-          for path in "${generated[@]}"; do
-            if [ -e "$path" ]; then present+=("$path"); fi
-          done
-          git add -- "${present[@]}"
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "docs: Update weekly digest for $(date -u +'%Y-%m-%d')"
-          git push
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          bash scripts/push_publication.sh weekly "$EDITION"
+
+      - name: Record successful site publication
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: published-revision
+          path: ${{ runner.temp }}/published-revision.txt
+          if-no-files-found: ignore
+          retention-days: 2
+
+      - name: Save structured run record
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publication-attempt
+          path: ${{ runner.temp }}/publication-attempt.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   notify-failure:
     # A failed scheduled run is an email nobody reads. Turn it into an issue.
@@ -108,32 +110,19 @@ jobs:
       - name: Open or update the digest failure issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          FAILURE_REASON: ${{ needs.build-digest.outputs.failure_reason }}
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         with:
           script: |
             const LABEL = 'digest-failure';
             const { owner, repo } = context.repo;
             const runUrl = process.env.RUN_URL;
-            const reason = (process.env.FAILURE_REASON || '').trim();
             const today = new Date().toISOString().slice(0, 10);
 
-            const details = reason
-              ? ['```', reason.slice(0, 5000), '```'].join('\n')
-              : '_No pipeline output was captured — the job failed before or after the pipeline step._';
-
             const body = [
-              `The weekly digest run failed on ${today}, so nothing was published.`,
-              'The site still serves the previous edition.',
+              `The weekly digest workflow failed on ${today}.`,
               '',
               `**Run:** ${runUrl}`,
-              `**Trigger:** \`${context.eventName}\``,
-              '',
-              '<details><summary>Last lines of the pipeline log</summary>',
-              '',
-              details,
-              '',
-              '</details>',
+              'See the job steps and the publication-attempt artifact when available.',
             ].join('\n');
 
             // De-duplicate on the label rather than the title: a recurring

@@ -678,13 +678,14 @@ def assess_summary(title: str, source_text: str | None, summary: str | None) -> 
 
 
 def assess_story(story: Story) -> QualityReport:
-    """Assess a story's summary against the richest article body in its cluster.
-
-    Mirrors :func:`lastweekintech.pipeline.summarize_stories`, which summarizes
-    the longest body available, so the check sees the text the model saw.
-    """
-    bodies = sorted((a.content or "" for a in story.articles), key=len, reverse=True)
-    return assess_summary(story.title, bodies[0] if bodies else "", story.summary)
+    """Assess against the excerpt used by the model, with a legacy body fallback."""
+    evidence = story.summary_evidence
+    excerpt = (
+        evidence.excerpt
+        if evidence
+        else max((a.content or "" for a in story.articles), key=len, default="")
+    )
+    return assess_summary(story.title, excerpt, story.summary)
 
 
 # --------------------------------------------------------------------------- #

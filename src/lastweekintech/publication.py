@@ -1,6 +1,7 @@
 """Stage a complete site render and keep the validated edition for retries."""
 
 import json
+import logging
 import os
 import stat
 from collections.abc import Callable
@@ -38,6 +39,57 @@ def write_json(path: Path, edition: dict[str, Any]) -> None:
             temp.unlink(missing_ok=True)
 
 
+def read_edition(path: Path, date_field: str, expected_date: str | None = None) -> dict[str, Any]:
+    try:
+        edition = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"Cannot read the edition from {path}.") from exc
+    if not isinstance(edition, dict) or not isinstance(edition.get(date_field), str):
+        raise ValueError(f"Edition in {path} needs a {date_field} field.")
+    label = canonical_date(edition[date_field])
+    if expected_date is not None and label != expected_date:
+        raise ValueError(f"Edition date {label} disagrees with the filename.")
+    stories = edition.get("stories")
+    if not isinstance(stories, list) or not all(_valid_story(story) for story in stories):
+        raise ValueError(f"Edition in {path} has an invalid stories collection.")
+    if not isinstance(edition.get("generated_at", ""), str):
+        raise ValueError(f"Edition in {path} has an invalid generated_at value.")
+    edition.setdefault("generated_at", f"{label}T00:00:00Z")
+    return edition
+
+
+def _valid_story(story: Any) -> bool:
+    if not isinstance(story, dict) or not isinstance(story.get("title"), str):
+        return False
+    if type(story.get("source_count", 0)) is not int or type(story.get("rank", 0)) is not int:
+        return False
+    sources = story.get("sources", [])
+    return isinstance(sources, list) and all(isinstance(source, str) for source in sources)
+
+
+def list_archive(data_dir: Path, date_field: str) -> list[dict[str, Any]]:
+    """Read valid archived editions newest first. Log and omit damaged entries."""
+    editions = []
+    for path in sorted((data_dir / ARCHIVE_DIRNAME).glob("*.json"), reverse=True):
+        try:
+            editions.append(read_edition(path, date_field, expected_date=path.stem))
+        except ValueError as exc:
+            logging.warning(f"Skipping invalid archive entry {path}: {exc}")
+    return editions
+
+
+def save_edition_json(
+    edition: dict[str, Any], data_dir: Path, date_field: str
+) -> tuple[Path, Path]:
+    label = canonical_date(edition[date_field])
+    archive_path = data_dir / ARCHIVE_DIRNAME / f"{label}.json"
+    latest_path = data_dir / "latest.json"
+    write_json(archive_path, edition)
+    latest = max([edition, *list_archive(data_dir, date_field)], key=lambda item: item[date_field])
+    write_json(latest_path, latest)
+    return latest_path, archive_path
+
+
 @dataclass(frozen=True)
 class Publication:
     data_dir: Path
@@ -72,8 +124,8 @@ class Publication:
         ):
             return False
         try:
-            self._read_edition(self.archive_path, expected_date=self.edition_date)
-            self._read_edition(self._latest_path)
+            read_edition(self.archive_path, self.date_field, expected_date=self.edition_date)
+            read_edition(self._latest_path, self.date_field)
         except ValueError:
             return False
         return True
@@ -86,27 +138,11 @@ class Publication:
                 return None
             path = self.archive_path
         try:
-            return self._read_edition(path, expected_date=self.edition_date)
+            return read_edition(path, self.date_field, expected_date=self.edition_date)
         except ValueError:
             if force:
                 return None
             raise
-
-    def _read_edition(self, path: Path, expected_date: str | None = None) -> dict[str, Any]:
-        try:
-            edition = json.loads(path.read_text(encoding="utf-8"))
-        except (ValueError, OSError) as exc:
-            raise ValueError(f"Cannot recover the edition from {path}.") from exc
-        if (
-            not isinstance(edition, dict)
-            or not isinstance(edition.get(self.date_field), str)
-            or (expected_date is not None and edition[self.date_field] != expected_date)
-            or not isinstance(edition.get("generated_at"), str)
-            or not isinstance(edition.get("stories"), list)
-            or not all(isinstance(story, dict) for story in edition["stories"])
-        ):
-            raise ValueError(f"Edition data in {path} is invalid.")
-        return edition
 
     def _site_paths(self, root: Path) -> list[Path]:
         site = root / self.site_section

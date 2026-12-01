@@ -3,13 +3,18 @@ Configuration loading for the LastWeekIn.Tech pipeline.
 """
 
 import dataclasses
+import math
 import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from types import UnionType
+from typing import Any, get_args, get_origin, get_type_hints
+from urllib.parse import urlsplit
 
 import yaml
+
+from lastweekintech.text import article_url
 
 # Matches a whole-value environment reference such as "${HF_TOKEN}".
 _ENV_REF = re.compile(r"^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$")
@@ -169,6 +174,8 @@ def _build_ai_daily(data: dict[str, Any]) -> AiDailySettings:
     """Construct AiDailySettings, building its nested dataclass fields the
     same way Config.from_yaml builds its own — a dict for any of ``hn``,
     ``weights`` or ``briefing`` becomes the matching settings object."""
+    if not isinstance(data, dict):
+        raise TypeError("ai_daily must be a mapping")
     kwargs = dict(data)
     if "hn" in kwargs:
         default_hn = HNSettings(min_points=20, points_cap=300, limit=200)
@@ -206,11 +213,11 @@ class Config:
     def from_yaml(cls, path: Path) -> "Config":
         """Loads the configuration from a YAML file, expanding ``${VAR}`` references."""
         try:
-            with open(path) as f:
+            with path.open(encoding="utf-8") as f:
                 data = expand_env(yaml.safe_load(f))
         except FileNotFoundError as exc:
             raise ConfigError(f"Configuration file not found: {path}") from exc
-        except yaml.YAMLError as exc:
+        except (yaml.YAMLError, UnicodeError, OSError, RecursionError, ValueError) as exc:
             raise ConfigError(f"Could not parse {path}: {exc}") from exc
 
         if not isinstance(data, dict):
@@ -229,29 +236,32 @@ class Config:
             "site_url",
         }
         if unknown:
-            raise ConfigError(f"Invalid configuration in {path}: unknown keys {sorted(unknown)}")
+            raise ConfigError(
+                f"Invalid configuration in {path}: unknown keys {sorted(map(str, unknown))}"
+            )
 
         try:
             config = cls(
                 feeds=[Feed(**feed) for feed in data.get("feeds", [])],
                 hn=HNSettings(**data.get("hn", {})),
                 weights=Weights(**data.get("weights", {})),
-                window_days=int(data.get("window_days", 7)),
+                window_days=data.get("window_days", 7),
                 summarizer=SummarizerSettings(**data["summarizer"]),
                 digest=DigestSettings(**data.get("digest", {})),
                 perplexity=PerplexitySettings(**data.get("perplexity", {})),
                 editor=EditorSettings(**data.get("editor", {})),
                 ai_daily=_build_ai_daily(data.get("ai_daily", {})),
-                site_url=str(data.get("site_url") or "https://lastweekin.tech").rstrip("/"),
+                site_url=data.get("site_url", "https://lastweekin.tech"),
             )
-        except (KeyError, TypeError) as exc:
+            config.validate()
+        except (KeyError, TypeError, ConfigError) as exc:
             raise ConfigError(f"Invalid configuration in {path}: {exc}") from exc
-
-        config.validate()
+        config.site_url = config.site_url.strip().rstrip("/")
         return config
 
     def validate(self) -> None:
         """Fail fast on values that would silently produce a broken digest."""
+        _validate_types(self)
         problems = []
         if not self.feeds:
             problems.append("no feeds configured")
@@ -261,6 +271,8 @@ class Config:
             problems.append("digest.story_count must be at least 1")
         if self.digest.min_ai_stories > self.digest.story_count:
             problems.append("digest.min_ai_stories cannot exceed digest.story_count")
+        if self.digest.candidate_pool < self.digest.story_count:
+            problems.append("digest.candidate_pool must be at least digest.story_count")
         if self.hn.points_cap < 1:
             problems.append("hn.points_cap must be at least 1")
         if not self.summarizer.model_name:
@@ -275,10 +287,93 @@ class Config:
             problems.append("ai_daily.candidate_pool must be at least ai_daily.story_count")
         if not self.ai_daily.briefing.model_name:
             problems.append("ai_daily.briefing.model_name is required")
-        if not self.site_url.startswith(("http://", "https://")):
+        site_url = article_url(self.site_url)
+        if not site_url or urlsplit(site_url).query or urlsplit(site_url).fragment:
             problems.append("site_url must be an absolute http(s) URL")
+        for n, feed in enumerate(self.feeds, start=1):
+            if not feed.name.strip() or not article_url(feed.url):
+                problems.append(f"feeds[{n}] must have a name and an absolute http(s) URL")
+        for name, hn_settings in (("hn", self.hn), ("ai_daily.hn", self.ai_daily.hn)):
+            if hn_settings.points_cap < 1 or hn_settings.limit < 1 or hn_settings.min_points < 0:
+                problems.append(
+                    f"{name} needs positive points_cap/limit and nonnegative min_points"
+                )
+        if self.ai_daily.window_days < 1:
+            problems.append("ai_daily.window_days must be at least 1")
+        for name, weights in (
+            ("weights", self.weights),
+            ("ai_daily.weights", self.ai_daily.weights),
+        ):
+            for field_name, value in dataclasses.asdict(weights).items():
+                if not _finite(value) or value < 0:
+                    problems.append(f"{name}.{field_name} must be finite and nonnegative")
+        for name, settings in (
+            ("summarizer", self.summarizer),
+            ("editor", self.editor),
+            ("ai_daily.briefing", self.ai_daily.briefing),
+        ):
+            if not settings.model_name.strip() or any(
+                not model.strip() for model in settings.fallback_models
+            ):
+                problems.append(f"{name} model names must be nonempty")
+            if settings.max_tokens < 1 or not 0 <= settings.temperature <= 2:
+                problems.append(f"{name} needs positive max_tokens and temperature between 0 and 2")
+        if (
+            self.summarizer.max_input_chars < 1
+            or self.editor.excerpt_chars < 1
+            or self.ai_daily.briefing.excerpt_chars < 1
+        ):
+            problems.append("model input and excerpt lengths must be positive")
+        for name in (
+            "min_ai_stories",
+            "max_missing_summaries",
+            "max_low_quality_summaries",
+            "max_per_source",
+        ):
+            if getattr(self.digest, name) < 0:
+                problems.append(f"digest.{name} must be nonnegative")
+        if self.ai_daily.max_per_source < 0:
+            problems.append("ai_daily.max_per_source must be nonnegative")
+        if self.perplexity.story_count < 1 or not self.perplexity.model.strip():
+            problems.append("perplexity needs a model and a positive story_count")
+        for name, token in (
+            ("summarizer.hf_token", self.summarizer.hf_token),
+            ("perplexity.api_key", self.perplexity.api_key),
+        ):
+            if token is not None and not token.strip():
+                problems.append(f"{name} must be a nonempty credential or null")
         if problems:
             raise ConfigError("; ".join(problems))
+
+
+def _finite(value: float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def _validate_types(settings: Any, prefix: str = "") -> None:
+    for name, expected in get_type_hints(type(settings)).items():
+        _validate_value(getattr(settings, name), expected, f"{prefix}{name}")
+
+
+def _validate_value(value: Any, expected: Any, path: str) -> None:
+    origin = get_origin(expected)
+    if origin is list and isinstance(value, list):
+        (element_type,) = get_args(expected)
+        for i, element in enumerate(value):
+            _validate_value(element, element_type, f"{path}[{i}]")
+        return
+    if origin is UnionType and type(value) in get_args(expected):
+        return
+    if expected is float and type(value) in (float, int):
+        return
+    if type(value) is expected:
+        if dataclasses.is_dataclass(value):
+            _validate_types(value, f"{path}.")
+        return
+    raise ConfigError(f"{path} must be {expected}")
 
 
 def expand_env(value: Any) -> Any:

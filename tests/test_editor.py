@@ -328,3 +328,24 @@ class TestBuildDigestWithEditor:
         assert digest.intro is None
         assert len(digest.stories) == 3
         assert not record.editor_used
+
+    def test_omits_an_intro_that_describes_a_replaced_pick(self, config):
+        from test_build_digest import entry, feeds_for, unique_entries
+
+        config.digest.repeat_lookback_weeks = 0
+        parse = feeds_for({
+            "ars": [
+                *unique_entries(5),
+                entry("OpenAI releases new models", "https://ars.example/ai", age_hours=20),
+            ]
+        })
+        editor = self.FakeEditor(
+            EditorVerdict(
+                picks=[Pick(n=1), Pick(n=2), Pick(n=3)],
+                intro="This intro covers the original picks.",
+            )
+        )
+        digest, record = self.run(config, editor, parse)
+        assert record.editor_overridden == 1
+        assert digest.intro is None
+        assert record.ai_promoted == 1

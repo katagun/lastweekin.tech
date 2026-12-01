@@ -328,6 +328,19 @@ class TestRunMetrics:
         metrics, _, _ = self.collect(small_config(config), parse=parse, editions=published)
         assert metrics.repeats_dropped == 1
 
+    def test_records_a_repeat_restored_to_fill_the_edition(self, config):
+        parse = feeds_for({"ars": unique_entries(3), "wired": []})
+        published = [
+            {
+                "week": (NOW - timedelta(days=7)).date().isoformat(),
+                "stories": [{"title": "Previously covered", "url": "https://ars.example/0"}],
+            }
+        ]
+        metrics, stories, _ = self.collect(small_config(config), parse=parse, editions=published)
+        assert len(stories) == 3
+        assert metrics.repeats_restored == 1
+        assert metrics.repeats_dropped == 0
+
     def test_times_every_stage(self, config):
         parse = feeds_for({"ars": unique_entries(3), "wired": []})
         metrics, _, _ = self.collect(small_config(config), parse=parse)

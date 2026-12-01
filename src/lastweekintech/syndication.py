@@ -81,7 +81,7 @@ def write_feed(
     _text(root, "title", title)
     _text(root, "subtitle", subtitle)
     _text(root, "id", f"{base}/")
-    _text(root, "updated", _updated(ordered[0]) if ordered else _EPOCH)
+    _text(root, "updated", max((_updated(edition) for edition in ordered), default=_EPOCH))
     ET.SubElement(
         root, "link", {"rel": "self", "type": "application/atom+xml", "href": _feed_url(base)}
     )

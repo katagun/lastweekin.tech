@@ -5,6 +5,7 @@ from conftest import make_article, make_story
 
 from lastweekintech import pipeline, summarizer
 from lastweekintech.config import SummarizerSettings
+from lastweekintech.quality import assess_story
 from lastweekintech.summarizer import Completion, Summarizer
 
 
@@ -175,7 +176,9 @@ class TestCredentialChecks:
 
         calls = []
 
-        def fake_client(*, base_url, api_key):
+        def fake_client(*, base_url, api_key, max_retries):
+            assert max_retries == 0
+
             def create(*, model, **kwargs):
                 calls.append((base_url, api_key, model))
                 answer = "" if model == "hf/model" else "A summary from the fallback."
@@ -203,6 +206,46 @@ class TestCredentialChecks:
 
 
 class TestSummarizeStories:
+    def test_weak_primary_answer_falls_back_to_a_valid_model(self):
+        complete = responder(**{
+            "primary/model": Completion("Fine."),
+            "backup/model": Completion(
+                "The report confirms that the council approved its published proposal."
+            ),
+        })
+        story = make_story()
+        pipeline.summarize_stories([story], Summarizer(settings(), complete=complete))
+        assert [call[0] for call in complete.calls] == ["primary/model", "backup/model"]
+        assert story.summary_evidence.model == "backup/model"
+
+    def test_grounding_uses_original_reporting_instead_of_a_longer_roundup(self):
+        original = make_article(content="Acme said that it ran a total of 731 trials.")
+        roundup = make_article(content="Acme discussed the broader agenda at the meeting. " * 5)
+        roundup.aggregator = True
+        story = make_story(title="Acme presents results", articles=[roundup, original])
+        summary = "Acme said that it ran a total of 731 trials for the project."
+        complete = responder(**{"primary/model": Completion(summary)})
+        pipeline.summarize_stories([story], Summarizer(settings(), complete=complete))
+        assert story.summary == summary
+        assert story.summary_evidence.excerpt == original.content
+        assert "number_grounding" not in assess_story(story).failed_checks
+
+    def test_unsupported_number_in_the_first_excerpt_can_fall_back_to_another_article(self):
+        first = make_article(
+            url="https://a.example/one",
+            content="Acme issued a progress report. " * 12 + "731 trials.",
+        )
+        second = make_article(url="https://b.example/two", content="Acme ran 731 trials.")
+        story = make_story(title="Acme presents results", articles=[first, second])
+        complete = responder(**{
+            "primary/model": Completion("Acme said it ran a total of 731 trials for the project.")
+        })
+        pipeline.summarize_stories(
+            [story], Summarizer(settings(fallback_models=[]), complete=complete)
+        )
+        assert len(complete.calls) == 2
+        assert story.summary_evidence.url == second.url
+
     def test_summarizes_the_article_with_the_most_content(self):
         story = make_story(
             articles=[

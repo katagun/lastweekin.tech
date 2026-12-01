@@ -1,6 +1,7 @@
 """Tests for the CLI wiring, especially the publish gate."""
 
 import json
+from datetime import UTC, date, datetime, time
 from pathlib import Path
 
 import pytest
@@ -296,6 +297,55 @@ def publisher(request, tmp_path):
 
 
 class TestPublicationRecovery:
+    def test_historical_rebuild_uses_the_edition_window_and_keeps_newer_output(
+        self, tmp_path, monkeypatch, publisher
+    ):
+        command, option, module, build_name, _, data_dir, site_dir = publisher
+        for label in ("2026-09-13", "2026-09-14", "2026-09-15"):
+            assert command(tmp_path, option, label).exit_code == 0
+        newest = (data_dir / "latest.json").read_bytes()
+        build = getattr(module, build_name)
+        field = option.removeprefix("--")
+
+        def verify_build(*args, **kwargs):
+            assert kwargs["now"] == datetime.combine(date(2026, 9, 14), time.max, tzinfo=UTC)
+            assert [edition[field] for edition in kwargs["editions"]] == ["2026-09-13"]
+            return build(*args, **kwargs)
+
+        monkeypatch.setattr(module, build_name, verify_build)
+        result = command(tmp_path, option, "2026-09-14", "--force")
+        assert result.exit_code == 0, result.exception
+        assert (data_dir / "latest.json").read_bytes() == newest
+        rebuilt = json.loads((data_dir / "archive" / "2026-09-14.json").read_text())
+        assert datetime.fromisoformat(rebuilt["generated_at"]).date() > date(2026, 9, 14)
+        assert "2026-09-15" in (site_dir / "index.html").read_text()
+
+    def test_unexpected_failure_produces_a_sanitized_attempt_record(
+        self, tmp_path, monkeypatch, publisher
+    ):
+        command, option, module, build_name, _, data_dir, _ = publisher
+        artifact = tmp_path / "attempt.json"
+        monkeypatch.setenv("LWIT_ATTEMPT_RECORD", str(artifact))
+
+        def fail_build(*args, **kwargs):
+            record = kwargs["metrics"]
+            record.consensus_missed = ["Nonpublic diagnostic sample"]
+            with record.stage("fetch"):
+                raise RuntimeError("Raw diagnostic detail")
+
+        monkeypatch.setattr(module, build_name, fail_build)
+        assert command(tmp_path, option, "2026-09-14").exit_code == 1
+        first = json.loads(artifact.read_text())
+        assert first["status"] == "failed"
+        assert first["error_type"] == "RuntimeError"
+        assert "fetch" in first["stage_seconds"]
+        assert "Raw diagnostic" not in artifact.read_text()
+        assert "consensus_missed" not in first
+        assert command(tmp_path, option, "2026-09-14").exit_code == 1
+        second = json.loads(artifact.read_text())
+        assert first["attempt_id"] != second["attempt_id"]
+        assert len(list((data_dir / ".publication" / "attempts").glob("*.json"))) == 2
+
     def test_pending_forced_rebuild_takes_precedence_over_an_existing_archive(
         self, tmp_path, monkeypatch, publisher
     ):

@@ -20,6 +20,7 @@ from openai import OpenAI
 
 from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import Article, Story
+from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.quality import check_number_grounding, check_subject_coverage, check_substance
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
 from lastweekintech.text import normalize_url
@@ -100,6 +101,7 @@ class Briefer:
         self.models = [settings.model_name, *settings.fallback_models]
         self.last_model: str | None = None
         self.max_tokens = settings.max_tokens
+        self.budget = ModelBudget(attempt_seconds=150, stage_seconds=480)
         self.last_completion_tokens: int | None = None
         self.last_reasoning_tokens: int | None = None
         self._complete = complete or self._complete_via_api
@@ -108,7 +110,7 @@ class Briefer:
             key = os.getenv("OPENROUTER_API_KEY")
             if not key:
                 raise ValueError("OPENROUTER_API_KEY environment variable not set.")
-            self._client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
+            self._client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key, max_retries=0)
 
     def brief(
         self,
@@ -128,6 +130,7 @@ class Briefer:
         rejected pick would have carried.
         """
         self.last_model = None
+        self.budget.reset()
         self.last_completion_tokens = None
         self.last_reasoning_tokens = None
         max_count = min(count, len(candidates))
@@ -166,9 +169,12 @@ class Briefer:
         for model in self.models:
             try:
                 logging.info(f"Asking {model} for the AI Daily briefing...")
-                completion = self._complete(model, messages, self.settings.max_tokens)
+                with self.budget.attempt(OPENROUTER_BASE_URL, model) as attempt:
+                    completion = self._complete(model, messages, self.settings.max_tokens)
+            except BudgetExhausted:
+                break
             except Exception as e:  # noqa: BLE001 - try the next model instead
-                logging.warning(f"Briefing model {model} failed: {e}")
+                logging.warning(f"Briefing model {model} failed: {type(e).__name__}")
                 continue
 
             verdict = _parse_verdict(
@@ -185,6 +191,7 @@ class Briefer:
                     self.settings.excerpt_chars,
                 )
                 if cap_ok and problem is None:
+                    attempt.outcome = "accepted"
                     self.last_model = model
                     self.last_completion_tokens = completion.completion_tokens
                     self.last_reasoning_tokens = completion.reasoning_tokens
@@ -213,11 +220,14 @@ class Briefer:
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int
     ) -> Completion:
-        response = self._client.chat.completions.create(
-            model=model,
-            messages=messages,  # type: ignore[arg-type]
-            max_tokens=max_tokens,
-            temperature=self.settings.temperature,
+        response = self.budget.request(
+            lambda timeout: self._client.chat.completions.create(
+                model=model,
+                messages=messages,  # type: ignore[arg-type]
+                max_tokens=max_tokens,
+                temperature=self.settings.temperature,
+                timeout=timeout,
+            )
         )
         choice = response.choices[0]
         usage = getattr(response, "usage", None)
