@@ -218,8 +218,8 @@
       }
     },
     "claims": {
-      "false_accepts": ["reversed-release"],
-      "false_rejects": ["weights-paraphrase"]
+      "false_accepts": [],
+      "false_rejects": []
     }
   }
 }
