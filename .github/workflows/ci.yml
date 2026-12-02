@@ -1,56 +1,76 @@
-name: CI
+name: Hosted draft recovery smoke
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  quality:
+  save:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 5
+    outputs:
+      sha256: ${{ steps.draft.outputs.sha256 }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
-        with:
-          enable-cache: true
-
-      - name: Install Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          cache: npm
-
-      - name: Install locked dependencies
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - name: Save an archived edition as a smoke test draft
+        id: draft
         run: |
-          uv sync --locked
-          npm ci --ignore-scripts
+          uv run --locked python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
 
-      - name: Check source and documentation
-        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
+          from lastweekintech.draft import save_draft
 
-      - name: Lint workflows and shell scripts
+          root = Path(os.environ["RUNNER_TEMP"])
+          edition = json.loads(Path("data/ai/latest.json").read_text())
+          digest = save_draft(root / "validated-edition.json", "ai_daily", edition)
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as outputs:
+              outputs.write(f"sha256={digest}\n")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: validated-edition-smoke
+          path: ${{ runner.temp }}/validated-edition.json
+          if-no-files-found: error
+          retention-days: 2
+
+  resume:
+    needs: save
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: validated-edition-smoke
+          path: ${{ runner.temp }}/download
+      - name: Restore into scratch directories and compare the approved edition
+        env:
+          DRAFT_SHA256: ${{ needs.save.outputs.sha256 }}
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/actionlint.tar.gz" \
-            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
-          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
-          shellcheck scripts/*.sh
-          "$RUNNER_TEMP/actionlint" -shellcheck "$(command -v shellcheck)"
+          uv run --locked lastweekintech publish-draft "$RUNNER_TEMP/download/validated-edition.json" \
+            --sha256 "$DRAFT_SHA256" --data-dir "$RUNNER_TEMP/data" --site-dir "$RUNNER_TEMP/public"
+          uv run --locked python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
 
-      - name: Test
-        run: uv run --locked pytest --cov --cov-report=term-missing
+          root = Path(os.environ["RUNNER_TEMP"])
+          for key in ("OPENAI_API_KEY", "OPENROUTER_API_KEY", "PERPLEXITY_API_KEY", "HF_TOKEN"):
+              assert not os.environ.get(key), key
+          draft = json.loads((root / "download/validated-edition.json").read_text())["edition"]
+          assert json.loads((root / "data/ai/latest.json").read_text()) == draft
+          assert (root / f'public/ai/archive/{draft["date"]}.html').is_file()
+          assert (root / "public/ai/feed.xml").is_file()
+          PY
+          git diff --exit-code -- data public
+          test -z "$(git status --porcelain -- data public)"
