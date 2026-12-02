@@ -1,0 +1,67 @@
+{
+  "week": "2026-12-02",
+  "started_at": "2026-12-02T13:19:29.616178+00:00",
+  "attempt_id": "58846c449f6d4b4fbba2f3ecf9c79ac2",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.194
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 25.195
+      }
+    ]
+  },
+  "articles_from_feeds": 168,
+  "articles_from_hn": 62,
+  "articles_before_dedupe": 230,
+  "articles_after_dedupe": 229,
+  "stories": 213,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 0,
+  "consensus_matched": 0,
+  "consensus_missed": [],
+  "candidate_stories": 30,
+  "candidate_articles": 46,
+  "extraction_succeeded": 44,
+  "extraction_failed": 2,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "summary_models": {},
+  "stage_seconds": {
+    "fetch": 3.993,
+    "rank": 0.199,
+    "consensus": 2.194,
+    "exclude_repeats": 0.011,
+    "extract": 3.118,
+    "brief": 25.213,
+    "validate": 0.001,
+    "publish": 0.085
+  }
+}
