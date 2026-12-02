@@ -143,8 +143,7 @@ class Briefer:
             return None
 
         source_cap = (
-            f"At most {max_per_source} picks may share the same outlet. Hacker News is "
-            "a discovery channel and does not count toward this cap.\n"
+            f"At most {max_per_source} picks may share the same publisher shown as 'source'.\n"
             if max_per_source > 0
             else ""
         )
@@ -252,7 +251,7 @@ def _candidate_data(candidates: list[Story], excerpt_chars: int) -> list[dict[st
         data.append({
             "n": n,
             "title": story.title,
-            "source": article.source if article else None,
+            "source": _publisher(article) if article else None,
             "hn_points": max((a.hn_points or 0 for a in story.articles), default=0),
             "press_consensus": story.consensus,
             "article_excerpt": excerpt or None,
@@ -368,26 +367,20 @@ def brief_evidence_problem(
     return None
 
 
-def _story_source(story: Story) -> str:
-    article = brief_source(story.articles)
-    return article.source if article else ""
-
-
-# Hacker News is a discovery channel, not a publisher: dozens of unrelated
-# niche stories that never got picked up by mainstream tech press in the
-# last 24 hours all share this one "source" for no reason connected to the
-# cap's purpose (bounding one outlet's editorial share of the picks). Live
-# runs on a heavy-HN day had 3+ of the best, topically unrelated candidates
-# collapse onto "Hacker News" and fail the cap together — the outlet-share
-# problem the cap exists for doesn't apply to an aggregator with no editorial
-# voice of its own. Duplicated as a literal string rather than importing
-# hn.HN_SOURCE, to keep this module a dependency-free leaf like editor.py.
-_UNCAPPED_SOURCE = "Hacker News"
-
-
 def _within_source_cap(verdict: BriefVerdict, candidates: list[Story], max_per_source: int) -> bool:
+    return within_publisher_cap(
+        (candidates[pick.n - 1].articles for pick in verdict.picks), max_per_source
+    )
+
+
+def within_publisher_cap(article_groups: Iterable[list[Article]], max_per_source: int) -> bool:
     if max_per_source < 1:
         return True
-    sources = (_story_source(candidates[pick.n - 1]) for pick in verdict.picks)
-    counts = Counter(s for s in sources if s != _UNCAPPED_SOURCE)
+    counts = Counter(
+        _publisher(article) for articles in article_groups if (article := brief_source(articles))
+    )
     return all(n <= max_per_source for n in counts.values())
+
+
+def _publisher(article: Article) -> str:
+    return article.verification.publisher if article.verification else article.source

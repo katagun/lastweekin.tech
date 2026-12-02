@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from functools import partial
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 from urllib.parse import urlsplit
 
 import feedparser
@@ -102,6 +102,8 @@ def fetch_articles(
     config: Config,
     now: datetime | None = None,
     parse: Callable[[str], Any] | None = None,
+    *,
+    include_recent_updates: bool = False,
 ) -> list[Article]:
     """Fetch articles published inside the window from all configured RSS feeds."""
     parse = parse or _parse_feed
@@ -118,6 +120,8 @@ def fetch_articles(
             continue
 
         rejected: Counter[str] = Counter()
+        homepage = article_url(_entry_field(getattr(parsed_feed, "feed", None), "link"))
+        origins = tuple(dict.fromkeys(url for url in (article_url(feed.url), homepage) if url))
         entries = getattr(parsed_feed, "entries", [])
         if not isinstance(entries, list):
             logging.warning(f"Ignoring a malformed entry list from {feed.name}.")
@@ -130,10 +134,17 @@ def fetch_articles(
                 continue
 
             try:
-                published_at = _entry_published(entry)
+                published_at, date_basis = _entry_published(entry)
             except (ValueError, TypeError, OverflowError, OSError, IndexError):
                 rejected["invalid publication time"] += 1
                 continue
+            if include_recent_updates and published_at and published_at < start_date:
+                try:
+                    updated = _entry_date(entry, "updated_parsed")
+                except (ValueError, TypeError, OverflowError, OSError, IndexError):
+                    updated = None
+                if updated and start_date <= updated <= now:
+                    published_at, date_basis = updated, "feed_updated"
             if published_at and not start_date <= published_at <= now:
                 rejected["outside publication window"] += 1
                 continue
@@ -146,6 +157,8 @@ def fetch_articles(
                     published_at=published_at,
                     hn_points=None,
                     aggregator=feed.aggregator,
+                    feed_origins=origins,
+                    feed_date_basis=date_basis,
                 )
             )
         if rejected:
@@ -168,17 +181,21 @@ def _entry_field(entry: Any, name: str) -> str | None:
     return value.strip() if isinstance(value, str) and value.strip() else None
 
 
-def _entry_published(entry: Any) -> datetime | None:
+def _entry_published(entry: Any) -> tuple[datetime | None, str]:
     """Read a feed timestamp as UTC.
 
     feedparser hands back a UTC ``struct_time``; ``timegm`` interprets it as UTC
     where ``mktime`` would apply the local offset and skew every article.
     """
-    for field in ("published_parsed", "updated_parsed"):
-        parsed = getattr(entry, field, None)
-        if parsed:
-            return datetime.fromtimestamp(calendar.timegm(parsed), tz=UTC)
-    return None
+    for kind in ("published", "updated"):
+        if moment := _entry_date(entry, f"{kind}_parsed"):
+            return moment, f"feed_{kind}"
+    return None, ""
+
+
+def _entry_date(entry: Any, field: str) -> datetime | None:
+    parsed = getattr(entry, field, None)
+    return datetime.fromtimestamp(calendar.timegm(parsed), tz=UTC) if parsed else None
 
 
 def extract_content(
@@ -213,6 +230,9 @@ def extract_content(
     return articles
 
 
+_T = TypeVar("_T")
+
+
 class _HostRateLimiter:
     """Serialise requests per host and space them by ``delay`` seconds."""
 
@@ -222,7 +242,7 @@ class _HostRateLimiter:
         self._locks: dict[str, threading.Lock] = {}
         self._last: dict[str, float] = {}
 
-    def run(self, url: str, download: Callable[[str], str]) -> str:
+    def run(self, url: str, download: Callable[[str], _T]) -> _T:
         host = urlsplit(url).netloc.lower()
         with self._guard:
             lock = self._locks.setdefault(host, threading.Lock())

@@ -142,13 +142,23 @@ HN Algolia ┘                                                      │
      publish ←─ gate ←─ summarize ←─ select top 7 ←─ categorize ←─ extract bodies
 ```
 
-Article bodies are downloaded only for the candidate pool, after ranking —
-fetching every article of the week to decide seven slots is the slowest thing
-the pipeline could do. Downloads run concurrently across hosts and are spaced
+For Weekly, article bodies are downloaded only for the candidate pool after ranking.
+Fetching every article of the week to decide seven slots would slow the pipeline.
+Downloads run concurrently across hosts and are spaced
 per host to stay polite. Body text is extracted with
 [trafilatura](https://trafilatura.readthedocs.io/); a page that yields nothing
 extractable (a PDF, a plain text file, a JavaScript-rendered shell) keeps its
 place in the story with no content rather than being dropped.
+
+AI Daily checks article links before ranking. It uses the final publisher
+domain for coverage counts and source limits. It uses timestamps from the
+publisher's page or its own feed, and accepts a recently modified article
+when the article contains an update or correction note. Hacker News points
+remain a ranking signal. Search can add verified articles, and the consensus
+bonus requires coverage of the same story by two verified publishers.
+Edition JSON records the source checks. The workflow attempt record includes
+publisher counts, rejection reasons, and up to 30 links for manual review
+when a source's date or update could not be confirmed.
 
 ## Configuration
 

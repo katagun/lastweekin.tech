@@ -11,6 +11,21 @@ def as_utc(moment: datetime) -> datetime:
     return moment.replace(tzinfo=UTC) if moment.tzinfo is None else moment.astimezone(UTC)
 
 
+@dataclass(frozen=True)
+class Discovery:
+    channel: str
+    url: str
+    discovered_at: str
+    timestamp_basis: str
+
+
+@dataclass(frozen=True)
+class VerifiedSource:
+    publisher: str
+    timestamp_basis: str
+    discoveries: tuple[Discovery, ...]
+
+
 @dataclass
 class Article:
     """Represents a single news article."""
@@ -26,6 +41,9 @@ class Article:
     # Their presence in a cluster is corroboration, but the digest should link
     # to the original reporting, never to the aggregator's rewrite.
     aggregator: bool = False
+    feed_origins: tuple[str, ...] = ()
+    feed_date_basis: str = ""
+    verification: VerifiedSource | None = None
 
 
 @dataclass

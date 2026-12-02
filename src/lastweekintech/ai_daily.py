@@ -1,10 +1,8 @@
 """Orchestration for AI Daily: a second, independent pipeline.
 
-Reuses the weekly digest's fetch, dedupe, cluster, score and extract stages
-unmodified — each takes a Config rather than reading module state, so a
-derived Config (a 24-hour window, daily-tuned HN thresholds) flows through
-them without any changes to those functions. It diverges after extraction:
-no mechanical category filter narrows the candidate pool (a chip
+Reuses the weekly digest's feed intake, clustering and scoring with a
+24-hour window and daily-tuned HN thresholds. Verifies linked articles before
+ranking. No mechanical category filter narrows the candidate pool (a chip
 export-control story would be tagged Hardware or Policy, not AI, so
 relevance is judged by the briefing model itself against a broad pool), and
 one model call (``briefer.Briefer``) both selects the day's stories and
@@ -14,7 +12,8 @@ writes split.
 
 import dataclasses
 import logging
-from collections.abc import Callable
+from collections import Counter
+from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -27,23 +26,29 @@ from lastweekintech.briefer import (
     brief_evidence_problem,
     brief_excerpt,
     brief_source,
+    within_publisher_cap,
 )
 from lastweekintech.config import AiDailySettings, Config
-from lastweekintech.domain import AiBrief, AiDigest, Story
+from lastweekintech.domain import AiBrief, AiDigest, Article, Story, as_utc
 from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
     PACKAGE_DIR,
     cluster_articles,
-    dedupe_articles,
     drop_recently_published,
-    extract_content,
     fetch_articles,
     score_stories,
 )
 from lastweekintech.publication import list_archive, save_edition_json
 from lastweekintech.quality import editorial_evidence, supported_editorial_prose
 from lastweekintech.site import copy_assets, render_edition_pages
-from lastweekintech.text import article_url
+from lastweekintech.sources import (
+    SourceCandidate,
+    SourceDownload,
+    publisher_domain,
+    search_citations,
+    verify_daily_sources,
+)
+from lastweekintech.text import article_url, normalize_url
 
 AI_DAILY_SUBDIR = "ai"
 DEFAULT_SITE_URL = "https://lastweekin.tech"
@@ -54,7 +59,7 @@ def build_ai_daily(
     briefer: Briefer,
     now: datetime | None = None,
     parse: Callable[[str], Any] | None = None,
-    download: Callable[[str], str] | None = None,
+    download: SourceDownload | None = None,
     hn_fetch: hn.JsonFetcher | None = None,
     search: discovery.SearchFn | None = None,
     delay: float = 0.5,
@@ -68,7 +73,7 @@ def build_ai_daily(
     briefer what was recently covered, so it can distinguish a rehash from a
     material update.
     """
-    now = now or datetime.now(UTC)
+    now = as_utc(now or datetime.now(UTC))
     record = metrics if metrics is not None else RunMetrics(product="ai_daily")
     daily_config = dataclasses.replace(
         config,
@@ -78,26 +83,12 @@ def build_ai_daily(
     )
 
     with record.stage("fetch"):
-        feed_articles = fetch_articles(daily_config, now=now, parse=parse)
+        feed_articles = fetch_articles(
+            daily_config, now=now, parse=parse, include_recent_updates=True
+        )
         hn_articles = hn.fetch_hn_articles(daily_config, now=now, fetch=hn_fetch)
     record.articles_from_feeds = len(feed_articles)
     record.articles_from_hn = len(hn_articles)
-    record.articles_before_dedupe = len(feed_articles) + len(hn_articles)
-    articles = dedupe_articles(feed_articles + hn_articles)
-    hn.merge_hn_points(articles, hn_articles)
-    record.articles_after_dedupe = len(articles)
-
-    with record.stage("rank"):
-        stories = cluster_articles(articles)
-        record.stories = len(stories)
-        stories = score_stories(stories, daily_config, now=now)
-
-    # A 14-feed, 24-hour pool recalls only what those feeds happened to
-    # publish in that window — on a day when the best AI stories are niche
-    # items no mainstream outlet picked up yet, that pool can end up wholly
-    # Hacker-News-sourced. Perplexity's live web search corroborates (never
-    # replaces) the mechanical ranking, exactly like the weekly digest's own
-    # consensus stage, just with an AI-scoped prompt and a 24h window.
     with record.stage("consensus"):
         consensus = discovery.fetch_consensus(
             daily_config,
@@ -106,20 +97,46 @@ def build_ai_daily(
             prompt_template=discovery.AI_DAILY_PROMPT_TEMPLATE,
             metrics=record,
         )
-        missed = discovery.apply_consensus_boost(stories, consensus, daily_config.weights.consensus)
+    search_sources = [
+        SourceCandidate(Article(title="", url=url, source=""), "search")
+        for entry in consensus
+        for url in search_citations(entry.urls)
+    ]
+    sources = [
+        *(SourceCandidate(article, "feed") for article in feed_articles),
+        *(SourceCandidate(article, "hacker_news") for article in hn_articles),
+        *search_sources,
+    ]
+    record.articles_before_dedupe = len(sources)
+    with record.stage("verify_sources"):
+        verified = verify_daily_sources(
+            sources,
+            now - timedelta(days=daily_config.window_days),
+            now,
+            download=download,
+            delay=delay,
+            aggregator_domains=frozenset(
+                publisher_domain(feed.url) for feed in config.feeds if feed.aggregator
+            ),
+        )
+    record.articles_after_dedupe = len(verified.articles)
+    record.source_verification_rejected = verified.rejected
+    record.source_review = verified.review
+    record.source_publishers = dict(Counter(article.source for article in verified.articles))
+    logging.info(
+        "AI Daily verified %d sources. Rejected: %s", len(verified.articles), verified.rejected
+    )
+
+    with record.stage("rank"):
+        stories = score_stories(cluster_articles(verified.articles), daily_config, now=now)
+        record.stories = len(stories)
+        missed = _boost_corroborated(
+            stories, consensus, verified.resolved, daily_config.weights.consensus
+        )
+        stories.sort(key=lambda story: story.score, reverse=True)
     record.consensus_stories = len(consensus)
     record.consensus_matched = len(consensus) - len(missed)
-    # A boost only helps a story already in the pool — most of what the wider
-    # web corroborates is genuinely absent from a 14-feed, 24-hour fetch, not
-    # just under-ranked in it. Ingest those as real candidates instead of
-    # only recording that they exist: they still have to survive extraction
-    # (a real body from the citation URL) and every validation Briefer
-    # already applies, same as an organically-fetched story.
-    new_from_consensus = discovery.stories_from_missed(missed, daily_config.weights.consensus)
-    if consensus:
-        stories = stories + new_from_consensus
-        stories.sort(key=lambda s: s.score, reverse=True)
-        logging.info(f"Added {len(new_from_consensus)} consensus-only candidates to the pool.")
+    record.consensus_missed = [entry.headline for entry in missed]
 
     with record.stage("exclude_repeats"):
         ranked = drop_recently_published(
@@ -134,10 +151,7 @@ def build_ai_daily(
 
     candidates = ranked[: config.ai_daily.candidate_pool]
     record.candidate_stories = len(candidates)
-    candidate_articles = [a for s in candidates for a in s.articles]
-    with record.stage("extract"):
-        extract_content(candidate_articles, download=download, delay=delay)
-    record.record_extraction(candidate_articles)
+    record.record_extraction([a for s in candidates for a in s.articles])
 
     recent_titles = _recent_titles(editions or [], now, config.ai_daily.repeat_lookback_days)
     record.record_model_budget("briefer", briefer)
@@ -164,6 +178,41 @@ def build_ai_daily(
         brief.why_it_matters = supported_editorial_prose(brief.why_it_matters, [quote])
         brief.watch_next = supported_editorial_prose(brief.watch_next, [quote])
     return AiDigest(briefs=briefs, intro=supported_editorial_prose(verdict.intro, evidence) or None)
+
+
+def _boost_corroborated(
+    stories: list[Story],
+    consensus: list[discovery.ConsensusStory],
+    resolved: dict[str, str],
+    weight: float,
+) -> list[discovery.ConsensusStory]:
+    """Award corroboration only when two distinct publishers report the same story."""
+    missed = []
+    for entry in consensus:
+        citations = {resolved.get(normalize_url(url)) for url in search_citations(entry.urls)}
+        match = next(
+            (
+                story
+                for story in stories
+                if _distinct_reporting(
+                    a for a in story.articles if normalize_url(a.url) in citations
+                )
+            ),
+            None,
+        )
+        if match is None:
+            missed.append(entry)
+        elif not match.consensus:
+            match.consensus = True
+            match.score += weight
+    return missed
+
+
+def _distinct_reporting(citations: Iterable[Article]) -> bool:
+    articles = list(citations)
+    publishers = {a.source for a in articles}
+    bodies = {" ".join((a.content or "").casefold().split()) for a in articles}
+    return len(publishers) >= 2 and len(bodies) >= 2
 
 
 def select_ai_daily_edition(candidates: list[Story], verdict: BriefVerdict) -> list[AiBrief]:
@@ -194,10 +243,15 @@ def briefing_problem(briefs: list[AiBrief], settings: AiDailySettings) -> str | 
     maximum = settings.story_count
     if not minimum <= len(briefs) <= maximum:
         return f"expected {minimum} to {maximum} stories, got {len(briefs)}"
-    return brief_evidence_problem(
+    problem = brief_evidence_problem(
         ((brief.title, brief.articles, brief.what_happened) for brief in briefs),
         settings.briefing.excerpt_chars,
     )
+    if problem:
+        return problem
+    if not within_publisher_cap((brief.articles for brief in briefs), settings.max_per_source):
+        return f"more than {settings.max_per_source} stories from the same publisher"
+    return None
 
 
 def build_ai_edition(
@@ -214,7 +268,7 @@ def build_ai_edition(
         main_article = brief_source(brief.articles)
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
-        entries.append({
+        entry = {
             "rank": rank,
             "title": brief.title,
             "source": main_article.source if main_article else "",
@@ -231,7 +285,22 @@ def build_ai_edition(
             # the weekly digest (_stories_html renders a single paragraph).
             "summary": brief.what_happened,
             "summary_source_url": url if brief.what_happened else "",
-        })
+        }
+        if verified := [
+            {
+                "url": article.url,
+                "publisher": article.verification.publisher,
+                "timestamp": article.published_at.isoformat(),
+                "timestamp_basis": article.verification.timestamp_basis,
+                "discoveries": [
+                    dataclasses.asdict(item) for item in article.verification.discoveries
+                ],
+            }
+            for article in brief.articles
+            if article.verification and article.published_at
+        ]:
+            entry["source_verification"] = verified
+        entries.append(entry)
 
     return {
         "date": date,
