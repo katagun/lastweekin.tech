@@ -58,9 +58,11 @@
   --cat-business-ink: #a3168f;
 
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --serif: "Newsreader", Charter, "Bitstream Charter", "Sitka Text", Cambria,
-    Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  --serif:
+    "Newsreader", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia,
+    "Times New Roman", serif;
+  --sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
 }
 
@@ -620,6 +622,17 @@ footer a {
   margin: 0 0 0.85rem;
   padding: 0 0 0 1rem;
   font-size: 0.9375rem;
+}
+
+.archive .edition-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-left: 0;
+}
+
+main.archive {
+  margin: 1.5rem auto 3rem;
 }
 
 /* ---- Colophon ------------------------------------------------------- */

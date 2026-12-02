@@ -4,16 +4,21 @@ import json
 import logging
 import os
 import stat
-from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
-from typing import Any
+from typing import Any, Protocol
 
 from filelock import FileLock
 
 ARCHIVE_DIRNAME = "archive"
+
+
+class SiteRenderer(Protocol):
+    def __call__(
+        self, editions: list[dict[str, Any]], output_dir: Path, *, previous_output_dir: Path
+    ) -> list[Path]: ...
 
 
 def canonical_date(value: str) -> str:
@@ -151,6 +156,7 @@ class Publication:
             site / "feed.xml",
             site / "sitemap.xml",
             site / "style.css",
+            site / ARCHIVE_DIRNAME / "index.html",
             site / ARCHIVE_DIRNAME / f"{self.edition_date}.html",
         ]
 
@@ -158,7 +164,7 @@ class Publication:
         self,
         edition: dict[str, Any],
         archive: list[dict[str, Any]],
-        render: Callable[[list[dict[str, Any]], Path], list[Path]],
+        render: SiteRenderer,
     ) -> None:
         """Call under the edition lock. Keep recovery state until all files are in place."""
         write_json(self._pending_path, edition)
@@ -174,13 +180,15 @@ class Publication:
         self.site_dir.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".lwit-site-", dir=self.site_dir) as temp:
             stage = Path(temp)
-            rendered = render(editions, stage)
+            rendered = render(editions, stage, previous_output_dir=self.site_dir)
             if not all(_has_file(path) for path in [*rendered, *self._site_paths(stage)]):
                 raise OSError("Staged site is missing one or more generated files.")
 
             for path in sorted(stage.rglob("*")):
                 if path.is_file():
                     target = self.site_dir / path.relative_to(stage)
+                    if target.is_file() and target.samefile(path):
+                        continue
                     target.parent.mkdir(parents=True, exist_ok=True)
                     path.replace(target)
 

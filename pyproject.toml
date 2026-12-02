@@ -26,6 +26,7 @@ dependencies = [
 # remembering an extra flag.
 dev = [
   "bandit>=1.7.9",
+  "codespell>=2.4.3",
   "coverage>=7.6",
   "mypy>=2.3.0",
   "pre-commit>=4.0",
@@ -33,7 +34,7 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6.3",
   "types-PyYAML>=6.0",
-  "types-requests>=2.32"
+  "types-requests>=2.32",
 ]
 
 [project.scripts]
@@ -52,12 +53,8 @@ include = ["src/lastweekintech", "README.md", "pyproject.toml", "docs"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-# Planning docs under docs/superpowers/ embed illustrative Python fences that
-# are frozen snapshots, not shipped code — ruff format's preview markdown
-# support reformats them anyway (and can change their meaning, e.g. turning
-# kwargs into a tuple assignment), which these docs should never be checked
-# against.
-extend-exclude = ["docs/superpowers"]
+# Imported documents preserve their original code snippets and formatting.
+extend-exclude = ["docs/lwit-spec-architecture.md", "docs/superpowers"]
 
 [tool.ruff.format]
 preview = true
@@ -113,7 +110,7 @@ ignore_missing_imports = true
 [tool.codespell]
 # Generated output carries real headline text from feeds we do not control, and
 # regex stems in text.py ("vulnerabilit", "bount") are deliberate word fragments.
-skip = "./archive,./index.html,./data,./uv.lock,./package-lock.json,./docs,./.git"
+skip = "./public,./data,./uv.lock,./package-lock.json,./docs/lwit-spec-architecture.md,./docs/superpowers,./.git,./.venv,./node_modules"
 ignore-words-list = "vulnerabilit,bount,repositor"
 
 [tool.bandit]

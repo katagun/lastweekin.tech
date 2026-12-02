@@ -1,11 +1,16 @@
 """Tests for static site generation."""
 
+import re
+import shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import pytest
 from conftest import NOW, make_article, make_story
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, Template
+from test_ai_daily import ai_edition
 
-from lastweekintech import pipeline
+from lastweekintech import ai_daily, pipeline
 
 TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "src" / "lastweekintech" / "templates"
 STATIC_DIR = Path(__file__).resolve().parents[1] / "src" / "lastweekintech" / "static"
@@ -47,7 +52,6 @@ def render(**context):
     )
     defaults = {
         "edition": edition(),
-        "past_editions": [],
         "root": "",
         "is_latest": True,
         "page_title": "LastWeekIn.Tech",
@@ -111,6 +115,7 @@ class TestGenerateSite:
         pages = generate(tmp_path, [edition(week="2026-08-10"), edition(week="2026-08-03")])
         assert {p for p in pages if p.suffix == ".html"} == {
             tmp_path / "index.html",
+            tmp_path / "archive" / "index.html",
             tmp_path / "archive" / "2026-08-10.html",
             tmp_path / "archive" / "2026-08-03.html",
         }
@@ -276,10 +281,118 @@ class TestReaderPolish:
     def test_falls_back_to_the_raw_week_for_an_unexpected_date(self):
         assert "whenever" in render(edition=edition(week="whenever"))
 
-    def test_groups_a_long_archive_by_year(self, tmp_path):
-        weeks = [f"2026-0{month}-0{day}" for month in (1, 2, 3) for day in (1, 5, 8)]
-        weeks += [f"2025-1{month}-0{day}" for month in (0, 1, 2) for day in (1, 5, 8)]
-        generate(tmp_path, [edition(week=week) for week in weeks])
-        index = (tmp_path / "index.html").read_text()
-        assert "<details" in index
-        assert ">2025<" in index
+
+@pytest.fixture(params=["weekly", "daily"])
+def archive_site(request):
+    if request.param == "weekly":
+        return edition, pipeline.generate_site, Path("."), "week"
+    return ai_edition, ai_daily.generate_ai_site, Path("ai"), "date"
+
+
+def test_archive_index_groups_years_and_dated_pages_link_to_neighbors(tmp_path):
+    labels = ["2025-12-30", "2026-01-01", "2026-01-02", "2026-01-03"]
+    generate(tmp_path, [edition(label) for label in labels])
+    ai_daily.generate_ai_site([ai_edition(label) for label in labels], tmp_path)
+
+    for section in (tmp_path, tmp_path / "ai"):
+        archive = section / "archive"
+        index = (archive / "index.html").read_text()
+        assert index.index(">2026<") < index.index(">2025<")
+        assert re.findall(r'href="(\d{4}-\d{2}-\d{2})\.html"', index) == labels[::-1]
+        assert 'href="archive/index.html"' in (section / "index.html").read_text()
+        for position, label in enumerate(labels):
+            page = (archive / f"{label}.html").read_text()
+            assert 'href="../archive/index.html"' in page
+            links = re.findall(r'href="\.\./archive/(\d{4}-\d{2}-\d{2})\.html"([^>]*)>', page)
+            expected = []
+            if position > 0:
+                expected.append((labels[position - 1], ' rel="prev"'))
+            if position + 1 < len(labels):
+                expected.append((labels[position + 1], ' rel="next"'))
+            assert links == expected
+
+    for page in tmp_path.rglob("*.html"):
+        for href in re.findall(r'href="([^"]+)"', page.read_text()):
+            url = urlsplit(href)
+            if not url.scheme and not url.netloc and url.path:
+                target = (
+                    tmp_path / url.path.lstrip("/")
+                    if url.path.startswith("/")
+                    else page.parent / url.path
+                )
+                assert target.is_file() or (target / "index.html").is_file(), (page, href)
+
+
+@pytest.mark.parametrize(
+    ("added", "rerendered"),
+    [
+        ("2026-01-05", ["2026-01-05", "2026-01-04"]),
+        ("2026-01-03", ["2026-01-04", "2026-01-03", "2026-01-02"]),
+    ],
+)
+def test_incremental_build_matches_clean_render(
+    tmp_path, monkeypatch, archive_site, added, rerendered
+):
+    make_edition, build, section, date_field = archive_site
+    editions = [make_edition(label) for label in ("2026-01-04", "2026-01-02", "2026-01-01")]
+    previous = tmp_path / "previous"
+    build(editions, previous)
+    entries = [*editions, make_edition(added)]
+    rendered = []
+    render = Template.render
+
+    def track(template, *args, **context):
+        if "edition" in context and not context["is_latest"]:
+            rendered.append(context["edition"][date_field])
+        return render(template, *args, **context)
+
+    stage = tmp_path / "incremental"
+    with monkeypatch.context() as patch:
+        patch.setattr(Template, "render", track)
+        build(entries, stage, previous_output_dir=previous)
+    assert rendered == rerendered
+    clean = tmp_path / "clean"
+    build(entries, clean)
+    files = {path.relative_to(stage) for path in stage.rglob("*") if path.is_file()}
+    assert files == {path.relative_to(clean) for path in clean.rglob("*") if path.is_file()}
+    assert all((stage / path).read_bytes() == (clean / path).read_bytes() for path in files)
+    for unchanged in (section / "archive/2026-01-01.html", section / "style.css"):
+        assert (stage / unchanged).samefile(previous / unchanged)
+
+
+def test_in_place_build_updates_content_and_repairs_cached_html(tmp_path, archive_site):
+    make_edition, build, section, _ = archive_site
+    editions = [make_edition("2026-01-02"), make_edition("2026-01-01")]
+    previous = tmp_path / "previous"
+    stage = tmp_path / "stage"
+    build(editions, previous)
+    build(editions, stage, previous_output_dir=previous)
+    changed = section / "archive/2026-01-01.html"
+    damaged = section / "archive/2026-01-02.html"
+    original = (previous / changed).read_bytes()
+    intact = (stage / damaged).read_bytes()
+    # Damage only the body without changing the cache marker.
+    (stage / damaged).unlink()
+    (stage / damaged).write_bytes(intact.replace(b"<!DOCTYPE html>", b"broken"))
+    editions[1]["stories"][0]["title"] = "Renamed archived story"
+
+    build(editions, stage)
+
+    assert b"Renamed archived story" in (stage / changed).read_bytes()
+    assert (previous / changed).read_bytes() == original
+    assert (stage / damaged).read_bytes() == intact
+
+
+def test_template_include_changes_invalidate_the_dated_pages(tmp_path, archive_site):
+    make_edition, build, section, _ = archive_site
+    output = tmp_path / "public"
+    templates = tmp_path / "templates"
+    shutil.copytree(TEMPLATE_DIR, templates)
+    editions = [make_edition("2026-01-01")]
+    build(editions, output, template_dir=templates)
+
+    nav = templates / "edition_navigation.html.jinja"
+    nav.write_text(nav.read_text().replace("Browse all editions", "See every edition"))
+    build(editions, output, template_dir=templates)
+
+    assert "See every edition" in (output / section / "archive/2026-01-01.html").read_text()

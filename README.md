@@ -5,8 +5,9 @@
 LastWeekIn.Tech is a Python pipeline that publishes a weekly "Top-7" tech
 digest as a static site. It aggregates RSS feeds and Hacker News, deduplicates
 coverage of the same event into stories, ranks them, summarizes each with an
-LLM, and writes the result as JSON plus a generated `index.html`. It runs
-unattended in GitHub Actions every Monday at 08:00 UTC.
+LLM, and writes the result as JSON plus a static site. The weekly digest runs
+every Monday at 08:00 UTC. The AI Daily briefing covers AI news from the
+previous 24 hours and runs every day at 13:07 UTC.
 
 ## Features
 
@@ -32,64 +33,68 @@ unattended in GitHub Actions every Monday at 08:00 UTC.
 
 ## Setup
 
-This project uses [uv](https://docs.astral.sh/uv/).
+This project uses Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync
+uv sync --locked
 cp .env.example .env
 ```
 
-Then edit `.env`:
+Fill in `.env` with your credentials.
 
-- `OPENROUTER_API_KEY` — required, from [OpenRouter](https://openrouter.ai/).
-- `HF_TOKEN` — optional, only for the Hugging Face fallback models.
-
-`uv sync` installs the dev tooling too, so `uv run pytest`, `uv run ruff` and
-`uv run mypy` work immediately.
+- `OPENROUTER_API_KEY` is required for summaries in both products. Get one from
+  [OpenRouter](https://openrouter.ai/keys).
+- `PERPLEXITY_API_KEY` is optional. It enables the weekly consensus check and
+  additional AI Daily coverage.
+- `HF_TOKEN` is optional. It enables any Hugging Face fallback models configured
+  for the weekly digest.
 
 ## Usage
 
 ```bash
-uv run lastweekintech run
+uv run --locked --env-file .env lastweekintech run
+uv run --locked --env-file .env lastweekintech ai-daily
 ```
 
-This writes the edition to `data/` and the whole static site to `public/` —
-`index.html`, `archive/<week>.html`, `feed.xml`, `sitemap.xml`, `robots.txt`,
-`404.html` and the static assets. The pipeline resolves its templates from the
-installed package, so it can be run from any directory.
+The weekly digest writes edition data to `data/` and the site to `public/`.
+AI Daily uses `data/ai/` and `public/ai/`. Each site's `index.html` shows
+the latest edition, `archive/index.html` groups editions by year, and
+`archive/<date>.html` is the permanent URL for a dated edition. Each site
+has its own `feed.xml` and `sitemap.xml`.
 
-### Options
+| Option             | Applies to | Description                                                  |
+| ------------------ | ---------- | ------------------------------------------------------------ |
+| `--data-dir`, `-d` | Both       | Base directory for edition data (default `data`).            |
+| `--site-dir`, `-s` | Both       | Base directory for site output (default `public`).           |
+| `--config`, `-c`   | Both       | Path to an alternative `config.yaml`.                        |
+| `--week`, `-w`     | Weekly     | Edition date, `YYYY-MM-DD`. Defaults to today in UTC.        |
+| `--date`           | AI Daily   | Briefing date, `YYYY-MM-DD`. Defaults to today in UTC.       |
+| `--dry-run`        | Both       | Print the edition as JSON without writing publication files. |
+| `--force`          | Both       | Rebuild an edition that was already published.               |
+| `--skip-gate`      | Weekly     | Publish even if digest validation fails.                     |
+| `--no-metrics`     | Weekly     | Skip writing the run record under `data/runs/`.              |
 
-| Option             | Description                                                       |
-| ------------------ | ----------------------------------------------------------------- |
-| `--data-dir`, `-d` | Where `latest.json` and the archive are written (default `data`). |
-| `--site-dir`, `-s` | Where the static site is written (default `public`).              |
-| `--config`, `-c`   | Path to an alternative `config.yaml`.                             |
-| `--week`, `-w`     | Edition date, `YYYY-MM-DD`. Defaults to today in UTC.             |
-| `--dry-run`        | Print the edition as JSON and write nothing.                      |
-| `--skip-gate`      | Publish even if validation fails.                                 |
-| `--force`          | Rebuild an existing edition.                                      |
-
-Historical `--week` and AI Daily `--date` values use the end of that UTC date
-as the curation cutoff. Sources must still make articles from that window
-available. The newest dated edition stays on the homepage.
-
-`--dry-run` is the quickest way to see what a run would publish:
+Historical dates use the end of the selected UTC date as the curation cutoff.
+Sources must still make articles from that window available. The newest dated
+edition stays on the homepage.
 
 ```bash
-uv run lastweekintech run --dry-run
+uv run --locked --env-file .env lastweekintech run --dry-run
+uv run --locked --env-file .env lastweekintech ai-daily --dry-run
 ```
 
 ## Development
 
+Install Node.js 22 (see `.node-version`) with npm 10 for the formatting hooks.
+
 ```bash
-uv run pytest                     # full suite, no network
-uv run pytest tests/test_curation.py::TestScoreStories -q   # one class
-uv run python -m evals.run        # score the summary-quality golden set
-uv run python tools/check_models.py   # are the configured models still offered?
-uv run ruff format . && uv run ruff check --fix .
-uv run mypy src
-uv run pre-commit run --all-files
+uv sync --locked
+npm ci --ignore-scripts
+uv run --locked pre-commit install
+uv run --locked pre-commit run --all-files
+uv run --locked pytest
+uv run --locked python -m evals.run
+uv run --locked python tools/check_models.py
 ```
 
 Regenerating the social card needs Pillow, which is deliberately not a declared
@@ -99,8 +104,9 @@ dependency:
 uv run --with pillow python tools/make_og_image.py
 ```
 
-CI runs lint, format check, mypy, bandit and the test suite on every push and
-pull request.
+CI runs the pre-commit checks, actionlint, ShellCheck and the test suite on
+pull requests and pushes to `main`. The dependency audit workflow checks
+the Python and Node lockfiles.
 
 ## How the pipeline works
 
@@ -147,12 +153,11 @@ published. It is deliberately separate from the repository root: the Pages
 artifact is uploaded from `public/` alone, so `src/`, `tests/`, `data/` and
 `evals/` are never served from the site.
 
-`.github/workflows/deploy-pages.yml` is the deploy. It runs on any push to
-`main` that touches `public/**`, and — because the weekly digest commits with
-the workflow's own `GITHUB_TOKEN`, which never fires a push event — also on
-completion of the **Weekly Tech Digest** workflow. Pages is configured for
-`build_type: workflow`, so nothing is built at deploy time; the tree ships as
-generated.
+The Pages workflow runs on pushes to `main` that change `public/**`, or
+when **Weekly Tech Digest** or **AI Daily Briefing** completes successfully
+and uploads a `published-revision` receipt for changed site output. GitHub
+Actions commits made with `GITHUB_TOKEN` use the receipt trigger. Pages
+uploads the generated `public/` tree as-is.
 
 Pages serves static files with fixed headers and no per-path configuration, so
 two things are worth knowing: `feed.xml` is served as `application/xml` rather
@@ -162,13 +167,18 @@ with no `cleanUrls`-style rewriting — which is what those files assume.
 
 ## Automation
 
-`.github/workflows/main.yml` runs the digest weekly and commits the result. It
-needs `OPENROUTER_API_KEY` as a repository secret (Settings → Secrets and
-variables → Actions), and optionally `HF_TOKEN`. If the publish gate rejects
-the digest, the job fails and the previous edition stays live; re-run the
-workflow manually with **Publish even if the digest fails validation** to
-override.
+The publishing workflows use the `OPENROUTER_API_KEY` repository secret and
+accept the optional `PERPLEXITY_API_KEY`. The weekly workflow also accepts
+`HF_TOKEN`. To retry a run, select the original edition date in the workflow's
+manual dispatch or pass the original date to the CLI. If a validated edition
+was saved locally before the render was interrupted, retrying uses that edition
+and finishes publication. Enable **Force** in the workflow or use `--force`
+in the CLI to rebuild a completed edition.
 
-For a manual weekly publication, run `scripts/publish_fallback.sh --week YYYY-MM-DD`
-from `main`. Review the dated JSON and HTML, then run `scripts/publish_fallback.sh --push`
-to publish the reviewed build.
+A weekly digest that fails validation leaves the previous edition live.
+Review the failure before using **Publish even if the digest fails
+validation** in the workflow or passing `--skip-gate` in the CLI.
+
+For a manual weekly publication from an up-to-date `main`, run
+`scripts/publish_fallback.sh --week YYYY-MM-DD`. Review the dated JSON and
+HTML, then run `scripts/publish_fallback.sh --push` to publish that build.

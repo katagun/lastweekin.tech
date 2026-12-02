@@ -6,7 +6,6 @@ import calendar
 import logging
 import math
 import re
-import shutil
 import threading
 import time
 from collections import Counter
@@ -20,7 +19,6 @@ from urllib.parse import urlsplit
 
 import feedparser
 import trafilatura
-from jinja2 import Environment, FileSystemLoader
 from thefuzz import fuzz
 
 from lastweekintech import discovery, hn, syndication
@@ -36,8 +34,9 @@ from lastweekintech.domain import (
 )
 from lastweekintech.download import fetch_public
 from lastweekintech.metrics import RunMetrics, summarizer_model
-from lastweekintech.publication import ARCHIVE_DIRNAME, list_archive, save_edition_json
+from lastweekintech.publication import list_archive, save_edition_json
 from lastweekintech.quality import assess_summary
+from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
     AI_CATEGORY,
@@ -1027,95 +1026,39 @@ def generate_site(
     template_dir: Path | None = None,
     static_dir: Path | None = None,
     site_url: str = DEFAULT_SITE_URL,
+    *,
+    previous_output_dir: Path | None = None,
 ) -> list[Path]:
-    """Render the digest as a static site: the latest edition plus an archive.
-
-    Paths default to the installed package, so the pipeline works from any
-    working directory rather than only the repository root.
-    """
+    """Generate the weekly site, reusing unchanged dated pages from existing output."""
     if not editions:
         logging.warning("No editions to render; skipping site generation.")
         return []
 
-    template_dir = template_dir or PACKAGE_DIR / "templates"
-    static_dir = static_dir or PACKAGE_DIR / "static"
     editions = sorted(editions, key=lambda e: e["week"], reverse=True)
-
-    env = Environment(
-        loader=FileSystemLoader(template_dir),
-        # Unconditional: select_autoescape() keys off the file extension and
-        # silently left ".html.jinja" templates unescaped, so feed-supplied
-        # titles were rendered as markup.
-        autoescape=True,
-        trim_blocks=True,
-        lstrip_blocks=True,
-        keep_trailing_newline=True,
+    previous = previous_output_dir or output_dir
+    written = render_edition_pages(
+        editions,
+        output_dir,
+        previous,
+        template_dir or PACKAGE_DIR / "templates",
+        template_name="edition.html.jinja",
+        date_field="week",
+        section="Weekly Digest",
+        site_url=site_url,
+        metadata=_page_metadata,
     )
-    template = env.get_template("edition.html.jinja")
-
-    latest, past = editions[0], editions[1:]
-    written = [
-        _render_page(
-            template,
-            output_dir / "index.html",
-            latest,
-            past,
-            root="",
-            is_latest=True,
-            site_url=site_url,
-        )
-    ]
-
-    archive_dir = output_dir / ARCHIVE_DIRNAME
-    archive_dir.mkdir(parents=True, exist_ok=True)
-    for edition in editions:
-        written.append(
-            _render_page(
-                template,
-                archive_dir / f"{edition['week']}.html",
-                edition,
-                [e for e in editions if e["week"] != edition["week"]],
-                root="../",
-                is_latest=False,
-                site_url=site_url,
-            )
-        )
-
     written.extend(syndication.write_syndication(editions, output_dir, site_url))
-
-    for asset in sorted(static_dir.glob("*")):
-        if asset.is_file():
-            shutil.copy(asset, output_dir / asset.name)
+    copy_assets(static_dir or PACKAGE_DIR / "static", output_dir, previous)
     logging.info(f"Generated {len(written)} pages in {output_dir}")
     return written
 
 
-def _render_page(
-    template: Any,
-    path: Path,
-    edition: dict[str, Any],
-    past_editions: list[dict[str, Any]],
-    root: str,
-    is_latest: bool,
-    site_url: str = DEFAULT_SITE_URL,
-) -> Path:
-    week = edition["week"]
-    page_title = "LastWeekIn.Tech" if is_latest else f"LastWeekIn.Tech — week ending {week}"
-    html = template.render(
-        edition=syndication.with_safe_links(edition),
-        past_editions=past_editions,
-        root=root,
-        is_latest=is_latest,
-        site_url=site_url,
-        page_title=page_title,
-        description=(
-            f"The {len(edition['stories'])} most important tech and AI stories "
-            f"of the week ending {week}, summarized with links to the original reporting."
-        ),
+def _page_metadata(week: str, count: int, latest: bool) -> tuple[str, str]:
+    return (
+        "LastWeekIn.Tech" if latest else f"LastWeekIn.Tech — week ending {week}",
+        f"The {count} most important tech and AI stories "
+        f"of the week ending {week}, summarized with links to the original reporting.",
     )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html, encoding="utf-8")
-    return path
 
 
 def list_editions(data_dir: Path) -> list[dict[str, Any]]:

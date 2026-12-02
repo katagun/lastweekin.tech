@@ -254,6 +254,7 @@ class TestWriteSitemap:
         locs = [u.findtext(f"{SITEMAP}loc") for u in root.findall(f"{SITEMAP}url")]
         assert locs == [
             f"{SITE}/",
+            f"{SITE}/archive/index.html",
             f"{SITE}/archive/2026-08-10.html",
             f"{SITE}/archive/2026-07-27.html",
         ]
@@ -277,13 +278,14 @@ class TestWriteSitemap:
 
 
 class TestWriteRobots:
-    def test_allows_crawling_and_points_at_the_sitemap(self, tmp_path):
+    def test_allows_crawling_and_points_at_both_sitemaps(self, tmp_path):
         path = syndication.write_robots(tmp_path, f"{SITE}/")
         assert path == tmp_path / "robots.txt"
         text = path.read_text(encoding="utf-8")
         assert "User-agent: *" in text
         assert "Allow: /" in text
         assert f"Sitemap: {SITE}/sitemap.xml" in text
+        assert f"Sitemap: {SITE}/ai/sitemap.xml" in text
         assert "Disallow: /" not in text
 
 

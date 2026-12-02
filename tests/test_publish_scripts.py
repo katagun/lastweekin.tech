@@ -135,7 +135,7 @@ printf '%s\n' "$edition" >> "$BUILD_LOG"
 mkdir -p data/archive public/archive
 printf '{"week":"%s","stories":[]}\n' "$edition" > "data/archive/$edition.json"
 cp "data/archive/$edition.json" data/latest.json
-for output in index.html feed.xml sitemap.xml style.css "archive/$edition.html"; do
+for output in index.html feed.xml sitemap.xml style.css archive/{index,"$edition"}.html; do
   printf 'Reviewed %s\n' "$edition" > "public/$output"
 done
 """)

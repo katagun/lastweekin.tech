@@ -7,18 +7,7 @@
 #}
 {% set site = (site_url | default('', true) | string).rstrip('/') %}
 {% set page_path = '' if is_latest else 'archive/' ~ edition.week ~ '.html' %}
-{% macro pretty_date(week, with_year=true) -%}
-  {%- set months = {
-    '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
-    '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
-  } -%}
-  {%- set week = week | string -%}
-  {%- if week | length == 10 and months.get(week[5:7]) -%}
-    {{- months[week[5:7]] }} {{ week[8:10] | int }}{{ ', ' ~ week[:4] if with_year else '' -}}
-  {%- else -%}
-    {{- week -}}
-  {%- endif -%}
-{%- endmacro %}
+{% from "date_format.html.jinja" import pretty_date %}
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -154,42 +143,7 @@
         </p>
       </section>
 
-      {% if past_editions %}
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past editions</h2>
-        {% set years = [] %}
-        {% for past in past_editions %}
-        {% if (past.week | string)[:4] not in years %}
-        {% set _ = years.append((past.week | string)[:4]) %}
-        {% endif %}
-        {% endfor %}
-        {% for year in years %}
-        {% set in_year = [] %}
-        {% for past in past_editions %}
-        {% if (past.week | string)[:4] == year %}
-        {% set _ = in_year.append(past) %}
-        {% endif %}
-        {% endfor %}
-        <details class="archive-year"{{ ' open' if loop.first else '' }}>
-          <summary>
-            <span class="archive-year-label">{{ year }}</span>
-            <span class="archive-count"
-              >{{ in_year | length }} edition{{ '' if in_year | length == 1 else 's' }}</span
-            >
-          </summary>
-          <ul>
-            {% for past in in_year %}
-            <li>
-              <a href="{{ root }}archive/{{ past.week }}.html"
-                >{{ pretty_date(past.week, with_year=false) }}</a
-              >
-            </li>
-            {% endfor %}
-          </ul>
-        </details>
-        {% endfor %}
-      </nav>
-      {% endif %}
+      {% include "edition_navigation.html.jinja" %}
     </main>
 
     <footer>
