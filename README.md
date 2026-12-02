@@ -187,11 +187,13 @@ published. It is deliberately separate from the repository root: the Pages
 artifact is uploaded from `public/` alone, so `src/`, `tests/`, `data/` and
 `evals/` are never served from the site.
 
-The Pages workflow runs on pushes to `main` that change `public/**`, or
-when **Weekly Tech Digest** or **AI Daily Briefing** completes successfully
-and uploads a `published-revision` receipt for changed site output. GitHub
-Actions commits made with `GITHUB_TOKEN` use the receipt trigger. Pages
-uploads the generated `public/` tree as-is.
+The Pages workflow runs on pushes to `main` that change `public/**` and
+after **Weekly Tech Digest** or **AI Daily Briefing** finishes. It checks
+the current `main` even if a publishing job failed after its push.
+Automatic checks after a publishing run compare the `public/` tree with
+the last confirmed deployment. Pages records the Git revision and tree
+it deployed. To retry deployment directly, dispatch **Deploy site to
+GitHub Pages** on `main`.
 
 Pages serves static files with fixed headers and no per-path configuration, so
 two things are worth knowing: `feed.xml` is served as `application/xml` rather

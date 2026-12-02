@@ -1,11 +1,6 @@
 name: Deploy site to GitHub Pages
 
-# public/ is generated output, committed by the weekly digest run (and by the
-# manual fallback), so there is nothing to build here: every push to main that
-# touches the site ships it as-is. The canonical URLs inside the pages point at
-# https://lastweekin.tech, which is where the site is served from — the custom
-# domain is configured on the repository, so no CNAME file is needed in the
-# artifact. The *.github.io URL still resolves and redirects there.
+# The publishing workflows commit public/. Deploy that tree from main.
 
 on:
   push:
@@ -14,7 +9,7 @@ on:
       - "public/**"
       - ".github/workflows/deploy-pages.yml"
   # Publisher commits made with GITHUB_TOKEN do not fire the push workflow.
-  # Check the completed run for a successful publication receipt instead.
+  # Check main even if a publisher failed after successfully pushing.
   workflow_run:
     workflows: ["Weekly Tech Digest", "AI Daily Briefing"]
     types: [completed]
@@ -24,42 +19,21 @@ on:
 permissions: {}
 
 jobs:
-  publication:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    outputs:
-      deploy: ${{ steps.check.outputs.deploy }}
-    steps:
-      - id: check
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const run = context.payload.workflow_run;
-            if (!run) {
-              core.setOutput('deploy', context.ref === 'refs/heads/main');
-              return;
-            }
-            if (run.head_repository?.full_name !== process.env.GITHUB_REPOSITORY) {
-              core.setOutput('deploy', false);
-              return;
-            }
-            const {data} = await github.rest.actions.listWorkflowRunArtifacts({
-              ...context.repo, run_id: run.id, name: 'published-revision',
-            });
-            core.setOutput('deploy', data.artifacts.some(a => !a.expired));
-
   deploy:
-    needs: publication
-    if: needs.publication.outputs.deploy == 'true'
+    if: >-
+      (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       (github.event.workflow_run.event == 'schedule' ||
+        github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
       group: pages
       cancel-in-progress: false
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -71,9 +45,26 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Identify the public tree to deploy
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/plan_pages_deployment.sh
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        if: steps.plan.outputs.deploy == 'true'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.plan.outputs.deploy == 'true'
         with:
           path: public
       - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment
+        if: steps.plan.outputs.deploy == 'true'
+      - name: Record the deployed Git revision
+        if: steps.deployment.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-deployed-revision
+          path: ${{ runner.temp }}/revision.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
