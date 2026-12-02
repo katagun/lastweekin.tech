@@ -201,6 +201,7 @@ def build_ai_edition(
 
     for rank, brief in enumerate(briefs, start=1):
         main_article = brief_source(brief.articles)
+        url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
         entries.append({
             "rank": rank,
@@ -208,7 +209,7 @@ def build_ai_edition(
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
-            "url": article_url(main_article.url) if main_article else "",
+            "url": url,
             "theme": brief.theme,
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(brief.score, 3),
@@ -218,6 +219,7 @@ def build_ai_edition(
             # A flattened summary, for the syndication helpers shared with
             # the weekly digest (_stories_html renders a single paragraph).
             "summary": brief.what_happened,
+            "summary_source_url": url if brief.what_happened else "",
         })
 
     return {

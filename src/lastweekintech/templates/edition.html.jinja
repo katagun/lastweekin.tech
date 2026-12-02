@@ -119,6 +119,7 @@
             </h2>
             {% if story.summary %}
             <p class="story-summary">{{ story.summary }}</p>
+            {% include "summary_source.html.jinja" %}
             {% endif %}
             {% if story.why %}
             <p class="story-case">

@@ -62,6 +62,11 @@ the latest edition, `archive/index.html` groups editions by year, and
 `archive/<date>.html` is the permanent URL for a dated edition. Each site
 has its own `feed.xml` and `sitemap.xml`.
 
+New editions include a **Read the source** link below each factual summary
+with a recorded source, on the site and in Atom. In the edition JSON,
+`summary_source_url` identifies the article used to write that summary.
+The headline's `url` may point to different coverage of the same story.
+
 | Option             | Applies to | Description                                                  |
 | ------------------ | ---------- | ------------------------------------------------------------ |
 | `--data-dir`, `-d` | Both       | Base directory for edition data (default `data`).            |

@@ -104,6 +104,7 @@
             </h2>
             {% if story.what_happened %}
             <p class="story-summary">{{ story.what_happened }}</p>
+            {% include "summary_source.html.jinja" %}
             {% endif %}
             {% if story.why_it_matters %}
             <p class="story-case">

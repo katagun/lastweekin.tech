@@ -171,7 +171,7 @@ def _append_url(root: ET.Element, loc: str, lastmod: str | None) -> None:
 
 
 def _stories_html(edition: dict[str, Any]) -> str:
-    """Render the week's stories as an ordered list of escaped HTML."""
+    """Render an edition's stories as an ordered list of escaped HTML."""
     items = []
     for story in _ranked(edition):
         title = _esc(story.get("title")) or "Untitled"
@@ -185,6 +185,8 @@ def _stories_html(edition: dict[str, Any]) -> str:
         body = f"<p>{headline}</p>"
         if summary:
             body += f"<p>{summary}</p>"
+            if source_url := _esc(article_url(story.get("summary_source_url"))):
+                body += f'<p><a href="{source_url}">Read the source</a></p>'
         items.append(f"<li>{body}</li>")
 
     return "<ol>" + "".join(items) + "</ol>"
@@ -195,7 +197,12 @@ def with_safe_links(edition: dict[str, Any]) -> dict[str, Any]:
     return {
         **edition,
         "stories": [
-            {**story, "url": article_url(story.get("url"))} for story in edition["stories"]
+            {
+                **story,
+                "url": article_url(story.get("url")),
+                "summary_source_url": article_url(story.get("summary_source_url")),
+            }
+            for story in edition["stories"]
         ],
     }
 

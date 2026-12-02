@@ -73,6 +73,15 @@ class TestGenerateSite:
         generate(tmp_path, [edition()])
         assert "Anthropic ships something" in (tmp_path / "index.html").read_text()
 
+    def test_legacy_edition_does_not_infer_a_summary_source_from_the_headline(self, tmp_path):
+        archived = edition()
+        del archived["stories"][0]["summary_source_url"]
+        generate(tmp_path, [archived])
+        page = (tmp_path / "index.html").read_text()
+        assert "A real summary here." in page
+        assert "Read the source" not in page
+        assert "Read the source" not in (tmp_path / "feed.xml").read_text()
+
     def test_writes_a_page_per_archived_edition(self, tmp_path):
         generate(tmp_path, [edition(week="2026-08-10"), edition(week="2026-08-03")])
         assert (tmp_path / "archive" / "2026-08-03.html").exists()
