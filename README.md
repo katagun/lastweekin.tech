@@ -80,7 +80,7 @@ They do not verify whether a source entails every claim.
 | `--date`           | AI Daily   | Briefing date, `YYYY-MM-DD`. Defaults to today in UTC.       |
 | `--dry-run`        | Both       | Print the edition as JSON without writing publication files. |
 | `--force`          | Both       | Rebuild an edition that was already published.               |
-| `--skip-gate`      | Weekly     | Publish even if digest validation fails.                     |
+| `--skip-gate`      | Weekly     | Allow story-count and missing-summary exceptions.            |
 | `--no-metrics`     | Weekly     | Skip writing the run record under `data/runs/`.              |
 
 Historical dates use the end of the selected UTC date as the curation cutoff.
@@ -208,8 +208,9 @@ without contacting the model providers. Gate overrides that publish a failed
 edition produce no validated draft.
 
 A weekly digest that fails validation leaves the previous edition live.
-Review the failure before using **Publish even if the digest fails
-validation** in the workflow or passing `--skip-gate` in the CLI.
+The workflow's **Allow story-count and missing-summary exceptions** option
+and the CLI's `--skip-gate` flag waive those two checks. Story links, summary
+citations, and summary quality still have to pass validation.
 
 For a manual weekly publication from an up-to-date `main`, run
 `scripts/publish_fallback.sh --week YYYY-MM-DD`. Review the dated JSON and

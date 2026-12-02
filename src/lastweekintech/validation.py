@@ -23,7 +23,7 @@ from lastweekintech.quality import (
     TRUNCATION,
     assess_story,
 )
-from lastweekintech.text import normalize_url
+from lastweekintech.text import article_url, normalize_url
 
 # Checks that mean a summary is broken, as opposed to merely off-style or
 # unprovable. Two are deliberately advisory:
@@ -46,6 +46,7 @@ BLOCKING_CHECKS = frozenset({
 })
 
 ADVISORY_CHECKS = frozenset({LENGTH, ENTITY_GROUNDING})
+COMPLETENESS_CHECKS = frozenset({"story_count", "missing_summaries"})
 
 
 class DigestValidationError(Exception):
@@ -55,11 +56,25 @@ class DigestValidationError(Exception):
         super().__init__(message)
         self.reasons = reasons or []
 
+    def can_publish_incomplete(self) -> bool:
+        return bool(self.reasons) and COMPLETENESS_CHECKS.issuperset(self.reasons)
+
 
 def has_summary(story: Story) -> bool:
     """Return True when a story carries a real summary."""
     summary = (story.summary or "").strip()
     return summary.lower() not in STUB_SUMMARIES and len(summary) >= MIN_SUMMARY_CHARS
+
+
+def _has_summary_source(story: Story) -> bool:
+    evidence = story.summary_evidence
+    if evidence is None or not evidence.excerpt.strip() or not (url := article_url(evidence.url)):
+        return False
+    return any(
+        article_url(article.url) == url
+        and (article.content or "").strip().startswith(evidence.excerpt)
+        for article in story.articles
+    )
 
 
 def validate_digest(stories: list[Story], config: Config) -> list[str]:
@@ -80,6 +95,18 @@ def _problems(stories: list[Story], config: Config) -> list[tuple[str, str]]:
             "missing_summaries",
             f"{len(missing)} stories without a usable summary "
             f"(limit {config.digest.max_missing_summaries}): {'; '.join(missing[:3])}",
+        ))
+
+    without_source = [
+        story.title
+        for story in stories
+        if (story.summary or "").strip() and not _has_summary_source(story)
+    ]
+    if without_source:
+        problems.append((
+            "summary_evidence",
+            f"{len(without_source)} summaries without matching article evidence: "
+            f"{'; '.join(without_source[:3])}",
         ))
 
     # Present-but-bad is the other half of the problem: of 308 summaries in the

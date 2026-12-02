@@ -10,6 +10,7 @@ from conftest import make_article, make_story
 from typer.testing import CliRunner
 
 from lastweekintech import main
+from lastweekintech.domain import SummaryEvidence
 
 runner = CliRunner()
 
@@ -21,12 +22,18 @@ def stub_pipeline(monkeypatch, config):
     def stories(count=7, missing=0):
         built = []
         for i in range(count):
+            article = make_article(
+                url=f"https://example.com/{i}",
+                content="The weekly reports cover developments in technology and business.",
+            )
             story = make_story(
                 title=f"Story {i}",
                 score=100 - i,
-                articles=[make_article(url=f"https://example.com/{i}")],
+                articles=[article],
             )
-            story.summary = None if i < missing else "A perfectly serviceable summary of news."
+            if i >= missing:
+                story.summary = article.content
+                story.summary_evidence = SummaryEvidence(article.url, article.content, "stub")
             built.append(story)
         return built
 
@@ -69,11 +76,56 @@ class TestRun:
         invoke(tmp_path, "--week", "2026-08-10")
         assert json.loads((tmp_path / "data" / "latest.json").read_text())["week"] == "2026-08-03"
 
-    def test_skip_gate_publishes_anyway(self, tmp_path, stub_pipeline):
+    def test_skip_gate_allows_an_incomplete_edition(self, tmp_path, stub_pipeline):
         stub_pipeline["stories"] = stub_pipeline["make"](count=7, missing=5)
         result = invoke(tmp_path, "--week", "2026-08-10", "--skip-gate")
         assert result.exit_code == 0
         assert (tmp_path / "index.html").exists()
+
+    @pytest.mark.parametrize(
+        ("problem", "reason"),
+        [
+            ("duplicate", "duplicate_links"),
+            ("link", "missing_links"),
+            ("missing citation", "summary_evidence"),
+            ("citation", "summary_evidence"),
+            ("excerpt", "summary_evidence"),
+            ("quality", "summary_quality"),
+        ],
+    )
+    def test_skip_gate_preserves_html_and_atom_on_integrity_failure(
+        self, tmp_path, stub_pipeline, config, problem, reason
+    ):
+        assert invoke(tmp_path, "--week", "2026-08-03").exit_code == 0
+        outputs = [tmp_path / "index.html", tmp_path / "feed.xml"]
+        previous = [path.read_bytes() for path in outputs]
+        stories = stub_pipeline["make"](count=6)
+        story = stories[1]
+        config.digest.max_low_quality_summaries = 0
+        if problem == "duplicate":
+            story.articles = stories[0].articles
+            story.summary_evidence = stories[0].summary_evidence
+        elif problem == "link":
+            story.articles = []
+            story.summary = None
+        elif problem == "missing citation":
+            story.summary_evidence = None
+        elif problem == "citation":
+            story.summary_evidence.url = "https://example.org/unrelated"
+        elif problem == "excerpt":
+            story.summary_evidence.excerpt = "A different excerpt from an unrelated article."
+        else:
+            story.summary = "The weekly reports cover 241 developments in technology and business."
+        stub_pipeline["stories"] = stories
+
+        result = invoke(tmp_path, "--week", "2026-08-10", "--skip-gate")
+
+        assert result.exit_code == 1, result.output
+        assert "Refusing to publish" in result.output
+        assert [path.read_bytes() for path in outputs] == previous
+        assert not (tmp_path / "data/archive/2026-08-10.json").exists()
+        record = json.loads((tmp_path / "data/runs/2026-08-10.json").read_text())
+        assert reason in record["validation_reasons"]
 
     def test_dry_run_writes_nothing(self, tmp_path, stub_pipeline):
         result = invoke(tmp_path, "--week", "2026-08-10", "--dry-run")

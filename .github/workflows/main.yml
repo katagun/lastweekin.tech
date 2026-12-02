@@ -10,7 +10,7 @@ on:
         type: string
         required: false
       skip_gate:
-        description: "Publish even if the digest fails validation"
+        description: "Allow story-count and missing-summary exceptions"
         type: boolean
         default: false
       force:
