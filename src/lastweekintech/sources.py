@@ -7,7 +7,7 @@ from collections import Counter, defaultdict, deque
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -32,7 +32,10 @@ _PUBLISHED_FIELDS = {"article:published_time", "datepublished"}
 _UPDATED_FIELDS = {"article:modified_time", "datemodified"}
 _ARTICLE_TYPES = {"Article", "NewsArticle", "BlogPosting", "TechArticle", "ReportageNewsArticle"}
 _UPDATE_NOTE = re.compile(
-    r"(?:^|[.!?])\s*(?:updates?|corrections?)\s*[:—-]\s*\w", re.IGNORECASE | re.MULTILINE
+    r"(?:^|[.!?])\s*(?:updates?|corrections?)\s*[:—(,-]\s*"
+    r"(?P<date>\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?)?|[a-z]{3,9}\.?\s+\d{1,2},\s+\d{4})(?=$|[\s.,:;)—-])",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -196,8 +199,8 @@ def _verify_page(
     if date is None and native_hn:
         date, basis = native_hn.published_at, "hn_original_post"
 
-    # A machine-readable modification date alone also changes for template and
-    # SEO edits. Require a reader-visible update or correction note in the body.
+    # Template and SEO edits can change the modification timestamp. Check the
+    # date on the reader-visible note before using a modification as evidence.
     modified = min(metadata.modified, default=None)
     can_be_update = (
         modified is not None and start <= modified <= end and (date is None or date <= modified)
@@ -210,9 +213,11 @@ def _verify_page(
     if not body.strip():
         return None, "no_article_body"
     if not fresh:
-        if not _UPDATE_NOTE.search(body):
+        assert modified is not None
+        update = _confirmed_update(body, start, modified)
+        if update is None:
             return None, "unconfirmed_update"
-        date, basis = modified, "page_update_note"
+        date, basis = update, "page_update_note"
 
     title = metadata.title
     if not title and direct_feeds:
@@ -257,9 +262,37 @@ def _timestamp(value: Any) -> datetime | None:
         return None
     try:
         parsed = datetime.fromisoformat(value.strip())
-        return as_utc(parsed) if parsed.tzinfo is not None else None
+        return parsed if parsed.tzinfo is not None else None
     except (ValueError, OverflowError):
         return None
+
+
+def _note_date(value: str) -> date | None:
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        for pattern in ("%B %d, %Y", "%b %d, %Y"):
+            try:
+                return datetime.strptime(value.replace(".", ""), pattern).date()
+            except ValueError:
+                continue
+        return None
+
+
+def _confirmed_update(body: str, start: datetime, modified: datetime) -> datetime | None:
+    updates = []
+    for note in _UPDATE_NOTE.finditer(body):
+        value = " ".join(note["date"].split())
+        if moment := _timestamp(value):
+            if start <= moment <= modified:
+                updates.append(as_utc(moment))
+        elif (day := _note_date(value)) == modified.date():
+            # A date-only note could have been written at any time that day.
+            # Use the publisher's offset to check the earliest possible time.
+            midnight = datetime.combine(day, time.min, tzinfo=modified.tzinfo)
+            if start <= midnight:
+                return as_utc(modified)
+    return max(updates, default=None)
 
 
 def _schema_articles(data: Any) -> Iterator[dict[str, Any]]:
@@ -344,7 +377,8 @@ class _PageMetadata(HTMLParser):
             self.published.append(moment)
         if moment := _timestamp(schema.get("dateModified")):
             self.modified.append(moment)
-        return min(self.published, default=None), "page_published"
+        published = min(self.published, default=None)
+        return as_utc(published) if published else None, "page_published"
 
     @property
     def title(self) -> str:

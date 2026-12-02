@@ -152,8 +152,8 @@ place in the story with no content rather than being dropped.
 
 AI Daily checks article links before ranking. It uses the final publisher
 domain for coverage counts and source limits. It uses timestamps from the
-publisher's page or its own feed, and accepts a recently modified article
-when the article contains an update or correction note. Hacker News points
+publisher's page or its own feed. A recently modified article needs a visible
+update or correction note dated inside the briefing window. Hacker News points
 remain a ranking signal. Search can add verified articles, and the consensus
 bonus requires coverage of the same story by two verified publishers.
 Edition JSON records the source checks. The workflow attempt record includes
