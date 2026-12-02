@@ -7,6 +7,7 @@ from conftest import make_article, make_story
 
 from lastweekintech.briefer import THEMES, Briefer
 from lastweekintech.config import AiBriefingSettings
+from lastweekintech.domain import VerifiedSource
 from lastweekintech.summarizer import Completion
 
 
@@ -236,22 +237,18 @@ class TestBrief:
         )
         assert verdict is not None
 
-    def test_hacker_news_never_counts_toward_the_source_cap(self):
-        # Live production failure: a heavy-HN day had 3+ topically unrelated
-        # candidates (a security incident, a startup launch, a policy story)
-        # that never got mainstream press pickup, so they all shared "Hacker
-        # News" as their only source — and every configured model tripped
-        # the cap picking the genuinely best stories of the day. HN is a
-        # discovery channel, not an outlet with an editorial share to bound.
-        briefer = make_briefer(verdict_for(1, 2, 3))
-        verdict = briefer.brief(
-            pool(count=3, source="Hacker News"),
-            count=3,
-            min_count=3,
-            max_per_source=1,
-            recent_titles=[],
+    @pytest.mark.parametrize(
+        ("publishers", "accepted"),
+        [(["publisher.co.uk"] * 3, False), (["one.com", "two.com", "three.com"], True)],
+    )
+    def test_hacker_news_links_count_by_verified_publisher(self, publishers, accepted):
+        candidates = pool(count=3, source="Hacker News")
+        for story, publisher in zip(candidates, publishers, strict=True):
+            story.articles[0].verification = VerifiedSource(publisher, "page_published", ())
+        verdict = make_briefer(verdict_for(1, 2, 3)).brief(
+            candidates, count=3, min_count=3, max_per_source=1, recent_titles=[]
         )
-        assert verdict is not None
+        assert (verdict is not None) == accepted
 
     def test_rejects_a_verdict_that_picks_a_candidate_with_no_article_text(self):
         # Candidate 2 has no article body, so a verdict picking it must be
@@ -349,8 +346,6 @@ class TestBrief:
         # while the cap counts one resolved representative source per story
         # — a mismatch a model has no way to predict. The prompt must show
         # exactly the string _within_source_cap will count against.
-        from lastweekintech.briefer import _story_source
-
         multi_source = make_story(
             title="Covered by several outlets",
             articles=[
@@ -360,6 +355,7 @@ class TestBrief:
                 ),
             ],
         )
+        multi_source.articles[1].verification = VerifiedSource("site.com", "page_published", ())
         seen = {}
 
         def complete(model, messages, max_tokens):
@@ -369,4 +365,4 @@ class TestBrief:
         Briefer(AiBriefingSettings(), complete=complete).brief(
             [multi_source], count=1, min_count=1, max_per_source=0, recent_titles=[]
         )
-        assert json.loads(seen["prompt"])["candidates"][0]["source"] == _story_source(multi_source)
+        assert json.loads(seen["prompt"])["candidates"][0]["source"] == "site.com"

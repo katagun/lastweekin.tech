@@ -229,7 +229,8 @@ def stub_ai_daily(monkeypatch, config):
                 title=f"AI story {i}",
                 articles=[
                     make_article(
-                        url=f"https://example.com/ai/{i}",
+                        url=f"https://publisher{i}.example/ai/{i}",
+                        source=f"Publisher {i}",
                         content="The AI report describes a new development in the industry.",
                     )
                 ],

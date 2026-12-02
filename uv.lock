@@ -654,6 +654,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
     { name = "thefuzz" },
+    { name = "tld" },
     { name = "trafilatura" },
     { name = "typer" },
 ]
@@ -681,6 +682,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "requests", specifier = ">=2.32" },
     { name = "thefuzz", extras = ["speedup"], specifier = ">=0.22.1" },
+    { name = "tld", specifier = ">=0.13.2" },
     { name = "trafilatura", specifier = ">=2.2" },
     { name = "typer", specifier = ">=0.9" },
 ]
