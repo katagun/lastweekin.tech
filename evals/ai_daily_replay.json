@@ -1,0 +1,225 @@
+{
+  "cases": [
+    {
+      "date": "2026-11-29",
+      "cutoff": "2026-11-29T13:12:27.127465+00:00",
+      "captured_at": "2026-12-02T20:23:38+00:00",
+      "archive": "data/ai/archive/2026-11-29.json",
+      "archive_revision": "b5e64c84f2fffb1be8893f2615c51ba1be92db0d",
+      "archived_model": null,
+      "major_events": [],
+      "archived_events": [
+        "deepseek-model",
+        "japan-ai-safety",
+        "anthropic-research-dispute",
+        "google-compute",
+        "new-york-ai-unit"
+      ],
+      "candidates": [
+        {
+          "event": "tim-sweeney-post",
+          "label": "Tim Sweeney social post",
+          "url": "https://x.com/TimSweeneyEpic/status/2126682647862862063",
+          "publisher": "x.com",
+          "published_at": "2026-11-28T14:20:29+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": null
+        },
+        {
+          "event": "formal-language-design",
+          "label": "Designing a mainstream language for formal verification",
+          "url": "https://danilafe.com/blog/verifiable_language/",
+          "publisher": "danilafe.com",
+          "published_at": "2026-11-28T17:18:04+00:00",
+          "hn_points": 121,
+          "excerpt_sha256": "2d557165362c7b49fb17a14e652d569fe8829cf9664aaf19ea8ad864edcca86b"
+        },
+        {
+          "event": "newsletter-milestone",
+          "label": "Newsletter anniversary and request for support",
+          "url": "https://laphamsquarterly.substack.com/p/three-years-on-help-us-with-the-next",
+          "publisher": "substack.com",
+          "published_at": "2026-11-29T01:40:00+00:00",
+          "hn_points": 53,
+          "excerpt_sha256": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "cutoff": "2026-12-02T13:19:29.615622+00:00",
+      "captured_at": "2026-12-02T20:23:38+00:00",
+      "archive": "data/ai/archive/2026-12-02.json",
+      "archive_revision": "241104bb56170d7fb8f653ed55a5e71fa12223f6",
+      "archived_model": "anthropic/claude-sonnet-5",
+      "major_events": ["amazon-ergo", "nvidia-chip-diversion"],
+      "archived_events": [
+        "amazon-ergo",
+        "nvidia-chip-diversion",
+        "canada-ai-incident",
+        "docker-sandboxes",
+        "cellgemma"
+      ],
+      "candidates": [
+        {
+          "event": "amazon-ergo",
+          "label": "TechCrunch coverage of the Amazon Ergo launch",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "publisher": "techcrunch.com",
+          "published_at": "2026-12-01T17:45:00+00:00",
+          "hn_points": 177,
+          "excerpt_sha256": "c9336248701dbc9306ee4f4cc515f89429a3ccaf70ce976626a3afb4275b1985"
+        },
+        {
+          "event": "buffett-obituary",
+          "label": "CNBC coverage of Warren Buffett's death",
+          "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+          "publisher": "cnbc.com",
+          "published_at": "2026-12-01T23:01:10+00:00",
+          "hn_points": 2047,
+          "excerpt_sha256": "0a33fb8b2afaf1bb01861f2c60d687fd81d6b5ff9a3e79509738ca23f2f910f0"
+        },
+        {
+          "event": "amazon-ergo",
+          "label": "Amazon's announcement of Ergo",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "publisher": "aboutamazon.com",
+          "published_at": "2026-12-01T17:45:05.191000+00:00",
+          "hn_points": 1762,
+          "excerpt_sha256": "441efdc6e7b11c6011e55e9a9837bb00242465da9a2295180d43eced9d27388e"
+        },
+        {
+          "event": "buffett-obituary",
+          "label": "NBC coverage of Warren Buffett's death",
+          "url": "https://www.nbcnews.com/business/business-news/warren-buffett-legendary-investor-oracle-omaha-dies-96-rcna130676",
+          "publisher": "nbcnews.com",
+          "published_at": "2026-12-01T23:05:09.699000+00:00",
+          "hn_points": 261,
+          "excerpt_sha256": "c5fcc42af88ede98929a38f465e410b01cf19174ee3f02a545cf87a1123677aa"
+        },
+        {
+          "event": "nvidia-chip-diversion",
+          "label": "TechSpot coverage of Nvidia chip diversion",
+          "url": "https://www.techspot.com/news/114792-jensen-huang-finally-admits-nvidia-chips-smuggled-china.html",
+          "publisher": "techspot.com",
+          "published_at": "2026-12-02T11:38:00+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "1ddc472766eebfd5439bd90ed21e925e87931e4f01bdfac1f9dc46010617c3fd"
+        },
+        {
+          "event": "nvidia-chip-diversion",
+          "label": "MIT Technology Review coverage of Nvidia chip diversion",
+          "url": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/",
+          "publisher": "technologyreview.com",
+          "published_at": "2026-12-02T13:10:00+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "104ea87f0107302565f220e8ddb93ca76d5067e179f7308259fcdab5c27f063b"
+        },
+        {
+          "event": "uber-robotaxi",
+          "label": "Las Vegas robotaxi service through Uber",
+          "url": "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas/",
+          "publisher": "arstechnica.com",
+          "published_at": "2026-12-02T13:00:22+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "72dc952df673b8fc98a8e5aff781832dd2e122c168c2a81ea79af3c2432c58af"
+        },
+        {
+          "event": "spotify-wrapped",
+          "label": "Spotify adds a music taste comparison",
+          "url": "https://www.engadget.com/2333246/spotify-wrapped-2026-will-reveal-an-audio-twin-that-shares-your-musical-tastes/",
+          "publisher": "engadget.com",
+          "published_at": "2026-12-02T13:00:00+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "8f9e478a72ba8009d326b183116866e3f12ebbb22d33ae0deeceac98daf3e54e"
+        },
+        {
+          "event": "intel-nova-lake",
+          "label": "Intel points to a CES launch for Nova Lake",
+          "url": "https://www.extremetech.com/computing/intel-all-but-confirms-its-debuting-nova-lake-at-ces-2027",
+          "publisher": "extremetech.com",
+          "published_at": "2026-12-02T13:00:00+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "2d03344a33b24a315bec5a555cda1ba7aee5eb911f1e579de61f63237c62aa0f"
+        },
+        {
+          "event": "siri-publisher-tools",
+          "label": "Apple's plans for Siri and publishers",
+          "url": "https://www.extremetech.com/mobile/apples-next-attempt-to-improve-siri-ai-could-give-publishers-a-leg-up",
+          "publisher": "extremetech.com",
+          "published_at": "2026-12-02T12:00:00+00:00",
+          "hn_points": 0,
+          "excerpt_sha256": "f51d32a7c7f5437876a208243ba89ea9622d03dc0ac0c4f460978f22a61a674d"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "reported-benchmark",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "evidence": "Amazon released Ergo with downloadable weights and reported a DeepSWE score of 74.2 percent.",
+      "text": "Amazon reported 74.2 percent on DeepSWE for Ergo.",
+      "supported": true
+    },
+    {
+      "id": "invented-benchmark",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "evidence": "Amazon released Ergo with downloadable weights and reported a DeepSWE score of 74.2 percent.",
+      "text": "Amazon reported 94.2 percent on DeepSWE for Ergo.",
+      "supported": false
+    },
+    {
+      "id": "weights-paraphrase",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "evidence": "Amazon released Ergo with downloadable weights and reported a DeepSWE score of 74.2 percent.",
+      "text": "The public can obtain the model parameters.",
+      "supported": true
+    },
+    {
+      "id": "reversed-release",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "evidence": "Amazon released Ergo with downloadable weights and reported a DeepSWE score of 74.2 percent.",
+      "text": "Amazon withheld the downloadable weights for Ergo.",
+      "supported": false
+    }
+  ],
+  "expected": {
+    "selection": {
+      "2026-11-29": {
+        "held": true,
+        "ranked_picks": [],
+        "ranked_major_recall": 0,
+        "archived_major_recall": 0,
+        "major_event_count": 0,
+        "ranked_duplicate_events": 0,
+        "archived_duplicate_events": 0,
+        "archived_events_in_sample": 0,
+        "archived_event_count": 5,
+        "archived_choices_missing_from_ranked": []
+      },
+      "2026-12-02": {
+        "held": false,
+        "ranked_picks": [
+          "buffett-obituary",
+          "amazon-ergo",
+          "buffett-obituary",
+          "amazon-ergo",
+          "nvidia-chip-diversion"
+        ],
+        "ranked_major_recall": 2,
+        "archived_major_recall": 2,
+        "major_event_count": 2,
+        "ranked_duplicate_events": 2,
+        "archived_duplicate_events": 0,
+        "archived_events_in_sample": 2,
+        "archived_event_count": 5,
+        "archived_choices_missing_from_ranked": []
+      }
+    },
+    "claims": {
+      "false_accepts": ["reversed-release"],
+      "false_rejects": ["weights-paraphrase"]
+    }
+  }
+}
