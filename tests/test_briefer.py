@@ -89,14 +89,34 @@ class TestBrief:
         [
             ("n", True),
             ("what_happened", {"summary": "A report"}),
-            ("why_it_matters", ["A reason"]),
-            ("watch_next", 42),
         ],
     )
     def test_rejects_wrong_json_types(self, field, value):
         malformed = pick(1) | {field: value}
         briefer = make_briefer({"picks": [malformed]})
         assert briefer.brief(pool(count=1), 1, 1, 0, []) is None
+
+    def test_ignores_malformed_optional_fields_and_keeps_the_factual_account(self):
+        payload = {
+            "intro": ["Intro"],
+            "picks": [pick(1) | {"why_it_matters": None, "watch_next": 42, "evidence": []}],
+        }
+        result = make_briefer(payload).brief(pool(count=1), 1, 1, 0, [])
+        assert result is not None
+        [selected] = result.picks
+        assert selected.what_happened == pick(1)["what_happened"]
+        assert (result.intro, selected.why_it_matters, selected.watch_next, selected.evidence) == (
+            "",
+            "",
+            "",
+            "",
+        )
+
+    def test_omits_intro_when_some_picks_are_trimmed(self):
+        result = make_briefer(verdict_for(1, 2, 3)).brief(pool(), 2, 2, 0, [])
+        assert result is not None
+        assert [p.n for p in result.picks] == [1, 2]
+        assert result.intro == ""
 
     def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):
         candidates = pool(count=2)

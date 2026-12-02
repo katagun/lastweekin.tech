@@ -2,6 +2,7 @@
 
 import json
 from datetime import UTC, date, datetime, time
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -93,7 +94,7 @@ class TestRun:
         ],
     )
     def test_skip_gate_preserves_html_and_atom_on_integrity_failure(
-        self, tmp_path, stub_pipeline, config, problem, reason
+        self, tmp_path, stub_pipeline, config, monkeypatch, problem, reason
     ):
         assert invoke(tmp_path, "--week", "2026-08-03").exit_code == 0
         outputs = [tmp_path / "index.html", tmp_path / "feed.xml"]
@@ -116,10 +117,13 @@ class TestRun:
         else:
             story.summary = "The weekly reports cover 241 developments in technology and business."
         stub_pipeline["stories"] = stories
+        draft = tmp_path / "validated-edition.json"
+        monkeypatch.setenv("LWIT_DRAFT_ARTIFACT", str(draft))
 
         result = invoke(tmp_path, "--week", "2026-08-10", "--skip-gate")
 
         assert result.exit_code == 1, result.output
+        assert not draft.exists()
         assert "Refusing to publish" in result.output
         assert [path.read_bytes() for path in outputs] == previous
         assert not (tmp_path / "data/archive/2026-08-10.json").exists()
@@ -258,6 +262,93 @@ def invoke_ai_daily(tmp_path, *args):
         main.app,
         ["ai-daily", "--data-dir", str(tmp_path / "data"), "--site-dir", str(tmp_path), *args],
     )
+
+
+def publish_draft(tmp_path, draft, digest, *args):
+    return runner.invoke(
+        main.app,
+        [
+            "publish-draft",
+            str(draft),
+            "--sha256",
+            digest,
+            "--data-dir",
+            str(tmp_path / "data"),
+            "--site-dir",
+            str(tmp_path / "public"),
+            *args,
+        ],
+    )
+
+
+class TestEditionDraft:
+    @pytest.mark.parametrize(
+        ("command", "flag", "stub", "section"),
+        [
+            (invoke, "--week", "stub_pipeline", ""),
+            (invoke_ai_daily, "--date", "stub_ai_daily", "ai"),
+        ],
+    )
+    def test_can_review_then_publish_exact_bytes_in_a_fresh_checkout(
+        self, command, flag, stub, section, tmp_path, request, monkeypatch
+    ):
+        request.getfixturevalue(stub)
+        preview = tmp_path / "preview"
+        draft = preview / "draft.json"
+        date = "2026-08-10"
+        result = command(preview, flag, date, "--draft-out", str(draft))
+        assert result.exit_code == 0, result.output
+        content = draft.read_bytes()
+        digest = sha256(content).hexdigest()
+        assert digest in result.output
+        assert set(preview.iterdir()) == {draft}
+        assert json.loads(content)["validation"] == "passed"
+
+        def unused(*args, **kwargs):
+            pytest.fail("Publishing the saved draft must not run a model")
+
+        monkeypatch.setattr(main, "Summarizer", unused)
+        monkeypatch.setattr(main, "Editor", unused)
+        monkeypatch.setattr(main, "Briefer", unused)
+
+        destination = tmp_path / "fresh"
+        with draft.open("ab") as tampered:
+            tampered.write(b" ")
+        result = publish_draft(destination, draft, digest)
+        assert result.exit_code == 2
+        assert "does not match" in result.output
+        assert not destination.exists()
+
+        draft.write_bytes(content)
+        result = publish_draft(destination, draft, digest)
+        assert result.exit_code == 0, result.output
+        assert (destination / "public" / section / "index.html").exists()
+        archive = destination / "data" / section / "archive" / f"{date}.json"
+        assert json.loads(archive.read_bytes()) == json.loads(content)["edition"]
+        retry = publish_draft(destination, draft, digest)
+        assert retry.exit_code == 0 and "already published" in retry.output
+
+    def test_saves_the_hosted_draft_before_rendering(self, tmp_path, stub_pipeline, monkeypatch):
+        draft = tmp_path / "artifact.json"
+        monkeypatch.setenv("LWIT_DRAFT_ARTIFACT", str(draft))
+
+        def broken_render(*args, **kwargs):
+            raise OSError("render interrupted")
+
+        monkeypatch.setattr(main.pipeline, "generate_site", broken_render)
+        result = invoke(tmp_path, "--week", "2026-08-10")
+        assert result.exit_code != 0
+        assert json.loads(draft.read_bytes())["edition"]["week"] == "2026-08-10"
+
+    def test_gate_override_does_not_save_a_validated_draft(
+        self, tmp_path, stub_pipeline, monkeypatch
+    ):
+        stub_pipeline["stories"] = stub_pipeline["make"](missing=5)
+        draft = tmp_path / "artifact.json"
+        monkeypatch.setenv("LWIT_DRAFT_ARTIFACT", str(draft))
+        result = invoke(tmp_path, "--week", "2026-08-10", "--skip-gate")
+        assert result.exit_code == 0
+        assert not draft.exists()
 
 
 class TestAiDailyCommand:

@@ -25,6 +25,7 @@ from lastweekintech.briefer import (
     BriefPick,
     BriefVerdict,
     brief_evidence_problem,
+    brief_excerpt,
     brief_source,
 )
 from lastweekintech.config import AiDailySettings, Config
@@ -40,6 +41,7 @@ from lastweekintech.pipeline import (
     score_stories,
 )
 from lastweekintech.publication import list_archive, save_edition_json
+from lastweekintech.quality import editorial_evidence, supported_editorial_prose
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.text import article_url
 
@@ -152,7 +154,16 @@ def build_ai_daily(
         return AiDigest(briefs=[], intro=None)
 
     briefs = select_ai_daily_edition(candidates, verdict)
-    return AiDigest(briefs=briefs, intro=verdict.intro or None)
+    evidence = []
+    for brief, pick in zip(briefs, verdict.picks, strict=True):
+        excerpt = brief_excerpt(
+            brief.title, brief_source(brief.articles), config.ai_daily.briefing.excerpt_chars
+        )
+        quote = editorial_evidence(excerpt, pick.evidence)
+        evidence.append(quote)
+        brief.why_it_matters = supported_editorial_prose(brief.why_it_matters, [quote])
+        brief.watch_next = supported_editorial_prose(brief.watch_next, [quote])
+    return AiDigest(briefs=briefs, intro=supported_editorial_prose(verdict.intro, evidence) or None)
 
 
 def select_ai_daily_edition(candidates: list[Story], verdict: BriefVerdict) -> list[AiBrief]:
