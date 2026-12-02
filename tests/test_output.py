@@ -6,19 +6,26 @@ import pytest
 from conftest import NOW, make_article, make_story
 
 from lastweekintech import pipeline
+from lastweekintech.domain import SummaryEvidence
 from lastweekintech.validation import DigestValidationError, assert_publishable, validate_digest
 
 
 def digest(count=7, missing=0, category="AI"):
     stories = []
     for i in range(count):
+        article = make_article(
+            url=f"https://example.com/{i}",
+            content="The weekly reports cover developments in technology and business.",
+        )
         story = make_story(
             title=f"Story {i}",
             category=category if i < 4 else "General Tech",
             score=100 - i,
-            articles=[make_article(url=f"https://example.com/{i}")],
+            articles=[article],
         )
-        story.summary = None if i < missing else "A perfectly serviceable summary of the news."
+        if i >= missing:
+            story.summary = article.content
+            story.summary_evidence = SummaryEvidence(article.url, article.content, "stub")
         stories.append(story)
     return stories
 
@@ -34,6 +41,15 @@ def test_duplicate_gate_uses_the_link_readers_will_see(config):
 class TestValidateDigest:
     def test_accepts_a_complete_digest(self, config):
         assert validate_digest(digest(), config) == []
+
+    def test_accepts_a_summary_based_on_an_excerpt_from_another_outlet(self, config):
+        stories = digest()
+        story = stories[0]
+        body = story.summary + " The outlet also reported on quarterly results."
+        fallback = make_article(url="https://example.org/fallback", content=body)
+        story.articles.append(fallback)
+        story.summary_evidence = SummaryEvidence(fallback.url, story.summary, "fallback")
+        assert validate_digest(stories, config) == []
 
     def test_rejects_a_short_digest(self, config):
         assert validate_digest(digest(count=5), config)
@@ -119,6 +135,7 @@ class TestQualityGate:
         stories = digest()
         for story in stories:
             story.articles[0].content = "The browser will keep supporting the extension."
+            story.summary_evidence.excerpt = story.articles[0].content
             story.summary = (
                 "Mozilla confirmed Firefox will keep supporting uBlock Origin. "
                 "Chromium browsers have completed their migration away from it."

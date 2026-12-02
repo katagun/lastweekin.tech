@@ -99,7 +99,7 @@ def run(
     ] = None,
     skip_gate: Annotated[
         bool,
-        typer.Option("--skip-gate", help="Publish even if the digest fails validation."),
+        typer.Option("--skip-gate", help="Allow story-count and missing-summary exceptions."),
     ] = False,
     force: Annotated[
         bool,
@@ -177,11 +177,11 @@ def _run_weekly(
             assert_publishable(stories, config)
     except DigestValidationError as e:
         record.validation_reasons = e.reasons
-        if not skip_gate:
+        if not (skip_gate and e.can_publish_incomplete()):
             record.status = "rejected"
             typer.secho(str(e), fg=typer.colors.RED, err=True)
             raise typer.Exit(code=1) from e
-        logging.warning(f"--skip-gate set; publishing anyway. {e}")
+        logging.warning(f"--skip-gate set; allowing completeness exceptions. {e}")
 
     edition = pipeline.build_edition(stories, week=week, now=now, intro=digest.intro)
 

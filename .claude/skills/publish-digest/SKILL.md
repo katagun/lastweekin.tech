@@ -19,9 +19,10 @@ gh run list --workflow "Weekly Tech Digest" --limit 3
 gh issue list --label digest-failure --state open
 ```
 
-- **Gate refusal** (the pipeline log ends in `DigestValidationError`): the run
-  worked and the edition was judged unpublishable. Read the reasons in the log
-  before overriding anything — `--skip-gate` publishes a broken edition.
+- **Gate refusal** (the pipeline log ends in `DigestValidationError`): read the
+  reasons before overriding. `--skip-gate` allows story-count and
+  missing-summary exceptions. Links, citations, and summary quality still have
+  to pass.
 - **Model failure / model unavailable**: run
   `uv run python tools/check_models.py` and fix `config.yaml` first.
 - **Actions itself broken** (didn't fire, infra error): proceed to step 2.
