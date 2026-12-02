@@ -118,8 +118,15 @@ uv run --locked pre-commit install
 uv run --locked pre-commit run --all-files
 uv run --locked pytest
 uv run --locked python -m evals.run
+uv run --locked python -m evals.ai_daily_replay
 uv run --locked python tools/check_models.py
 ```
+
+The AI Daily replay runs in CI with frozen candidate samples. It compares
+deterministic scoring with archived editorial choices where the samples
+overlap, and measures duplicate events and claim-check errors. The samples
+were recaptured after publication and cover a subset of the original intake.
+Review the reported changes before updating the expected results.
 
 Regenerating the social card needs Pillow, which is deliberately not a declared
 dependency:
