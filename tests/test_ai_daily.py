@@ -1,6 +1,7 @@
 """End-to-end tests for the AI Daily pipeline, with the network stubbed out."""
 
 import json
+import xml.etree.ElementTree as ET
 from datetime import timedelta
 from pathlib import Path
 
@@ -292,6 +293,7 @@ class TestAiEditionStorage:
         assert edition["stories"][0]["watch_next"] == "Watch this."
         # A flattened field for the syndication helpers this reuses.
         assert edition["stories"][0]["summary"] == "It happened."
+        assert edition["stories"][0]["summary_source_url"] == "https://example.com/1"
 
     def test_save_and_list_round_trip(self, tmp_path):
         edition = ai_daily.build_ai_edition([self.brief()], date="2026-09-15", now=NOW)
@@ -343,17 +345,27 @@ class TestGenerateAiSite:
     def test_historical_non_web_urls_render_as_plain_headlines(self, tmp_path):
         archived = ai_edition()
         archived["stories"][0]["url"] = "mailto:desk@example.com"
+        archived["stories"][0]["summary_source_url"] = "mailto:source@example.com"
         generate(tmp_path, [archived])
         page = (tmp_path / "ai" / "index.html").read_text()
         assert "OpenAI ships a new model" in page
         assert 'href="mailto:' not in page
+        assert "Read the source" not in page
+        assert "Read the source" not in (tmp_path / "ai" / "feed.xml").read_text()
 
     def test_writes_the_latest_edition_under_ai(self, tmp_path):
-        generate(tmp_path, [ai_edition()])
+        edition = ai_edition()
+        generate(tmp_path, [edition])
         page = (tmp_path / "ai" / "index.html").read_text()
         assert "OpenAI ships a new model" in page
         assert "A paragraph on why this matters" in page
         assert "What to watch for next" in page
+        assert "Read the source" in page
+        assert page.count(f'href="{edition["stories"][0]["url"]}"') == 2
+
+        feed = ET.parse(tmp_path / "ai" / "feed.xml").getroot()  # noqa: S314 - generated fixture
+        fragment = feed.findtext("{*}entry/{*}content")
+        assert f'<a href="{edition["stories"][0]["url"]}">Read the source</a>' in fragment
 
     def test_writes_a_page_per_archived_edition(self, tmp_path):
         generate(tmp_path, [ai_edition(date="2026-09-15"), ai_edition(date="2026-09-14")])

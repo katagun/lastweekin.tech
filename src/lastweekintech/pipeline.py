@@ -985,6 +985,7 @@ def build_edition(
 
     for rank, story in enumerate(stories, start=1):
         main_article = _representative_article(story)
+        evidence = story.summary_evidence
         sources = sorted({a.source for a in story.articles})
         entries.append({
             "rank": rank,
@@ -997,6 +998,7 @@ def build_edition(
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(story.score, 3),
             "summary": story.summary or "",
+            "summary_source_url": article_url(evidence.url) if story.summary and evidence else "",
             "why": story.why or "",
             "consensus": story.consensus,
         })
