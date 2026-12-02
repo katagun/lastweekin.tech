@@ -3,7 +3,7 @@
 import json
 import xml.etree.ElementTree as ET
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -347,7 +347,21 @@ class TestBuildAiDaily:
             "more than 1 stories from the same publisher"
         )
 
-    def test_accepts_a_dated_update_with_a_reader_visible_note(self, config):
+    @pytest.mark.parametrize(
+        ("note_date", "modified", "expected"),
+        [
+            ("August 10, 2026", NOW - timedelta(hours=3), NOW - timedelta(hours=3)),
+            ("2026-08-09T17:00:00Z", NOW - timedelta(hours=3), NOW - timedelta(hours=19)),
+            (
+                "Aug 11, 2026",
+                (NOW - timedelta(minutes=30)).astimezone(timezone(timedelta(hours=13))),
+                NOW - timedelta(minutes=30),
+            ),
+        ],
+    )
+    def test_accepts_a_dated_update_with_a_reader_visible_note(
+        self, config, note_date, modified, expected
+    ):
         title = "Researchers release a new accelerator"
         urls = ["https://publisher.com/updated", "https://publisher.com/refreshed"]
         metrics = RunMetrics()
@@ -355,12 +369,12 @@ class TestBuildAiDaily:
 
         def download(url):
             report = "<p>Researchers release a new accelerator with public benchmarks.</p>"
-            note = "<p>Update: The researchers added independent benchmark results.</p>"
+            note = f"<p>Update: {note_date}. The researchers added benchmark results.</p>"
             return page(
                 url,
                 title,
                 published=NOW - timedelta(days=5),
-                modified=NOW - timedelta(hours=3),
+                modified=modified,
                 body=report + (note if url == urls[0] else ""),
             )
 
@@ -374,8 +388,42 @@ class TestBuildAiDaily:
         [brief] = digest.briefs
         [article] = brief.articles
         assert article.url == urls[0]
-        assert article.published_at == NOW - timedelta(hours=3)
+        assert article.published_at == expected
         assert article.verification.timestamp_basis == "page_update_note"
+        assert metrics.source_verification_rejected == {"hacker_news:unconfirmed_update": 1}
+
+    @pytest.mark.parametrize(
+        ("note_date", "modified"),
+        [
+            ("August 4, 2026", NOW - timedelta(hours=3)),
+            ("2026-08-09T08:00:00Z", NOW - timedelta(hours=3)),
+            ("", NOW - timedelta(hours=3)),
+            ("2026-08-09", NOW - timedelta(hours=18)),
+        ],
+    )
+    def test_recent_modification_does_not_make_an_old_or_undated_note_fresh(
+        self, config, note_date, modified
+    ):
+        title = "Researchers release a new accelerator"
+        url = "https://publisher.com/accelerator"
+        metrics = RunMetrics()
+        briefer = FakeBriefer(BriefVerdict(picks=[]))
+        date_label = f"{note_date}. " if note_date else ""
+        note = f"Update: {date_label}The researchers added benchmark results."
+        run(
+            small_config(config),
+            briefer,
+            metrics=metrics,
+            hn_fetch=lambda *_: {"hits": [hn_hit(title, url)]},
+            download=lambda _: page(
+                url,
+                title,
+                published=NOW - timedelta(days=8),
+                modified=modified,
+                body=f"<p>{title} with public benchmarks and release details.</p><p>{note}</p>",
+            ),
+        )
+        assert briefer.seen_candidates == []
         assert metrics.source_verification_rejected == {"hacker_news:unconfirmed_update": 1}
 
     @pytest.mark.parametrize("publisher_dated", [True, False])
