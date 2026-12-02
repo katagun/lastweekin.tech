@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from html import escape
 from pathlib import Path
 
+import pytest
 from conftest import NOW, make_article
 from test_build_digest import entry, feeds_for
 from test_fetch import FakeEntry
@@ -289,6 +290,29 @@ class TestBuildAiDaily:
         assert briefer.seen_candidates == []
         assert metrics.source_verification_rejected == {"hacker_news:outside_window": 1}
 
+    def test_hn_submission_time_only_dates_its_own_original_discussion(self, config):
+        native = "https://news.ycombinator.com/item?id=2"
+        repost = "https://news.ycombinator.com/item?id=5"
+        title = "Ask HN: How should we benchmark AI chips?"
+        hits = [
+            hn_hit(title, "") | {"objectID": "2"},
+            hn_hit(title, repost) | {"objectID": "9"},
+        ]
+        briefer = FakeBriefer(BriefVerdict(picks=[brief_pick(1)]))
+        metrics = RunMetrics()
+        digest = run(
+            small_config(config),
+            briefer,
+            metrics=metrics,
+            hn_fetch=lambda *_: {"hits": hits},
+            download=lambda url: page(url, title),
+        )
+        [brief] = digest.briefs
+        [article] = brief.articles
+        assert article.url == native
+        assert article.verification.timestamp_basis == "hn_original_post"
+        assert metrics.source_verification_rejected == {"hacker_news:undated": 1}
+
     def test_hacker_news_links_on_different_subdomains_share_a_publisher_limit(self, config):
         titles = [
             "Researchers release a new accelerator",
@@ -354,7 +378,10 @@ class TestBuildAiDaily:
         assert article.verification.timestamp_basis == "page_update_note"
         assert metrics.source_verification_rejected == {"hacker_news:unconfirmed_update": 1}
 
-    def test_final_urls_merge_discoveries_and_reach_html_and_atom(self, config, tmp_path):
+    @pytest.mark.parametrize("publisher_dated", [True, False])
+    def test_final_urls_merge_discoveries_and_reach_html_and_atom(
+        self, config, tmp_path, publisher_dated
+    ):
         title = "Researchers release a new accelerator"
         final = "https://ars.example/accelerator"
         alias = "https://redirect.example/accelerator"
@@ -367,12 +394,17 @@ class TestBuildAiDaily:
             parse=feeds_for({ARS_FEED: [entry(title, final)]}),
             hn_fetch=lambda *_: {"hits": [hn_hit(title, alias, points=250)]},
             search=lambda *_: json.dumps([{"headline": title, "urls": [final, alias]}]),
-            download=lambda _: page(final, title, published=NOW - timedelta(hours=2)),
+            download=lambda _: page(
+                final, title, published=NOW - timedelta(hours=2) if publisher_dated else None
+            ),
         )
         [brief] = digest.briefs
         [article] = brief.articles
         assert article.hn_points == 250
         assert article.url == final
+        assert article.verification.timestamp_basis == (
+            "page_published" if publisher_dated else "feed_published"
+        )
         assert {(d.channel, d.url) for d in article.verification.discoveries} == {
             ("feed", final),
             ("search", final),
@@ -384,6 +416,7 @@ class TestBuildAiDaily:
         assert submission.timestamp_basis == "hn_submission"
         assert not briefer.seen_candidates_full[0].consensus
         assert metrics.source_publishers == {"ars.example": 1}
+        assert metrics.source_verification_rejected == {}
 
         edition = ai_daily.build_ai_edition(digest.briefs, date=NOW.date().isoformat(), now=NOW)
         ai_daily.generate_ai_site([edition], tmp_path)

@@ -41,6 +41,7 @@ class Article:
     # Their presence in a cluster is corroboration, but the digest should link
     # to the original reporting, never to the aggregator's rewrite.
     aggregator: bool = False
+    hn_discussion_url: str = ""
     feed_origins: tuple[str, ...] = ()
     feed_date_basis: str = ""
     verification: VerifiedSource | None = None

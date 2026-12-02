@@ -95,43 +95,52 @@ def verify_daily_sources(
     limiter = _HostRateLimiter(delay)
     download = download or _download_page
 
-    def verify(group: list[SourceCandidate]) -> tuple[Article | None, str]:
+    def verify(group: list[SourceCandidate]) -> tuple[Article | None, str, str]:
         url = group[0].article.url
         try:
             page = limiter.run(url, download)
-            return _verify_page(group, page, start, end, observed_at, aggregator_domains)
+            final = article_url(page.url) if isinstance(page, Download) else url
+            article, reason = _verify_page(
+                group, page, final, start, end, observed_at, aggregator_domains
+            )
+            return article, reason, normalize_url(final)
         except Exception as exc:  # noqa: BLE001 - one bad article must not cost the briefing
             logging.debug("AI Daily article verification failed: %s", type(exc).__name__)
-            return None, "unavailable"
+            return None, "unavailable", ""
 
     by_final_url: dict[str, Article] = {}
     resolved = {}
     rejected: Counter[str] = Counter()
     review: list[dict[str, str]] = []
+    incomplete = []
     if grouped:
         scheduled = list(_round_robin(grouped))
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for original, (verified, reason) in zip(
+            for original, (verified, reason, final) in zip(
                 scheduled, pool.map(verify, (grouped[url] for url in scheduled)), strict=True
             ):
                 if verified is None:
-                    channels = sorted({candidate.channel for candidate in grouped[original]})
-                    for channel in channels:
-                        rejected[f"{channel}:{reason}"] += 1
-                    if reason in _REVIEW_REASONS and len(review) < _MAX_REVIEW_LINKS:
-                        url = urlsplit(original)._replace(query="", fragment="").geturl()
-                        review.append({
-                            "url": url,
-                            "channels": ", ".join(channels),
-                            "reason": reason,
-                        })
+                    incomplete.append((original, final, reason))
                     continue
-                final = normalize_url(verified.url)
                 resolved[original] = final
                 if existing := by_final_url.get(final):
-                    _merge_discoveries(existing, verified)
+                    _merge_discoveries(existing, grouped[original], observed_at)
                 else:
                     by_final_url[final] = verified
+    for original, final, reason in incomplete:
+        group = grouped[original]
+        # Another discovery can establish a publication date for the same
+        # document, for example a publisher's feed paired with an HN redirect.
+        if reason == "undated" and (existing := by_final_url.get(final)):
+            _merge_discoveries(existing, group, observed_at)
+            resolved[original] = final
+            continue
+        channels = sorted({candidate.channel for candidate in group})
+        for channel in channels:
+            rejected[f"{channel}:{reason}"] += 1
+        if reason in _REVIEW_REASONS and len(review) < _MAX_REVIEW_LINKS:
+            url = urlsplit(original)._replace(query="", fragment="").geturl()
+            review.append({"url": url, "channels": ", ".join(channels), "reason": reason})
     return VerificationResult(list(by_final_url.values()), resolved, dict(rejected), review)
 
 
@@ -142,13 +151,12 @@ def _download_page(url: str) -> Download:
 def _verify_page(
     group: list[SourceCandidate],
     page: Download | str,
+    url: str,
     start: datetime,
     end: datetime,
     observed_at: datetime,
     aggregator_domains: frozenset[str],
 ) -> tuple[Article | None, str]:
-    original = group[0].article.url
-    url = article_url(page.url) if isinstance(page, Download) else original
     if not url:
         return None, "invalid_final_url"
     publisher = publisher_domain(url)
@@ -175,9 +183,7 @@ def _verify_page(
             a.article
             for a in group
             if a.channel == "hacker_news"
-            and urlsplit(url).hostname == "news.ycombinator.com"
-            and urlsplit(url).path == "/item"
-            and normalize_url(a.article.url) == normalize_url(url)
+            and normalize_url(a.article.hn_discussion_url) == normalize_url(url)
         ),
         None,
     )
@@ -231,15 +237,18 @@ def _discovery(candidate: SourceCandidate, observed_at: datetime) -> Discovery:
     return Discovery(candidate.channel, candidate.article.url, date.isoformat(), basis)
 
 
-def _merge_discoveries(article: Article, second: Article) -> None:
-    assert article.verification is not None and second.verification is not None
+def _merge_discoveries(
+    article: Article, group: list[SourceCandidate], observed_at: datetime
+) -> None:
+    assert article.verification is not None
     # Both requests resolved to this same document. Keep its report once and
     # retain all the ways it was found, plus the strongest HN signal.
-    discoveries = tuple(
-        dict.fromkeys((*article.verification.discoveries, *second.verification.discoveries))
-    )
+    new = (_discovery(candidate, observed_at) for candidate in group)
+    discoveries = tuple(dict.fromkeys((*article.verification.discoveries, *new)))
     article.verification = replace(article.verification, discoveries=discoveries)
-    points = [p for p in (article.hn_points, second.hn_points) if p is not None]
+    points = [
+        p for p in (article.hn_points, *(a.article.hn_points for a in group)) if p is not None
+    ]
     article.hn_points = max(points, default=None)
 
 
