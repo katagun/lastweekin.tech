@@ -46,7 +46,12 @@ def checkouts(tmp_path):
     for product in ("", "ai/"):
         write(first, f"public/{product}index.html", "Original")
         write(first, f"data/{product}latest.json", "{}")
-    for script in ("push_publication.sh", "publish_fallback.sh", "restore_publication.sh"):
+    for script in (
+        "push_publication.sh",
+        "publish_fallback.sh",
+        "restore_publication.sh",
+        "plan_pages_deployment.sh",
+    ):
         (first / "scripts").mkdir(exist_ok=True)
         shutil.copy2(ROOT / "scripts" / script, first / "scripts" / script)
     git(first, "add", ".")
@@ -117,6 +122,107 @@ def test_a_noop_publish_does_not_create_a_deployment_receipt(checkouts, tmp_path
     )
     assert result.returncode == 0, result.stderr
     assert not receipt.exists()
+
+
+@pytest.fixture
+def pages_api(tmp_path):
+    shim = tmp_path / "pages-bin" / "gh"
+    shim.parent.mkdir()
+    shim.write_text("""#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$*" == 'api --paginate --slurp repos/owner/repo/actions/artifacts?'* ]]; then
+  cat "$PAGES_TEST_DATA/artifacts.json"
+elif [[ "$1" == api && "$2" == repos/owner/repo/actions/runs/* ]]; then
+  cat "$PAGES_TEST_DATA/run-${2##*/}.json"
+else
+  [[ "$*" == 'run download '* ]]
+  cp "$PAGES_TEST_DATA/receipt-$3.json" "$9/revision.json"
+fi
+""")
+    shim.chmod(0o755)
+    files = tmp_path / "pages-api"
+    files.mkdir()
+
+    def record(run_id, tree, *, path=".github/workflows/deploy-pages.yml", conclusion="success"):
+        write(
+            files,
+            f"run-{run_id}.json",
+            json.dumps({
+                "path": path,
+                "head_branch": "main",
+                "head_repository": {"full_name": "owner/repo"},
+                "status": "completed",
+                "conclusion": conclusion,
+                "run_attempt": 1,
+            }),
+        )
+        write(files, f"receipt-{run_id}.json", json.dumps({"tree": tree, "attempt": 1}))
+
+    def plan(repo, run_ids, *, event="workflow_run"):
+        write(
+            files,
+            "artifacts.json",
+            json.dumps([
+                {
+                    "artifacts": [
+                        {
+                            "id": n,
+                            "created_at": "2026-08-10T00:00:00Z",
+                            "expired": False,
+                            "workflow_run": {"id": n},
+                        }
+                        for n in run_ids
+                    ],
+                }
+            ]),
+        )
+        scratch = tmp_path / f"pages-run-{len(list(tmp_path.glob('pages-run-*')))}"
+        scratch.mkdir()
+        output = scratch / "outputs"
+        env = os.environ | {
+            "PATH": f"{shim.parent}{os.pathsep}{os.environ['PATH']}",
+            "GITHUB_REPOSITORY": "owner/repo",
+            "GITHUB_EVENT_NAME": event,
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(scratch / "summary"),
+            "GITHUB_RUN_ATTEMPT": "1",
+            "RUNNER_TEMP": str(scratch),
+            "PAGES_TEST_DATA": str(files),
+        }
+        result = script(repo, "plan_pages_deployment.sh", env=env)
+        assert result.returncode == 0, result.stderr
+        return output.read_text(), scratch / "revision.json"
+
+    return record, plan
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="workflow script uses jq")
+def test_pages_recovers_a_successful_push_without_a_publisher_receipt(checkouts, pages_api):
+    publisher, fresh, remote = checkouts
+    record, plan = pages_api
+    previous = git(remote, "rev-parse", "main:public").stdout.strip()
+    record(1, previous)
+    write(publisher, "public/index.html", "Pushed before receipt upload failed")
+    assert script(publisher, "push_publication.sh", "weekly", EDITION).returncode == 0
+    git(fresh, "pull", "--ff-only", "origin", "main")
+    commit = git(fresh, "rev-parse", "HEAD").stdout.strip()
+    tree = git(fresh, "rev-parse", "HEAD:public").stdout.strip()
+
+    # A failed deployment and another workflow's receipt are not confirmation.
+    record(2, tree, conclusion="failure")
+    record(3, tree, path=".github/workflows/main.yml")
+    decision, receipt = plan(fresh, [1, 2, 3])
+    assert decision == "deploy=true\n"
+    assert json.loads(receipt.read_bytes()) == {"commit": commit, "tree": tree, "attempt": 1}
+
+    record(4, tree)
+    write(fresh, "data/latest.json", '{"data_only": true}')
+    git(fresh, "add", "data/latest.json")
+    git(fresh, "commit", "-qm", "Data-only change")
+    decision, receipt = plan(fresh, [1, 4])
+    assert decision == "deploy=false\n"
+    assert not receipt.exists()
+    assert plan(fresh, [1, 4], event="workflow_dispatch")[0] == "deploy=true\n"
 
 
 def test_manual_push_reuses_the_reviewed_build_and_its_explicit_date(checkouts, tmp_path):
