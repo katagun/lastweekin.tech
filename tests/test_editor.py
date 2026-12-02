@@ -274,7 +274,7 @@ class TestBuildDigestWithEditor:
         def select(self, candidates, count, min_ai, max_per_source):
             return self.verdict
 
-    def run(self, config, editor, parse):
+    def run(self, config, editor, parse, download=lambda url: f"body for {url}"):
         from test_build_digest import FakeSummarizer, small_config
 
         from lastweekintech.metrics import RunMetrics
@@ -285,7 +285,7 @@ class TestBuildDigestWithEditor:
             FakeSummarizer(),
             now=__import__("conftest").NOW,
             parse=parse,
-            download=lambda url: f"body for {url}",
+            download=download,
             hn_fetch=lambda url, params: {"hits": []},
             editor=editor,
             delay=0,
@@ -297,12 +297,23 @@ class TestBuildDigestWithEditor:
         from test_build_digest import feeds_for, unique_entries
 
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
+        source = "SpaceX delayed the next Starship flight because testing remains incomplete."
+        supported = "SpaceX delayed the next Starship flight while testing continues."
+        unsupported = "SpaceX delayed the next Starship flight by 731 days."
         editor = self.FakeEditor(
-            EditorVerdict(picks=[Pick(n=3, why="w"), Pick(n=1), Pick(n=2)], intro="Some week.")
+            EditorVerdict(
+                picks=[
+                    Pick(n=3, why=supported, evidence=source),
+                    Pick(n=1, why=unsupported, evidence=source),
+                    Pick(n=2, why=supported, evidence="A sentence missing from the excerpt."),
+                ],
+                intro=supported,
+            )
         )
-        digest, record = self.run(config, editor, parse)
-        assert digest.intro == "Some week."
+        digest, record = self.run(config, editor, parse, download=lambda _: source)
+        assert digest.intro == supported
         assert len(digest.stories) == 3
+        assert [story.why for story in digest.stories] == [supported, None, None]
         assert record.editor_used and record.editor_model == "fake/editor"
 
     def test_records_the_editor_token_budget_and_usage(self, config):

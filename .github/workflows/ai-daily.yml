@@ -16,6 +16,12 @@ on:
         description: "Rebuild and overwrite an already-published day"
         type: boolean
         default: false
+      draft_source:
+        description: "Recover a validated draft from RUN_ID/ATTEMPT"
+        type: string
+      draft_sha256:
+        description: "SHA-256 of the reviewed draft"
+        type: string
 
 # Independent of the weekly digest's own concurrency group: the two never need to
 # block each other, and their schedules never coincide.
@@ -33,6 +39,7 @@ jobs:
 
     permissions:
       contents: write
+      actions: read
 
     steps:
       - name: Checkout repository
@@ -50,12 +57,14 @@ jobs:
 
       - name: Run pipeline
         id: pipeline
+        if: inputs.draft_source == '' && inputs.draft_sha256 == ''
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           EDITION_DATE: ${{ inputs.edition_date }}
           FORCE: ${{ inputs.force }}
           LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
+          LWIT_DRAFT_ARTIFACT: ${{ runner.temp }}/validated-edition.json
         run: |
           edition="$EDITION_DATE"
           if [[ -z "$edition" ]]; then edition=$(date -u +%Y-%m-%d); fi
@@ -64,9 +73,30 @@ jobs:
           uv run --locked lastweekintech ai-daily --date "$edition" "${args[@]}"
           printf 'edition=%s\n' "$edition" >> "$GITHUB_OUTPUT"
 
+      - name: Save validated draft for recovery
+        if: ${{ !cancelled() && inputs.draft_source == '' && inputs.draft_sha256 == '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: validated-edition-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/validated-edition.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Restore reviewed draft
+        id: restore
+        if: inputs.draft_source != '' || inputs.draft_sha256 != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_SOURCE: ${{ inputs.draft_source }}
+          DRAFT_SHA256: ${{ inputs.draft_sha256 }}
+          EDITION_DATE: ${{ inputs.edition_date }}
+          FORCE: ${{ inputs.force }}
+        run: bash scripts/restore_publication.sh ai_daily .github/workflows/ai-daily.yml
+
       - name: Commit and push changes
         env:
-          EDITION: ${{ steps.pipeline.outputs.edition }}
+          EDITION: ${{ steps.restore.outputs.edition || steps.pipeline.outputs.edition }}
           LWIT_PUBLISHED_REVISION_FILE: ${{ runner.temp }}/published-revision.txt
         run: |
           git config user.name 'github-actions[bot]'

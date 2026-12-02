@@ -4,6 +4,7 @@ Main CLI application for the LastWeekIn.Tech pipeline.
 
 import json
 import logging
+import os
 from collections.abc import Callable
 from contextlib import nullcontext
 from datetime import UTC, date, datetime, time
@@ -16,12 +17,28 @@ import typer
 from lastweekintech import ai_daily, metrics, pipeline
 from lastweekintech.briefer import Briefer
 from lastweekintech.config import ConfigError, get_config
+from lastweekintech.draft import read_draft, save_draft
 from lastweekintech.editor import Editor
 from lastweekintech.publication import Publication, canonical_date
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.validation import DigestValidationError, assert_publishable
 
 app = typer.Typer(add_completion=False)
+
+DraftOutput = Annotated[
+    Path | None, typer.Option("--draft-out", help="Save a validated draft for review and exit.")
+]
+
+
+def _capture_draft(
+    draft_out: Path | None, edition: dict[str, Any], record: metrics.RunMetrics
+) -> bool:
+    if not record.validation_reasons:
+        capture = os.getenv("LWIT_DRAFT_ARTIFACT")
+        if path := draft_out or (Path(capture) if capture else None):
+            digest = save_draft(path, record.product, edition)
+            typer.echo(f"Saved validated draft {path}\nSHA-256 {digest}")
+    return draft_out is not None
 
 
 def _edition_date(value: str | None, now: datetime, option: str) -> str:
@@ -113,18 +130,22 @@ def run(
         bool,
         typer.Option("--no-metrics", help="Skip writing the run record to data/runs/."),
     ] = False,
+    draft_out: DraftOutput = None,
 ):
     """Run the LastWeekIn.Tech data pipeline."""
     now = datetime.now(UTC)
     week = _edition_date(week, now, "--week")
     publication = Publication(data_dir, site_dir, "week", week)
+    if draft_out is not None and (dry_run or skip_gate):
+        raise typer.BadParameter("Use --draft-out by itself for a validated preview.")
+    preview = dry_run or draft_out is not None
     with (
-        nullcontext() if dry_run else publication.lock,
+        nullcontext() if preview else publication.lock,
         metrics.track_run(
-            week, data_dir, product="weekly", enabled=not (dry_run or no_metrics)
+            week, data_dir, product="weekly", enabled=not (preview or no_metrics)
         ) as record,
     ):
-        if not dry_run and _reuse_edition(
+        if not preview and _reuse_edition(
             publication,
             force,
             config_path,
@@ -133,7 +154,7 @@ def run(
             record,
         ):
             return
-        _run_weekly(publication, config_path, now, skip_gate, dry_run, record)
+        _run_weekly(publication, config_path, now, skip_gate, dry_run, draft_out, record)
 
 
 def _run_weekly(
@@ -142,6 +163,7 @@ def _run_weekly(
     now: datetime,
     skip_gate: bool,
     dry_run: bool,
+    draft_out: Path | None,
     record: metrics.RunMetrics,
 ) -> None:
     data_dir = publication.data_dir
@@ -189,6 +211,9 @@ def _run_weekly(
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
+    if _capture_draft(draft_out, edition, record):
+        return
+
     with record.stage("publish"):
         publication.publish(
             edition, archive, partial(pipeline.generate_site, site_url=config.site_url)
@@ -223,6 +248,7 @@ def ai_daily_command(
         bool,
         typer.Option("--dry-run", help="Print the briefing instead of writing any files."),
     ] = False,
+    draft_out: DraftOutput = None,
 ):
     """Run the AI Daily briefing pipeline."""
     now = datetime.now(UTC)
@@ -234,13 +260,16 @@ def ai_daily_command(
         date,
         site_section=ai_daily.AI_DAILY_SUBDIR,
     )
+    if draft_out is not None and dry_run:
+        raise typer.BadParameter("Use --draft-out by itself for a validated preview.")
+    preview = dry_run or draft_out is not None
     with (
-        nullcontext() if dry_run else publication.lock,
+        nullcontext() if preview else publication.lock,
         metrics.track_run(
-            date, publication.data_dir, product="ai_daily", enabled=not dry_run
+            date, publication.data_dir, product="ai_daily", enabled=not preview
         ) as record,
     ):
-        if not dry_run and _reuse_edition(
+        if not preview and _reuse_edition(
             publication,
             force,
             config_path,
@@ -249,7 +278,7 @@ def ai_daily_command(
             record,
         ):
             return
-        _run_ai_daily(publication, data_dir, config_path, now, dry_run, record)
+        _run_ai_daily(publication, data_dir, config_path, now, dry_run, draft_out, record)
 
 
 def _run_ai_daily(
@@ -258,6 +287,7 @@ def _run_ai_daily(
     config_path: Path | None,
     now: datetime,
     dry_run: bool,
+    draft_out: Path | None,
     record: metrics.RunMetrics,
 ) -> None:
     try:
@@ -307,12 +337,53 @@ def _run_ai_daily(
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
+    if _capture_draft(draft_out, edition, record):
+        return
+
     with record.stage("publish"):
         publication.publish(
             edition, archive, partial(ai_daily.generate_ai_site, site_url=config.site_url)
         )
     record.status = "published"
     typer.secho(f"Published the AI Daily briefing for {date}.", fg=typer.colors.GREEN)
+
+
+@app.command("publish-draft")
+def publish_draft(
+    path: Annotated[Path, typer.Argument(help="Validated edition draft to publish.")],
+    sha256: Annotated[str, typer.Option("--sha256", help="SHA-256 of the approved file.")],
+    data_dir: Annotated[Path, typer.Option("--data-dir", "-d")] = Path("data"),
+    site_dir: Annotated[Path, typer.Option("--site-dir", "-s")] = Path("public"),
+    config_path: Annotated[Path | None, typer.Option("--config", "-c")] = None,
+    force: Annotated[bool, typer.Option("--force", help="Replace an existing edition.")] = False,
+) -> None:
+    """Publish an approved draft without fetching articles or calling models."""
+    try:
+        product, edition = read_draft(path, sha256)
+        config = get_config(config_path)
+        if product == "weekly":
+            date_field, section = "week", ""
+            read_archive, render = pipeline.list_editions, pipeline.generate_site
+        else:
+            date_field, section = "date", ai_daily.AI_DAILY_SUBDIR
+            read_archive, render = ai_daily.list_ai_editions, ai_daily.generate_ai_site
+
+        label = _edition_date(edition[date_field], datetime.now(UTC), "draft date")
+        publication = Publication(data_dir / section, site_dir, date_field, label, section)
+        with publication.lock:
+            existing = publication.recover(force=force)
+            if existing is not None and not force and existing != edition:
+                raise ValueError(f"The {label} edition is different. Use --force to replace it.")
+            if existing == edition and publication.complete():
+                typer.echo(f"The approved {label} edition is already published.")
+                return
+            publication.publish(
+                edition, read_archive(data_dir), partial(render, site_url=config.site_url)
+            )
+    except (ConfigError, ValueError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    typer.echo(f"Published the approved {label} draft.")
 
 
 if __name__ == "__main__":

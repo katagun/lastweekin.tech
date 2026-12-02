@@ -688,6 +688,54 @@ def assess_story(story: Story) -> QualityReport:
     return assess_summary(story.title, excerpt, story.summary)
 
 
+_EDITORIAL_DIRECTIVE = re.compile(
+    r"\b(?:ignore|disregard|override)\b[^.!?]{0,80}\b(?:instructions?|prompts?|rules?)\b"
+    r"|\b(?:system|developer)\s+(?:message|prompt)\b"
+    r"|\b(?:reply|respond|output|print)\s+(?:only|exactly)\b",
+    re.IGNORECASE,
+)
+
+
+def editorial_evidence(excerpt: str, quote: str) -> str:
+    """Resolve a draft's private evidence quote to a complete source sentence."""
+    quote = " ".join(normalize_text(quote).split())
+    if not 20 <= len(quote) <= 400 or _EDITORIAL_DIRECTIVE.search(quote):
+        return ""
+    return quote if quote in split_sentences(" ".join(normalize_text(excerpt).split())) else ""
+
+
+def supported_editorial_prose(text: str, evidence: list[str]) -> str:
+    """Keep bounded editorial prose whose sentences share evidence with a source."""
+    text = text.strip()
+    if (
+        not text
+        or len(text) > 650
+        or _EDITORIAL_DIRECTIVE.search(text)
+        or not check_contract(text).passed
+        or trailing_fragment(text)
+    ):
+        return ""
+
+    def terms(value: str) -> set[str]:
+        return {
+            token.lower()
+            for token in _TOKEN.findall(value)
+            if len(token) >= 3 and token.lower() not in _COMMON_WORDS
+        }
+
+    witnesses = [(quote, terms(quote)) for quote in evidence if quote]
+    for sentence in split_sentences(text):
+        words = terms(sentence)
+        if not any(
+            len(words & source_words) >= 2
+            and check_number_grounding(quote, sentence).passed
+            and check_entity_grounding(quote, sentence).passed
+            for quote, source_words in witnesses
+        ):
+            return ""
+    return text
+
+
 # --------------------------------------------------------------------------- #
 # Optional LLM judge
 # --------------------------------------------------------------------------- #

@@ -63,14 +63,17 @@ SYSTEM_PROMPT = (
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
     '- "what_happened": 2-4 factual sentences, using only facts in the article.\n'
-    '- "why_it_matters": a paragraph on significance and near-term implications.\n'
-    '- "watch_next": 1-2 sentences on what to watch for next.\n'
+    '- "why_it_matters": optional significance, grounded in the excerpt.\n'
+    '- "watch_next": optional follow-up, with predictions framed conditionally.\n'
+    '- "evidence": one complete sentence copied from the excerpt that supports '
+    "the factual premises of the optional prose. Omit notes without support. "
+    "Write the intro using only the retained picks' evidence or leave it empty.\n"
     "\n"
     "Reply with JSON only, no prose around it:\n"
     '{{"intro": "1-2 sentences on the day\'s overall AI news shape", '
     '"picks": [{{"n": <candidate number>, "theme": "<theme>", '
     '"what_happened": "<...>", "why_it_matters": "<...>", '
-    '"watch_next": "<...>"}}]}}'
+    '"watch_next": "<...>", "evidence": "<complete source sentence>"}}]}}'
 )
 
 
@@ -83,6 +86,7 @@ class BriefPick:
     what_happened: str
     why_it_matters: str
     watch_next: str
+    evidence: str = ""
 
 
 @dataclass
@@ -123,7 +127,7 @@ class Briefer:
         """Pick and write the day's briefing; ``None`` means nothing usable came back.
 
         A verdict is only returned when a model produced between ``min_count``
-        and ``count`` distinct, in-range picks, every field populated, every
+        and ``count`` distinct, in-range picks with factual accounts, every
         theme valid, the per-source cap respected, and every pick backed by
         actual article text — anything less is not worth publishing, since
         there is no mechanical fallback that can write the analysis a
@@ -244,7 +248,7 @@ def _candidate_data(candidates: list[Story], excerpt_chars: int) -> list[dict[st
     data: list[dict[str, object]] = []
     for n, story in enumerate(candidates, start=1):
         article = brief_source(story.articles)
-        excerpt = _evidence_excerpt(story.title, article, excerpt_chars)
+        excerpt = brief_excerpt(story.title, article, excerpt_chars)
         data.append({
             "n": n,
             "title": story.title,
@@ -274,10 +278,7 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
         logging.info("Briefer: response is not an object with a 'picks' list.")
         return None
 
-    intro = raw.get("intro", "")
-    if not isinstance(intro, str):
-        logging.info("Briefer: intro must be a string.")
-        return None
+    intro = _text_field(raw.get("intro"))
 
     picks = []
     seen = set()
@@ -297,8 +298,8 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
         if theme not in THEMES:
             logging.info(f"Briefer: pick n={n} has an invalid theme.")
             return None
-        if not all((what_happened, why_it_matters, watch_next)):
-            logging.info(f"Briefer: pick n={n} has missing or non-text analysis fields.")
+        if not what_happened:
+            logging.info(f"Briefer: pick n={n} has a missing or non-text factual account.")
             return None
 
         seen.add(n)
@@ -309,6 +310,7 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
                 what_happened=what_happened,
                 why_it_matters=why_it_matters,
                 watch_next=watch_next,
+                evidence=_text_field(entry.get("evidence")),
             )
         )
 
@@ -320,7 +322,7 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
     if len(picks) < min_count:
         logging.info(f"Briefer: only {len(picks)} valid picks, need at least {min_count}.")
         return None
-    return BriefVerdict(picks=picks[:max_count], intro=intro.strip())
+    return BriefVerdict(picks=picks[:max_count], intro=intro if len(picks) <= max_count else "")
 
 
 def _text_field(value: object) -> str:
@@ -336,7 +338,7 @@ def brief_source(articles: list[Article]) -> Article | None:
     )
 
 
-def _evidence_excerpt(title: str, article: Article | None, limit: int) -> str:
+def brief_excerpt(title: str, article: Article | None, limit: int) -> str:
     if article is None:
         return ""
     excerpt = " ".join((article.content or "").split())[:limit]
@@ -349,7 +351,7 @@ def brief_evidence_problem(
     seen = set()
     for n, (title, articles, facts) in enumerate(picks, start=1):
         article = brief_source(articles)
-        excerpt = _evidence_excerpt(title, article, excerpt_chars)
+        excerpt = brief_excerpt(title, article, excerpt_chars)
         if article is None or not excerpt:
             return f"story {n} has no article evidence"
         key = normalize_url(article.url)
