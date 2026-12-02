@@ -95,13 +95,15 @@ def write_feed(
 
 
 def write_sitemap(editions: list[dict[str, Any]], output_dir: Path, site_url: str) -> Path:
-    """Write a sitemap covering the index page and every archived edition page."""
+    """Write a sitemap covering the homepage, archive index and every edition."""
     base = _site_base(site_url)
     ordered = _newest_first(editions)
 
     root = ET.Element("urlset", {"xmlns": SITEMAP_NS})
     # The index always shows the newest edition, so that is its last modification.
     _append_url(root, f"{base}/", _updated(ordered[0]) if ordered else None)
+    if ordered:
+        _append_url(root, f"{base}/archive/index.html", max(_updated(e) for e in ordered))
     for edition in ordered:
         _append_url(root, _page_url(base, edition), _updated(edition))
 
@@ -109,13 +111,14 @@ def write_sitemap(editions: list[dict[str, Any]], output_dir: Path, site_url: st
 
 
 def write_robots(output_dir: Path, site_url: str) -> Path:
-    """Write a robots.txt that welcomes crawlers and advertises the sitemap."""
+    """Write root robots.txt with the weekly and AI Daily sitemaps."""
     base = _site_base(site_url)
     body = "\n".join([
         "User-agent: *",
         "Allow: /",
         "",
         f"Sitemap: {base}/{SITEMAP_FILENAME}",
+        f"Sitemap: {base}/ai/{SITEMAP_FILENAME}",
         "",
     ])
     path = output_dir / ROBOTS_FILENAME

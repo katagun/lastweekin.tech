@@ -297,6 +297,19 @@ def publisher(request, tmp_path):
 
 
 class TestPublicationRecovery:
+    def test_publish_keeps_unchanged_dated_pages_and_assets_in_place(self, tmp_path, publisher):
+        command, option, _, _, _, _, site_dir = publisher
+        for label in ("2026-09-13", "2026-09-14"):
+            assert command(tmp_path, option, label).exit_code == 0
+        unchanged = [site_dir / "archive/2026-09-13.html", site_dir / "style.css"]
+        originals = [(path.stat().st_ino, path.read_bytes()) for path in unchanged]
+
+        result = command(tmp_path, option, "2026-09-15")
+
+        assert result.exit_code == 0, result.exception
+        assert [(path.stat().st_ino, path.read_bytes()) for path in unchanged] == originals
+        assert "2026-09-15.html" in (site_dir / "archive/2026-09-14.html").read_text()
+
     def test_historical_rebuild_uses_the_edition_window_and_keeps_newer_output(
         self, tmp_path, monkeypatch, publisher
     ):
@@ -419,20 +432,21 @@ class TestPublicationRecovery:
         assert edition in (site_dir / "feed.xml").read_text()
         assert "already published" in command(tmp_path, option, edition).output
 
+    @pytest.mark.parametrize("missing", ["feed.xml", "archive/index.html"])
     def test_repairs_legacy_archive_when_static_files_are_missing(
-        self, tmp_path, monkeypatch, publisher
+        self, tmp_path, monkeypatch, publisher, missing
     ):
         command, option, module, build_name, _, data_dir, site_dir = publisher
         edition = "2026-09-15"
         assert command(tmp_path, option, edition).exit_code == 0
         old_archive = (data_dir / "archive" / f"{edition}.json").read_bytes()
-        (site_dir / "feed.xml").unlink()
+        (site_dir / missing).unlink()
         monkeypatch.setattr(module, build_name, lambda *a, **k: pytest.fail("Unexpected model run"))
         result = command(tmp_path, option, edition)
         assert result.exit_code == 0, result.exception
         assert "Recovered publication" in result.output
         assert (data_dir / "archive" / f"{edition}.json").read_bytes() == old_archive
-        assert (site_dir / "feed.xml").exists()
+        assert (site_dir / missing).exists()
 
     def test_invalid_dates_do_not_create_output(self, tmp_path, publisher):
         command, option, *_ = publisher

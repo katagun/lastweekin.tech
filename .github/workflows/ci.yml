@@ -21,26 +21,36 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
 
-      - name: Install dependencies
-        run: uv sync
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
 
-      - name: Lint
-        run: uv run ruff check .
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked
+          npm ci --ignore-scripts
 
-      - name: Check formatting
-        run: uv run ruff format --check .
+      - name: Check source and documentation
+        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
 
-      - name: Type check
-        run: uv run mypy src
-
-      - name: Security scan
-        run: uv run bandit -c pyproject.toml -r src
+      - name: Lint workflows and shell scripts
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/actionlint.tar.gz" \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          shellcheck scripts/*.sh
+          "$RUNNER_TEMP/actionlint" -shellcheck "$(command -v shellcheck)"
 
       - name: Test
-        run: uv run pytest --cov --cov-report=term-missing
+        run: uv run --locked pytest --cov --cov-report=term-missing

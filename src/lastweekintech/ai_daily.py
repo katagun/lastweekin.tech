@@ -14,13 +14,10 @@ writes split.
 
 import dataclasses
 import logging
-import shutil
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
-
-from jinja2 import Environment, FileSystemLoader
 
 from lastweekintech import discovery, hn, syndication
 from lastweekintech.briefer import (
@@ -42,7 +39,8 @@ from lastweekintech.pipeline import (
     fetch_articles,
     score_stories,
 )
-from lastweekintech.publication import ARCHIVE_DIRNAME, list_archive, save_edition_json
+from lastweekintech.publication import list_archive, save_edition_json
+from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.text import article_url
 
 AI_DAILY_SUBDIR = "ai"
@@ -244,8 +242,7 @@ def _recent_titles(editions: list[dict[str, Any]], now: datetime, lookback_days:
     """Titles from the last ``lookback_days`` of the AI Daily archive.
 
     Purely for the briefing prompt's "avoid repeating" context — the
-    mechanical dedupe against these same editions runs separately, through
-    ``drop_recently_published`` (see ``_for_shared_helpers``).
+    mechanical dedupe against these same editions runs separately.
     """
     if lookback_days < 1:
         return []
@@ -275,124 +272,58 @@ def _parse_date(value: Any) -> date | None:
         return None
 
 
-def _for_shared_helpers(editions: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Alias each edition's ``date`` as ``week`` for functions shared with the
-    weekly pipeline (``drop_recently_published``), which key off ``week`` —
-    reusing the field name avoids threading a new parameter through code the
-    weekly digest also depends on, and a ``YYYY-MM-DD`` value round-trips
-    identically whichever pipeline produced it.
-    """
-    return [{**e, "week": e.get("date")} for e in editions if isinstance(e, dict)]
-
-
 def generate_ai_site(
     editions: list[dict[str, Any]],
     output_dir: Path,
     template_dir: Path | None = None,
     static_dir: Path | None = None,
     site_url: str = DEFAULT_SITE_URL,
+    *,
+    previous_output_dir: Path | None = None,
 ) -> list[Path]:
-    """Render the AI Daily briefing as a static site under ``output_dir/ai``.
-
-    Mirrors ``pipeline.generate_site``'s structure, with its own template and
-    its own feed/sitemap at the ``/ai`` sub-path — see ``_for_shared_helpers``
-    for how ``syndication.write_feed``/``write_sitemap`` are reused unmodified
-    despite AI Daily's edition dicts using ``date`` instead of ``week``.
-    """
+    """Generate AI Daily under the site's ai subdirectory."""
     if not editions:
         logging.warning("No AI Daily editions to render; skipping site generation.")
         return []
 
-    template_dir = template_dir or PACKAGE_DIR / "templates"
-    static_dir = static_dir or PACKAGE_DIR / "static"
-    ai_output_dir = output_dir / AI_DAILY_SUBDIR
+    output = output_dir / AI_DAILY_SUBDIR
+    previous = (previous_output_dir or output_dir) / AI_DAILY_SUBDIR
     editions = sorted(editions, key=lambda e: e["date"], reverse=True)
-    ai_site_url = f"{site_url.rstrip('/')}/{AI_DAILY_SUBDIR}"
-
-    env = Environment(
-        loader=FileSystemLoader(template_dir),
-        autoescape=True,
-        trim_blocks=True,
-        lstrip_blocks=True,
-        keep_trailing_newline=True,
+    section_url = f"{site_url.rstrip('/')}/{AI_DAILY_SUBDIR}"
+    written = render_edition_pages(
+        editions,
+        output,
+        previous,
+        template_dir or PACKAGE_DIR / "templates",
+        template_name="ai_daily.html.jinja",
+        date_field="date",
+        section="AI Daily",
+        site_url=section_url,
+        metadata=_page_metadata,
     )
-    template = env.get_template("ai_daily.html.jinja")
 
-    latest, past = editions[0], editions[1:]
-    written = [
-        _render_ai_page(
-            template,
-            ai_output_dir / "index.html",
-            latest,
-            past,
-            root="",
-            is_latest=True,
-            site_url=ai_site_url,
-        )
-    ]
-
-    archive_dir = ai_output_dir / ARCHIVE_DIRNAME
-    archive_dir.mkdir(parents=True, exist_ok=True)
-    for edition in editions:
-        written.append(
-            _render_ai_page(
-                template,
-                archive_dir / f"{edition['date']}.html",
-                edition,
-                [e for e in editions if e["date"] != edition["date"]],
-                root="../",
-                is_latest=False,
-                site_url=ai_site_url,
-            )
-        )
-
-    shared_editions = _for_shared_helpers(editions)
+    shared_editions = [{**edition, "week": edition["date"]} for edition in editions]
     written.append(
         syndication.write_feed(
             shared_editions,
-            ai_output_dir,
-            ai_site_url,
+            output,
+            section_url,
             title="LastWeekIn.Tech — AI Daily",
             subtitle="The 4-5 AI developments that mattered today.",
             entry_title=lambda date: f"AI Daily — {date}",
             entry_kind="ai-daily",
         )
     )
-    written.append(syndication.write_sitemap(shared_editions, ai_output_dir, ai_site_url))
-
-    for asset in sorted(static_dir.glob("*")):
-        if asset.is_file():
-            shutil.copy(asset, ai_output_dir / asset.name)
-
-    logging.info(f"Generated {len(written)} AI Daily pages in {ai_output_dir}")
+    written.append(syndication.write_sitemap(shared_editions, output, section_url))
+    copy_assets(static_dir or PACKAGE_DIR / "static", output, previous)
+    logging.info(f"Generated {len(written)} AI Daily pages in {output}")
     return written
 
 
-def _render_ai_page(
-    template: Any,
-    path: Path,
-    edition: dict[str, Any],
-    past_editions: list[dict[str, Any]],
-    root: str,
-    is_latest: bool,
-    site_url: str,
-) -> Path:
-    edition_date = edition["date"]
-    page_title = (
-        "LastWeekIn.Tech — AI Daily" if is_latest else f"LastWeekIn.Tech — AI Daily, {edition_date}"
+def _page_metadata(date: str, count: int, latest: bool) -> tuple[str, str]:
+    title = "LastWeekIn.Tech — AI Daily"
+    return (
+        title if latest else f"{title}, {date}",
+        f"The {count} AI developments that mattered on {date}, "
+        "with analysis and what to watch next.",
     )
-    html = template.render(
-        edition=syndication.with_safe_links(edition),
-        past_editions=past_editions,
-        root=root,
-        is_latest=is_latest,
-        site_url=site_url,
-        page_title=page_title,
-        description=(
-            f"The {len(edition['stories'])} AI developments that mattered on {edition_date}, "
-            "with analysis and what to watch next."
-        ),
-    )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html, encoding="utf-8")
-    return path
