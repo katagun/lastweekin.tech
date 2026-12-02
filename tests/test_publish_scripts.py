@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from lastweekintech.draft import save_draft
+
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = "2026-08-10"
 GIT = shutil.which("git")
@@ -44,7 +46,7 @@ def checkouts(tmp_path):
     for product in ("", "ai/"):
         write(first, f"public/{product}index.html", "Original")
         write(first, f"data/{product}latest.json", "{}")
-    for script in ("push_publication.sh", "publish_fallback.sh"):
+    for script in ("push_publication.sh", "publish_fallback.sh", "restore_publication.sh"):
         (first / "scripts").mkdir(exist_ok=True)
         shutil.copy2(ROOT / "scripts" / script, first / "scripts" / script)
     git(first, "add", ".")
@@ -157,3 +159,67 @@ done
     assert invocations.read_text().splitlines() == [EDITION]
     published = git(remote, "show", f"main:data/archive/{EDITION}.json").stdout
     assert json.loads(published)["week"] == EDITION
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="workflow script uses jq")
+def test_a_fresh_publisher_can_restore_and_push_an_approved_workflow_draft(checkouts, tmp_path):
+    _, checkout, remote = checkouts
+    draft = tmp_path / "draft.json"
+    data = json.loads((ROOT / "data" / "latest.json").read_bytes()) | {"week": EDITION}
+    digest = save_draft(draft, "weekly", data)
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    gh = bin_dir / "gh"
+    gh.write_text("""#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == api ]]; then
+  [[ "$2" == "repos/owner/repo/actions/runs/123" ]]
+  printf '{"head_repository":{"full_name":"owner/repo"},"head_branch":"%s",
+          "path":".github/workflows/main.yml","status":"completed","event":"schedule"}\n' \
+    "$TEST_HEAD_BRANCH"
+else
+  [[ "$*" == "run download 123 --repo owner/repo --name validated-edition-2 --dir "* ]]
+  cp "$TEST_DRAFT" "$9/validated-edition.json"
+fi
+""")
+    gh.chmod(0o755)
+    uv = bin_dir / "uv"
+    uv.write_text("""#!/usr/bin/env bash
+set -euo pipefail
+[[ "$1 $2" == "run --locked" ]]
+shift 2
+if [[ "$1" == python ]]; then
+  shift
+  exec "$TEST_PYTHON" "$@"
+fi
+[[ "$1 $2" == "lastweekintech publish-draft" ]]
+shift
+exec "$TEST_PYTHON" -m lastweekintech.main "$@"
+""")
+    uv.chmod(0o755)
+    output = tmp_path / "outputs"
+    env = os.environ | {
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        "TEST_PYTHON": sys.executable,
+        "PYTHONPATH": str(ROOT / "src"),
+        "TEST_DRAFT": str(draft),
+        "TEST_HEAD_BRANCH": "main",
+        "GITHUB_REPOSITORY": "owner/repo",
+        "GITHUB_OUTPUT": str(output),
+        "RUNNER_TEMP": str(tmp_path),
+        "DRAFT_SOURCE": "123/2",
+        "DRAFT_SHA256": digest,
+        "EDITION_DATE": EDITION,
+    }
+    args = ("restore_publication.sh", "weekly", ".github/workflows/main.yml")
+    rejected = script(checkout, *args, env=env | {"TEST_HEAD_BRANCH": "review"})
+    assert rejected.returncode == 2
+    assert not output.exists()
+
+    restored = script(checkout, *args, env=env)
+    assert restored.returncode == 0, restored.stderr
+    assert output.read_text() == f"edition={EDITION}\n"
+    pushed = script(checkout, "push_publication.sh", "weekly", EDITION)
+    assert pushed.returncode == 0, pushed.stderr
+    archived = git(remote, "show", f"main:data/archive/{EDITION}.json").stdout
+    assert json.loads(archived) == data

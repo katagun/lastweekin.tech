@@ -35,7 +35,7 @@ from lastweekintech.domain import (
 from lastweekintech.download import fetch_public
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
-from lastweekintech.quality import assess_summary
+from lastweekintech.quality import assess_summary, editorial_evidence, supported_editorial_prose
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
@@ -957,8 +957,17 @@ def build_digest(
             picked = [id(candidates[p.n - 1]) for p in verdict.picks]
             final = [id(story) for story in selected]
             record.editor_overridden = len(set(final) - set(picked))
+            evidence = []
+            for pick in verdict.picks:
+                story = candidates[pick.n - 1]
+                if id(story) in final:
+                    quote = editorial_evidence(
+                        editorial.editor_excerpt(story, config.editor.excerpt_chars), pick.evidence
+                    )
+                    evidence.append(quote)
+                    story.why = supported_editorial_prose(pick.why, [quote]) or None
             if final == picked:
-                intro = verdict.intro or None
+                intro = supported_editorial_prose(verdict.intro, evidence) or None
         else:
             selected = select_top_stories(
                 candidates,

@@ -66,6 +66,10 @@ New editions include a **Read the source** link below each factual summary
 with a recorded source, on the site and in Atom. In the edition JSON,
 `summary_source_url` identifies the article used to write that summary.
 The headline's `url` may point to different coverage of the same story.
+Intros and analysis are optional. The editorial checks drop a note when its
+source quote is missing from the supplied excerpt or its names, figures, or
+wording fail the evidence checks. These checks screen for common problems.
+They do not verify whether a source entails every claim.
 
 | Option             | Applies to | Description                                                  |
 | ------------------ | ---------- | ------------------------------------------------------------ |
@@ -87,6 +91,21 @@ edition stays on the homepage.
 uv run --locked --env-file .env lastweekintech run --dry-run
 uv run --locked --env-file .env lastweekintech ai-daily --dry-run
 ```
+
+### Review a saved draft
+
+Pass `--draft-out` to either generation command to save a validated preview.
+Review the stories and their source links in the JSON file, then publish
+that file using the SHA-256 printed during generation. Publishing the draft
+requires no provider credentials.
+
+```bash
+uv run --locked --env-file .env lastweekintech run --draft-out /tmp/lwit-weekly-draft.json
+uv run --locked lastweekintech publish-draft /tmp/lwit-weekly-draft.json --sha256 APPROVED_SHA256
+```
+
+Use drafts from a trusted generator. The digest pins the reviewed bytes.
+Pass `--force` to replace a different edition already published for that date.
 
 ## Development
 
@@ -179,6 +198,14 @@ manual dispatch or pass the original date to the CLI. If a validated edition
 was saved locally before the render was interrupted, retrying uses that edition
 and finishes publication. Enable **Force** in the workflow or use `--force`
 in the CLI to rebuild a completed edition.
+
+The workflows retain the validated draft for seven days as
+`validated-edition-ATTEMPT`. If rendering or pushing fails, download and
+review that draft. Dispatch the same workflow on `main` with the
+`draft_source` in `RUN_ID/ATTEMPT` format and the reviewed `draft_sha256`
+from the original generation step. The new run publishes the saved edition
+without contacting the model providers. Gate overrides that publish a failed
+edition produce no validated draft.
 
 A weekly digest that fails validation leaves the previous edition live.
 Review the failure before using **Publish even if the digest fails

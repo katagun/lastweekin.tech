@@ -27,11 +27,11 @@ def canonical_date(value: str) -> str:
     return value
 
 
-def write_json(path: Path, edition: dict[str, Any]) -> None:
+def write_json(path: Path, edition: dict[str, Any]) -> bytes:
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(edition, indent=2, ensure_ascii=False) + "\n"
+    payload = (json.dumps(edition, indent=2, ensure_ascii=False) + "\n").encode()
     with NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=path.parent, suffix=".publish-tmp", delete=False
+        mode="wb", dir=path.parent, suffix=".publish-tmp", delete=False
     ) as pending:
         temp = Path(pending.name)
         try:
@@ -42,6 +42,7 @@ def write_json(path: Path, edition: dict[str, Any]) -> None:
             temp.replace(path)
         finally:
             temp.unlink(missing_ok=True)
+    return payload
 
 
 def read_edition(path: Path, date_field: str, expected_date: str | None = None) -> dict[str, Any]:
@@ -49,6 +50,12 @@ def read_edition(path: Path, date_field: str, expected_date: str | None = None) 
         edition = json.loads(path.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:
         raise ValueError(f"Cannot read the edition from {path}.") from exc
+    return validate_edition(edition, path, date_field, expected_date)
+
+
+def validate_edition(
+    edition: object, path: Path, date_field: str, expected_date: str | None = None
+) -> dict[str, Any]:
     if not isinstance(edition, dict) or not isinstance(edition.get(date_field), str):
         raise ValueError(f"Edition in {path} needs a {date_field} field.")
     label = canonical_date(edition[date_field])
