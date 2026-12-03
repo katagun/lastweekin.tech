@@ -733,12 +733,54 @@ def _normalized_prose(text: str) -> str:
     return " ".join(normalize_text(text).casefold().split())
 
 
+def article_evidence_sentences(excerpt: str) -> list[str]:
+    """Return complete source sentences eligible to be cited by the editor."""
+    return [
+        sentence
+        for sentence in split_sentences(" ".join(normalize_text(excerpt).split()))
+        if 20 <= len(sentence) <= 400 and not _EDITORIAL_DIRECTIVE.search(sentence)
+    ]
+
+
 def editorial_evidence(excerpt: str, quote: str) -> str:
     """Resolve a draft's private evidence quote to a complete source sentence."""
     quote = " ".join(normalize_text(quote).split())
-    if not 20 <= len(quote) <= 400 or _EDITORIAL_DIRECTIVE.search(quote):
-        return ""
-    return quote if quote in split_sentences(" ".join(normalize_text(excerpt).split())) else ""
+    return quote if quote in article_evidence_sentences(excerpt) else ""
+
+
+_CLAIM_REWRITES = (
+    (re.compile(r"\b(?:bought|purchased)\b"), "acquired"),
+    (re.compile(r"\bmodel parameters\b"), "model weights"),
+    (re.compile(r"\bweights available for download\b"), "downloadable weights"),
+    (re.compile(r"\b(?:[Tt]he|[Aa]n|a)\b"), ""),
+)
+_PASSIVE_REPORT = re.compile(
+    r"(?P<object>[A-Z][\w'-]*(?: [A-Z][\w'-]*)*) (?:was|were) "
+    r"(?P<verb>acquired|purchased|bought|released|published) by "
+    r"(?P<actor>[A-Z][\w'-]*(?: [A-Z][\w'-]*)*)(?P<details>(?: for .+)?)\."
+)
+
+
+def factual_claim_supported(claim: str, sentence: str) -> bool:
+    """Recognize close paraphrases while keeping roles, predicates and qualifiers intact."""
+
+    def signature(value: str) -> str:
+        value = " ".join(normalize_text(value).split())
+        if (
+            (passive := _PASSIVE_REPORT.fullmatch(value))
+            and distinctive_entities(passive["actor"])
+            and distinctive_entities(passive["object"])
+        ):
+            actor, verb, subject, details = passive.group("actor", "verb", "object", "details")
+            value = f"{actor} {verb} {subject}{details}."
+        for phrase, replacement in _CLAIM_REWRITES:
+            value = phrase.sub(replacement, value)
+        return " ".join(value.casefold().split())
+
+    # A source question does not establish the assertion it asks about.
+    return normalize_text(sentence).rstrip("\"')]").endswith(".") and (
+        signature(claim) == signature(sentence)
+    )
 
 
 def supported_editorial_prose(text: str, evidence: list[str]) -> str:

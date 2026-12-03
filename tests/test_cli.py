@@ -10,7 +10,8 @@ from conftest import make_article, make_story
 from typer.testing import CliRunner
 
 from lastweekintech import main
-from lastweekintech.domain import SummaryEvidence
+from lastweekintech.briefer import brief_citations
+from lastweekintech.domain import AiBrief, SummaryEvidence
 
 runner = CliRunner()
 
@@ -222,26 +223,29 @@ def stub_ai_daily(monkeypatch, config):
     """Run the ai-daily CLI against a canned digest instead of the network."""
 
     def briefs(count=5):
-        from lastweekintech.domain import AiBrief
-
-        return [
-            AiBrief(
-                title=f"AI story {i}",
-                articles=[
-                    make_article(
-                        url=f"https://publisher{i}.example/ai/{i}",
-                        source=f"Publisher {i}",
-                        content="The AI report describes a new development in the industry.",
-                    )
-                ],
-                theme="Capabilities",
-                what_happened="The AI report describes a new development in the industry.",
-                why_it_matters="It matters.",
-                watch_next="Watch this.",
-                score=100 - i,
+        result = []
+        facts = "The AI report describes a new development in the industry."
+        for i in range(count):
+            title = f"AI story {i}"
+            article = make_article(
+                title=title,
+                url=f"https://publisher{i}.example/ai/{i}",
+                source=f"Publisher {i}",
+                content=facts,
             )
-            for i in range(count)
-        ]
+            result.append(
+                AiBrief(
+                    title=title,
+                    articles=[article],
+                    theme="Capabilities",
+                    what_happened=facts,
+                    why_it_matters="It matters.",
+                    watch_next="Watch this.",
+                    score=100 - i,
+                    what_happened_evidence=tuple(brief_citations(title, article, 600)),
+                )
+            )
+        return result
 
     state = {"briefs": briefs()}
     monkeypatch.setattr(main, "get_config", lambda path=None: config)
@@ -354,7 +358,27 @@ class TestAiDailyCommand:
         result = invoke_ai_daily(tmp_path, "--date", "2026-09-15")
         assert result.exit_code == 0
         assert (tmp_path / "ai" / "index.html").exists()
-        assert (tmp_path / "data" / "ai" / "archive" / "2026-09-15.json").exists()
+        archive = tmp_path / "data" / "ai" / "archive" / "2026-09-15.json"
+        edition = json.loads(archive.read_text())
+        [reference] = edition["stories"][0]["what_happened_evidence"]
+        assert reference == stub_ai_daily["briefs"][0].what_happened_evidence[0]
+
+    def test_keeps_html_and_atom_live_when_a_cited_fact_fails_validation(
+        self, tmp_path, stub_ai_daily
+    ):
+        assert invoke_ai_daily(tmp_path, "--date", "2026-09-14").exit_code == 0
+        outputs = [tmp_path / "ai" / name for name in ("index.html", "feed.xml")]
+        previous = [output.read_bytes() for output in outputs]
+        stub_ai_daily["briefs"][
+            0
+        ].what_happened = "The AI report denies a new development in the industry."
+
+        result = invoke_ai_daily(tmp_path, "--date", "2026-09-15")
+
+        assert result.exit_code == 1
+        assert "unsupported by its cited evidence" in result.output
+        assert [output.read_bytes() for output in outputs] == previous
+        assert not (tmp_path / "data" / "ai" / "archive" / "2026-09-15.json").exists()
 
     def test_fails_when_no_model_produced_a_verdict(self, tmp_path, stub_ai_daily):
         stub_ai_daily["briefs"] = []

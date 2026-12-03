@@ -166,6 +166,10 @@ bonus requires coverage of the same story by two verified publishers.
 Edition JSON records the source checks. The workflow attempt record includes
 publisher counts, rejection reasons, and up to 30 links for manual review
 when a source's date or update could not be confirmed.
+Each AI Daily factual sentence cites a complete sentence from the linked
+article. New editions record the evidence IDs in sentence order under
+`what_happened_evidence`. If the validated picks and reserves fall below the
+briefing minimum, the previous edition stays live.
 
 ## Configuration
 

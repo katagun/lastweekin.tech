@@ -235,6 +235,7 @@ def _to_ai_brief(story: Story, pick: BriefPick) -> AiBrief:
         why_it_matters=pick.why_it_matters,
         watch_next=pick.watch_next,
         score=story.score,
+        what_happened_evidence=pick.what_happened_evidence,
     )
 
 
@@ -244,7 +245,10 @@ def briefing_problem(briefs: list[AiBrief], settings: AiDailySettings) -> str | 
     if not minimum <= len(briefs) <= maximum:
         return f"expected {minimum} to {maximum} stories, got {len(briefs)}"
     problem = brief_evidence_problem(
-        ((brief.title, brief.articles, brief.what_happened) for brief in briefs),
+        (
+            (brief.title, brief.articles, brief.what_happened, brief.what_happened_evidence)
+            for brief in briefs
+        ),
         settings.briefing.excerpt_chars,
     )
     if problem:
@@ -286,6 +290,8 @@ def build_ai_edition(
             "summary": brief.what_happened,
             "summary_source_url": url if brief.what_happened else "",
         }
+        if brief.what_happened_evidence:
+            entry["what_happened_evidence"] = list(brief.what_happened_evidence)
         if verified := [
             {
                 "url": article.url,

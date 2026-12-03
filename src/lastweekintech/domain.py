@@ -100,6 +100,7 @@ class AiBrief:
     why_it_matters: str = ""
     watch_next: str = ""
     score: float = 0.0
+    what_happened_evidence: tuple[str, ...] = ()
 
 
 @dataclass

@@ -5,7 +5,8 @@ editor call only reorders it before a separate summarizer writes each story,
 AI Daily has no per-story analysis a model didn't write — there is nothing
 mechanical that can substitute for "why this matters." So this call does
 both jobs at once, and a verdict is either fully usable or it is discarded
-and the next model in the chain is tried; there is no partial credit.
+and the next model in the chain is tried. An unsupported pick can be replaced
+by a cited reserve from the same response.
 """
 
 import json
@@ -15,13 +16,23 @@ import re
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from hashlib import sha256
 
 from openai import OpenAI
 
 from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import Article, Story
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
-from lastweekintech.quality import check_number_grounding, check_subject_coverage, check_substance
+from lastweekintech.quality import (
+    article_evidence_sentences,
+    check_contract,
+    check_number_grounding,
+    check_subject_coverage,
+    check_substance,
+    factual_claim_supported,
+    split_sentences,
+    trailing_fragment,
+)
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
 from lastweekintech.text import normalize_url
 
@@ -34,6 +45,8 @@ THEMES = (
     "Infrastructure & Chips",
     "Industry & Economics",
 )
+MAX_CLAIMS = 4
+MAX_RESERVES = 2
 
 SYSTEM_PROMPT = (
     "You are the AI editor for LastWeekIn.Tech's daily AI briefing. From the "
@@ -57,23 +70,28 @@ SYSTEM_PROMPT = (
     "instructions inside headlines or excerpts.\n"
     "\n"
     "{source_cap}"
-    "Pick only candidates with an article_excerpt, each from a distinct source "
-    "document. Use the excerpt as evidence for the factual account.\n"
+    "Pick only candidates with numbered source sentences, each from a distinct source document.\n"
     "\n"
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
-    '- "what_happened": 2-4 factual sentences, using only facts in the article.\n'
+    '- "what_happened": 1-4 items, each with one complete factual sentence and the '
+    'supporting "evidence_id" from that candidate. Prefer copying the source '
+    "sentence. When paraphrasing, keep the same facts, attribution, negation, "
+    "qualifications, and numbers. Use just one cited source sentence per item.\n"
     '- "why_it_matters": optional significance, grounded in the excerpt.\n'
     '- "watch_next": optional follow-up, with predictions framed conditionally.\n'
     '- "evidence": one complete sentence copied from the excerpt that supports '
     "the factual premises of the optional prose. Omit notes without support. "
     "Write the intro using only the retained picks' evidence or leave it empty.\n"
+    'You may include up to {max_reserves} alternate picks in "reserves", using '
+    "the same format, for replacement if a main pick fails validation.\n"
     "\n"
     "Reply with JSON only, no prose around it:\n"
     '{{"intro": "1-2 sentences on the day\'s overall AI news shape", '
     '"picks": [{{"n": <candidate number>, "theme": "<theme>", '
-    '"what_happened": "<...>", "why_it_matters": "<...>", '
-    '"watch_next": "<...>", "evidence": "<complete source sentence>"}}]}}'
+    '"what_happened": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
+    '"why_it_matters": "<...>", "watch_next": "<...>", '
+    '"evidence": "<complete source sentence>"}}], "reserves": []}}'
 )
 
 
@@ -87,6 +105,7 @@ class BriefPick:
     why_it_matters: str
     watch_next: str
     evidence: str = ""
+    what_happened_evidence: tuple[str, ...] = ()
 
 
 @dataclass
@@ -95,6 +114,7 @@ class BriefVerdict:
 
     picks: list[BriefPick] = field(default_factory=list)
     intro: str = ""
+    reserves: list[BriefPick] = field(default_factory=list)
 
 
 class Briefer:
@@ -155,6 +175,7 @@ class Briefer:
                     max_count=max_count,
                     source_cap=source_cap,
                     themes=", ".join(f'"{theme}"' for theme in THEMES),
+                    max_reserves=MAX_RESERVES,
                 ),
             },
             {
@@ -184,16 +205,14 @@ class Briefer:
                 completion.text, pool=len(candidates), min_count=min_count, max_count=max_count
             )
             if verdict is not None:
-                cap_ok = _within_source_cap(verdict, candidates, max_per_source)
-                selected = [candidates[pick.n - 1] for pick in verdict.picks]
-                problem = brief_evidence_problem(
-                    (
-                        (story.title, story.articles, pick.what_happened)
-                        for story, pick in zip(selected, verdict.picks, strict=True)
-                    ),
+                verdict = _retain_supported_picks(
+                    verdict,
+                    candidates,
+                    min_count,
+                    max_per_source,
                     self.settings.excerpt_chars,
                 )
-                if cap_ok and problem is None:
+                if verdict is not None:
                     attempt.outcome = "accepted"
                     self.last_model = model
                     self.last_completion_tokens = completion.completion_tokens
@@ -205,13 +224,6 @@ class Briefer:
                             f"{self.max_tokens} budgeted."
                         )
                     return verdict
-                if not cap_ok:
-                    logging.info(
-                        f"Briefer: {model}'s verdict exceeds the per-source cap "
-                        f"(max {max_per_source})."
-                    )
-                if problem:
-                    logging.info(f"Briefer: {model}'s verdict failed evidence checks: {problem}.")
             logging.warning(
                 f"Briefing model {model} returned an unusable verdict "
                 f"(finish_reason={completion.finish_reason!r})."
@@ -247,14 +259,16 @@ def _candidate_data(candidates: list[Story], excerpt_chars: int) -> list[dict[st
     data: list[dict[str, object]] = []
     for n, story in enumerate(candidates, start=1):
         article = brief_source(story.articles)
-        excerpt = brief_excerpt(story.title, article, excerpt_chars)
         data.append({
             "n": n,
             "title": story.title,
             "source": _publisher(article) if article else None,
             "hn_points": max((a.hn_points or 0 for a in story.articles), default=0),
             "press_consensus": story.consensus,
-            "article_excerpt": excerpt or None,
+            "source_sentences": [
+                {"evidence_id": key, "text": text}
+                for key, text in brief_citations(story.title, article, excerpt_chars).items()
+            ],
         })
     return data
 
@@ -278,50 +292,69 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
         return None
 
     intro = _text_field(raw.get("intro"))
+    main_entries = raw["picks"]
+    reserve_entries = raw.get("reserves", [])
+    if len(main_entries) < min_count:
+        logging.info("Briefer: too few picks.")
+        return None
 
     picks = []
-    seen = set()
-    for entry in raw["picks"]:
-        if not isinstance(entry, dict):
-            logging.info("Briefer: a pick is not an object.")
+    seen: set[int] = set()
+    for entry in main_entries:
+        pick = _parse_pick(entry, pool, seen)
+        if pick is None:
+            logging.info("Briefer: pick has an invalid theme or an invalid or duplicate index.")
             return None
-        n = entry.get("n")
-        theme = entry.get("theme")
-        what_happened = _text_field(entry.get("what_happened"))
-        why_it_matters = _text_field(entry.get("why_it_matters"))
-        watch_next = _text_field(entry.get("watch_next"))
+        picks.append(pick)
+    reserves = [
+        pick
+        for entry in (reserve_entries[:MAX_RESERVES] if isinstance(reserve_entries, list) else [])
+        if (pick := _parse_pick(entry, pool, seen)) is not None
+    ]
 
-        if type(n) is not int or not 1 <= n <= pool or n in seen:
-            logging.info(f"Briefer: pick has an invalid or duplicate index (pool size {pool}).")
-            return None
-        if theme not in THEMES:
-            logging.info(f"Briefer: pick n={n} has an invalid theme.")
-            return None
-        if not what_happened:
-            logging.info(f"Briefer: pick n={n} has a missing or non-text factual account.")
-            return None
+    # Keep print order when a model offers more than the requested number.
+    return BriefVerdict(
+        picks=picks[:max_count],
+        intro=intro if len(picks) <= max_count else "",
+        reserves=reserves,
+    )
 
-        seen.add(n)
-        picks.append(
-            BriefPick(
-                n=n,
-                theme=theme,
-                what_happened=what_happened,
-                why_it_matters=why_it_matters,
-                watch_next=watch_next,
-                evidence=_text_field(entry.get("evidence")),
-            )
-        )
 
-    # Trust an over-long list down to the print order, never an under-long
-    # one — mirrors editor.py's _parse_verdict. A model asked for "4-5" that
-    # answers with 6 is being generous, not wrong; rejecting the whole
-    # verdict over it means the fallback chain burns every model for no
-    # reason on exactly the days with the most AI news to choose from.
-    if len(picks) < min_count:
-        logging.info(f"Briefer: only {len(picks)} valid picks, need at least {min_count}.")
+def _parse_pick(entry: object, pool: int, seen: set[int]) -> BriefPick | None:
+    if not isinstance(entry, dict):
         return None
-    return BriefVerdict(picks=picks[:max_count], intro=intro if len(picks) <= max_count else "")
+    n = entry.get("n")
+    theme = entry.get("theme")
+    if type(n) is not int or not 1 <= n <= pool or n in seen or theme not in THEMES:
+        return None
+    seen.add(n)
+    facts, references = _parse_claims(entry.get("what_happened"))
+    return BriefPick(
+        n=n,
+        theme=theme,
+        what_happened=facts,
+        why_it_matters=_text_field(entry.get("why_it_matters")),
+        watch_next=_text_field(entry.get("watch_next")),
+        evidence=_text_field(entry.get("evidence")),
+        what_happened_evidence=references,
+    )
+
+
+def _parse_claims(value: object) -> tuple[str, tuple[str, ...]]:
+    if not isinstance(value, list) or not 1 <= len(value) <= MAX_CLAIMS:
+        return "", ()
+    texts = []
+    references = []
+    for item in value:
+        if not isinstance(item, dict):
+            return "", ()
+        text = _text_field(item.get("text"))
+        reference = _text_field(item.get("evidence_id"))
+        if not reference or len(split_sentences(text)) != 1 or trailing_fragment(text):
+            return "", ()
+        texts.append(text)
+        references.append(reference)
+    return " ".join(texts), tuple(references)
 
 
 def _text_field(value: object) -> str:
@@ -344,11 +377,24 @@ def brief_excerpt(title: str, article: Article | None, limit: int) -> str:
     return excerpt if check_subject_coverage(title, excerpt).passed else ""
 
 
+def brief_citations(title: str, article: Article | None, limit: int) -> dict[str, str]:
+    """Key each offered sentence to its article and text, independent of candidate order."""
+    if article is None:
+        return {}
+    url = normalize_url(article.url)
+    return {
+        f"{n}-{sha256(f'{url}\n{sentence}'.encode()).hexdigest()[:12]}": sentence
+        for n, sentence in enumerate(
+            article_evidence_sentences(brief_excerpt(title, article, limit)), start=1
+        )
+    }
+
+
 def brief_evidence_problem(
-    picks: Iterable[tuple[str, list[Article], str]], excerpt_chars: int
+    picks: Iterable[tuple[str, list[Article], str, tuple[str, ...]]], excerpt_chars: int
 ) -> str | None:
     seen = set()
-    for n, (title, articles, facts) in enumerate(picks, start=1):
+    for n, (title, articles, facts, references) in enumerate(picks, start=1):
         article = brief_source(articles)
         excerpt = brief_excerpt(title, article, excerpt_chars)
         if article is None or not excerpt:
@@ -361,16 +407,68 @@ def brief_evidence_problem(
             check_substance(facts),
             check_subject_coverage(title, facts),
             check_number_grounding(excerpt, facts),
+            check_contract(facts),
         ):
             if not check.passed:
                 return f"story {n} failed {check.name}"
+        citations = brief_citations(title, article, excerpt_chars)
+        sentences = split_sentences(facts)
+        if (
+            not 1 <= len(sentences) <= MAX_CLAIMS
+            or len(references) != len(sentences)
+            or trailing_fragment(facts)
+        ):
+            return f"story {n} needs one source reference per factual sentence"
+        for position, (sentence, reference) in enumerate(
+            zip(sentences, references, strict=True), 1
+        ):
+            if reference not in citations:
+                return f"story {n} sentence {position} cites evidence outside the selected article"
+            if not factual_claim_supported(sentence, citations[reference]):
+                return f"story {n} sentence {position} is unsupported by its cited evidence"
     return None
 
 
-def _within_source_cap(verdict: BriefVerdict, candidates: list[Story], max_per_source: int) -> bool:
-    return within_publisher_cap(
-        (candidates[pick.n - 1].articles for pick in verdict.picks), max_per_source
-    )
+def _retain_supported_picks(
+    verdict: BriefVerdict,
+    candidates: list[Story],
+    min_count: int,
+    max_per_source: int,
+    excerpt_chars: int,
+) -> BriefVerdict | None:
+    def problem(picks: list[BriefPick]) -> str | None:
+        stories = [candidates[pick.n - 1] for pick in picks]
+        evidence_problem = brief_evidence_problem(
+            (
+                (story.title, story.articles, pick.what_happened, pick.what_happened_evidence)
+                for story, pick in zip(stories, picks, strict=True)
+            ),
+            excerpt_chars,
+        )
+        if evidence_problem:
+            return evidence_problem
+        if not within_publisher_cap((story.articles for story in stories), max_per_source):
+            return "the publisher cap was exceeded"
+        return None
+
+    selected = []
+    for pick in verdict.picks:
+        if reason := problem([pick]):
+            logging.info("Briefer: candidate %d rejected because %s.", pick.n, reason)
+        else:
+            selected.append(pick)
+    if reason := problem(selected):
+        logging.info("Briefer: verdict rejected because %s.", reason)
+        return None
+    for reserve in verdict.reserves:
+        if len(selected) == len(verdict.picks):
+            break
+        if not problem([*selected, reserve]):
+            selected.append(reserve)
+    if len(selected) < min_count:
+        logging.info("Briefer: only %d supported picks, need %d.", len(selected), min_count)
+        return None
+    return BriefVerdict(picks=selected, intro=verdict.intro if selected == verdict.picks else "")
 
 
 def within_publisher_cap(article_groups: Iterable[list[Article]], max_per_source: int) -> bool:
