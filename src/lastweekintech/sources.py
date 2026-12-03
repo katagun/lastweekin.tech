@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 
 from tld import get_fld
 
-from lastweekintech.domain import Article, Discovery, VerifiedSource, as_utc
+from lastweekintech.domain import Article, Discovery, VerifiedSource, VerifiedUpdate, as_utc
 from lastweekintech.download import Download, fetch_public
 from lastweekintech.pipeline import (
     REQUEST_TIMEOUT,
@@ -22,6 +22,7 @@ from lastweekintech.pipeline import (
     _HostRateLimiter,
     extract_article_text,
 )
+from lastweekintech.quality import article_evidence_sentences, split_sentences
 from lastweekintech.text import article_url, normalize_url
 
 SourceDownload = Callable[[str], Download | str]
@@ -212,12 +213,15 @@ def _verify_page(
     body = extract_article_text(page.body, url) if isinstance(page, Download) else page
     if not body.strip():
         return None, "no_article_body"
+    update = (
+        _confirmed_update(body, max(start, date) if fresh and date else start, modified)
+        if can_be_update and modified is not None
+        else None
+    )
     if not fresh:
-        assert modified is not None
-        update = _confirmed_update(body, start, modified)
         if update is None:
             return None, "unconfirmed_update"
-        date, basis = update, "page_update_note"
+        date, basis = update.timestamp, "page_update_note"
 
     title = metadata.title
     if not title and direct_feeds:
@@ -229,7 +233,7 @@ def _verify_page(
 
     points = [a.article.hn_points for a in group if a.article.hn_points is not None]
     discoveries = tuple(dict.fromkeys(_discovery(a, observed_at) for a in group))
-    source = VerifiedSource(publisher, basis, discoveries)
+    source = VerifiedSource(publisher, basis, discoveries, update)
     return Article(
         title, url, publisher, body, date, max(points, default=None), verification=source
     ), ""
@@ -279,20 +283,27 @@ def _note_date(value: str) -> date | None:
         return None
 
 
-def _confirmed_update(body: str, start: datetime, modified: datetime) -> datetime | None:
+def _confirmed_update(body: str, start: datetime, modified: datetime) -> VerifiedUpdate | None:
     updates = []
     for note in _UPDATE_NOTE.finditer(body):
         value = " ".join(note["date"].split())
         if moment := _timestamp(value):
-            if start <= moment <= modified:
-                updates.append(as_utc(moment))
+            earliest = timestamp = moment
         elif (day := _note_date(value)) == modified.date():
             # A date-only note could have been written at any time that day.
             # Use the publisher's offset to check the earliest possible time.
-            midnight = datetime.combine(day, time.min, tzinfo=modified.tzinfo)
-            if start <= midnight:
-                return as_utc(modified)
-    return max(updates, default=None)
+            earliest = datetime.combine(day, time.min, tzinfo=modified.tzinfo)
+            timestamp = modified
+        else:
+            continue
+        if start <= earliest <= modified:
+            # Keep the first complete sentence on the dated note's line.
+            # The surrounding report can still describe the original event.
+            passage = body[note.end() : note.end() + 440].split("\n", 1)[0].lstrip(" \t.:;,)—-")
+            opening = next(iter(split_sentences(passage)), "")
+            sentence = next(iter(article_evidence_sentences(opening)), "")
+            updates.append(VerifiedUpdate(as_utc(timestamp), as_utc(earliest), sentence))
+    return max(updates, key=lambda update: update.timestamp, default=None)
 
 
 def _schema_articles(data: Any) -> Iterator[dict[str, Any]]:

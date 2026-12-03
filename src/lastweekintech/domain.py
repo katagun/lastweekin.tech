@@ -20,10 +20,18 @@ class Discovery:
 
 
 @dataclass(frozen=True)
+class VerifiedUpdate:
+    timestamp: datetime
+    earliest_at: datetime
+    sentence: str
+
+
+@dataclass(frozen=True)
 class VerifiedSource:
     publisher: str
     timestamp_basis: str
     discoveries: tuple[Discovery, ...]
+    update: VerifiedUpdate | None = None
 
 
 @dataclass
@@ -63,6 +71,12 @@ def representative_article(articles: Iterable[Article]) -> Article | None:
 
 
 @dataclass
+class EarlierCoverage:
+    date: str
+    summary: str
+
+
+@dataclass
 class Story:
     """Represents a deduplicated news story."""
 
@@ -77,6 +91,7 @@ class Story:
     # run or did not pick this story, and the page renders without it.
     why: str | None = None
     summary_evidence: SummaryEvidence | None = None
+    follow_up: EarlierCoverage | None = None
 
 
 @dataclass
@@ -101,6 +116,7 @@ class AiBrief:
     watch_next: str = ""
     score: float = 0.0
     what_happened_evidence: tuple[str, ...] = ()
+    follow_up: EarlierCoverage | None = None
 
 
 @dataclass

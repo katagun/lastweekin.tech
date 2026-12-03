@@ -160,7 +160,12 @@ def _append_entry(
     ET.SubElement(entry, "link", {"rel": "alternate", "type": "text/html", "href": page})
     # type="html" means the value is an escaped HTML fragment, which is what a
     # text node gives us for free: the serializer escapes it on the way out.
-    _text(entry, "content", _stories_html(edition), attrib={"type": "html"})
+    _text(
+        entry,
+        "content",
+        _stories_html(edition, base if entry_kind == "ai-daily" else ""),
+        attrib={"type": "html"},
+    )
 
 
 def _append_url(root: ET.Element, loc: str, lastmod: str | None) -> None:
@@ -170,7 +175,7 @@ def _append_url(root: ET.Element, loc: str, lastmod: str | None) -> None:
         _text(url, "lastmod", lastmod)
 
 
-def _stories_html(edition: dict[str, Any]) -> str:
+def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
     """Render an edition's stories as an ordered list of escaped HTML."""
     items = []
     for story in _ranked(edition):
@@ -183,8 +188,23 @@ def _stories_html(edition: dict[str, Any]) -> str:
         if source:
             headline += f" <em>&mdash; {source}</em>"
         body = f"<p>{headline}</p>"
+        follow_up = story.get("follow_up") if ai_daily_base else None
+        if isinstance(follow_up, dict):
+            previous = follow_up.get("previous_date")
+            changed = _esc(follow_up.get("what_changed"))
+            if (
+                changed
+                and isinstance(previous, str)
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", previous)
+            ):
+                href = _esc(f"{ai_daily_base}/archive/{previous}.html")
+                body += f"<p><strong>What changed</strong> {changed}</p>"
+                body += f'<p><a href="{href}">Previously covered on {previous}</a></p>'
+            else:
+                follow_up = None
         if summary:
             body += f"<p>{summary}</p>"
+        if summary or isinstance(follow_up, dict):
             if source_url := _esc(article_url(story.get("summary_source_url"))):
                 body += f'<p><a href="{source_url}">Read the source</a></p>'
         items.append(f"<li>{body}</li>")

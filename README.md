@@ -166,6 +166,14 @@ bonus requires coverage of the same story by two verified publishers.
 Edition JSON records the source checks. The workflow attempt record includes
 publisher counts, rejection reasons, and up to 30 links for manual review
 when a source's date or update could not be confirmed.
+
+To preview AI Daily follow-ups, copy the bundled config, set
+`ai_daily.follow_ups_enabled` to `true`, and pass the copy with `--config`.
+A later, dated update
+to the same article can re-enter selection. A selected follow-up cites the
+update in **What changed** and links to the most recent earlier AI Daily
+edition that covered the article. The scheduled configuration keeps the
+feature off for the rollout check.
 Each AI Daily factual sentence cites a complete sentence from the linked
 article. New editions record the evidence IDs in sentence order under
 `what_happened_evidence`. If the validated picks and reserves fall below the

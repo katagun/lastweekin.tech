@@ -14,7 +14,7 @@ import dataclasses
 import logging
 from collections import Counter
 from collections.abc import Callable, Iterable
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -26,10 +26,11 @@ from lastweekintech.briefer import (
     brief_evidence_problem,
     brief_excerpt,
     brief_source,
+    cited_update,
     within_publisher_cap,
 )
 from lastweekintech.config import AiDailySettings, Config
-from lastweekintech.domain import AiBrief, AiDigest, Article, Story, as_utc
+from lastweekintech.domain import AiBrief, AiDigest, Article, EarlierCoverage, Story, as_utc
 from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
     PACKAGE_DIR,
@@ -39,7 +40,12 @@ from lastweekintech.pipeline import (
     score_stories,
 )
 from lastweekintech.publication import list_archive, save_edition_json
-from lastweekintech.quality import editorial_evidence, supported_editorial_prose
+from lastweekintech.quality import (
+    editorial_evidence,
+    factual_claim_supported,
+    split_sentences,
+    supported_editorial_prose,
+)
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.sources import (
     SourceCandidate,
@@ -139,6 +145,8 @@ def build_ai_daily(
     record.consensus_missed = [entry.headline for entry in missed]
 
     with record.stage("exclude_repeats"):
+        if config.ai_daily.follow_ups_enabled:
+            _attach_follow_ups(stories, editions or [], now.date())
         ranked = drop_recently_published(
             stories,
             editions or [],
@@ -147,6 +155,7 @@ def build_ai_daily(
             keep_at_least=config.ai_daily.story_count,
             date_field="date",
             metrics=record,
+            is_follow_up=lambda story: story.follow_up is not None,
         )
 
     candidates = ranked[: config.ai_daily.candidate_pool]
@@ -215,6 +224,57 @@ def _distinct_reporting(citations: Iterable[Article]) -> bool:
     return len(publishers) >= 2 and len(bodies) >= 2
 
 
+def _attach_follow_ups(
+    stories: list[Story], editions: list[dict[str, Any]], edition_date: date
+) -> None:
+    """Allow a repeat when the same article documents a later development."""
+    prior: dict[str, list[tuple[EarlierCoverage, datetime | None]]] = {}
+    for edition in editions:
+        if not isinstance(edition, dict):
+            continue
+        label = edition.get("date")
+        published = _parse_date(label)
+        if published is None or label != published.isoformat() or published >= edition_date:
+            continue
+        try:
+            generated = datetime.fromisoformat(str(edition.get("generated_at", "")))
+        except ValueError:
+            generated = None
+        # A midnight placeholder on an old archive does not establish when
+        # we covered the story.
+        if (
+            generated is None
+            or generated.tzinfo is None
+            or generated <= datetime.combine(published, time.min, tzinfo=UTC)
+        ):
+            generated = None
+        entries = edition.get("stories")
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if not isinstance(entry, dict) or not (key := normalize_url(entry.get("url", ""))):
+                continue
+            summary = entry.get("what_happened") or entry.get("summary")
+            coverage = EarlierCoverage(label, summary if isinstance(summary, str) else "")
+            prior.setdefault(key, []).append((coverage, generated))
+
+    for story in stories:
+        article = brief_source(story.articles)
+        if not article or not article.verification or not (update := article.verification.update):
+            continue
+        if not update.sentence or not (matches := prior.get(normalize_url(article.url))):
+            continue
+        earlier, generated = max(matches, key=lambda match: match[0].date)
+        if generated is None or update.earliest_at <= generated:
+            continue
+        if split_sentences(earlier.summary) and not any(
+            factual_claim_supported(update.sentence, claim)
+            for previous, _ in matches
+            for claim in split_sentences(previous.summary)
+        ):
+            story.follow_up = earlier
+
+
 def select_ai_daily_edition(candidates: list[Story], verdict: BriefVerdict) -> list[AiBrief]:
     """Turn the briefer's verdict into the day's briefs, in its chosen order.
 
@@ -236,6 +296,7 @@ def _to_ai_brief(story: Story, pick: BriefPick) -> AiBrief:
         watch_next=pick.watch_next,
         score=story.score,
         what_happened_evidence=pick.what_happened_evidence,
+        follow_up=story.follow_up,
     )
 
 
@@ -253,6 +314,12 @@ def briefing_problem(briefs: list[AiBrief], settings: AiDailySettings) -> str | 
     )
     if problem:
         return problem
+    if any(
+        brief.follow_up
+        and not cited_update(brief.articles, brief.what_happened, brief.what_happened_evidence)
+        for brief in briefs
+    ):
+        return "a follow-up needs a factual claim citing its dated update"
     if not within_publisher_cap((brief.articles for brief in briefs), settings.max_per_source):
         return f"more than {settings.max_per_source} stories from the same publisher"
     return None
@@ -292,6 +359,16 @@ def build_ai_edition(
         }
         if brief.what_happened_evidence:
             entry["what_happened_evidence"] = list(brief.what_happened_evidence)
+        if brief.follow_up and (
+            change := cited_update(
+                brief.articles, brief.what_happened, brief.what_happened_evidence
+            )
+        ):
+            entry["follow_up"] = {
+                "previous_date": brief.follow_up.date,
+                "what_changed": change[0],
+                "evidence_id": change[1],
+            }
         if verified := [
             {
                 "url": article.url,
@@ -360,6 +437,43 @@ def _parse_date(value: Any) -> date | None:
         return None
 
 
+def _render_editions(editions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep archive links resolvable and show the change sentence only once."""
+    labels = {edition["date"] for edition in editions}
+    views = []
+    for edition in editions:
+        stories = []
+        for story in edition["stories"]:
+            follow_up = story.get("follow_up")
+            if follow_up is None:
+                stories.append(story)
+                continue
+            view = {key: value for key, value in story.items() if key != "follow_up"}
+            stories.append(view)
+            if not isinstance(follow_up, dict):
+                continue
+            previous = follow_up.get("previous_date")
+            change = follow_up.get("what_changed")
+            facts = story.get("what_happened")
+            if (
+                not isinstance(previous, str)
+                or previous not in labels
+                or not (previous_date := _parse_date(previous))
+                or previous != previous_date.isoformat()
+                or previous >= edition["date"]
+                or not isinstance(change, str)
+                or not isinstance(facts, str)
+            ):
+                continue
+            claims = split_sentences(facts)
+            if change not in claims:
+                continue
+            background = " ".join(sentence for sentence in claims if sentence != change)
+            view.update(follow_up=follow_up, what_happened=background, summary=background)
+        views.append({**edition, "stories": stories})
+    return views
+
+
 def generate_ai_site(
     editions: list[dict[str, Any]],
     output_dir: Path,
@@ -376,7 +490,7 @@ def generate_ai_site(
 
     output = output_dir / AI_DAILY_SUBDIR
     previous = (previous_output_dir or output_dir) / AI_DAILY_SUBDIR
-    editions = sorted(editions, key=lambda e: e["date"], reverse=True)
+    editions = _render_editions(sorted(editions, key=lambda e: e["date"], reverse=True))
     section_url = f"{site_url.rstrip('/')}/{AI_DAILY_SUBDIR}"
     written = render_edition_pages(
         editions,

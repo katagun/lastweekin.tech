@@ -503,6 +503,8 @@ def drop_recently_published(
     keep_at_least: int,
     date_field: str = "week",
     metrics: RunMetrics | None = None,
+    *,
+    is_follow_up: Callable[[Story], bool] | None = None,
 ) -> list[Story]:
     """Remove stories the recent archive already published.
 
@@ -534,7 +536,7 @@ def drop_recently_published(
 
     fresh, repeats = [], []
     for story in stories:
-        if _was_published(story, urls, titles):
+        if not (is_follow_up and is_follow_up(story)) and _was_published(story, urls, titles):
             repeats.append(story)
         else:
             fresh.append(story)

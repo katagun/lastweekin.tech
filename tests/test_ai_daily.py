@@ -13,10 +13,11 @@ from test_build_digest import entry, feeds_for
 from test_fetch import FakeEntry
 
 from lastweekintech import ai_daily
-from lastweekintech.briefer import BriefPick, BriefVerdict, brief_citations
+from lastweekintech.briefer import Briefer, BriefPick, BriefVerdict, brief_citations
 from lastweekintech.config import Feed
 from lastweekintech.download import Download
 from lastweekintech.metrics import RunMetrics
+from lastweekintech.summarizer import Completion
 
 ARS_FEED = "https://ars.example/feed.xml"
 WIRED_FEED = "https://wired.example/feed.xml"
@@ -559,6 +560,126 @@ class TestBuildAiDaily:
         run(test_config, briefer, parse=parse, editions=editions)
         assert "A repeat AI story" not in briefer.seen_candidates
         assert "A fresh AI story" in briefer.seen_candidates
+
+    @pytest.mark.parametrize(
+        "version", ["updated", "resurfaced", "already covered", "restates", "uncited", "disabled"]
+    )
+    def test_replays_a_follow_up_and_hn_resubmissions_of_the_same_url(
+        self, config, tmp_path, version
+    ):
+        config = small_config(config)
+        config.ai_daily.story_count = 1
+        config.ai_daily.candidate_pool = 1
+        config.ai_daily.follow_ups_enabled = version != "disabled"
+        title = "Acme releases an inference accelerator"
+        url = "https://publisher.com/acme"
+        fresh_title = "Nova releases a memory controller"
+        fresh_url = "https://other.com/nova"
+        previous_summary = "Acme released an inference accelerator for internal testing."
+        change = "Acme published independent benchmark results for its inference accelerator."
+        fresh_claim = "Nova released a memory controller for low-power devices."
+        previous = {
+            "date": "2026-08-09",
+            "generated_at": "2026-08-09T18:00:00Z",
+            "stories": [
+                {
+                    "title": title,
+                    "url": url + "?utm_source=archive",
+                    "what_happened": previous_summary,
+                }
+            ],
+        }
+        older = {**previous, "date": "2026-08-08", "generated_at": "2026-08-08T18:00:00Z"}
+        update_time = (
+            "2026-08-09T17:00:00Z" if version == "already covered" else "2026-08-10T08:00:00Z"
+        )
+        note_text = previous_summary if version == "restates" else change
+        note = "" if version == "resurfaced" else f"<p>Update: {update_time}. {note_text}</p>"
+        # Keep the dated note beyond the normal excerpt offered to the model.
+        background = f"<p>{previous_summary}</p>" * 15
+        pages = {
+            url: page(
+                url,
+                title,
+                published=NOW - timedelta(days=4),
+                modified=NOW,
+                body=background + note,
+            ),
+            fresh_url: page(fresh_url, fresh_title, published=NOW, body=f"<p>{fresh_claim}</p>"),
+        }
+        selects_update = version in {"updated", "uncited"}
+
+        def complete(model, messages, max_tokens):
+            [candidate] = json.loads(messages[-1]["content"])["candidates"]
+            assert candidate["title"] == (title if selects_update else fresh_title)
+            claim = {"updated": change, "uncited": previous_summary}.get(version, fresh_claim)
+            evidence = next(
+                s["evidence_id"] for s in candidate["source_sentences"] if s["text"] == claim
+            )
+            claims = [{"text": claim, "evidence_id": evidence}]
+            if selects_update:
+                update_id = next(
+                    s["evidence_id"] for s in candidate["source_sentences"] if s["text"] == change
+                )
+                assert candidate["follow_up"]["update_evidence_id"] == update_id
+                assert candidate["follow_up"]["previous_date"] == previous["date"]
+            if version == "updated":
+                background_id = next(
+                    s["evidence_id"]
+                    for s in candidate["source_sentences"]
+                    if s["text"] == previous_summary
+                )
+                claims.insert(0, {"text": previous_summary, "evidence_id": background_id})
+            return Completion(
+                text=json.dumps({
+                    "picks": [
+                        {
+                            "n": 1,
+                            "theme": "Capabilities",
+                            "what_happened": claims,
+                        }
+                    ]
+                })
+            )
+
+        digest = run(
+            config,
+            Briefer(config.ai_daily.briefing, complete=complete),
+            editions=[older, previous],
+            download=pages.__getitem__,
+            hn_fetch=lambda *_: {
+                "hits": [
+                    hn_hit(title, url, points=300),
+                    hn_hit(fresh_title, fresh_url),
+                ]
+            },
+        )
+        if version == "uncited":
+            assert digest.briefs == []
+            return
+        assert ai_daily.briefing_problem(digest.briefs, config.ai_daily) is None
+        current = ai_daily.build_ai_edition(digest.briefs, date=NOW.date().isoformat(), now=NOW)
+        [story] = current["stories"]
+        generate(tmp_path, [current, older, previous])
+        html = (tmp_path / "ai/index.html").read_text()
+        feed = ET.parse(tmp_path / "ai/feed.xml").getroot()  # noqa: S314 - generated locally
+        atom = feed.findtext("{*}entry/{*}content")
+        if version == "updated":
+            assert story["follow_up"]["previous_date"] == previous["date"]
+            assert story["follow_up"]["what_changed"] == change
+            assert 'href="archive/2026-08-09.html"' in html
+            assert "Previously covered" in html and "What changed" in html
+            assert previous_summary in html and previous_summary in atom
+            assert html.count(change) == 1
+            assert 'href="https://lastweekin.tech/ai/archive/2026-08-09.html"' in atom
+            assert atom.count(change) == 1
+            generate(tmp_path / "partial", [current])
+            partial = (tmp_path / "partial/ai/index.html").read_text()
+            assert "Previously covered" not in partial
+            assert change in partial
+        else:
+            assert "follow_up" not in story
+            assert "Previously covered" not in html and "What changed" not in atom
 
 
 class TestAiEditionStorage:
