@@ -13,7 +13,7 @@ from test_build_digest import entry, feeds_for
 from test_fetch import FakeEntry
 
 from lastweekintech import ai_daily
-from lastweekintech.briefer import BriefPick, BriefVerdict
+from lastweekintech.briefer import BriefPick, BriefVerdict, brief_citations
 from lastweekintech.config import Feed
 from lastweekintech.download import Download
 from lastweekintech.metrics import RunMetrics
@@ -325,7 +325,9 @@ class TestBuildAiDaily:
         config = small_config(config)
         config.ai_daily.max_per_source = 1
         picks = [
-            replace(brief_pick(n), what_happened=f"{title}. The report describes the result.")
+            replace(
+                brief_pick(n), what_happened=f"{title}. The report describes the result in detail."
+            )
             for n, title in enumerate(titles, 1)
         ]
         briefer = FakeBriefer(BriefVerdict(picks=picks))
@@ -343,6 +345,10 @@ class TestBuildAiDaily:
             download=lambda url: page(url, pages[url], published=NOW - timedelta(hours=1)),
         )
         assert metrics.source_publishers == {"publisher.co.uk": 2}
+        for brief in digest.briefs:
+            brief.what_happened_evidence = tuple(
+                brief_citations(brief.title, brief.articles[0], 600)
+            )
         assert ai_daily.briefing_problem(digest.briefs, config.ai_daily) == (
             "more than 1 stories from the same publisher"
         )
