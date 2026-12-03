@@ -28,17 +28,35 @@ app = typer.Typer(add_completion=False)
 DraftOutput = Annotated[
     Path | None, typer.Option("--draft-out", help="Save a validated draft for review and exit.")
 ]
+PreparedDraftOutput = Annotated[
+    Path | None, typer.Option("--prepare-draft", help="Prepare the next edition for a publisher.")
+]
 
 
 def _capture_draft(
-    draft_out: Path | None, edition: dict[str, Any], record: metrics.RunMetrics
+    draft_out: Path | None,
+    edition: dict[str, Any],
+    record: metrics.RunMetrics,
+    *,
+    include_record: bool = False,
 ) -> bool:
+    if draft_out is not None:
+        record.status = "prepared"
+        digest = save_draft(
+            draft_out,
+            record.product,
+            edition,
+            exceptions=record.validation_reasons,
+            generation_record=metrics.attempt_payload(record) if include_record else None,
+        )
+        typer.echo(f"Saved validated draft {draft_out}\nSHA-256 {digest}")
+        return True
     if not record.validation_reasons:
-        capture = os.getenv("LWIT_DRAFT_ARTIFACT")
-        if path := draft_out or (Path(capture) if capture else None):
+        if capture := os.getenv("LWIT_DRAFT_ARTIFACT"):
+            path = Path(capture)
             digest = save_draft(path, record.product, edition)
             typer.echo(f"Saved validated draft {path}\nSHA-256 {digest}")
-    return draft_out is not None
+    return False
 
 
 def _edition_date(value: str | None, now: datetime, option: str) -> str:
@@ -67,6 +85,8 @@ def _reuse_edition(
     read_archive: Callable[[], list[dict[str, Any]]],
     render: Callable[..., list[Path]],
     record: metrics.RunMetrics,
+    *,
+    prepare_draft: Path | None = None,
 ) -> bool:
     if not force and publication.complete():
         record.status = "already_published"
@@ -80,6 +100,8 @@ def _reuse_edition(
         edition = publication.recover(force=force)
         if edition is None:
             return False
+        if prepare_draft is not None:
+            return _capture_draft(prepare_draft, edition, record)
         config = get_config(config_path)
     except (ConfigError, ValueError) as exc:
         record.status = "configuration_error"
@@ -131,6 +153,7 @@ def run(
         typer.Option("--no-metrics", help="Skip writing the run record to data/runs/."),
     ] = False,
     draft_out: DraftOutput = None,
+    prepare_draft: PreparedDraftOutput = None,
 ):
     """Run the LastWeekIn.Tech data pipeline."""
     now = datetime.now(UTC)
@@ -138,6 +161,8 @@ def run(
     publication = Publication(data_dir, site_dir, "week", week)
     if draft_out is not None and (dry_run or skip_gate):
         raise typer.BadParameter("Use --draft-out by itself for a validated preview.")
+    if prepare_draft is not None and (dry_run or draft_out is not None):
+        raise typer.BadParameter("Use --prepare-draft without a preview option.")
     preview = dry_run or draft_out is not None
     with (
         nullcontext() if preview else publication.lock,
@@ -152,9 +177,19 @@ def run(
             partial(pipeline.list_editions, data_dir),
             pipeline.generate_site,
             record,
+            prepare_draft=prepare_draft,
         ):
             return
-        _run_weekly(publication, config_path, now, skip_gate, dry_run, draft_out, record)
+        _run_weekly(
+            publication,
+            config_path,
+            now,
+            skip_gate,
+            dry_run,
+            prepare_draft or draft_out,
+            record,
+            include_record=prepare_draft is not None and not no_metrics,
+        )
 
 
 def _run_weekly(
@@ -165,6 +200,8 @@ def _run_weekly(
     dry_run: bool,
     draft_out: Path | None,
     record: metrics.RunMetrics,
+    *,
+    include_record: bool,
 ) -> None:
     data_dir = publication.data_dir
     week = publication.edition_date
@@ -211,7 +248,7 @@ def _run_weekly(
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
-    if _capture_draft(draft_out, edition, record):
+    if _capture_draft(draft_out, edition, record, include_record=include_record):
         return
 
     with record.stage("publish"):
@@ -249,6 +286,7 @@ def ai_daily_command(
         typer.Option("--dry-run", help="Print the briefing instead of writing any files."),
     ] = False,
     draft_out: DraftOutput = None,
+    prepare_draft: PreparedDraftOutput = None,
 ):
     """Run the AI Daily briefing pipeline."""
     now = datetime.now(UTC)
@@ -262,6 +300,8 @@ def ai_daily_command(
     )
     if draft_out is not None and dry_run:
         raise typer.BadParameter("Use --draft-out by itself for a validated preview.")
+    if prepare_draft is not None and (dry_run or draft_out is not None):
+        raise typer.BadParameter("Use --prepare-draft without a preview option.")
     preview = dry_run or draft_out is not None
     with (
         nullcontext() if preview else publication.lock,
@@ -276,9 +316,19 @@ def ai_daily_command(
             partial(ai_daily.list_ai_editions, data_dir),
             ai_daily.generate_ai_site,
             record,
+            prepare_draft=prepare_draft,
         ):
             return
-        _run_ai_daily(publication, data_dir, config_path, now, dry_run, draft_out, record)
+        _run_ai_daily(
+            publication,
+            data_dir,
+            config_path,
+            now,
+            dry_run,
+            prepare_draft or draft_out,
+            record,
+            include_record=prepare_draft is not None,
+        )
 
 
 def _run_ai_daily(
@@ -289,6 +339,8 @@ def _run_ai_daily(
     dry_run: bool,
     draft_out: Path | None,
     record: metrics.RunMetrics,
+    *,
+    include_record: bool,
 ) -> None:
     try:
         config = get_config(config_path)
@@ -337,7 +389,7 @@ def _run_ai_daily(
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
         return
 
-    if _capture_draft(draft_out, edition, record):
+    if _capture_draft(draft_out, edition, record, include_record=include_record):
         return
 
     with record.stage("publish"):
@@ -356,12 +408,24 @@ def publish_draft(
     site_dir: Annotated[Path, typer.Option("--site-dir", "-s")] = Path("public"),
     config_path: Annotated[Path | None, typer.Option("--config", "-c")] = None,
     force: Annotated[bool, typer.Option("--force", help="Replace an existing edition.")] = False,
+    product: Annotated[
+        str | None, typer.Option("--product", help="Expected draft product.")
+    ] = None,
+    edition_date: Annotated[
+        str | None, typer.Option("--edition-date", help="Expected draft edition date.")
+    ] = None,
+    skip_gate: Annotated[
+        bool, typer.Option("--skip-gate", help="Accept an approved weekly completeness override.")
+    ] = False,
 ) -> None:
     """Publish an approved draft without fetching articles or calling models."""
     try:
-        product, edition = read_draft(path, sha256)
+        draft = read_draft(path, sha256, allow_incomplete=skip_gate)
+        edition = draft.edition
+        if product is not None and product != draft.product:
+            raise ValueError("The approved draft is for a different product.")
         config = get_config(config_path)
-        if product == "weekly":
+        if draft.product == "weekly":
             date_field, section = "week", ""
             read_archive, render = pipeline.list_editions, pipeline.generate_site
         else:
@@ -369,17 +433,21 @@ def publish_draft(
             read_archive, render = ai_daily.list_ai_editions, ai_daily.generate_ai_site
 
         label = _edition_date(edition[date_field], datetime.now(UTC), "draft date")
+        if edition_date is not None and edition_date != label:
+            raise ValueError("The approved draft is for a different edition date.")
         publication = Publication(data_dir / section, site_dir, date_field, label, section)
         with publication.lock:
+            if publication.complete() and publication.recover(force=False) == edition:
+                typer.echo(f"The approved {label} edition is already published.")
+                return
             existing = publication.recover(force=force)
             if existing is not None and not force and existing != edition:
                 raise ValueError(f"The {label} edition is different. Use --force to replace it.")
-            if existing == edition and publication.complete():
-                typer.echo(f"The approved {label} edition is already published.")
-                return
             publication.publish(
                 edition, read_archive(data_dir), partial(render, site_url=config.site_url)
             )
+            if draft.generation_record is not None:
+                metrics.write_published_draft_metrics(draft.generation_record, publication.data_dir)
     except (ConfigError, ValueError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
