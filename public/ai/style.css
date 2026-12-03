@@ -423,6 +423,17 @@ main {
   font-variant-numeric: oldstyle-nums;
 }
 
+.story-summary-source {
+  margin: 0.3rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.story-summary-source a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
 /* The editor's case for the story — the one element this site has that no
    feed reader does, so it carries the page's signature: an oxblood rule and
    the display face in roman. */

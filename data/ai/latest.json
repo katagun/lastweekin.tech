@@ -1,98 +1,160 @@
 {
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02T13:19:29.615622+00:00",
-  "intro": "A quieter cycle dominated by security disclosures and chip-export fallout, alongside two notable open-weight/model releases from Amazon and Google DeepMind.",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T13:19:40.446356+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-      "source": "Hacker News",
+      "title": "Tech giants and NSA urge encryption overhaul following undisclosed AI discoveries",
+      "source": "techspot.com",
       "sources": [
-        "Hacker News",
-        "Slashdot",
-        "The Register",
-        "WIRED"
+        "techspot.com"
       ],
-      "source_count": 4,
-      "url": "https://www.aboutamazon.com/amazon-ergo",
-      "theme": "Open Source",
-      "hn_points": 1576,
-      "score": 14.458,
-      "what_happened": "Amazon introduced Ergo, an agentic reasoning model built for enterprise agent and software-development work, releasing it as a fully open-weights model. Amazon says Ergo is designed to be one of the fastest and lowest-cost models available while remaining highly capable, giving customers the option to run it on their own hardware or fine-tune it with their own data.",
-      "why_it_matters": "A major cloud provider releasing open weights for an agentic coding/enterprise model signals that frontier labs no longer see open-weights as solely a differentiator for smaller players like Meta or Mistral — it's becoming a competitive requirement even for hyperscalers selling compute. This intensifies pressure on closed-model vendors (OpenAI, Anthropic) competing for enterprise agent workloads, and gives developers another credible self-hosted option for cost-sensitive agentic deployments.",
-      "watch_next": "Watch for independent benchmarks comparing Ergo against DeepSeek, Llama, and Qwen on agentic coding tasks, and whether Amazon bundles it tightly with Bedrock/AWS infrastructure.",
-      "summary": "Amazon introduced Ergo, an agentic reasoning model built for enterprise agent and software-development work, releasing it as a fully open-weights model. Amazon says Ergo is designed to be one of the fastest and lowest-cost models available while remaining highly capable, giving customers the option to run it on their own hardware or fine-tune it with their own data."
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.947,
+      "what_happened": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
+      "summary_source_url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+      "what_happened_evidence": [
+        "2-f9dfa42d71b5",
+        "3-68bf0537cbae",
+        "4-2e116e9acbe1"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-03T12:03:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
     },
     {
       "rank": 2,
-      "title": "Jensen Huang admits NVIDIA AI chips were shipped to China",
-      "source": "TechSpot",
+      "title": "A Dutch company sues OpenAI for 155 million euros and wants its data out of ChatGPT",
+      "source": "maccus.fr",
       "sources": [
-        "Engadget",
-        "TechSpot"
+        "maccus.fr"
       ],
-      "source_count": 2,
-      "url": "https://www.techspot.com/news/114792-jensen-huang-finally-admits-nvidia-chips-smuggled-china.html",
-      "theme": "Infrastructure & Chips",
-      "hn_points": null,
-      "score": 3.93,
-      "what_happened": "Nvidia CEO Jensen Huang admitted under oath that the company's AI chips were diverted to China, reversing years of public denials that any smuggling or diversion had occurred. The admission follows prior clashes, including with Anthropic in 2025, over whether Nvidia's advanced GPUs should remain restricted from Chinese buyers.",
-      "why_it_matters": "This sworn admission undercuts Nvidia's long-standing public position and could strengthen legal and regulatory cases alleging large-scale circumvention of US export controls, adding credibility to the pattern already surfaced in federal cases tracing hundreds of millions of dollars in diverted chips. It raises the stakes for Nvidia's relationship with US export enforcement agencies and could trigger tighter compliance requirements or penalties.",
-      "watch_next": "Watch for follow-on regulatory action from the Commerce Department or congressional scrutiny, and whether other hyperscalers face similar disclosure pressure.",
-      "summary": "Nvidia CEO Jensen Huang admitted under oath that the company's AI chips were diverted to China, reversing years of public denials that any smuggling or diversion had occurred. The admission follows prior clashes, including with Anthropic in 2025, over whether Nvidia's advanced GPUs should remain restricted from Chinese buyers."
+      "source_count": 1,
+      "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+      "theme": "Industry & Economics",
+      "hn_points": 26,
+      "score": 0.977,
+      "what_happened": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
+      "summary_source_url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+      "what_happened_evidence": [
+        "1-60488b71493d",
+        "3-b00e2a97ef32",
+        "4-cfad6f4a0e16"
+      ],
+      "source_verification": [
+        {
+          "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+          "publisher": "maccus.fr",
+          "timestamp": "2026-12-03T02:22:04+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+              "discovered_at": "2026-12-03T10:20:19+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
     },
     {
       "rank": 3,
-      "title": "Canada joins UK, European Commission, 'fesses up to being pwned by AI-enabled attackers",
-      "source": "The Register",
+      "title": "‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption",
+      "source": "wired.com",
       "sources": [
-        "Slashdot",
-        "The Register"
+        "wired.com"
       ],
-      "source_count": 2,
-      "url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677",
+      "source_count": 1,
+      "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
       "theme": "Security & Safety",
       "hn_points": null,
-      "score": 3.278,
-      "what_happened": "Canada's government disclosed that its import/export system covering firearms and military goods was breached by AI-enabled attackers, following similar disclosures by the UK and the European Commission. Foreign Affairs Minister Anita Anand confirmed Global Affairs Canada detected unauthorized access and said web services may be taken offline to apply security patches.",
-      "why_it_matters": "A third G7-aligned government body confirming compromise by AI-assisted attackers in quick succession suggests a coordinated or widespread exploitation campaign targeting government systems, not isolated incidents. It underscores how AI tooling is lowering the barrier for sophisticated intrusions into sensitive government infrastructure, including systems tied to military and export controls — a particularly sensitive target given ongoing AI-chip export disputes.",
-      "watch_next": "Watch for attribution details, whether other governments disclose similar breaches, and what specific AI techniques attackers used.",
-      "summary": "Canada's government disclosed that its import/export system covering firearms and military goods was breached by AI-enabled attackers, following similar disclosures by the UK and the European Commission. Foreign Affairs Minister Anita Anand confirmed Global Affairs Canada detected unauthorized access and said web services may be taken offline to apply security patches."
+      "score": 0.945,
+      "what_happened": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
+      "summary_source_url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+      "what_happened_evidence": [
+        "1-67bdd1b79913"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-03T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
     },
     {
       "rank": 4,
-      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
-      "source": "The Hacker News",
+      "title": "Character.ai to Auction Off Millions of User Chatlogs as Bankruptcy Looms",
+      "source": "extremetech.com",
       "sources": [
-        "BleepingComputer",
-        "The Hacker News"
-      ],
-      "source_count": 2,
-      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 3.361,
-      "what_happened": "A flaw in Docker Sandboxes, which isolates AI coding agents in virtual machines, allowed a malicious update to a third-party agent kit to exfiltrate developers' Anthropic, OpenAI, or GitHub API keys after a single approval. Endor Labs researcher Peyton Kennedy demonstrated the vulnerability, tracked as CVE-2026-136998, and Docker patched it in version 0.55.0.",
-      "why_it_matters": "As coding agents proliferate and plug into sensitive credentials, supply-chain-style attacks through agent kit updates become a serious new attack surface — bypassing the isolation that sandboxing was supposed to guarantee. This highlights a broader safety gap in the fast-growing AI coding agent ecosystem, where trust is extended to third-party kits with insufficient update-time scrutiny.",
-      "watch_next": "Watch for similar vulnerability disclosures in other agent sandboxing products and whether vendors add stricter permission re-approval for kit updates.",
-      "summary": "A flaw in Docker Sandboxes, which isolates AI coding agents in virtual machines, allowed a malicious update to a third-party agent kit to exfiltrate developers' Anthropic, OpenAI, or GitHub API keys after a single approval. Endor Labs researcher Peyton Kennedy demonstrated the vulnerability, tracked as CVE-2026-136998, and Docker patched it in version 0.55.0."
-    },
-    {
-      "rank": 5,
-      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-      "source": "Hacker News",
-      "sources": [
-        "Hacker News"
+        "extremetech.com"
       ],
       "source_count": 1,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
-      "theme": "Capabilities",
-      "hn_points": 270,
-      "score": 5.307,
-      "what_happened": "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate drug treatments, aimed at accelerating cancer research. Working with academic partners, the team used CellGemma's predictions to identify candidate drugs that sensitize previously resistant tumor cells in lab tests.",
-      "why_it_matters": "This extends Google's strategy of applying frontier model techniques to specialized scientific domains (following AlphaFold and other Gemma variants), demonstrating tangible lab-validated results rather than just benchmark claims. Open foundation models for biology could meaningfully compress drug discovery timelines by letting researchers virtually screen thousands of compounds before costly wet-lab work.",
-      "watch_next": "Watch for adoption by pharma and academic labs, and whether DeepMind publishes benchmark comparisons against other cell-response prediction models.",
-      "summary": "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate drug treatments, aimed at accelerating cancer research. Working with academic partners, the team used CellGemma's predictions to identify candidate drugs that sensitize previously resistant tumor cells in lab tests."
+      "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.945,
+      "what_happened": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
+      "summary_source_url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+      "what_happened_evidence": [
+        "1-3d1692e766fe",
+        "2-e905d7f3209d"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-03T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

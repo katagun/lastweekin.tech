@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T13:19:40.446356+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Tech giants and NSA urge encryption overhaul following undisclosed AI discoveries",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.947,
+      "what_happened": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
+      "summary_source_url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+      "what_happened_evidence": [
+        "2-f9dfa42d71b5",
+        "3-68bf0537cbae",
+        "4-2e116e9acbe1"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-03T12:03:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "A Dutch company sues OpenAI for 155 million euros and wants its data out of ChatGPT",
+      "source": "maccus.fr",
+      "sources": [
+        "maccus.fr"
+      ],
+      "source_count": 1,
+      "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+      "theme": "Industry & Economics",
+      "hn_points": 26,
+      "score": 0.977,
+      "what_happened": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
+      "summary_source_url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+      "what_happened_evidence": [
+        "1-60488b71493d",
+        "3-b00e2a97ef32",
+        "4-cfad6f4a0e16"
+      ],
+      "source_verification": [
+        {
+          "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+          "publisher": "maccus.fr",
+          "timestamp": "2026-12-03T02:22:04+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+              "discovered_at": "2026-12-03T10:20:19+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption",
+      "source": "wired.com",
+      "sources": [
+        "wired.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.945,
+      "what_happened": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
+      "summary_source_url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+      "what_happened_evidence": [
+        "1-67bdd1b79913"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-03T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Character.ai to Auction Off Millions of User Chatlogs as Bankruptcy Looms",
+      "source": "extremetech.com",
+      "sources": [
+        "extremetech.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.945,
+      "what_happened": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
+      "summary_source_url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+      "what_happened_evidence": [
+        "1-3d1692e766fe",
+        "2-e905d7f3209d"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-03T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
+              "discovered_at": "2026-12-03T13:19:51.560933+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
