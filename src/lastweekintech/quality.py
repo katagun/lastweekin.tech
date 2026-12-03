@@ -695,6 +695,43 @@ _EDITORIAL_DIRECTIVE = re.compile(
     re.IGNORECASE,
 )
 
+_WEIGHTS = r"(?:model (?:weights|parameters)|weights)"
+_WEIGHT_OBJECT = rf"(?:(?:the|its|their) )?(?:downloadable )?{_WEIGHTS}"
+_PUBLIC_WEIGHT_ACCESS = re.compile(
+    rf"\b(?:the public|anyone) can (?:access|download|obtain) (?:the )?{_WEIGHTS}\b"
+)
+_WEIGHTS_RELEASED = re.compile(
+    rf"\b(?:released|published|made available) {_WEIGHT_OBJECT}\b"
+    rf"|\b(?:released|published) [^.!?;]{{1,80}}? with (?:publicly )?downloadable {_WEIGHTS}\b"
+    rf"|\b{_WEIGHTS} (?:are|were) (?:publicly available|available for download|downloadable)\b"
+)
+_WEIGHTS_WITHHELD = re.compile(
+    rf"\b(?:withheld|withholds) {_WEIGHT_OBJECT}\b"
+    rf"|\b(?:not|never|didn't) (?:release|publish|share) [^.!?;]{{0,80}}\b{_WEIGHTS}\b"
+    rf"|\b{_WEIGHTS} (?:are|were) (?:withheld|unavailable|not (?:publicly )?available)\b"
+    rf"|\b(?:the public|anyone) (?:cannot|can not|can't) (?:access|download|obtain)"
+    rf" (?:the )?{_WEIGHTS}\b"
+)
+_QUALIFIED_RELEASE = re.compile(
+    r"\b(?:if|would|could|may|might|only|private|restricted|not|never|plans?|planned)\b|n't\b"
+)
+
+
+def _weight_availability(text: str) -> set[str]:
+    """Recognize explicit release and withholding claims about model weights."""
+    availability = set()
+    if _WEIGHTS_WITHHELD.search(text):
+        availability.add("withheld")
+    if not _QUALIFIED_RELEASE.search(text) and (
+        _WEIGHTS_RELEASED.search(text) or _PUBLIC_WEIGHT_ACCESS.search(text)
+    ):
+        availability.add("public")
+    return availability
+
+
+def _normalized_prose(text: str) -> str:
+    return " ".join(normalize_text(text).casefold().split())
+
 
 def editorial_evidence(excerpt: str, quote: str) -> str:
     """Resolve a draft's private evidence quote to a complete source sentence."""
@@ -723,14 +760,27 @@ def supported_editorial_prose(text: str, evidence: list[str]) -> str:
             if len(token) >= 3 and token.lower() not in _COMMON_WORDS
         }
 
-    witnesses = [(quote, terms(quote)) for quote in evidence if quote]
+    witnesses = [
+        (quote, terms(quote), _weight_availability(_normalized_prose(quote)))
+        for quote in evidence
+        if quote
+    ]
     for sentence in split_sentences(text):
         words = terms(sentence)
+        normalized = _normalized_prose(sentence)
+        availability = _weight_availability(normalized)
+        # A complete statement of public access can paraphrase the release
+        # predicate and its object without sharing the source's wording.
+        access_paraphrase = (
+            availability == {"public"}
+            and _PUBLIC_WEIGHT_ACCESS.fullmatch(normalized.rstrip(".!?")) is not None
+        )
         if not any(
-            len(words & source_words) >= 2
+            (not availability or (len(availability) == 1 and availability == source_availability))
+            and (access_paraphrase or len(words & source_words) >= 2)
             and check_number_grounding(quote, sentence).passed
             and check_entity_grounding(quote, sentence).passed
-            for quote, source_words in witnesses
+            for quote, source_words, source_availability in witnesses
         ):
             return ""
     return text
