@@ -102,8 +102,20 @@
               {{ story.title }}
               {% endif %}
             </h2>
+            {% if story.follow_up %}
+            <p class="story-case">
+              <span class="story-case-label">What changed</span> {{ story.follow_up.what_changed }}
+            </p>
+            <p class="story-summary-source">
+              <a href="{{ root }}archive/{{ story.follow_up.previous_date }}.html"
+                >Previously covered on {{ pretty_date(story.follow_up.previous_date) }}</a
+              >
+            </p>
+            {% endif %}
             {% if story.what_happened %}
             <p class="story-summary">{{ story.what_happened }}</p>
+            {% endif %}
+            {% if story.what_happened or story.follow_up %}
             {% include "summary_source.html.jinja" %}
             {% endif %}
             {% if story.why_it_matters %}

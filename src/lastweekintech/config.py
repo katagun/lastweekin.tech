@@ -112,6 +112,7 @@ class AiDailySettings:
     min_story_count: int = 4
     repeat_lookback_days: int = 3
     max_per_source: int = 2
+    follow_ups_enabled: bool = False
     hn: HNSettings = field(
         default_factory=lambda: HNSettings(min_points=20, points_cap=300, limit=200)
     )

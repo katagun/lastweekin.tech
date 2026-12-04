@@ -71,6 +71,9 @@ SYSTEM_PROMPT = (
     "\n"
     "{source_cap}"
     "Pick only candidates with numbered source sentences, each from a distinct source document.\n"
+    "For a candidate with follow_up, use the earlier account only as context. "
+    "Select it only if the dated update adds a material fact, and include one "
+    "factual sentence citing follow_up.update_evidence_id to explain that change.\n"
     "\n"
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
@@ -259,7 +262,7 @@ def _candidate_data(candidates: list[Story], excerpt_chars: int) -> list[dict[st
     data: list[dict[str, object]] = []
     for n, story in enumerate(candidates, start=1):
         article = brief_source(story.articles)
-        data.append({
+        candidate: dict[str, object] = {
             "n": n,
             "title": story.title,
             "source": _publisher(article) if article else None,
@@ -269,7 +272,14 @@ def _candidate_data(candidates: list[Story], excerpt_chars: int) -> list[dict[st
                 {"evidence_id": key, "text": text}
                 for key, text in brief_citations(story.title, article, excerpt_chars).items()
             ],
-        })
+        }
+        if story.follow_up and (update := _update_citation(article)):
+            candidate["follow_up"] = {
+                "previous_date": story.follow_up.date,
+                "previous_summary": story.follow_up.summary,
+                "update_evidence_id": update[0],
+            }
+        data.append(candidate)
     return data
 
 
@@ -382,12 +392,38 @@ def brief_citations(title: str, article: Article | None, limit: int) -> dict[str
     if article is None:
         return {}
     url = normalize_url(article.url)
-    return {
+    citations = {
         f"{n}-{sha256(f'{url}\n{sentence}'.encode()).hexdigest()[:12]}": sentence
         for n, sentence in enumerate(
             article_evidence_sentences(brief_excerpt(title, article, limit)), start=1
         )
     }
+    if update := _update_citation(article):
+        reference, sentence = update
+        citations = {key: text for key, text in citations.items() if text != sentence}
+        citations[reference] = sentence
+    return citations
+
+
+def _update_citation(article: Article | None) -> tuple[str, str] | None:
+    if not article or not article.verification or not (update := article.verification.update):
+        return None
+    if not update.sentence:
+        return None
+    key = sha256(f"{normalize_url(article.url)}\n{update.sentence}".encode()).hexdigest()[:12]
+    return f"update-{key}", update.sentence
+
+
+def cited_update(
+    articles: list[Article], facts: str, references: tuple[str, ...]
+) -> tuple[str, str] | None:
+    """Find a factual sentence explicitly supported by the verified update note."""
+    if update := _update_citation(brief_source(articles)):
+        reference, evidence = update
+        for sentence, cited in zip(split_sentences(facts), references, strict=False):
+            if cited == reference and factual_claim_supported(sentence, evidence):
+                return sentence, reference
+    return None
 
 
 def brief_evidence_problem(
@@ -403,10 +439,11 @@ def brief_evidence_problem(
         if key in seen:
             return f"story {n} repeats an article link"
         seen.add(key)
+        evidence = f"{excerpt}\n{update[1]}" if (update := _update_citation(article)) else excerpt
         for check in (
             check_substance(facts),
             check_subject_coverage(title, facts),
-            check_number_grounding(excerpt, facts),
+            check_number_grounding(evidence, facts),
             check_contract(facts),
         ):
             if not check.passed:
@@ -447,6 +484,12 @@ def _retain_supported_picks(
         )
         if evidence_problem:
             return evidence_problem
+        if any(
+            story.follow_up
+            and not cited_update(story.articles, pick.what_happened, pick.what_happened_evidence)
+            for story, pick in zip(stories, picks, strict=True)
+        ):
+            return "a follow-up needs a factual claim citing its dated update"
         if not within_publisher_cap((story.articles for story in stories), max_per_source):
             return "the publisher cap was exceeded"
         return None

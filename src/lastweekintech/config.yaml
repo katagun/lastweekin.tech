@@ -144,6 +144,7 @@ summarizer:
 # selects the 4-5 stories and writes the analysis for each.
 ai_daily:
   enabled: true
+  follow_ups_enabled: false
   window_days: 1
   candidate_pool: 30
   story_count: 5
