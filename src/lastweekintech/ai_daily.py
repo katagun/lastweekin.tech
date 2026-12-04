@@ -23,13 +23,15 @@ from lastweekintech.briefer import (
     Briefer,
     BriefPick,
     BriefVerdict,
+    brief_citations,
     brief_evidence_problem,
     brief_excerpt,
     brief_source,
     cited_update,
+    supported_brief_analysis,
     within_publisher_cap,
 )
-from lastweekintech.config import AiDailySettings, Config
+from lastweekintech.config import AiBriefingSettings, AiDailySettings, Config
 from lastweekintech.domain import AiBrief, AiDigest, Article, EarlierCoverage, Story, as_utc
 from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
@@ -184,8 +186,6 @@ def build_ai_daily(
         )
         quote = editorial_evidence(excerpt, pick.evidence)
         evidence.append(quote)
-        brief.why_it_matters = supported_editorial_prose(brief.why_it_matters, [quote])
-        brief.watch_next = supported_editorial_prose(brief.watch_next, [quote])
     return AiDigest(briefs=briefs, intro=supported_editorial_prose(verdict.intro, evidence) or None)
 
 
@@ -297,6 +297,8 @@ def _to_ai_brief(story: Story, pick: BriefPick) -> AiBrief:
         score=story.score,
         what_happened_evidence=pick.what_happened_evidence,
         follow_up=story.follow_up,
+        why_it_matters_evidence=pick.why_it_matters_evidence,
+        watch_next_evidence=pick.watch_next_evidence,
     )
 
 
@@ -330,6 +332,8 @@ def build_ai_edition(
     date: str,
     now: datetime | None = None,
     intro: str | None = None,
+    *,
+    excerpt_chars: int = AiBriefingSettings.excerpt_chars,
 ) -> dict[str, Any]:
     """Assemble the published JSON payload for one day's AI briefing."""
     now = now or datetime.now(UTC)
@@ -339,6 +343,13 @@ def build_ai_edition(
         main_article = brief_source(brief.articles)
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
+        citations = brief_citations(brief.title, main_article, excerpt_chars)
+        why, why_references = supported_brief_analysis(
+            brief.why_it_matters, brief.why_it_matters_evidence, citations
+        )
+        watch, watch_references = supported_brief_analysis(
+            brief.watch_next, brief.watch_next_evidence, citations
+        )
         entry = {
             "rank": rank,
             "title": brief.title,
@@ -350,8 +361,8 @@ def build_ai_edition(
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(brief.score, 3),
             "what_happened": brief.what_happened,
-            "why_it_matters": brief.why_it_matters,
-            "watch_next": brief.watch_next,
+            "why_it_matters": why,
+            "watch_next": watch,
             # A flattened summary, for the syndication helpers shared with
             # the weekly digest (_stories_html renders a single paragraph).
             "summary": brief.what_happened,
@@ -359,6 +370,10 @@ def build_ai_edition(
         }
         if brief.what_happened_evidence:
             entry["what_happened_evidence"] = list(brief.what_happened_evidence)
+        if why_references:
+            entry["why_it_matters_evidence"] = list(why_references)
+        if watch_references:
+            entry["watch_next_evidence"] = list(watch_references)
         if brief.follow_up and (
             change := cited_update(
                 brief.articles, brief.what_happened, brief.what_happened_evidence
