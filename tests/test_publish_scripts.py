@@ -1,5 +1,6 @@
 """Publication scripts against disposable repositories and a local remote."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -49,6 +50,7 @@ def checkouts(tmp_path):
     for script in (
         "push_publication.sh",
         "publish_fallback.sh",
+        "prepare_publication.sh",
         "restore_publication.sh",
         "plan_pages_deployment.sh",
     ):
@@ -75,6 +77,69 @@ def script(repo, name, *args, env=None):
         check=False,
         timeout=15,
     )
+
+
+@pytest.mark.parametrize(
+    ("product", "command", "date_option", "extra_args"),
+    [("weekly", "run", "--week", ["--skip-gate"]), ("ai_daily", "ai-daily", "--date", [])],
+)
+def test_generation_exports_only_the_current_attempt_draft(
+    checkouts, tmp_path, product, command, date_option, extra_args
+):
+    checkout, _, _ = checkouts
+    shim = tmp_path / "bin" / "uv"
+    write(
+        tmp_path,
+        "bin/uv",
+        """#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\\n' "$@" > "$RUNNER_TEMP/arguments"
+if [[ "${CREATE_DRAFT:-}" == true ]]; then printf '{}\\n' > "${!#}"; fi
+""",
+    )
+    shim.chmod(0o755)
+    output = tmp_path / "outputs"
+    draft = tmp_path / "validated-edition.json"
+    env = os.environ | {
+        "PATH": f"{shim.parent}{os.pathsep}{os.environ['PATH']}",
+        "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_OUTPUT": str(output),
+        "GITHUB_RUN_ATTEMPT": "2",
+        "EDITION_DATE": EDITION,
+        "FORCE": "true",
+        "SKIP_GATE": "true",
+    }
+
+    noop = script(checkout, "prepare_publication.sh", product, env=env | {"CREATE_DRAFT": "false"})
+    assert noop.returncode == 0, noop.stderr
+    assert not output.exists()
+
+    prepared = script(
+        checkout, "prepare_publication.sh", product, env=env | {"CREATE_DRAFT": "true"}
+    )
+    assert prepared.returncode == 0, prepared.stderr
+    assert (tmp_path / "arguments").read_text().splitlines() == [
+        "run",
+        "--locked",
+        "lastweekintech",
+        command,
+        date_option,
+        EDITION,
+        "--force",
+        *extra_args,
+        "--prepare-draft",
+        str(draft),
+    ]
+    assert output.read_text().splitlines() == [
+        f"edition={EDITION}",
+        "artifact=validated-edition-2",
+        f"sha256={hashlib.sha256(draft.read_bytes()).hexdigest()}",
+    ]
+
+    output.unlink()
+    stale = script(checkout, "prepare_publication.sh", product, env=env)
+    assert stale.returncode != 0
+    assert not output.exists()
 
 
 def test_two_publishers_keep_disjoint_updates_when_main_advances(checkouts, tmp_path):
@@ -268,11 +333,14 @@ done
 
 
 @pytest.mark.skipif(shutil.which("jq") is None, reason="workflow script uses jq")
-def test_a_fresh_publisher_can_restore_and_push_an_approved_workflow_draft(checkouts, tmp_path):
+@pytest.mark.parametrize("override", [False, True])
+def test_a_fresh_publisher_can_restore_and_push_an_approved_workflow_draft(
+    checkouts, tmp_path, override
+):
     _, checkout, remote = checkouts
     draft = tmp_path / "draft.json"
     data = json.loads((ROOT / "data" / "latest.json").read_bytes()) | {"week": EDITION}
-    digest = save_draft(draft, "weekly", data)
+    digest = save_draft(draft, "weekly", data, exceptions=["story_count"] if override else None)
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     gh = bin_dir / "gh"
@@ -321,6 +389,12 @@ exec "$TEST_PYTHON" -m lastweekintech.main "$@"
     rejected = script(checkout, *args, env=env | {"TEST_HEAD_BRANCH": "review"})
     assert rejected.returncode == 2
     assert not output.exists()
+
+    if override:
+        rejected = script(checkout, *args, env=env)
+        assert rejected.returncode != 0 and "requires --skip-gate" in rejected.stderr
+        assert not output.exists()
+        env |= {"SKIP_GATE": "true"}
 
     restored = script(checkout, *args, env=env)
     assert restored.returncode == 0, restored.stderr

@@ -352,6 +352,125 @@ class TestEditionDraft:
         assert result.exit_code == 0
         assert not draft.exists()
 
+    @pytest.mark.parametrize(
+        ("command", "flag", "stub", "product", "section"),
+        [
+            (invoke, "--week", "stub_pipeline", "weekly", ""),
+            (invoke_ai_daily, "--date", "stub_ai_daily", "ai_daily", "ai"),
+        ],
+    )
+    def test_prepare_then_publish_on_separate_runners(
+        self, command, flag, stub, product, section, tmp_path, request, monkeypatch
+    ):
+        request.getfixturevalue(stub)
+        generation = tmp_path / "generation"
+        draft = tmp_path / "validated-edition.json"
+        attempt = tmp_path / "publication-attempt.json"
+        monkeypatch.setenv("LWIT_ATTEMPT_RECORD", str(attempt))
+        label = "2026-08-10"
+        result = command(generation, flag, label, "--prepare-draft", str(draft))
+        assert result.exit_code == 0, result.output
+        assert not (generation / section / "index.html").exists()
+        assert not (generation / "data" / section / "archive").exists()
+        assert not (generation / "data" / section / "runs").exists()
+        payload = draft.read_bytes()
+        envelope = json.loads(payload)
+        record = json.loads(attempt.read_bytes())
+        assert envelope["validation"] == "passed"
+        assert envelope["generation_record"] == record
+        assert record["status"] == "prepared"
+        assert "consensus_missed" not in record and "summary_models" not in record
+
+        def unused(*args, **kwargs):
+            pytest.fail("A publishing job should never run a model or fetch candidates")
+
+        for name in ("Summarizer", "Editor", "Briefer"):
+            monkeypatch.setattr(main, name, unused)
+        monkeypatch.setattr(main.pipeline, "build_digest", unused)
+        monkeypatch.setattr(main.ai_daily, "build_ai_daily", unused)
+        for variable in ("OPENROUTER_API_KEY", "PERPLEXITY_API_KEY", "HF_TOKEN"):
+            monkeypatch.delenv(variable, raising=False)
+
+        destination = tmp_path / "publisher"
+        checksum = sha256(payload).hexdigest()
+        wrong_product = "ai_daily" if product == "weekly" else "weekly"
+        rejected = publish_draft(destination, draft, checksum, "--product", wrong_product)
+        assert rejected.exit_code == 2 and "different product" in rejected.output
+        rejected = publish_draft(destination, draft, checksum, "--edition-date", "2026-08-11")
+        assert rejected.exit_code == 2 and "different edition date" in rejected.output
+        assert not destination.exists()
+
+        published = publish_draft(
+            destination, draft, checksum, "--product", product, "--edition-date", label
+        )
+        assert published.exit_code == 0, published.output
+        data = destination / "data" / section
+        assert json.loads((data / "archive" / f"{label}.json").read_bytes()) == envelope["edition"]
+        assert json.loads((data / "runs" / f"{label}.json").read_bytes()) == record | {
+            "status": "published"
+        }
+        assert (destination / "public" / section / "index.html").is_file()
+        retry = publish_draft(destination, draft, checksum, "--force")
+        assert retry.exit_code == 0 and "already published" in retry.output
+
+    def test_prepared_weekly_override_requires_approval_from_the_writer(
+        self, tmp_path, stub_pipeline
+    ):
+        stub_pipeline["stories"] = stub_pipeline["make"](count=6, missing=4)
+        generation = tmp_path / "generation"
+        draft = tmp_path / "incomplete.json"
+        args = ("--week", "2026-08-10", "--skip-gate", "--prepare-draft", str(draft))
+        prepared = invoke(generation, *args)
+        assert prepared.exit_code == 0, prepared.output
+        payload = draft.read_bytes()
+        envelope = json.loads(payload)
+        assert envelope["validation"] == "completeness_override"
+        assert set(envelope["validation_exceptions"]) == {"story_count", "missing_summaries"}
+
+        destination = tmp_path / "publisher"
+        checksum = sha256(payload).hexdigest()
+        rejected = publish_draft(destination, draft, checksum)
+        assert rejected.exit_code == 2 and "requires --skip-gate" in rejected.output
+        assert not destination.exists()
+        assert publish_draft(destination, draft, checksum, "--skip-gate").exit_code == 0
+
+        invalid = tmp_path / "invalid.json"
+        invalid.write_text(json.dumps(envelope | {"validation_exceptions": ["duplicate_links"]}))
+        rejected = publish_draft(
+            tmp_path / "other", invalid, sha256(invalid.read_bytes()).hexdigest(), "--skip-gate"
+        )
+        assert rejected.exit_code == 2 and "invalid validation result" in rejected.output
+
+        draft.unlink()
+        stub_pipeline["stories"][0].articles = []
+        rejected = invoke(generation, *args)
+        assert rejected.exit_code == 1
+        assert not draft.exists()
+
+    def test_prepare_skips_a_published_edition_and_can_handoff_an_archive_repair(
+        self, tmp_path, stub_pipeline, monkeypatch
+    ):
+        label = "2026-08-10"
+        assert invoke(tmp_path, "--week", label).exit_code == 0
+        draft = tmp_path / "repair.json"
+        archive = tmp_path / "data" / "archive" / f"{label}.json"
+        saved = archive.read_bytes()
+
+        def unused(*args, **kwargs):
+            pytest.fail("Skipping or repairing an archived edition should reuse its data")
+
+        monkeypatch.setattr(main, "Summarizer", unused)
+        monkeypatch.setattr(main.pipeline, "generate_site", unused)
+        args = ("--week", label, "--prepare-draft", str(draft))
+        assert invoke(tmp_path, *args).exit_code == 0
+        assert not draft.exists()
+        (tmp_path / "index.html").unlink()
+        prepared = invoke(tmp_path, *args)
+        assert prepared.exit_code == 0, prepared.output
+        assert json.loads(draft.read_bytes())["edition"] == json.loads(saved)
+        assert "generation_record" not in json.loads(draft.read_bytes())
+        assert not (tmp_path / "index.html").exists()
+
 
 class TestAiDailyCommand:
     def test_publishes_a_good_briefing(self, tmp_path, stub_ai_daily):

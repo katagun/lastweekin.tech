@@ -222,26 +222,28 @@ with no `cleanUrls`-style rewriting — which is what those files assume.
 
 ## Automation
 
-The publishing workflows use the `OPENROUTER_API_KEY` repository secret and
-accept the optional `PERPLEXITY_API_KEY`. The weekly workflow also accepts
-`HF_TOKEN`. To retry a run, select the original edition date in the workflow's
-manual dispatch or pass the original date to the CLI. If a validated edition
-was saved locally before the render was interrupted, retrying uses that edition
-and finishes publication. Enable **Force** in the workflow or use `--force`
-in the CLI to rebuild a completed edition.
+Weekly and AI Daily each generate and validate the edition in a job with
+read-only repository access. Only the generation step receives
+`OPENROUTER_API_KEY` and the optional `PERPLEXITY_API_KEY`. Weekly generation
+also accepts `HF_TOKEN`. A separate job with Git write access downloads the
+approved draft, checks its SHA-256, product, and edition date, and renders the
+site before committing the changes.
 
 The workflows retain the validated draft for seven days as
-`validated-edition-ATTEMPT`. If rendering or pushing fails, download and
-review that draft. Dispatch the same workflow on `main` with the
+`validated-edition-ATTEMPT`. You can rerun failed jobs to retry publishing a
+draft from successful generation. To recover it in a new run, download and
+review it, then dispatch the same workflow on `main` with the
 `draft_source` in `RUN_ID/ATTEMPT` format and the reviewed `draft_sha256`
-from the original generation step. The new run publishes the saved edition
-without contacting the model providers. Gate overrides that publish a failed
-edition produce no validated draft.
+from the original generation step. Recovery publishes the saved edition
+without contacting model providers. To generate again for an earlier edition,
+specify its date. Enable **Force** or use `--force` in the CLI if the edition is
+already published.
 
 A weekly digest that fails validation leaves the previous edition live.
 The workflow's **Allow story-count and missing-summary exceptions** option
 and the CLI's `--skip-gate` flag waive those two checks. Story links, summary
-citations, and summary quality still have to pass validation.
+citations, and summary quality still have to pass validation. Drafts that used
+these exceptions record them and require the same option when recovered.
 
 For a manual weekly publication from an up-to-date `main`, run
 `scripts/publish_fallback.sh --week YYYY-MM-DD`. Review the dated JSON and

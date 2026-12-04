@@ -15,7 +15,7 @@ failed job.
 
 import logging
 import os
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -156,14 +156,34 @@ def write_run_metrics(metrics: RunMetrics, data_dir: Path) -> Path | None:
     Returns the path written, or ``None`` if anything went wrong. Measurement
     is never allowed to fail a run, so every error is logged and swallowed.
     """
+    return _write_run_metrics(metrics.to_dict, data_dir)
+
+
+def write_published_draft_metrics(record: dict[str, Any], data_dir: Path) -> None:
+    _write_run_metrics(lambda: record | {"status": "published"}, data_dir)
+
+
+def _write_run_metrics(payload: Callable[[], dict[str, Any]], data_dir: Path) -> Path | None:
     try:
+        record = payload()
         runs_dir = data_dir / RUNS_DIRNAME
-        path = runs_dir / f"{metrics.week or 'unknown'}.json"
-        write_json(path, metrics.to_dict())
+        path = runs_dir / f"{record['week'] or 'unknown'}.json"
+        write_json(path, record)
         logging.info(f"Wrote run metrics to {path}")
         return path
     except Exception as e:  # noqa: BLE001 - metrics must never cost an edition
         logging.warning(f"Could not write run metrics: {e}")
+        return None
+
+
+def attempt_payload(record: RunMetrics) -> dict[str, Any] | None:
+    try:
+        payload = record.to_dict()
+        for field_name in ("consensus_missed", "summary_models"):
+            payload.pop(field_name, None)
+        return payload
+    except Exception as exc:  # noqa: BLE001 - metrics must never cost an edition
+        logging.warning(f"Could not collect attempt metrics: {type(exc).__name__}")
         return None
 
 
@@ -189,9 +209,9 @@ def _save_attempt(record: RunMetrics, data_dir: Path) -> None:
         write_run_metrics(record, data_dir)
     try:
         path = data_dir / ".publication" / "attempts" / f"{record.attempt_id}.json"
-        payload = record.to_dict()
-        for field_name in ("consensus_missed", "summary_models"):
-            payload.pop(field_name, None)
+        payload = attempt_payload(record)
+        if payload is None:
+            return
         write_json(path, payload)
         if artifact_path := os.getenv("LWIT_ATTEMPT_RECORD"):
             write_json(Path(artifact_path), payload)

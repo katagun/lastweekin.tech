@@ -24,8 +24,7 @@ on:
         description: "SHA-256 of the reviewed draft"
         type: string
 
-# Permissions are granted per job instead of workflow-wide: the digest job
-# writes commits, the notifier writes issues, and neither can do the other's job.
+# Generation, publication, and issue notifications use separate permissions.
 permissions: {}
 
 concurrency:
@@ -33,22 +32,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-digest:
-    if: github.ref == 'refs/heads/main'
+  generate:
+    if: github.ref == 'refs/heads/main' && inputs.draft_source == '' && inputs.draft_sha256 == ''
     runs-on: ubuntu-latest
-    # The run downloads article bodies for the candidate pool and calls a model
-    # per story; anything beyond this is stuck, not slow.
     timeout-minutes: 45
-
     permissions:
-      contents: write
-      actions: read
-
+      contents: read
+    outputs:
+      edition: ${{ steps.prepare.outputs.edition }}
+      artifact: ${{ steps.prepare.outputs.artifact }}
+      sha256: ${{ steps.prepare.outputs.sha256 }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -58,9 +56,8 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      - name: Run pipeline
-        id: pipeline
-        if: inputs.draft_source == '' && inputs.draft_sha256 == ''
+      - name: Generate and validate edition
+        id: prepare
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
@@ -69,66 +66,51 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           SKIP_GATE: ${{ inputs.skip_gate }}
           LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
-          LWIT_DRAFT_ARTIFACT: ${{ runner.temp }}/validated-edition.json
-        run: |
-          edition="$EDITION_DATE"
-          if [[ -z "$edition" ]]; then edition=$(date -u +%Y-%m-%d); fi
-          args=()
-          if [[ "$FORCE" == true ]]; then args+=(--force); fi
-          if [[ "$SKIP_GATE" == true ]]; then args+=(--skip-gate); fi
-          uv run --locked lastweekintech run --week "$edition" "${args[@]}"
-          printf 'edition=%s\n' "$edition" >> "$GITHUB_OUTPUT"
+        run: bash scripts/prepare_publication.sh weekly
 
-      - name: Save validated draft for recovery
-        if: ${{ !cancelled() && inputs.draft_source == '' && inputs.draft_sha256 == '' }}
-        continue-on-error: true
+      - name: Upload validated draft
+        if: steps.prepare.outputs.artifact != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: validated-edition-${{ github.run_attempt }}
+          name: ${{ steps.prepare.outputs.artifact }}
           path: ${{ runner.temp }}/validated-edition.json
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
-      - name: Restore reviewed draft
-        id: restore
-        if: inputs.draft_source != '' || inputs.draft_sha256 != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DRAFT_SOURCE: ${{ inputs.draft_source }}
-          DRAFT_SHA256: ${{ inputs.draft_sha256 }}
-          EDITION_DATE: ${{ inputs.edition_date }}
-          FORCE: ${{ inputs.force }}
-        run: bash scripts/restore_publication.sh weekly .github/workflows/main.yml
-
-      - name: Commit and push changes
-        env:
-          EDITION: ${{ steps.restore.outputs.edition || steps.pipeline.outputs.edition }}
-          LWIT_PUBLISHED_REVISION_FILE: ${{ runner.temp }}/published-revision.txt
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          bash scripts/push_publication.sh weekly "$EDITION"
-
-      - name: Record successful site publication
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: published-revision
-          path: ${{ runner.temp }}/published-revision.txt
-          if-no-files-found: ignore
-          retention-days: 2
-
-      - name: Save structured run record
+      - name: Save structured generation record
         if: ${{ !cancelled() }}
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: publication-attempt
           path: ${{ runner.temp }}/publication-attempt.json
           if-no-files-found: ignore
           retention-days: 7
+          overwrite: true
+
+  publish:
+    needs: generate
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      ((needs.generate.result == 'success' && needs.generate.outputs.artifact != '') ||
+       (needs.generate.result == 'skipped' && (inputs.draft_source != '' || inputs.draft_sha256 != '')))
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/publish-edition.yml
+    with:
+      product: weekly
+      workflow-path: .github/workflows/main.yml
+      edition: ${{ needs.generate.outputs.edition || inputs.edition_date }}
+      source: ${{ inputs.draft_source }}
+      artifact: ${{ needs.generate.outputs.artifact }}
+      sha256: ${{ inputs.draft_sha256 || needs.generate.outputs.sha256 }}
+      force: ${{ inputs.force || false }}
+      skip-gate: ${{ inputs.skip_gate || false }}
 
   notify-failure:
     # A failed scheduled run is an email nobody reads. Turn it into an issue.
-    needs: build-digest
+    needs: [generate, publish]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5
