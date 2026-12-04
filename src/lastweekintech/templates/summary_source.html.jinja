@@ -1,6 +1,17 @@
-{% if story.summary_source_url %}
-            <p class="story-summary-source">
-              <a href="{{ story.summary_source_url }}" target="_blank" rel="noopener noreferrer"
-                aria-label="Read the source for {{ story.title }}">Read the source</a>
-            </p>
+{% set reporting_url = story.summary_source_url %}
+{% set analysis_url = story.why_source_urls | first | default('') %}
+{% if reporting_url or analysis_url %}
+<p class="story-source-links">
+  <span>Source{% if analysis_url and reporting_url and analysis_url != reporting_url %}s{% endif %}</span>
+  {% if reporting_url %}
+  {% set reporting_label = story.source if story.source and reporting_url == story.url else 'Reporting' %}
+  <a href="{{ reporting_url }}" target="_blank" rel="noopener noreferrer"
+    aria-label="{{ reporting_label }} · Read the source for {{ story.title }}"
+    >{{ reporting_label }}</a>
+  {% endif %}
+  {% if analysis_url and analysis_url != reporting_url %}
+  <a href="{{ analysis_url }}" target="_blank" rel="noopener noreferrer"
+    aria-label="Analysis source for {{ story.title }}">Analysis</a>
+  {% endif %}
+</p>
 {% endif %}

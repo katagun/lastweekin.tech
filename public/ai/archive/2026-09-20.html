@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-09-20">Sep 20, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A relatively quiet 24 hours for frontier-model launches but a busy one for AI&#39;s legal, political, and cultural fallout — from a Claude-assisted RSA factorization to fresh ammunition in the NYT copyright suit and rising bipartisan unease in Congress over the lack of AI oversight.</p>
+<p class="standfirst">A relatively quiet 24 hours for frontier-model launches but a busy one for AI&#39;s legal, political, and cultural fallout — from a Claude-assisted RSA factorization to fresh ammunition in the NYT copyright suit and rising bipartisan unease in Congress over the lack of AI oversight.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">A researcher factored the RSA-896 challenge modulus using Claude on September 19, 2026, publishing the full 270-digit number and its two prime factors p and q.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Integer factorization at this scale has historically required dedicated computational number theory software and significant compute, not general-purpose chat assistants. An AI model materially contributing to factoring a well-known cryptographic challenge number signals rapidly improving mathematical reasoning and tool-use in frontier LLMs, and raises fresh questions for the cryptography community about how AI assistance might compress timelines for attacking real-world RSA key sizes.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent verification of the factorization method and whether cryptographers reassess safety margins for RSA moduli given AI-assisted number theory.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Integer factorization at this scale has historically required dedicated computational number theory software and significant compute, not general-purpose chat assistants. An AI model materially contributing to factoring a well-known cryptographic challenge number signals rapidly improving mathematical reasoning and tool-use in frontier LLMs, and raises fresh questions for the cryptography community about how AI assistance might compress timelines for attacking real-world RSA key sizes.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent verification of the factorization method and whether cryptographers reassess safety margins for RSA moduli given AI-assisted number theory.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">Legal briefs filed in the New York Times&#39; copyright lawsuit against OpenAI and Microsoft quote a Microsoft director describing AI training-data scraping as &#39;the largest theft of labor in human history,&#39; while OpenAI leadership is quoted calling ChatGPT an &#39;existential threat&#39; to publishers. The Times has asked the court for summary judgment based on these internal statements.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Candid internal admissions from executives at two of the industry&#39;s biggest players undercut public &#39;fair use&#39; framing and could become key evidence shaping how courts treat AI training on copyrighted journalism. A ruling favorable to the Times would set precedent affecting every AI company training on scraped web content.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for the court&#39;s decision on summary judgment and whether other publishers&#39; lawsuits cite these same statements.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Candid internal admissions from executives at two of the industry&#39;s biggest players undercut public &#39;fair use&#39; framing and could become key evidence shaping how courts treat AI training on copyrighted journalism. A ruling favorable to the Times would set precedent affecting every AI company training on scraped web content.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for the court&#39;s decision on summary judgment and whether other publishers&#39; lawsuits cite these same statements.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">Senator John Curtis (R-UT) joined a Senate colleague in calling for swift congressional hearings on AI regulation, breaking from the administration&#39;s hands-off posture, while Rep. Blake Moore was named vice chair of a bipartisan House AI working group led by Reps. Fitzpatrick and Suozzi.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a notable crack in Republican unity on AI policy just as the House left Washington without passing significant legislation. Bipartisan pressure for hearings could accelerate federal rulemaking discussions that have otherwise stalled until after the midterms.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmed hearing dates and any draft legislation emerging from the bipartisan House working group.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is a notable crack in Republican unity on AI policy just as the House left Washington without passing significant legislation. Bipartisan pressure for hearings could accelerate federal rulemaking discussions that have otherwise stalled until after the midterms.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for confirmed hearing dates and any draft legislation emerging from the bipartisan House working group.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">A new project called Pirate Face mirrors open-weight AI models (Apache-2.0 and MIT licensed LLMs, image, audio, and dataset models) from Hugging Face as checksum-verified magnet-link torrents, creating a decentralized peer-to-peer archive designed so models can never be fully taken down.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The project responds to community anxiety about centralized platforms removing or gatekeeping open models, and reflects a broader push toward &#39;sovereign AI&#39; infrastructure that resists single points of control or censorship. It&#39;s a concrete example of the open-source AI community building resilience against platform dependency.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether major open-model publishers endorse or actively resist torrent-based mirroring of their weights, and how the trending-model list grows over time.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The project responds to community anxiety about centralized platforms removing or gatekeeping open models, and reflects a broader push toward &#39;sovereign AI&#39; infrastructure that resists single points of control or censorship. It&#39;s a concrete example of the open-source AI community building resilience against platform dependency.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether major open-model publishers endorse or actively resist torrent-based mirroring of their weights, and how the trending-model list grows over time.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">An essay argues that AI training on openly licensed code and content is dismantling the decades-old balance between copyright protection and openness that let generations of self-taught programmers learn from freely shared examples.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> It captures a structural tension now playing out across courts and legislatures: AI companies are absorbing &#39;open&#39; commons material into commercial products without reciprocal openness, potentially undermining the incentive structures that sustained Creative Commons and open-source ecosystems for 40 years. This feeds directly into ongoing legal battles over AI training data and could reshape how developers license future work.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for open-source maintainers adding anti-AI-training clauses to licenses, and whether this becomes a flashpoint in upcoming AI copyright legislation.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> It captures a structural tension now playing out across courts and legislatures: AI companies are absorbing &#39;open&#39; commons material into commercial products without reciprocal openness, potentially undermining the incentive structures that sustained Creative Commons and open-source ecosystems for 40 years. This feeds directly into ongoing legal battles over AI training data and could reshape how developers license future work.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for open-source maintainers adding anti-AI-training clauses to licenses, and whether this becomes a flashpoint in upcoming AI copyright legislation.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render 12eeb86afc4a4bdf946c41bc1bf47cd0136c6c0b9e408124eb4798d8c27c268a ed22ba3a322b583fddc44d5ac46847613d63f2d10578d3e79ad91fd5a1ec46ea -->
+<!-- archive-render 35da4bab9c99d2f853c21026d61cc3d9cfa2ba0b06ad9161353b7430f5e39487 02e3d40a8b9bbd5edc52668b0995fbf6f92a4780cfa304962ef615441398bffe -->

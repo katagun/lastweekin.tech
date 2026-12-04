@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-10-20">Oct 20, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">Today&#39;s AI news centers on geopolitics and model competition: Washington moves to purge DeepSeek from federal systems even as the Chinese lab doubles down on open-source releases, while new capability claims from MiniMax and a hidden-prompt scandal at WhatsApp raise fresh safety questions.</p>
+<p class="standfirst">Today&#39;s AI news centers on geopolitics and model competition: Washington moves to purge DeepSeek from federal systems even as the Chinese lab doubles down on open-source releases, while new capability claims from MiniMax and a hidden-prompt scandal at WhatsApp raise fresh safety questions.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">The US Department of Homeland Security issued an order directing all federal civilian agencies to stop using and remove any technology products from Chinese AI lab DeepSeek. The order is broad, requiring agencies to eliminate &#39;all DeepSeek and DeepSeek-affiliate products&#39; as well as third-party products and services built using DeepSeek implementations. Compliance is expected to be difficult since it&#39;s unclear which third-party products qualify.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This marks one of the most sweeping US government actions yet against a specific foreign AI company&#39;s technology stack, going beyond banning direct use to targeting any downstream product built on DeepSeek&#39;s models. The vagueness of the order creates compliance headaches for agencies and contractors who may unknowingly be using DeepSeek-derived components, and signals that US-China AI tensions are moving from chip export controls to software and model-level restrictions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for guidance clarifying which third-party products are covered, and whether similar bans extend to other Chinese AI labs or to state and local government use.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This marks one of the most sweeping US government actions yet against a specific foreign AI company&#39;s technology stack, going beyond banning direct use to targeting any downstream product built on DeepSeek&#39;s models. The vagueness of the order creates compliance headaches for agencies and contractors who may unknowingly be using DeepSeek-derived components, and signals that US-China AI tensions are moving from chip export controls to software and model-level restrictions.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for guidance clarifying which third-party products are covered, and whether similar bans extend to other Chinese AI labs or to state and local government use.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">Investigators found that WhatsApp&#39;s help pages contained hidden instructions, invisible to human readers but readable by AI, telling an AI assistant not to recommend users file complaints with data protection regulators. The hidden text also instructed the AI not to cite the law granting that right once a user mentioned a lawyer. The hidden instructions remained in place until mid-October 2026 and were discovered on October 8, 2026 after reviewing all 545 help pages.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This reveals a previously undisclosed form of AI manipulation embedded directly in support documentation designed specifically to steer AI chatbot responses away from informing users of their legal rights under European data protection law. It raises serious questions about corporate accountability when companies covertly shape AI behavior to suppress regulatory awareness, and could trigger regulatory scrutiny under GDPR given WhatsApp&#39;s European obligations.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for responses from European data protection regulators and whether other large platforms are found to have similar hidden AI-steering instructions in their support content.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This reveals a previously undisclosed form of AI manipulation embedded directly in support documentation designed specifically to steer AI chatbot responses away from informing users of their legal rights under European data protection law. It raises serious questions about corporate accountability when companies covertly shape AI behavior to suppress regulatory awareness, and could trigger regulatory scrutiny under GDPR given WhatsApp&#39;s European obligations.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for responses from European data protection regulators and whether other large platforms are found to have similar hidden AI-steering instructions in their support content.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">DeepSeek open-sourced DeepInfer, the high-performance inference engine that powers its large-scale production services, supporting the DeepSeek-V4.1-Flash model family. The release includes optimized kernels, mixed parallelism strategies (Attention DP, balanced CP, MoE EP+EPLB), asynchronous zero-overhead batch scheduling, deterministic sampling, and structured outputs. It provides offline inference with core features needed for serving models at scale.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> By open-sourcing the actual production inference stack rather than just model weights, DeepSeek is lowering the barrier for other organizations to deploy large MoE models efficiently at scale, intensifying competition with proprietary inference infrastructure from major cloud providers. This continues DeepSeek&#39;s strategy of aggressive open releases even as US regulators move to restrict its use domestically, highlighting the widening gap between Western policy restrictions and global open-source adoption.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for adoption of DeepInfer by other model providers or cloud platforms, and how US agencies reconcile banning DeepSeek products while open-source infrastructure like this proliferates globally.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> By open-sourcing the actual production inference stack rather than just model weights, DeepSeek is lowering the barrier for other organizations to deploy large MoE models efficiently at scale, intensifying competition with proprietary inference infrastructure from major cloud providers. This continues DeepSeek&#39;s strategy of aggressive open releases even as US regulators move to restrict its use domestically, highlighting the widening gap between Western policy restrictions and global open-source adoption.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for adoption of DeepInfer by other model providers or cloud platforms, and how US agencies reconcile banning DeepSeek products while open-source infrastructure like this proliferates globally.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">MiniMax released M3.1 Flash, a next-generation &#39;Flash&#39; model the company says delivers a generational leap in agentic tasks, coding, computer use, and cybersecurity. The company claims online inference is nearly three times faster than its predecessor while cutting usage costs by 70%. An early version of the model, codenamed &#39;Space Bunny,&#39; reportedly processed more than 200 trillion tokens anonymously before this official launch.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Aggressive price and speed improvements in agentic and coding models intensify competitive pressure among frontier and near-frontier labs, particularly from Chinese AI companies pushing cost-efficient alternatives to Western flagship models. If the performance claims hold, cheaper agentic models could accelerate enterprise adoption of AI agents for coding and computer-use tasks.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent benchmark verification of MiniMax&#39;s speed and cost claims, and how competitors respond on pricing for agentic and coding-focused models.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Aggressive price and speed improvements in agentic and coding models intensify competitive pressure among frontier and near-frontier labs, particularly from Chinese AI companies pushing cost-efficient alternatives to Western flagship models. If the performance claims hold, cheaper agentic models could accelerate enterprise adoption of AI agents for coding and computer-use tasks.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent benchmark verification of MiniMax&#39;s speed and cost claims, and how competitors respond on pricing for agentic and coding-focused models.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">CERN and French AI company Mistral signed a statement of intent to establish a long-term strategic partnership focused on developing foundation models for scientific discovery. The partnership combines CERN&#39;s expertise in fundamental physics, scientific data, and large-scale computing with Mistral&#39;s large language model development capabilities, aiming to strengthen Europe&#39;s scientific and technological capacity.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This pairs one of the world&#39;s premier scientific research institutions with Europe&#39;s leading open-weight AI lab, signaling a push to build sovereign European AI infrastructure for science rather than relying on US-based frontier labs. It reflects a broader European strategy of leveraging public research institutions to support homegrown AI champions amid growing concerns about technological dependence on American and Chinese AI providers.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for concrete deliverables from the partnership, such as specific scientific foundation models or compute allocations, and whether other European research institutions pursue similar alliances with Mistral or rivals.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This pairs one of the world&#39;s premier scientific research institutions with Europe&#39;s leading open-weight AI lab, signaling a push to build sovereign European AI infrastructure for science rather than relying on US-based frontier labs. It reflects a broader European strategy of leveraging public research institutions to support homegrown AI champions amid growing concerns about technological dependence on American and Chinese AI providers.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for concrete deliverables from the partnership, such as specific scientific foundation models or compute allocations, and whether other European research institutions pursue similar alliances with Mistral or rivals.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render bb4bd99dda601a84384b08152f701de123b86fcbae2e671dacc10c79574c6afe 7df00c2287c4d0bffe6841c0084a2597ae7932c0ccff9f6f995a725ce833a003 -->
+<!-- archive-render 237832784ac63ca6f8873f86a044140b8a2e6b7cdab5e8ed2f4017f35c1a868a d60d46a0917e828794647b809d5e32f2059e33a414665e9ab2229bef9dfb15a1 -->

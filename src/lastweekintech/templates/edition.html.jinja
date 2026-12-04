@@ -74,9 +74,7 @@
     </header>
 
     <main>
-      {% if edition.intro %}
-      <p class="standfirst">{{ edition.intro }}</p>
-      {% endif %}
+      {% include "edition_intro.html.jinja" %}
 
       <ol class="story-list" id="stories">
         {% for story in edition.stories %}
@@ -119,13 +117,13 @@
             </h2>
             {% if story.summary %}
             <p class="story-summary">{{ story.summary }}</p>
-            {% include "summary_source.html.jinja" %}
             {% endif %}
             {% if story.why %}
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> {{ story.why }}
             </p>
             {% endif %}
+            {% include "summary_source.html.jinja" %}
             {% if signals %}
             <p class="story-why" {% if story.sources %}title="{{ story.sources | join(', ') }}"{% endif %}>
               <span class="visually-hidden">Why it made the cut: </span>{{ signals | join(' · ') }}

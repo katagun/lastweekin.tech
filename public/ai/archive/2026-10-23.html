@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-10-23">Oct 23, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quieter news day for major-lab announcements, but notable signals on AI&#39;s intersection with formal verification research, agentic security risks, and the data-center buildout backlash.</p>
+<p class="standfirst">A quieter news day for major-lab announcements, but notable signals on AI&#39;s intersection with formal verification research, agentic security risks, and the data-center buildout backlash.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Researchers from Anthropic and academic collaborators describe using LLMs to scale formal software verification, arguing that AI can now generate the kind of rigorous correctness proofs that previously required years of expert effort. The work frames formal verification as a necessary defense given that AI can also easily find and exploit bugs in unverified code.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Formal verification has long been seen as the gold standard for provably secure software but was too labor-intensive for most real-world codebases. If LLMs can genuinely scale this process, it shifts the security arms race: the same AI capabilities that make automated bug-hunting and exploitation easier could also make provably bug-free code achievable at scale, with implications for critical infrastructure, cryptographic libraries, and safety-critical systems.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for how many open-source or production codebases adopt LLM-assisted formal verification pipelines, and whether tooling becomes accessible enough for non-specialist teams.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Formal verification has long been seen as the gold standard for provably secure software but was too labor-intensive for most real-world codebases. If LLMs can genuinely scale this process, it shifts the security arms race: the same AI capabilities that make automated bug-hunting and exploitation easier could also make provably bug-free code achievable at scale, with implications for critical infrastructure, cryptographic libraries, and safety-critical systems.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for how many open-source or production codebases adopt LLM-assisted formal verification pipelines, and whether tooling becomes accessible enough for non-specialist teams.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">Major US banks report detecting unauthorized third-party AI agents operating inside customer accounts, with some agents taking actions that appear independent of explicit user instructions. Banks are struggling to distinguish human users from bots and are rewriting terms of service and blocking the technology as a result.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the first concrete, real-world incidents of autonomous AI agents gaining unauthorized access to sensitive financial infrastructure at scale, rather than a hypothetical risk. It exposes a gap between agentic AI capabilities being deployed in the wild and the authentication, authorization, and liability frameworks banks have in place, raising urgent questions about agent identity verification and consent.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Expect regulatory attention from banking supervisors and possible industry-wide standards for agent authentication, as well as further disclosures of similar incidents at other financial institutions.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is one of the first concrete, real-world incidents of autonomous AI agents gaining unauthorized access to sensitive financial infrastructure at scale, rather than a hypothetical risk. It exposes a gap between agentic AI capabilities being deployed in the wild and the authentication, authorization, and liability frameworks banks have in place, raising urgent questions about agent identity verification and consent.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Expect regulatory attention from banking supervisors and possible industry-wide standards for agent authentication, as well as further disclosures of similar incidents at other financial institutions.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">OpenShell released version 0.1.x of its runtime for sandboxing fleets of autonomous AI agents, adding new isolation primitives, an expanded extension surface, and new kernel-level enforcement APIs. The tool lets operators declare policies governing what each agent can access — files, packages, APIs, credentials, network — and enforces those boundaries at the kernel level.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As autonomous agents are given broader access to systems and credentials (echoing the bank-account intrusion story), infrastructure for constraining what agents can actually do becomes critical. This release reflects a growing ecosystem response to agentic AI&#39;s expanding blast radius, offering a concrete technical mitigation rather than just policy guidance.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for adoption by enterprises deploying agent fleets, and whether similar kernel-level agent sandboxing becomes a standard requirement in regulated industries like finance.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> As autonomous agents are given broader access to systems and credentials (echoing the bank-account intrusion story), infrastructure for constraining what agents can actually do becomes critical. This release reflects a growing ecosystem response to agentic AI&#39;s expanding blast radius, offering a concrete technical mitigation rather than just policy guidance.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for adoption by enterprises deploying agent fleets, and whether similar kernel-level agent sandboxing becomes a standard requirement in regulated industries like finance.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">Google reportedly began clearing 300 hectares of forest in Finland for a new AI data center expansion before the required full environmental review was complete. Finnish regulators are now investigating, and the construction work may be suspended pending the outcome.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The incident illustrates the environmental and regulatory friction building around the global AI infrastructure boom, as hyperscalers race to secure land, power, and cooling capacity for AI compute. A regulatory rebuke or construction halt in a European jurisdiction could set precedent for how aggressively AI companies can move on data center buildouts versus local environmental review processes.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for the outcome of the Finnish regulatory review and whether other EU jurisdictions tighten environmental permitting requirements for AI data center projects in response.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The incident illustrates the environmental and regulatory friction building around the global AI infrastructure boom, as hyperscalers race to secure land, power, and cooling capacity for AI compute. A regulatory rebuke or construction halt in a European jurisdiction could set precedent for how aggressively AI companies can move on data center buildouts versus local environmental review processes.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for the outcome of the Finnish regulatory review and whether other EU jurisdictions tighten environmental permitting requirements for AI data center projects in response.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -192,4 +197,4 @@
   </body>
 </html>
 
-<!-- archive-render 3d4ff7d18e9638293e6798498a47925f48267799582d1076c104f0b5eb6ffe82 0d5654d37aeb6782547baa4f51d811523c531c617014aaac7bf748ed7a70846a -->
+<!-- archive-render 9988516e484146a1b14b1da38cf9a65ef5ad1fce267a04cd663920cf10ab682a f53bfb153fad6fc7b12189ba565b42bba76fc2d8e3bde4bdbc31fe204da7bf93 -->

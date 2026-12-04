@@ -40,7 +40,10 @@ def pick(n, theme=THEMES[0], *, facts=FACTS, article=None, reference=None):
 
 
 def verdict_for(*ns, intro="A big day for AI."):
-    return {"intro": intro, "picks": [pick(n) for n in ns]}
+    return {
+        "intro": [{"text": intro, "evidence_id": "intro-reference"}],
+        "picks": [pick(n) for n in ns],
+    }
 
 
 def candidate_article(i, source):
@@ -89,15 +92,22 @@ class TestBrief:
         wrong_reference = pick(1, article=candidates[1].articles[0])
         assert make_briefer({"picks": [wrong_reference]}).brief(candidates, 1, 1, 0, []) is None
 
-    def test_needs_a_matching_reference_for_each_sentence(self):
+    @pytest.mark.parametrize("missing_reference", [False, True])
+    def test_needs_a_matching_reference_for_each_sentence(self, missing_reference):
         candidate = pool(count=1)[0]
         article = candidate.articles[0]
         second = "The company named a new chief executive."
         article.content = f"{FACTS} {second}"
         first_id, second_id = brief_citations(candidate.title, article, 600)
         proposal = pick(1, article=article)
-        proposal["what_happened"].append({"text": second, "evidence_id": first_id})
-        assert make_briefer({"picks": [proposal]}).brief([candidate], 1, 1, 0, []) is None
+        proposal["what_happened"].append({
+            "text": second,
+            "evidence_id": None if missing_reference else first_id,
+        })
+        repaired = make_briefer({"picks": [proposal]}).brief([candidate], 1, 1, 0, [])
+        assert repaired is not None
+        assert repaired.picks[0].what_happened == FACTS
+        assert repaired.picks[0].what_happened_evidence == (first_id,)
 
         proposal["what_happened"][1]["evidence_id"] = second_id
         result = make_briefer({"picks": [proposal]}).brief([candidate], 1, 1, 0, [])
@@ -125,6 +135,7 @@ class TestBrief:
         assert verdict.picks[0].theme == THEMES[0]
         assert verdict.picks[0].what_happened == FACTS
         assert verdict.intro == "A big day for AI."
+        assert verdict.intro_evidence == ("intro-reference",)
 
     def test_accepts_a_pick_count_within_the_min_max_range(self):
         briefer = make_briefer(verdict_for(1, 2, 3, 4))
@@ -165,18 +176,17 @@ class TestBrief:
         assert result is not None
         [selected] = result.picks
         assert selected.what_happened == FACTS
-        assert (result.intro, selected.why_it_matters, selected.watch_next, selected.evidence) == (
-            "",
+        assert (result.intro, selected.why_it_matters, selected.watch_next) == (
             "",
             "",
             "",
         )
 
-    def test_omits_intro_when_some_picks_are_trimmed(self):
+    def test_keeps_intro_claims_for_validation_against_the_final_picks(self):
         result = make_briefer(verdict_for(1, 2, 3)).brief(pool(), 2, 2, 0, [])
         assert result is not None
         assert [p.n for p in result.picks] == [1, 2]
-        assert result.intro == ""
+        assert result.intro_evidence == ("intro-reference",)
 
     def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):
         candidates = pool(count=2)

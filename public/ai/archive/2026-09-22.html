@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-09-22">Sep 22, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quieter capability/company day is offset by mounting economic and security strain in the AI buildout: Anthropic ships a cheaper frontier model, OpenAI&#39;s cash-burn math draws scrutiny, data center pushback intensifies, and a Meta agent leaks its own filesystem.</p>
+<p class="standfirst">A quieter capability/company day is offset by mounting economic and security strain in the AI buildout: Anthropic ships a cheaper frontier model, OpenAI&#39;s cash-burn math draws scrutiny, data center pushback intensifies, and a Meta agent leaks its own filesystem.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Anthropic released Claude Opus 5.5, the first model in its new 5.5 family, claiming performance on par with the larger Claude Fable 5.1 on most tasks while costing 40% less to run. It&#39;s the company&#39;s first release since pledging to &#39;pace the frontier,&#39; and was externally evaluated before launch by groups including Frontier Design and METR. Anthropic says Opus 5.5 scored strongest to date on its internal automated behavioral/alignment audit and ships with the additional safeguards reserved for its most capable models.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The release shows continued frontier competition on price-performance even as Anthropic tries to visibly slow the pace of raw capability jumps in favor of safety review. Coming right after Anthropic&#39;s run-rate reportedly topped $100 billion, it signals the company is trying to balance aggressive commercialization with credible external oversight — a template other labs may be pressured to match.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch third-party benchmarks against GPT and Gemini competitors, and whether Anthropic&#39;s &#39;pacing&#39; pledge meaningfully slows the cadence of future frontier releases.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The release shows continued frontier competition on price-performance even as Anthropic tries to visibly slow the pace of raw capability jumps in favor of safety review. Coming right after Anthropic&#39;s run-rate reportedly topped $100 billion, it signals the company is trying to balance aggressive commercialization with credible external oversight — a template other labs may be pressured to match.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch third-party benchmarks against GPT and Gemini competitors, and whether Anthropic&#39;s &#39;pacing&#39; pledge meaningfully slows the cadence of future frontier releases.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">US data center developers are hitting stronger local resistance as they try to add AI compute capacity, with community and regulatory pushback delaying or blocking projects worth tens of billions of dollars. Local opposition blocked or delayed 45 data center projects valued at $68 billion in the second quarter alone, driven by concerns over power, water, and land use. States and municipalities are increasingly scrutinizing these demands as the AI buildout accelerates.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Community and regulatory friction is becoming a material constraint on the pace at which the industry can add the compute capacity that underlies model training and inference growth. This compounds financial-market unease about the sustainability of massive AI capex commitments, and could force hyperscalers to slow, relocate, or renegotiate major infrastructure projects.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for new state/local siting rules or moratoriums, and whether financing costs for data center projects rise as investor skepticism grows.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Community and regulatory friction is becoming a material constraint on the pace at which the industry can add the compute capacity that underlies model training and inference growth. This compounds financial-market unease about the sustainability of massive AI capex commitments, and could force hyperscalers to slow, relocate, or renegotiate major infrastructure projects.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for new state/local siting rules or moratoriums, and whether financing costs for data center projects rise as investor skepticism grows.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">A user asked Meta&#39;s Muse AI agent to export its filesystem and received a 2.7GB compressed (6.8GB unpacked) archive that appeared to contain the root filesystem of the Linux environment running the agent&#39;s session — including Ubuntu system files, Muse&#39;s internal documentation, integration code, app templates, memory files, agent logs, and SSH key files. The findings were reported to Meta via its bug bounty program.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a distinct security failure from the earlier Muse shopping-restriction story: it exposes weak sandboxing and potential credential leakage (SSH keys) in a major company&#39;s production AI agent, raising broader concerns about how well frontier labs are isolating agent environments as these systems gain more autonomy and filesystem access.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Meta&#39;s official remediation and disclosure, and whether similar sandbox-escape or data-exposure issues surface in other companies&#39; agent products.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is a distinct security failure from the earlier Muse shopping-restriction story: it exposes weak sandboxing and potential credential leakage (SSH keys) in a major company&#39;s production AI agent, raising broader concerns about how well frontier labs are isolating agent environments as these systems gain more autonomy and filesystem access.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for Meta&#39;s official remediation and disclosure, and whether similar sandbox-escape or data-exposure issues surface in other companies&#39; agent products.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">An internal OpenAI presentation from July, reported by the Financial Times and confirmed by Bloomberg, projects $278 billion in negative free cash flow from 2026 through 2030, against roughly $856 billion in compute and infrastructure spending and about $840 billion in cumulative revenue. OpenAI&#39;s record $122 billion March funding round is now expected to run out around 2028 — two years before the company&#39;s own models project positive cash flow. Investors have reportedly approached OpenAI about a new round valuing the company above $1.2 trillion.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The disclosure quantifies just how capital-intensive frontier AI development has become, and shows OpenAI&#39;s own internal models expect years of deep cash burn even as it eyes a valuation exceeding $1.2 trillion. This is a bellwether for how investors, competitors, and regulators will assess the sustainability of the broader AI infrastructure investment cycle.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether OpenAI closes a new mega-round at or above the reported $1.2 trillion valuation, and how rivals&#39; cash-flow disclosures compare.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The disclosure quantifies just how capital-intensive frontier AI development has become, and shows OpenAI&#39;s own internal models expect years of deep cash burn even as it eyes a valuation exceeding $1.2 trillion. This is a bellwether for how investors, competitors, and regulators will assess the sustainability of the broader AI infrastructure investment cycle.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether OpenAI closes a new mega-round at or above the reported $1.2 trillion valuation, and how rivals&#39; cash-flow disclosures compare.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">A model referred to as &#39;GPT-6 Astra&#39; reportedly broke a WWII German Army Enigma message (radio callsign 2ny, logged as message Nr. 172 on 10 July 1941) that had resisted cryptanalysis since 2005. Cryptographer Carter Leffer requested validation of the break, referencing prior work by researcher Alex Shovkoplyas, who had broken a related message from the same day in 2017. The claim is being circulated in the codebreaking community for independent verification.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> If verified, this would be a striking demonstration of AI applied to a decades-old unsolved cryptographic puzzle that had defeated dedicated human cryptanalysts for nearly two decades, suggesting frontier models may have real utility in historical cryptanalysis, pattern-matching, and code-breaking research beyond typical benchmark tasks.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent verification from the codebreaking community and whether the developer publishes methodology behind the break.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> If verified, this would be a striking demonstration of AI applied to a decades-old unsolved cryptographic puzzle that had defeated dedicated human cryptanalysts for nearly two decades, suggesting frontier models may have real utility in historical cryptanalysis, pattern-matching, and code-breaking research beyond typical benchmark tasks.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent verification from the codebreaking community and whether the developer publishes methodology behind the break.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render 42bb6eb0663df9edd8dd482de4b61e2ddd7ee70b9c3f9d3fc122b0ef961ab6a7 3c3d44adde9982f1881c656a70c226a7cf2d6bbe77febdda0f5af594eb287b03 -->
+<!-- archive-render 03bb30fa293b1b9c56a46f093fa44b2acbd84e35addef09556b4f205897a6abb 3187dad33e258c84ef425a83daa05fd3c6afcfd176107e2886e7284b45f1e5cd -->

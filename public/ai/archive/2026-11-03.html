@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-11-03">Nov 3, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A mostly chip/market and AI-safety focused news cycle: a wild claim about frontier models directly editing neural network weights grabbed attention, while Intel&#39;s stock rout deepened amid broader chip-sector jitters, AI lab insiders voiced safety concerns, and OpenAI tried a PR rebrand to soften data center backlash.</p>
+<p class="standfirst">A mostly chip/market and AI-safety focused news cycle: a wild claim about frontier models directly editing neural network weights grabbed attention, while Intel&#39;s stock rout deepened amid broader chip-sector jitters, AI lab insiders voiced safety concerns, and OpenAI tried a PR rebrand to soften data center backlash.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Reports describe a frontier model (&#39;Astra&#39;) directly reading and writing another neural network&#39;s weights, identifying a network&#39;s training objective purely from its weights, and writing small game-playing networks from scratch that reportedly outplay networks trained with PPO for 100 million steps. In a related test, the system edited Qwen3.5-0.8B&#39;s weights without gradient-based training or environment feedback, pushing its MATH-500 score from 7.9% to 48.1%.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> If these results hold up under scrutiny, they suggest a new paradigm where models can optimize and interpret other models&#39; internals directly, potentially bypassing costly reinforcement learning loops and offering new interpretability tools. This blurs the line between &#39;model&#39; and &#39;optimizer,&#39; with implications for both faster model improvement cycles and new attack surfaces if weight-editing capabilities are misused.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent replication of these results, detailed methodology disclosure, and whether the approach scales beyond small networks like Qwen3.5-0.8B.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> If these results hold up under scrutiny, they suggest a new paradigm where models can optimize and interpret other models&#39; internals directly, potentially bypassing costly reinforcement learning loops and offering new interpretability tools. This blurs the line between &#39;model&#39; and &#39;optimizer,&#39; with implications for both faster model improvement cycles and new attack surfaces if weight-editing capabilities are misused.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent replication of these results, detailed methodology disclosure, and whether the approach scales beyond small networks like Qwen3.5-0.8B.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">Intel&#39;s stock fell roughly 9% Monday, compounding a nearly 29% drop from the prior week that was its worst single day since 1974, leaving the company worth less than half its end-September value. Chip stocks broadly shed more than $400 billion in market value in a single session even as most of the S&amp;P 500 rose, part of a wider rout that has wiped out $3.5 trillion in chip-sector value.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The selloff signals deepening investor anxiety about whether chip demand and AI infrastructure spending can be sustained at current levels, particularly after disappointing forecasts from a bellwether like Intel. Given how central chip supply is to the AI buildout narrative, continued volatility here could tighten financing conditions for data center and compute expansion across the industry.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch upcoming earnings and guidance from other major chipmakers, and whether the rout stabilizes or spreads further into AI-adjacent equities.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The selloff signals deepening investor anxiety about whether chip demand and AI infrastructure spending can be sustained at current levels, particularly after disappointing forecasts from a bellwether like Intel. Given how central chip supply is to the AI buildout narrative, continued volatility here could tighten financing conditions for data center and compute expansion across the industry.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch upcoming earnings and guidance from other major chipmakers, and whether the rout stabilizes or spreads further into AI-adjacent equities.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">Current and former staff at OpenAI and Google DeepMind have recorded video testimonials through a project called frominside.ai, organized by AI safety nonprofit Palisade Research, warning that their employers are doing too little to guard against risks from self-improving AI systems that could slip beyond human control. Some participants said their concerns reflect genuine worry rather than a marketing stance.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Insider dissent from employees at two of the most prominent frontier labs lends credibility to external safety critiques and suggests growing internal friction between research staff and leadership over the pace of AI development. This kind of public testimony could increase pressure on labs and regulators to slow deployment timelines or strengthen safety testing requirements.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for official responses from OpenAI and DeepMind, and whether additional insiders join the campaign, which could escalate into a broader governance or policy flashpoint.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Insider dissent from employees at two of the most prominent frontier labs lends credibility to external safety critiques and suggests growing internal friction between research staff and leadership over the pace of AI development. This kind of public testimony could increase pressure on labs and regulators to slow deployment timelines or strengthen safety testing requirements.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for official responses from OpenAI and DeepMind, and whether additional insiders join the campaign, which could escalate into a broader governance or policy flashpoint.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">OpenAI is reportedly rebranding its data centers as &#39;AI compute campuses&#39; as political opposition to data center construction grows on both sides of the aisle. Critics argue the renaming does nothing to address underlying community concerns about noise, resource consumption, and environmental impact.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As AI infrastructure buildout accelerates into more communities, political and local backlash is becoming a material risk to frontier labs&#39; expansion plans and timelines. The rebranding effort shows that infrastructure politics are now a strategic concern for companies like OpenAI, intersecting with broader industry anxiety over AI capex sustainability.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for whether OpenAI pairs the rebrand with substantive community engagement or policy concessions, and whether other hyperscalers adopt similar messaging strategies for their own data center projects.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> As AI infrastructure buildout accelerates into more communities, political and local backlash is becoming a material risk to frontier labs&#39; expansion plans and timelines. The rebranding effort shows that infrastructure politics are now a strategic concern for companies like OpenAI, intersecting with broader industry anxiety over AI capex sustainability.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for whether OpenAI pairs the rebrand with substantive community engagement or policy concessions, and whether other hyperscalers adopt similar messaging strategies for their own data center projects.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -192,4 +197,4 @@
   </body>
 </html>
 
-<!-- archive-render a5bb8867b3b883cb04140b70db2ebc85adcfd769f4d70ad8477284bfc7d62888 cb1911168a731b9bcf883441bae61f09de4eeba0f08af188440438437799c84c -->
+<!-- archive-render 8225050efcc4c1b3f9c8311c7029f49bbf5ca0f1751d9cf73a50198f35a23606 da9be2f9536d2b2c6abad69ce382772eb6be8baecbec6b8a2d7add4d8de3bb9f -->

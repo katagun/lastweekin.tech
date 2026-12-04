@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-10-19">Oct 19, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">Today&#39;s AI news centers on security incidents involving AI agents and API exposure, a major geopolitical move on AI export controls from China, and notable model/architecture research from Mistral and the open research community.</p>
+<p class="standfirst">Today&#39;s AI news centers on security incidents involving AI agents and API exposure, a major geopolitical move on AI export controls from China, and notable model/architecture research from Mistral and the open research community.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">China&#39;s commerce and science ministries opened a public consultation on October 16 proposing to add 40 technologies to its export-control catalogue, including 23 AI-related categories. Comments on the proposal close November 15, while a separate interim registration requirement for covered exports is already in effect. Technology already made public through open-source releases or academic papers is excluded from the proposed controls.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This signals Beijing tightening its grip on AI technology flows even as it pushes open-source releases domestically, mirroring the export-control tit-for-tat already underway with the US on chips. The carve-out for open-source and academic work is notable, potentially protecting China&#39;s open-weight model ecosystem (e.g., DeepSeek) while restricting proprietary tech transfer. Companies with China-linked AI supply chains or research partnerships now face a narrowing compliance window before the rules solidify.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for the final rule text after the November 15 comment period closes, and for how multinational AI firms adjust technology-sharing agreements with Chinese partners in response.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This signals Beijing tightening its grip on AI technology flows even as it pushes open-source releases domestically, mirroring the export-control tit-for-tat already underway with the US on chips. The carve-out for open-source and academic work is notable, potentially protecting China&#39;s open-weight model ecosystem (e.g., DeepSeek) while restricting proprietary tech transfer. Companies with China-linked AI supply chains or research partnerships now face a narrowing compliance window before the rules solidify.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for the final rule text after the November 15 comment period closes, and for how multinational AI firms adjust technology-sharing agreements with Chinese partners in response.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">A hacker reportedly breached more than 100 companies&#39; websites, including John Deere, SharkNinja, and Cummins, using a largely autonomous army of AI agents, according to findings from security firm Norforge reported by Reuters. The AI agents carried out most of the attack sequence with minimal human involvement from the hacker.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the clearest documented cases of AI agents being used at scale to automate real-world intrusion campaigns against major industrial and consumer companies, rather than isolated proof-of-concept demos. It validates growing concern among security researchers that offensive AI agents can dramatically lower the skill and effort bar for large-scale breaches, compressing attacker timelines from weeks to hours and complicating detection since human oversight is minimal.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Expect incident response disclosures from the named victims and scrutiny of which AI platforms or frameworks were exploited, plus possible regulatory or industry calls for agent-usage monitoring standards.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is one of the clearest documented cases of AI agents being used at scale to automate real-world intrusion campaigns against major industrial and consumer companies, rather than isolated proof-of-concept demos. It validates growing concern among security researchers that offensive AI agents can dramatically lower the skill and effort bar for large-scale breaches, compressing attacker timelines from weeks to hours and complicating detection since human oversight is minimal.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Expect incident response disclosures from the named victims and scrutiny of which AI platforms or frameworks were exploited, plus possible regulatory or industry calls for agent-usage monitoring standards.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">OpenCode disclosed that an intruder accessed a legacy system behind OpenCode Console on the night of October 16, potentially exposing third-party API keys—including OpenAI, Anthropic, and Google credentials—that users had stored there. The affected group represents 1.4% of Console users who had linked an outside provider key, and OpenCode has emailed them instructing immediate key revocation and replacement.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Beyond the earlier OpenCode credential leak already reported, this incident specifically implicates stored keys for the three largest frontier-model providers, meaning compromised keys could let attackers rack up usage charges or access account-linked data on OpenAI, Anthropic, and Google infrastructure. It underscores a recurring weak point in the AI tooling ecosystem: third-party wrappers and consoles that aggregate provider credentials become high-value targets.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether OpenAI, Anthropic, or Google report anomalous usage tied to the leaked keys, and whether other AI developer-tool platforms tighten how they store and rotate customer provider credentials.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Beyond the earlier OpenCode credential leak already reported, this incident specifically implicates stored keys for the three largest frontier-model providers, meaning compromised keys could let attackers rack up usage charges or access account-linked data on OpenAI, Anthropic, and Google infrastructure. It underscores a recurring weak point in the AI tooling ecosystem: third-party wrappers and consoles that aggregate provider credentials become high-value targets.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether OpenAI, Anthropic, or Google report anomalous usage tied to the leaked keys, and whether other AI developer-tool platforms tighten how they store and rotate customer provider credentials.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">Researchers published a paper on &#34;Hybrid Reasoning Agents&#34; (HybridAgents), a framework for LLM agents that can dynamically switch between reasoning in latent space and interacting with tools and environments through text. The approach aims to combine the efficiency of latent internal reasoning with the transparency and tool-access benefits of text-based reasoning.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Latent-space reasoning has been pitched as a way to make agents faster and more computationally efficient than token-by-token chain-of-thought, but it sacrifices interpretability and the ability to call external tools mid-thought. A hybrid architecture that lets agents move fluidly between the two modes could meaningfully improve agent efficiency without losing the auditability regulators and safety researchers increasingly demand.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for benchmark comparisons against standard text-reasoning agents on tool-use and long-horizon tasks, and whether major labs (OpenAI, Anthropic, Google) adopt similar hybrid-reasoning techniques in production agents.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Latent-space reasoning has been pitched as a way to make agents faster and more computationally efficient than token-by-token chain-of-thought, but it sacrifices interpretability and the ability to call external tools mid-thought. A hybrid architecture that lets agents move fluidly between the two modes could meaningfully improve agent efficiency without losing the auditability regulators and safety researchers increasingly demand.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for benchmark comparisons against standard text-reasoning agents on tool-use and long-horizon tasks, and whether major labs (OpenAI, Anthropic, Google) adopt similar hybrid-reasoning techniques in production agents.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">Mistral released Timestral, its first family of time-series foundation models, available in four sizes ranging from 5 million to 209 million parameters. The models deliver probabilistic, multivariate forecasts, support past and future covariates, and are designed to run efficiently on CPUs while achieving strong zero-shot forecasting performance against larger competing models.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Time-series forecasting is a massive but underserved application area compared to text and image generation, spanning demand forecasting, finance, and industrial monitoring. By releasing a lightweight, CPU-efficient foundation model family that reportedly beats larger models on key benchmarks, Mistral is pushing into a new vertical and reinforcing its open-model strategy against closed, narrower forecasting tools from legacy vendors.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent benchmarking of Timestral against established forecasting libraries and models, and whether Mistral expands the family with larger or domain-specific variants.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Time-series forecasting is a massive but underserved application area compared to text and image generation, spanning demand forecasting, finance, and industrial monitoring. By releasing a lightweight, CPU-efficient foundation model family that reportedly beats larger models on key benchmarks, Mistral is pushing into a new vertical and reinforcing its open-model strategy against closed, narrower forecasting tools from legacy vendors.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent benchmarking of Timestral against established forecasting libraries and models, and whether Mistral expands the family with larger or domain-specific variants.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render 9ae4317c4b0a2f8e4ab7875187228a2a6d7f8b802facfe0a71900e100f96e328 c3c114cc392e52bdf4156e31b91f22a9aad8a521ecd66ea2bd29732cc2f955bc -->
+<!-- archive-render a52ad0cab8202fe0a3d28806a296c961494666757830be5f92cf40edb484ca19 e49280fb2fbd565ffe8685200dc6def54c3bc540a987e1c494e2aadf1b38fe8c -->

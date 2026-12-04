@@ -143,11 +143,8 @@ class TestBuildAiDaily:
     def test_produces_the_briefer_verdicts_as_ai_briefs(self, config):
         parse = feeds_for({ARS_FEED: unique_entries(5), WIRED_FEED: []})
         source = "Anthropic published a safety paper with external evaluations."
-        supported = "Anthropic published external evaluations in its safety paper."
-        pick = replace(brief_pick(2), evidence=source)
-        briefer = FakeBriefer(BriefVerdict(picks=[pick, brief_pick(1)], intro=supported))
+        briefer = FakeBriefer(BriefVerdict(picks=[brief_pick(2), brief_pick(1)]))
         digest = run(small_config(config), briefer, parse=parse, download=lambda _: source)
-        assert digest.intro == supported
         assert len(digest.briefs) == 2
         assert digest.briefs[0].what_happened == "Thing 2 happened."
         assert digest.briefs[0].theme == "Capabilities"
@@ -158,11 +155,12 @@ class TestBuildAiDaily:
         source = f"OpenAI published a new reasoning model. {instruction}"
         pick = replace(
             brief_pick(1),
-            evidence=instruction,
             why_it_matters=instruction,
             why_it_matters_evidence=("1-fabricated",),
         )
-        briefer = FakeBriefer(BriefVerdict(picks=[pick], intro=instruction))
+        briefer = FakeBriefer(
+            BriefVerdict(picks=[pick], intro=instruction, intro_evidence=("1-fabricated",))
+        )
         digest = run(small_config(config), briefer, parse=parse, download=lambda _: source)
         assert digest.intro is None
         [story] = ai_daily.build_ai_edition(digest.briefs, date=NOW.date().isoformat())["stories"]
@@ -260,7 +258,8 @@ class TestBuildAiDaily:
             assert story[field] == f"{claim} {other_fact}"
             assert story[f"{field}_evidence"] == evidence_ids
         else:
-            assert story[field] == "" and f"{field}_evidence" not in story
+            assert story[field] == other_fact
+            assert story[f"{field}_evidence"] == [evidence_ids[1]]
 
         generate(tmp_path, [edition])
         page = (tmp_path / "ai" / "index.html").read_text()
@@ -271,7 +270,68 @@ class TestBuildAiDaily:
             assert (claim in output) is accepted
             assert other_fact in output
         label = "Why it matters" if field == "why_it_matters" else "What to watch"
-        assert (f"<strong>{label}</strong>" in atom) is accepted
+        assert f"<strong>{label}</strong>" in atom
+
+    def test_intro_citations_must_come_from_the_selected_stories(self, config, tmp_path):
+        config = small_config(config)
+        article = "https://ars.example/chip"
+        unused = "https://ars.example/funding"
+        title = "Northstar acquires Meridian"
+        fact = "Northstar acquired Meridian for 40 million dollars."
+        discarded = "Borealis raised new funding to build its next accelerator."
+        bodies = {article: fact, unused: discarded}
+        parse = feeds_for({
+            ARS_FEED: [
+                entry(title, article),
+                entry("Borealis raises new funding", unused),
+            ]
+        })
+
+        def complete(_model, messages, _max_tokens):
+            by_title = {
+                candidate["title"]: candidate
+                for candidate in json.loads(messages[1]["content"])["candidates"]
+            }
+            selected = by_title[title]
+            [included] = selected["source_sentences"]
+            [excluded] = by_title["Borealis raises new funding"]["source_sentences"]
+            return Completion(
+                text=json.dumps({
+                    "picks": [
+                        {
+                            "n": selected["n"],
+                            "theme": "Companies",
+                            "what_happened": [included],
+                        }
+                    ],
+                    "intro": [excluded, included],
+                })
+            )
+
+        digest = run(
+            config,
+            Briefer(config.ai_daily.briefing, complete=complete),
+            parse=parse,
+            download=bodies.__getitem__,
+        )
+        assert digest.intro == fact
+        [reference] = digest.intro_evidence
+        assert reference.url == article
+        edition = ai_daily.build_ai_edition(
+            digest.briefs,
+            date=NOW.date().isoformat(),
+            intro=digest.intro,
+            intro_evidence=digest.intro_evidence,
+        )
+        assert edition["intro_evidence"] == [{"evidence_id": reference.evidence_id, "url": article}]
+        generate(tmp_path, [edition])
+        html = (tmp_path / "ai" / "index.html").read_text()
+        feed = ET.parse(tmp_path / "ai" / "feed.xml").getroot()  # noqa: S314 - generated fixture
+        atom = feed.findtext("{*}entry/{*}content")
+        assert atom is not None
+        assert f'<p class="standfirst">{fact}</p>' in html
+        assert atom.startswith(f"<p>{fact}</p>")
+        assert discarded not in html and discarded not in atom
 
     def test_a_failed_briefer_yields_an_empty_digest(self, config):
         parse = feeds_for({ARS_FEED: unique_entries(5), WIRED_FEED: []})
@@ -899,6 +959,11 @@ class TestGenerateAiSite:
         assert "OpenAI ships a new model" in page
         assert "A paragraph on why this matters" in page
         assert "What to watch for next" in page
+        assert (
+            '<p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>' in page
+        )
+        assert 'href="../index.html">Weekly Digest</a>' in page
+        assert 'class="story-source-links"' in page
         assert "Read the source" in page
         assert page.count(f'href="{edition["stories"][0]["url"]}"') == 2
 

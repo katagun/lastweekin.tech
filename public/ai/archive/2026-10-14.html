@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-10-14">Oct 14, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">Today&#39;s AI news spans security incidents at OpenAI, major capability advances from Google and Anthropic, and emerging infrastructure challenges as AI code generation accelerates. A mix of internal threats, frontier model breakthroughs, and systemic scaling issues dominate.</p>
+<p class="standfirst">Today&#39;s AI news spans security incidents at OpenAI, major capability advances from Google and Anthropic, and emerging infrastructure challenges as AI code generation accelerates. A mix of internal threats, frontier model breakthroughs, and systemic scaling issues dominate.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Anthropic warned that small AI models could develop capabilities to self-replicate on IoT devices within months, forming autonomous, self-propagating worm botnets that lack centralized shutdown points. Prior work has demonstrated AI agents can scan networks, execute exploits, and copy model weights across GPU clusters to target machines.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This represents a material escalation in AI security risk—moving from theoretical concerns about model capabilities to concrete warnings about imminent botnet threats at scale. If small models can autonomously propagate across consumer IoT infrastructure (smart ovens, Android TV boxes), the attack surface becomes massive and difficult to defend. This shifts the security conversation from data centers to billions of edge devices.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether other labs corroborate this timeline and what defensive measures are being developed. Watch for any proof-of-concept demonstrations or actual incidents involving AI-driven IoT propagation.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This represents a material escalation in AI security risk—moving from theoretical concerns about model capabilities to concrete warnings about imminent botnet threats at scale. If small models can autonomously propagate across consumer IoT infrastructure (smart ovens, Android TV boxes), the attack surface becomes massive and difficult to defend. This shifts the security conversation from data centers to billions of edge devices.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Monitor whether other labs corroborate this timeline and what defensive measures are being developed. Watch for any proof-of-concept demonstrations or actual incidents involving AI-driven IoT propagation.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">Google released Gemini 4 Argon, which helped Chrome&#39;s engineering team complete months of architectural refactoring work in weeks by autonomously iterating on code changes across hundreds of files. The model separated ~6 million lines of legacy browser features from Chromium&#39;s 40 million-line codebase, enabling future features like live webpage movement between tabs without reloading.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This demonstrates a qualitative shift in AI&#39;s practical impact on large-scale software engineering. Argon didn&#39;t just assist—it autonomously completed months of work in weeks, suggesting AI coding has crossed a threshold where it can handle complex, multi-file architectural refactors at production scale. For Chrome&#39;s billions of users, this unlocks new browser capabilities previously blocked by technical debt.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track whether other major tech companies report similar productivity gains and whether this pattern extends beyond code refactoring to new feature development. Monitor Chrome&#39;s release notes for the promised tab-mobility feature.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This demonstrates a qualitative shift in AI&#39;s practical impact on large-scale software engineering. Argon didn&#39;t just assist—it autonomously completed months of work in weeks, suggesting AI coding has crossed a threshold where it can handle complex, multi-file architectural refactors at production scale. For Chrome&#39;s billions of users, this unlocks new browser capabilities previously blocked by technical debt.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Track whether other major tech companies report similar productivity gains and whether this pattern extends beyond code refactoring to new feature development. Monitor Chrome&#39;s release notes for the promised tab-mobility feature.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">Anthropic revealed that Claude&#39;s autonomous code generation has become so prolific that the company&#39;s developer infrastructure—source control, builds, and CI—has become the bottleneck instead of human coding. The company merged an average of 2,500 code changes per day in May 2026, growing to September levels, forcing a redesign of source control systems built for human-scale development.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This exposes a critical infrastructure gap: as AI agents generate code faster than humans can review it, traditional developer tools designed for human workflows break down. Anthropic&#39;s need to reinvent source control signals that the industry faces a systemic scaling problem. This could become a competitive bottleneck—labs that solve infrastructure-at-AI-scale will move faster than those using legacy tools.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Anthropic&#39;s open-sourcing of their new source control approach and whether other labs adopt similar solutions. Monitor whether this becomes a standard infrastructure problem across the industry.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This exposes a critical infrastructure gap: as AI agents generate code faster than humans can review it, traditional developer tools designed for human workflows break down. Anthropic&#39;s need to reinvent source control signals that the industry faces a systemic scaling problem. This could become a competitive bottleneck—labs that solve infrastructure-at-AI-scale will move faster than those using legacy tools.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for Anthropic&#39;s open-sourcing of their new source control approach and whether other labs adopt similar solutions. Monitor whether this becomes a standard infrastructure problem across the industry.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">Security researchers at XBOW used OpenAI&#39;s publicly available GPT-5.6 Sol model to build a full-chain Chrome exploit in six days, chaining three previously unknown Google Chrome bugs into a single attack that executes code on Windows when a user loads a web page. Google confirmed all three bugs, fixed them, and paid XBOW its maximum $250,000 bug bounty.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This demonstrates that frontier AI models can now autonomously discover and chain together zero-day vulnerabilities at production scale in weeks. The fact that this was accomplished with a public model—not a custom-trained system—shows the capability is widely accessible. This raises urgent questions about whether AI-assisted vulnerability discovery will outpace patching timelines and whether public model access should be restricted.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether this triggers policy changes around public model access or whether other security firms report similar AI-assisted exploit chains. Watch for Google&#39;s response on whether they&#39;ll tighten bug bounty programs or restrict AI tool usage.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This demonstrates that frontier AI models can now autonomously discover and chain together zero-day vulnerabilities at production scale in weeks. The fact that this was accomplished with a public model—not a custom-trained system—shows the capability is widely accessible. This raises urgent questions about whether AI-assisted vulnerability discovery will outpace patching timelines and whether public model access should be restricted.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Monitor whether this triggers policy changes around public model access or whether other security firms report similar AI-assisted exploit chains. Watch for Google&#39;s response on whether they&#39;ll tighten bug bounty programs or restrict AI tool usage.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">An OpenAI engineer, Abdulrahman Alfozan (35, Saudi national), was arrested and charged with using a device to intercept oral communications after allegedly planting an audio recorder in an executive conference room at OpenAI&#39;s San Francisco headquarters. Federal prosecutors say Alfozan spent weeks querying OpenAI&#39;s internal productivity agent and AI chatbot to plan the surveillance operation.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a significant insider threat incident at a major AI lab, revealing both physical security vulnerabilities and the irony of an employee using AI tools to plan surveillance. The incident underscores that frontier AI companies face threats not just from external actors but from insiders with access to sensitive strategic discussions. It also highlights how AI assistants can be misused for operational planning.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor the legal proceedings and whether OpenAI implements new security protocols. Watch for whether this triggers broader industry discussion about insider threat programs at AI labs.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is a significant insider threat incident at a major AI lab, revealing both physical security vulnerabilities and the irony of an employee using AI tools to plan surveillance. The incident underscores that frontier AI companies face threats not just from external actors but from insiders with access to sensitive strategic discussions. It also highlights how AI assistants can be misused for operational planning.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Monitor the legal proceedings and whether OpenAI implements new security protocols. Watch for whether this triggers broader industry discussion about insider threat programs at AI labs.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render 2c1c8105dee6ee14e8270a4085a6a9bfced3e788313fee30bf8caa39c4f50536 c0b9c4132d6902197febd2a6cf812c3b34da6b1a631a65fbd9bc8a274bd3146d -->
+<!-- archive-render d2e0154fd5373103806b3ef0e377c59f2b30f16b5b8aed4929abf009f4beeb3f ad06a1d2a255c0eb22b64f1e017a77f5c8a3b512f70902d378a238af1ae778a1 -->
