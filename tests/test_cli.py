@@ -1,17 +1,21 @@
 """Tests for the CLI wiring, especially the publish gate."""
 
 import json
+import xml.etree.ElementTree as ET
 from datetime import UTC, date, datetime, time
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pytest
 from conftest import make_article, make_story
+from lxml import html
 from typer.testing import CliRunner
 
 from lastweekintech import main
 from lastweekintech.briefer import brief_citations
-from lastweekintech.domain import AiBrief, SummaryEvidence
+from lastweekintech.domain import AiBrief, Digest, EvidenceReference, SummaryEvidence
+from lastweekintech.evidence import source_citations
 
 runner = CliRunner()
 
@@ -284,6 +288,120 @@ def publish_draft(tmp_path, draft, digest, *args):
 
 
 class TestEditionDraft:
+    def test_dec7_weekly_preview_preserves_editorial_content_and_navigation(
+        self, tmp_path, stub_pipeline, monkeypatch, config
+    ):
+        class PreviewDate(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(2026, 12, 7, 8, tzinfo=tz)
+
+        monkeypatch.setattr(main, "datetime", PreviewDate)
+        previous = "2026-11-30"
+        week = "2026-12-07"
+        sandbox = tmp_path / "render"
+        baseline = tmp_path / "baseline"
+        assert invoke(baseline, "--week", previous).exit_code == 0
+        # The preview renderer receives an archive copy just like the hosted job.
+        previous_edition = baseline / "data" / "archive" / f"{previous}.json"
+        archive = sandbox / "data" / "archive"
+        archive.mkdir(parents=True)
+        (archive / previous_edition.name).write_bytes(previous_edition.read_bytes())
+
+        first, second, *_ = stub_pipeline["stories"]
+        headline_url = first.articles[0].url
+        first.articles[0].hn_points = 100
+        reporting = make_article(url="https://example.org/reporting", content=first.summary)
+        analysis = make_article(
+            url="https://example.org/analysis",
+            content="The pilot published its first independently reviewed results.",
+        )
+        first.articles.extend([reporting, analysis])
+        first.summary_evidence = SummaryEvidence(reporting.url, reporting.content, "fixture")
+        [evidence_id] = source_citations(analysis.url, analysis.content)
+        reference = EvidenceReference(evidence_id, analysis.url)
+        first.why = analysis.content
+        first.why_evidence = (reference,)
+        second.why = "This uncited note should never appear."
+        intro = analysis.content
+        digest = Digest(stories=stub_pipeline["stories"], intro=intro, intro_evidence=(reference,))
+        monkeypatch.setattr(main.pipeline, "build_digest", lambda *args, **kwargs: digest)
+
+        generator = tmp_path / "generator"
+        draft = tmp_path / "validated-edition.json"
+        result = invoke(generator, "--week", week, "--prepare-draft", str(draft))
+        assert result.exit_code == 0, result.output
+        assert not (generator / "index.html").exists()
+        assert not (generator / "data" / "archive" / f"{week}.json").exists()
+
+        def no_models(*args, **kwargs):
+            pytest.fail("Rendering the approved draft should not need summarization or an editor")
+
+        monkeypatch.setattr(main, "Summarizer", no_models)
+        monkeypatch.setattr(main, "Editor", no_models)
+        result = publish_draft(
+            sandbox,
+            draft,
+            sha256(draft.read_bytes()).hexdigest(),
+            "--product",
+            "weekly",
+            "--edition-date",
+            week,
+        )
+        assert result.exit_code == 0, result.output
+
+        site = sandbox / "public"
+        origin = config.site_url.rstrip("/") + "/"
+        permalink = origin + f"archive/{week}.html"
+        for relative in ("index.html", f"archive/{week}.html"):
+            page = html.parse(site / relative)
+            page_url = origin + relative
+            assert page.xpath('string(//p[@class="standfirst"])') == intro
+            assert page.xpath('//p[@class="intro-sources"]/a/@href') == [analysis.url]
+            assert page.xpath('//*[@id="stories"]/li[1]//h2/a/@href') == [headline_url]
+            assert page.xpath(
+                '//*[@id="stories"]/li[1]//p[@class="story-source-links"]/a/@href'
+            ) == [
+                reporting.url,
+                analysis.url,
+            ]
+            assert page.xpath('//span[@class="story-case-label"]/text()') == ["Why it matters"]
+            assert first.why in page.xpath('string(//p[@class="story-case"])')
+            assert second.why not in page.xpath("string(//body)")
+            assert [urljoin(page_url, href) for href in page.xpath("//header/nav/a/@href")] == [
+                origin,
+                origin + "ai/",
+            ]
+            assert [
+                urljoin(page_url, href) for href in page.xpath('//nav//a[@rel="prev"]/@href')
+            ] == [
+                origin + f"archive/{previous}.html",
+            ]
+            assert [
+                urljoin(page_url, href)
+                for href in page.xpath('//link[@type="application/atom+xml"]/@href')
+            ] == [
+                origin + "feed.xml",
+            ]
+
+        feed = ET.parse(site / "feed.xml").getroot()  # noqa: S314 - generated fixture
+        [latest, older] = feed.findall("{*}entry")
+        assert feed.find("{*}link[@rel='self']").attrib["href"] == origin + "feed.xml"
+        assert latest.find("{*}link[@rel='alternate']").attrib["href"] == permalink
+        assert older.find("{*}link[@rel='alternate']").attrib["href"] == (
+            origin + f"archive/{previous}.html"
+        )
+        fragment = html.fragment_fromstring(latest.findtext("{*}content"), create_parent="div")
+        assert fragment.xpath("string(./p[1])") == intro
+        assert fragment.xpath("./p[2]/a/@href") == [analysis.url]
+        assert fragment.xpath("./ol/li[1]//a/@href") == [
+            headline_url,
+            reporting.url,
+            analysis.url,
+        ]
+        assert fragment.xpath(".//strong/text()") == ["Why it matters"]
+        assert first.why in fragment.text_content() and second.why not in fragment.text_content()
+
     @pytest.mark.parametrize(
         ("command", "flag", "stub", "section"),
         [

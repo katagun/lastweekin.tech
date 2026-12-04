@@ -51,6 +51,7 @@ def checkouts(tmp_path):
         "push_publication.sh",
         "publish_fallback.sh",
         "prepare_publication.sh",
+        "render_weekly_preview.sh",
         "restore_publication.sh",
         "plan_pages_deployment.sh",
     ):
@@ -161,6 +162,52 @@ def test_two_publishers_keep_disjoint_updates_when_main_advances(checkouts, tmp_
     assert git(remote, "show", "main:public/index.html").stdout == "Weekly edition"
     assert git(remote, "show", "main:public/ai/index.html").stdout == "Daily edition"
     assert receipt.read_text().strip() == git(remote, "rev-parse", "main").stdout.strip()
+
+
+def test_weekly_preview_renders_the_approved_draft_without_altering_the_checkout(
+    checkouts, tmp_path
+):
+    checkout, _, remote = checkouts
+    old = {"week": "2026-08-03", "stories": []}
+    write(checkout, "data/archive/2026-08-03.json", json.dumps(old))
+    git(checkout, "add", "data/archive")
+    git(checkout, "commit", "-qm", "Add a prior edition")
+    runner_temp = tmp_path / "runner"
+    runner_temp.mkdir()
+    draft = runner_temp / "validated-edition.json"
+    edition = {"week": EDITION, "generated_at": f"{EDITION}T08:00:00Z", "stories": []}
+    digest = save_draft(draft, "weekly", edition)
+
+    shim = tmp_path / "bin" / "uv"
+    write(
+        tmp_path,
+        "bin/uv",
+        """#!/usr/bin/env bash
+set -euo pipefail
+[[ "$1 $2 $3" == 'run --locked lastweekintech' ]]
+shift 3
+exec "$PREVIEW_PYTHON" -m lastweekintech.main "$@"
+""",
+    )
+    shim.chmod(0o755)
+    env = os.environ | {
+        "PATH": f"{shim.parent}{os.pathsep}{os.environ['PATH']}",
+        "PREVIEW_PYTHON": sys.executable,
+        "RUNNER_TEMP": str(runner_temp),
+        "EDITION_DATE": EDITION,
+        "DRAFT_SHA256": digest,
+    }
+    prior_ref = git(remote, "rev-parse", "main").stdout
+    result = script(checkout, "render_weekly_preview.sh", env=env)
+    assert result.returncode == 0, result.stderr
+    preview = runner_temp / "weekly-preview"
+    assert (preview / "archive" / f"{EDITION}.html").is_file()
+    assert (preview / "archive" / "2026-08-03.html").is_file()
+    assert (preview / "feed.xml").is_file()
+    assert (preview / "ai" / "index.html").read_text() == "Original"
+    assert (checkout / "public" / "index.html").read_text() == "Original"
+    assert git(checkout, "status", "--porcelain").stdout == ""
+    assert git(remote, "rev-parse", "main").stdout == prior_ref
 
 
 def test_retry_keeps_a_conflicting_local_publication_for_manual_recovery(checkouts):
