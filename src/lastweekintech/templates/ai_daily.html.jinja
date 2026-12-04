@@ -55,17 +55,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="{{ weekly_root }}index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The {{ edition.stories | length }} AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="{{ edition.date }}">{{ pretty_date(edition.date) }}</time></span
         >
+        <a class="dateline-item section-link" href="{{ weekly_root }}index.html">Weekly Digest</a>
       </div>
       {% if not is_latest %}
       <p class="archive-note">
@@ -75,9 +72,7 @@
     </header>
 
     <main>
-      {% if edition.intro %}
-      <p class="standfirst">{{ edition.intro }}</p>
-      {% endif %}
+      {% include "edition_intro.html.jinja" %}
 
       <ol class="story-list" id="stories">
         {% for story in edition.stories %}
@@ -115,19 +110,21 @@
             {% if story.what_happened %}
             <p class="story-summary">{{ story.what_happened }}</p>
             {% endif %}
-            {% if story.what_happened or story.follow_up %}
+            {% if story.why_it_matters or story.watch_next %}
+            <div class="story-case">
+              {% if story.why_it_matters %}
+              <p>
+                <span class="story-case-label">Why it matters</span> {{ story.why_it_matters }}
+              </p>
+              {% endif %}
+              {% if story.watch_next %}
+              <p>
+                <span class="story-case-label">What to watch</span> {{ story.watch_next }}
+              </p>
+              {% endif %}
+            </div>
+            {% endif %}
             {% include "summary_source.html.jinja" %}
-            {% endif %}
-            {% if story.why_it_matters %}
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> {{ story.why_it_matters }}
-            </p>
-            {% endif %}
-            {% if story.watch_next %}
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> {{ story.watch_next }}
-            </p>
-            {% endif %}
           </div>
         </li>
         {% endfor %}

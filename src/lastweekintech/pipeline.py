@@ -11,6 +11,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
 from datetime import UTC, date, datetime, timedelta
 from functools import partial
 from pathlib import Path
@@ -27,15 +28,17 @@ from lastweekintech.config import Config
 from lastweekintech.domain import (
     Article,
     Digest,
+    EvidenceReference,
     Story,
     SummaryEvidence,
     as_utc,
     representative_article,
 )
 from lastweekintech.download import fetch_public
+from lastweekintech.evidence import source_citations, supported_analysis
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
-from lastweekintech.quality import assess_summary, editorial_evidence, supported_editorial_prose
+from lastweekintech.quality import assess_summary
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
@@ -722,11 +725,7 @@ def select_edition(
     floor holds — with the score ranking backfilling whatever the guards
     remove. The editor can reorder the page, not overrule its constraints.
     """
-    picks = []
-    for pick in verdict.picks:
-        story = candidates[pick.n - 1]
-        story.why = pick.why or None
-        picks.append(story)
+    picks = [candidates[pick.n - 1] for pick in verdict.picks]
 
     chosen = {id(s) for s in picks}
     pool = sorted(
@@ -954,6 +953,7 @@ def build_digest(
     with record.stage("select"):
         verdict = None
         intro = None
+        intro_evidence: tuple[EvidenceReference, ...] = ()
         if editor is not None:
             record.record_model_budget("editor", editor)
             verdict = editor.select(
@@ -979,17 +979,28 @@ def build_digest(
             picked = [id(candidates[p.n - 1]) for p in verdict.picks]
             final = [id(story) for story in selected]
             record.editor_overridden = len(set(final) - set(picked))
-            evidence = []
+            intro_citations: dict[str, str] = {}
+            intro_urls: dict[str, str] = {}
             for pick in verdict.picks:
                 story = candidates[pick.n - 1]
                 if id(story) in final:
-                    quote = editorial_evidence(
-                        editorial.editor_excerpt(story, config.editor.excerpt_chars), pick.evidence
+                    url, excerpt = editorial.editor_source(story, config.editor.excerpt_chars)
+                    citations = source_citations(url, excerpt)
+                    why, references = supported_analysis(
+                        pick.why, pick.why_evidence, citations, limit=editorial.MAX_WHY_CLAIMS
                     )
-                    evidence.append(quote)
-                    story.why = supported_editorial_prose(pick.why, [quote]) or None
-            if final == picked:
-                intro = supported_editorial_prose(verdict.intro, evidence) or None
+                    story.why = why or None
+                    story.why_evidence = tuple(EvidenceReference(key, url) for key in references)
+                    intro_citations.update(citations)
+                    intro_urls.update(dict.fromkeys(citations, url))
+            text, references = supported_analysis(
+                verdict.intro,
+                verdict.intro_evidence,
+                intro_citations,
+                limit=editorial.MAX_INTRO_CLAIMS,
+            )
+            intro = text or None
+            intro_evidence = tuple(EvidenceReference(key, intro_urls[key]) for key in references)
         else:
             selected = select_top_stories(
                 candidates,
@@ -1001,7 +1012,7 @@ def build_digest(
 
     with record.stage("summarize"):
         summarized = summarize_stories(selected, summarizer, metrics=record)
-    return Digest(stories=summarized, intro=intro)
+    return Digest(stories=summarized, intro=intro, intro_evidence=intro_evidence)
 
 
 def build_edition(
@@ -1009,6 +1020,8 @@ def build_edition(
     week: str,
     now: datetime | None = None,
     intro: str | None = None,
+    *,
+    intro_evidence: tuple[EvidenceReference, ...] = (),
 ) -> dict[str, Any]:
     """Assemble the published JSON payload for one week."""
     now = now or datetime.now(UTC)
@@ -1030,16 +1043,21 @@ def build_edition(
             "score": round(story.score, 3),
             "summary": story.summary or "",
             "summary_source_url": article_url(evidence.url) if story.summary and evidence else "",
-            "why": story.why or "",
+            "why": (story.why or "") if story.why_evidence else "",
             "consensus": story.consensus,
         })
+        if story.why and story.why_evidence:
+            entries[-1]["why_evidence"] = [asdict(reference) for reference in story.why_evidence]
 
-    return {
+    edition = {
         "week": week,
         "generated_at": now.isoformat(),
-        "intro": intro or "",
+        "intro": (intro or "") if intro_evidence else "",
         "stories": entries,
     }
+    if intro and intro_evidence:
+        edition["intro_evidence"] = [asdict(reference) for reference in intro_evidence]
+    return edition
 
 
 def _representative_article(story: Story) -> Article | None:

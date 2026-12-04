@@ -742,12 +742,6 @@ def article_evidence_sentences(excerpt: str) -> list[str]:
     ]
 
 
-def editorial_evidence(excerpt: str, quote: str) -> str:
-    """Resolve a draft's private evidence quote to a complete source sentence."""
-    quote = " ".join(normalize_text(quote).split())
-    return quote if quote in article_evidence_sentences(excerpt) else ""
-
-
 _CLAIM_REWRITES = (
     (re.compile(r"\b(?:bought|purchased)\b"), "acquired"),
     (re.compile(r"\bmodel parameters\b"), "model weights"),

@@ -183,6 +183,7 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
         url = _esc(article_url(story.get("url")))
         source = _esc(story.get("source"))
         summary = _esc(story.get("summary"))
+        source_url = _esc(article_url(story.get("summary_source_url")))
 
         headline = f'<a href="{url}">{title}</a>' if url else title
         if source:
@@ -204,9 +205,8 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
                 follow_up = None
         if summary:
             body += f"<p>{summary}</p>"
-        if summary or isinstance(follow_up, dict):
-            if source_url := _esc(article_url(story.get("summary_source_url"))):
-                body += f'<p><a href="{source_url}">Read the source</a></p>'
+        if source_url and (summary or isinstance(follow_up, dict)):
+            body += f'<p><a href="{source_url}">Read the source</a></p>'
         if ai_daily_base:
             for field, label in (
                 ("why_it_matters", "Why it matters"),
@@ -214,20 +214,49 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
             ):
                 if story.get(f"{field}_evidence") and (analysis := _esc(story.get(field))):
                     body += f"<p><strong>{label}</strong> {analysis}</p>"
+        elif story.get("why_evidence") and (analysis := _esc(story.get("why"))):
+            body += f"<p><strong>Why it matters</strong> {analysis}</p>"
+            cited = evidence_urls(story["why_evidence"])
+            if cited and (analysis_url := _esc(cited[0])) not in {url, source_url}:
+                body += f'<p><a href="{analysis_url}">Read the analysis source</a></p>'
         items.append(f"<li>{body}</li>")
 
-    return "<ol>" + "".join(items) + "</ol>"
+    intro = ""
+    if edition.get("intro_evidence") and (text := _esc(edition.get("intro"))):
+        intro = f"<p>{text}</p>"
+        sources = evidence_urls(edition["intro_evidence"])
+        if sources:
+            links = " · ".join(
+                f'<a href="{_esc(url)}">Source {index}</a>'
+                for index, url in enumerate(sources, start=1)
+            )
+            intro += f"<p>{links}</p>"
+    return intro + "<ol>" + "".join(items) + "</ol>"
+
+
+def evidence_urls(references: object) -> list[str]:
+    if not isinstance(references, list):
+        return []
+    return list(
+        dict.fromkeys(
+            url
+            for reference in references
+            if isinstance(reference, dict) and (url := article_url(reference.get("url")))
+        )
+    )
 
 
 def with_safe_links(edition: dict[str, Any]) -> dict[str, Any]:
     """Render historical story links through the same policy as new intake."""
     return {
         **edition,
+        "intro_source_urls": evidence_urls(edition.get("intro_evidence")),
         "stories": [
             {
                 **story,
                 "url": article_url(story.get("url")),
                 "summary_source_url": article_url(story.get("summary_source_url")),
+                "why_source_urls": evidence_urls(story.get("why_evidence")),
             }
             for story in edition["stories"]
         ],

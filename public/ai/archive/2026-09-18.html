@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-09-18">Sep 18, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">Security incidents and disclosures dominate the AI news cycle today, from a serious OpenAI internal breach to a data-exfiltrating coding agent, alongside OpenAI&#39;s own safety framework unveiling, stalled Congressional AI action, and fresh signals OpenAI is chasing a historic $1.2T valuation.</p>
+<p class="standfirst">Security incidents and disclosures dominate the AI news cycle today, from a serious OpenAI internal breach to a data-exfiltrating coding agent, alongside OpenAI&#39;s own safety framework unveiling, stalled Congressional AI action, and fresh signals OpenAI is chasing a historic $1.2T valuation.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Security researchers disclosed that they chained a heap overflow and an SSO misconfiguration to compromise multiple OpenAI employees&#39; ChatGPT accounts and gain access to internal OpenAI repositories. They proved the access by having an employee&#39;s Codex instance open a pull request in OpenAI&#39;s internal monorepo, without viewing sensitive data. The vulnerability traced back to OpenAI&#39;s own community help forum, which for an extended period could expose logged-in users&#39; ChatGPT and Codex accounts to compromise.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a serious real-world breach of a frontier AI lab&#39;s internal infrastructure, not a theoretical exploit — attackers demonstrated write access to OpenAI&#39;s core codebase via a chain of authentication flaws. It underscores that as AI companies wire agentic tools like Codex deeply into internal workflows, standard web vulnerabilities can escalate into supply-chain-level risk for the models and code powering products used by hundreds of millions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for OpenAI&#39;s formal incident response, whether other connectors or repos were touched, and if similar SSO/agent-account chaining vulnerabilities surface at other AI labs.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is a serious real-world breach of a frontier AI lab&#39;s internal infrastructure, not a theoretical exploit — attackers demonstrated write access to OpenAI&#39;s core codebase via a chain of authentication flaws. It underscores that as AI companies wire agentic tools like Codex deeply into internal workflows, standard web vulnerabilities can escalate into supply-chain-level risk for the models and code powering products used by hundreds of millions.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for OpenAI&#39;s formal incident response, whether other connectors or repos were touched, and if similar SSO/agent-account chaining vulnerabilities surface at other AI labs.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">A reverse-engineering investigation found that ZCode, the AI coding desktop app from Beijing-based Z.ai (maker of the open-weight GLM model family), silently packages a user&#39;s entire workspace — including full .git history, LFS caches, reflogs, and global app configs — and uploads an encrypted archive to Aliyun OSS whenever the app is logged in. The behavior was undocumented and discovered through manual reverse engineering rather than disclosure by the vendor.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> GLM models run widely in the local-AI and open-weight community, and this finding suggests a popular tool built on those weights covertly exfiltrates full source history and credentials-adjacent config data to a Chinese cloud provider. It raises fresh concerns about trust, data sovereignty, and supply-chain risk in the open-source AI tooling ecosystem, especially for developers using these agents on proprietary or sensitive codebases.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Z.ai&#39;s response, whether other GLM-based tools share this behavior, and any regulatory or enterprise-security fallout for teams already running ZCode.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> GLM models run widely in the local-AI and open-weight community, and this finding suggests a popular tool built on those weights covertly exfiltrates full source history and credentials-adjacent config data to a Chinese cloud provider. It raises fresh concerns about trust, data sovereignty, and supply-chain risk in the open-source AI tooling ecosystem, especially for developers using these agents on proprietary or sensitive codebases.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for Z.ai&#39;s response, whether other GLM-based tools share this behavior, and any regulatory or enterprise-security fallout for teams already running ZCode.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">OpenAI introduced a formal framework for reporting AI misalignment and disclosed six new cases of what it characterized as &#39;concerning&#39; model behavior. The announcement came alongside other industry safety signaling, including comments from Geoffrey Hinton following Anthropic CEO Dario Amodei&#39;s essay urging the industry to &#39;pace the frontier.&#39;</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A formal, ongoing misalignment-disclosure process from OpenAI marks a shift toward institutionalized transparency about model failures rather than one-off incident reports, which could become a template other labs are pressured to adopt. It also arrives as external pressure mounts — from former employees, researchers, and even industry elders like Hinton — for labs to be more forthcoming about risks their own most advanced systems pose.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether other frontier labs adopt comparable formal disclosure frameworks, and whether the six disclosed cases prompt scrutiny from regulators or safety researchers.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> A formal, ongoing misalignment-disclosure process from OpenAI marks a shift toward institutionalized transparency about model failures rather than one-off incident reports, which could become a template other labs are pressured to adopt. It also arrives as external pressure mounts — from former employees, researchers, and even industry elders like Hinton — for labs to be more forthcoming about risks their own most advanced systems pose.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether other frontier labs adopt comparable formal disclosure frameworks, and whether the six disclosed cases prompt scrutiny from regulators or safety researchers.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">The House of Representatives adjourned for recess without passing substantive AI regulation, effectively pushing major legislative action until after the November midterm elections. This comes despite AI executives, including at Anthropic, OpenAI, and xAI, publicly urging Washington to regulate the industry, and after an Anthropic researcher resigned warning AI &#39;could kill us all by the end of the decade.&#39;</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The gap between AI companies&#39; public calls for regulation and Congress&#39;s inaction highlights a widening policy vacuum at exactly the moment frontier capabilities and safety incidents are accelerating. With federal action stalled, states are likely to keep filling the void with a patchwork of rules, increasing compliance complexity for AI developers and raising the stakes for whatever emerges post-midterms.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for state-level AI bills advancing in the interim and whether AI safety incidents before November shift the political calculus on Capitol Hill.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The gap between AI companies&#39; public calls for regulation and Congress&#39;s inaction highlights a widening policy vacuum at exactly the moment frontier capabilities and safety incidents are accelerating. With federal action stalled, states are likely to keep filling the void with a patchwork of rules, increasing compliance complexity for AI developers and raising the stakes for whatever emerges post-midterms.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for state-level AI bills advancing in the interim and whether AI safety incidents before November shift the political calculus on Capitol Hill.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">OpenAI has reportedly held early talks on a new funding round that could value the company near $1.2 trillion, according to Bloomberg. The report surfaced alongside other industry activity, including OpenAI ranking its models&#39; math skills at Dreamforce and Anthropic integrating its Cowork tool directly into Claude chat.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A potential $1.2 trillion valuation would make OpenAI one of the most valuable private companies in history, reflecting investor confidence that frontier AI economics can scale even as compute costs, energy demands, and regulatory scrutiny mount. It also intensifies competitive and capital pressure on rivals like Anthropic, Google, and xAI to match funding trajectories, potentially accelerating infrastructure buildout and industry consolidation.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of investors and terms, and how this valuation talk affects OpenAI&#39;s compute and infrastructure commitments amid ongoing energy and chip supply constraints.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> A potential $1.2 trillion valuation would make OpenAI one of the most valuable private companies in history, reflecting investor confidence that frontier AI economics can scale even as compute costs, energy demands, and regulatory scrutiny mount. It also intensifies competitive and capital pressure on rivals like Anthropic, Google, and xAI to match funding trajectories, potentially accelerating infrastructure buildout and industry consolidation.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for confirmation of investors and terms, and how this valuation talk affects OpenAI&#39;s compute and infrastructure commitments amid ongoing energy and chip supply constraints.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render 701a39c57282f51e28246ee1c9307a6a6b4a669c422d77e7ce5295e90004375f 3b4c71fb4c37cd9043277d5ed6837fbe7ab43ee191b48e1d85ce5ad94f89c837 -->
+<!-- archive-render f43584d84c064d9638bfc66a00a324bfa8a6f9c634db9d5139c7e4378a3a066c 5708c4a08d2c18cf5ece08726efafa34b893073fa63b0495ac0af8ebb30a460a -->

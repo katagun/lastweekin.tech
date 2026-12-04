@@ -15,17 +15,16 @@ import os
 import re
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 
 from openai import OpenAI
 
 from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import Article, Story
+from lastweekintech.evidence import parse_claims, source_citations
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.quality import (
-    analysis_claim_supported,
-    article_evidence_sentences,
     check_contract,
     check_number_grounding,
     check_subject_coverage,
@@ -48,7 +47,7 @@ THEMES = (
 )
 MAX_CLAIMS = 4
 MAX_ANALYSIS_CLAIMS = 2
-MAX_ANALYSIS_CHARS = 650
+MAX_INTRO_CLAIMS = 2
 MAX_RESERVES = 2
 
 SYSTEM_PROMPT = (
@@ -86,24 +85,24 @@ SYSTEM_PROMPT = (
     "qualifications, and numbers. Use just one cited source sentence per item.\n"
     '- "why_it_matters" and "watch_next": optional arrays of up to two items, '
     'each with one complete sentence and its "evidence_id", using the same format. '
+    "For each story, look for a supported reason it matters and a development to watch. "
     "Cite reported facts directly. For analysis, write one qualitative implication as "
     '"Given that <cited fact>, <subject> could <outcome>." You may also use "If" '
     'for a supported condition and "may" or "might" for the outcome. Keep the '
     "premise faithful to the cited sentence. Use a subject from that sentence and "
     "avoid new names, figures, dates, or additional factual claims in the outcome. "
     "Leave either array empty if you have no supported analysis.\n"
-    '- "evidence": one complete sentence copied from the excerpt for the intro. '
-    "Write the intro using only the retained picks' evidence or leave it empty.\n"
+    '- "intro": orient the reader to the day\'s main developments in up to two '
+    "short sentences in the same cited format. Use evidence from stories you selected.\n"
     'You may include up to {max_reserves} alternate picks in "reserves", using '
     "the same format, for replacement if a main pick fails validation.\n"
     "\n"
     "Reply with JSON only, no prose around it:\n"
-    '{{"intro": "1-2 sentences on the day\'s overall AI news shape", '
+    '{{"intro": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
     '"picks": [{{"n": <candidate number>, "theme": "<theme>", '
     '"what_happened": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
     '"why_it_matters": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
-    '"watch_next": [], '
-    '"evidence": "<complete source sentence>"}}], "reserves": []}}'
+    '"watch_next": []}}], "reserves": []}}'
 )
 
 
@@ -116,7 +115,6 @@ class BriefPick:
     what_happened: str
     why_it_matters: str
     watch_next: str
-    evidence: str = ""
     what_happened_evidence: tuple[str, ...] = ()
     why_it_matters_evidence: tuple[str, ...] = ()
     watch_next_evidence: tuple[str, ...] = ()
@@ -129,6 +127,7 @@ class BriefVerdict:
     picks: list[BriefPick] = field(default_factory=list)
     intro: str = ""
     reserves: list[BriefPick] = field(default_factory=list)
+    intro_evidence: tuple[str, ...] = ()
 
 
 class Briefer:
@@ -312,7 +311,7 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
         logging.info("Briefer: response is not an object with a 'picks' list.")
         return None
 
-    intro = _text_field(raw.get("intro"))
+    intro, references = parse_claims(raw.get("intro"), MAX_INTRO_CLAIMS)
     main_entries = raw["picks"]
     reserve_entries = raw.get("reserves", [])
     if len(main_entries) < min_count:
@@ -336,8 +335,9 @@ def _parse_verdict(answer: str, pool: int, min_count: int, max_count: int) -> Br
     # Keep print order when a model offers more than the requested number.
     return BriefVerdict(
         picks=picks[:max_count],
-        intro=intro if len(picks) <= max_count else "",
+        intro=intro,
         reserves=reserves,
+        intro_evidence=references,
     )
 
 
@@ -349,60 +349,19 @@ def _parse_pick(entry: object, pool: int, seen: set[int]) -> BriefPick | None:
     if type(n) is not int or not 1 <= n <= pool or n in seen or theme not in THEMES:
         return None
     seen.add(n)
-    facts, references = _parse_claims(entry.get("what_happened"))
-    why, why_references = _parse_claims(entry.get("why_it_matters"), MAX_ANALYSIS_CLAIMS)
-    watch, watch_references = _parse_claims(entry.get("watch_next"), MAX_ANALYSIS_CLAIMS)
+    facts, references = parse_claims(entry.get("what_happened"), MAX_CLAIMS)
+    why, why_references = parse_claims(entry.get("why_it_matters"), MAX_ANALYSIS_CLAIMS)
+    watch, watch_references = parse_claims(entry.get("watch_next"), MAX_ANALYSIS_CLAIMS)
     return BriefPick(
         n=n,
         theme=theme,
         what_happened=facts,
         why_it_matters=why,
         watch_next=watch,
-        evidence=_text_field(entry.get("evidence")),
         what_happened_evidence=references,
         why_it_matters_evidence=why_references,
         watch_next_evidence=watch_references,
     )
-
-
-def _parse_claims(value: object, limit: int = MAX_CLAIMS) -> tuple[str, tuple[str, ...]]:
-    if not isinstance(value, list) or not 1 <= len(value) <= limit:
-        return "", ()
-    texts = []
-    references = []
-    for item in value:
-        if not isinstance(item, dict):
-            return "", ()
-        text = _text_field(item.get("text"))
-        reference = _text_field(item.get("evidence_id"))
-        if not reference or len(split_sentences(text)) != 1 or trailing_fragment(text):
-            return "", ()
-        texts.append(text)
-        references.append(reference)
-    return " ".join(texts), tuple(references)
-
-
-def supported_brief_analysis(
-    text: str, references: tuple[str, ...], citations: dict[str, str]
-) -> tuple[str, tuple[str, ...]]:
-    """Omit an optional field if any sentence lacks support in the selected article."""
-    sentences = split_sentences(text)
-    if (
-        len(text) <= MAX_ANALYSIS_CHARS
-        and 1 <= len(sentences) <= MAX_ANALYSIS_CLAIMS
-        and len(references) == len(sentences)
-        and not trailing_fragment(text)
-        and all(
-            reference in citations and analysis_claim_supported(sentence, citations[reference])
-            for sentence, reference in zip(sentences, references, strict=True)
-        )
-    ):
-        return text, references
-    return "", ()
-
-
-def _text_field(value: object) -> str:
-    return value.strip() if isinstance(value, str) else ""
 
 
 def brief_source(articles: list[Article]) -> Article | None:
@@ -425,13 +384,7 @@ def brief_citations(title: str, article: Article | None, limit: int) -> dict[str
     """Key each offered sentence to its article and text, independent of candidate order."""
     if article is None:
         return {}
-    url = normalize_url(article.url)
-    citations = {
-        f"{n}-{sha256(f'{url}\n{sentence}'.encode()).hexdigest()[:12]}": sentence
-        for n, sentence in enumerate(
-            article_evidence_sentences(brief_excerpt(title, article, limit)), start=1
-        )
-    }
+    citations = source_citations(article.url, brief_excerpt(title, article, limit))
     if update := _update_citation(article):
         reference, sentence = update
         citations = {key: text for key, text in citations.items() if text != sentence}
@@ -507,6 +460,34 @@ def _retain_supported_picks(
     max_per_source: int,
     excerpt_chars: int,
 ) -> BriefVerdict | None:
+    def retain_claims(pick: BriefPick) -> BriefPick:
+        story = candidates[pick.n - 1]
+        citations = brief_citations(story.title, brief_source(story.articles), excerpt_chars)
+        sentences = split_sentences(pick.what_happened)
+        if len(sentences) != len(pick.what_happened_evidence):
+            return pick
+        supported = [
+            (sentence, reference)
+            for sentence, reference in zip(sentences, pick.what_happened_evidence, strict=True)
+            if reference in citations
+            and check_contract(sentence).passed
+            and factual_claim_supported(sentence, citations[reference])
+        ]
+        if len(supported) == len(sentences):
+            return pick
+        if supported:
+            logging.info(
+                "Briefer: candidate %d retained %d of %d factual sentences.",
+                pick.n,
+                len(supported),
+                len(sentences),
+            )
+        return replace(
+            pick,
+            what_happened=" ".join(sentence for sentence, _ in supported),
+            what_happened_evidence=tuple(reference for _, reference in supported),
+        )
+
     def problem(picks: list[BriefPick]) -> str | None:
         stories = [candidates[pick.n - 1] for pick in picks]
         evidence_problem = brief_evidence_problem(
@@ -529,7 +510,8 @@ def _retain_supported_picks(
         return None
 
     selected = []
-    for pick in verdict.picks:
+    for proposed in verdict.picks:
+        pick = retain_claims(proposed)
         if reason := problem([pick]):
             logging.info("Briefer: candidate %d rejected because %s.", pick.n, reason)
         else:
@@ -540,12 +522,13 @@ def _retain_supported_picks(
     for reserve in verdict.reserves:
         if len(selected) == len(verdict.picks):
             break
-        if not problem([*selected, reserve]):
-            selected.append(reserve)
+        pick = retain_claims(reserve)
+        if not problem([*selected, pick]):
+            selected.append(pick)
     if len(selected) < min_count:
         logging.info("Briefer: only %d supported picks, need %d.", len(selected), min_count)
         return None
-    return BriefVerdict(picks=selected, intro=verdict.intro if selected == verdict.picks else "")
+    return replace(verdict, picks=selected, reserves=[])
 
 
 def within_publisher_cap(article_groups: Iterable[list[Article]], max_per_source: int) -> bool:

@@ -1,6 +1,7 @@
 """Tests for editorial selection: the Editor and the guards around its verdict."""
 
 import json
+import xml.etree.ElementTree as ET
 
 import pytest
 from conftest import make_article, make_story
@@ -26,7 +27,13 @@ def make_editor(payload, **settings):
 
 
 def verdict_for(*ns):
-    return {"intro": "A big week.", "picks": [{"n": n, "why": f"why {n}"} for n in ns]}
+    return {
+        "intro": [{"text": "A big week.", "evidence_id": "intro-reference"}],
+        "picks": [
+            {"n": n, "why": [{"text": f"Why story {n} matters.", "evidence_id": f"ref-{n}"}]}
+            for n in ns
+        ],
+    }
 
 
 def pool(count=6):
@@ -92,8 +99,10 @@ class TestEditorSelect:
         verdict = editor.select(pool(), count=3, min_ai=0, max_per_source=2)
         assert verdict is not None
         assert [p.n for p in verdict.picks] == [2, 1, 3]
-        assert verdict.picks[0].why == "why 2"
+        assert verdict.picks[0].why == "Why story 2 matters."
+        assert verdict.picks[0].why_evidence == ("ref-2",)
         assert verdict.intro == "A big week."
+        assert verdict.intro_evidence == ("intro-reference",)
 
     def test_records_which_model_answered(self):
         editor = make_editor(verdict_for(1, 2), model_name="test/editor")
@@ -219,11 +228,11 @@ class TestSelectEdition:
         selected = pipeline.select_edition(candidates, verdict, count=3, min_ai=0)
         assert [s.title for s in selected] == ["story 3", "story 0", "story 1"]
 
-    def test_attaches_the_case_for_each_story(self):
+    def test_selection_leaves_unverified_editorial_text_out_of_the_story(self):
         candidates = pool(3)
         verdict = EditorVerdict(picks=[Pick(n=1, why="the case"), Pick(n=2, why="")])
         selected = pipeline.select_edition(candidates, verdict, count=2, min_ai=0)
-        assert selected[0].why == "the case"
+        assert selected[0].why is None
         assert selected[1].why is None
 
     def test_the_source_cap_still_binds_the_editor(self):
@@ -293,28 +302,63 @@ class TestBuildDigestWithEditor:
         )
         return digest, record
 
-    def test_the_verdict_shapes_the_edition_and_the_intro(self, config):
+    def test_publishes_weekly_notes_and_intro_only_with_their_cited_claims(self, config, tmp_path):
         from test_build_digest import feeds_for, unique_entries
 
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
-        source = "SpaceX delayed the next Starship flight because testing remains incomplete."
-        supported = "SpaceX delayed the next Starship flight while testing continues."
-        unsupported = "SpaceX delayed the next Starship flight by 731 days."
-        editor = self.FakeEditor(
-            EditorVerdict(
-                picks=[
-                    Pick(n=3, why=supported, evidence=source),
-                    Pick(n=1, why=unsupported, evidence=source),
-                    Pick(n=2, why=supported, evidence="A sentence missing from the excerpt."),
-                ],
-                intro=supported,
-            )
+        source = "Northstar acquired Meridian for 40 million dollars."
+        supported = (
+            "Given that Northstar bought Meridian for 40 million dollars, "
+            "Northstar could expand its chip business."
         )
+        unsupported = "Meridian acquired Northstar for 40 million dollars."
+
+        def complete(_model, messages, _max_tokens):
+            first, second, third, *_ = json.loads(messages[1]["content"])["candidates"]
+            first_ref, second_ref, third_ref = [
+                candidate["source_sentences"][0]["evidence_id"]
+                for candidate in (first, second, third)
+            ]
+            return Completion(
+                text=json.dumps({
+                    "picks": [
+                        {"n": 3, "why": [{"text": supported, "evidence_id": third_ref}]},
+                        {"n": 1, "why": [{"text": unsupported, "evidence_id": first_ref}]},
+                        {"n": 2, "why": [{"text": supported, "evidence_id": first_ref}]},
+                    ],
+                    "intro": [
+                        {"text": unsupported, "evidence_id": third_ref},
+                        {"text": source, "evidence_id": second_ref},
+                        {"text": supported, "evidence_id": third_ref},
+                    ],
+                })
+            )
+
+        editor = Editor(config.editor, complete=complete)
         digest, record = self.run(config, editor, parse, download=lambda _: source)
-        assert digest.intro == supported
+        assert digest.intro == f"{source} {supported}"
         assert len(digest.stories) == 3
         assert [story.why for story in digest.stories] == [supported, None, None]
-        assert record.editor_used and record.editor_model == "fake/editor"
+        assert record.editor_used
+
+        edition = pipeline.build_edition(
+            digest.stories, "2026-08-10", intro=digest.intro, intro_evidence=digest.intro_evidence
+        )
+        [first_story, _, third_story] = edition["stories"]
+        assert [ref["url"] for ref in edition["intro_evidence"]] == [
+            third_story["url"],
+            first_story["url"],
+        ]
+        [reference] = first_story["why_evidence"]
+        assert reference == edition["intro_evidence"][1]
+
+        pipeline.generate_site([edition], tmp_path)
+        html = (tmp_path / "index.html").read_text()
+        feed = ET.parse(tmp_path / "feed.xml").getroot().findtext("{*}entry/{*}content")  # noqa: S314
+        assert feed is not None
+        for output in (html, feed):
+            assert "Why it matters" in output and supported in output and unsupported not in output
+            assert "Source 1" in output and "Source 2" in output
 
     def test_records_the_editor_token_budget_and_usage(self, config):
         # Without the budget alongside the usage, a number like 7100 says
@@ -340,7 +384,7 @@ class TestBuildDigestWithEditor:
         assert len(digest.stories) == 3
         assert not record.editor_used
 
-    def test_omits_an_intro_that_describes_a_replaced_pick(self, config):
+    def test_keeps_only_intro_claims_from_picks_that_survive_the_guards(self, config):
         from test_build_digest import entry, feeds_for, unique_entries
 
         config.digest.repeat_lookback_weeks = 0
@@ -350,13 +394,24 @@ class TestBuildDigestWithEditor:
                 entry("OpenAI releases new models", "https://ars.example/ai", age_hours=20),
             ]
         })
-        editor = self.FakeEditor(
-            EditorVerdict(
-                picks=[Pick(n=1), Pick(n=2), Pick(n=3)],
-                intro="This intro covers the original picks.",
+        claim = "The researchers released a new product after completing the tests."
+
+        def complete(_model, messages, _max_tokens):
+            candidates = json.loads(messages[1]["content"])["candidates"]
+            return Completion(
+                text=json.dumps({
+                    "picks": [{"n": n} for n in (1, 2, 3)],
+                    "intro": [candidate["source_sentences"][0] for candidate in candidates[:3]],
+                })
             )
+
+        digest, record = self.run(
+            config, Editor(config.editor, complete=complete), parse, download=lambda _: claim
         )
-        digest, record = self.run(config, editor, parse)
         assert record.editor_overridden == 1
-        assert digest.intro is None
+        assert digest.intro == f"{claim} {claim}"
+        assert len(digest.intro_evidence) == 2
+        assert {reference.url for reference in digest.intro_evidence} <= {
+            article.url for story in digest.stories for article in story.articles
+        }
         assert record.ai_promoted == 1

@@ -423,6 +423,39 @@ main {
   font-variant-numeric: oldstyle-nums;
 }
 
+.story-summary-source {
+  margin: 0.3rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.story-summary-source a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.story-source-links,
+.intro-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0.65rem 0 0;
+  font: 500 0.8125rem/1.4 var(--sans);
+  color: var(--ink-muted);
+}
+
+.story-source-links a,
+.intro-sources a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.intro-sources {
+  margin: 0 auto 1.25rem;
+  justify-content: center;
+}
+
 /* The editor's case for the story — the one element this site has that no
    feed reader does, so it carries the page's signature: an oxblood rule and
    the display face in roman. */
@@ -448,6 +481,14 @@ main {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.story-case > p {
+  margin: 0;
+}
+
+.story-case > p + p {
+  margin-top: 0.7rem;
 }
 
 /* The selection evidence: why this story is on the page at all. */

@@ -369,6 +369,17 @@ def test_incremental_build_matches_clean_render(
         assert (stage / unchanged).samefile(previous / unchanged)
 
 
+def test_homepage_restores_recent_dates_with_a_bounded_list(tmp_path, archive_site):
+    make_edition, build, section, _ = archive_site
+    dates = [f"2026-01-{day:02}" for day in range(1, 11)]
+    build([make_edition(label) for label in dates], tmp_path)
+    home = (tmp_path / section / "index.html").read_text()
+    dated = (tmp_path / section / "archive/2026-01-09.html").read_text()
+    assert re.findall(r'href="archive/(2026-01-\d\d)\.html"', home) == dates[-2:-9:-1]
+    assert "Browse all editions" in home
+    assert 'class="recent-editions"' not in dated
+
+
 def test_in_place_build_updates_content_and_repairs_cached_html(tmp_path, archive_site):
     make_edition, build, section, _ = archive_site
     editions = [make_edition("2026-01-02"), make_edition("2026-01-01")]

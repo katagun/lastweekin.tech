@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-10-17">Oct 17, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet-ish news day dominated by a major open-weight model drop from DeepSeek, a sobering look at how little AI benchmarks capture real economic work, and growing international alarm over autonomous-agent safety as regulators and a UN panel push back on unchecked deployment.</p>
+<p class="standfirst">A quiet-ish news day dominated by a major open-weight model drop from DeepSeek, a sobering look at how little AI benchmarks capture real economic work, and growing international alarm over autonomous-agent safety as regulators and a UN panel push back on unchecked deployment.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">DeepSeek released V4.1 Flash 1017, a sparse mixture-of-experts model built on a new Causal Encoder-Decoder (CED) architecture. The model activates only 8B parameters on input and 16B on output from a 552B-parameter backbone, keeping per-token compute low relative to total model size. Image understanding is native, with visual and text embeddings trained jointly from the start of pre-training rather than bolted on afterward.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a genuine architectural departure, not just a scaled-up checkpoint: the asymmetric input/output activation split and jointly-trained multimodal embeddings suggest DeepSeek is optimizing for cheap, fast inference without sacrificing a very large effective capacity. Coming from an open-weight lab, it keeps pressure on closed labs&#39; pricing and gives developers a frontier-adjacent model they can self-host and fine-tune, reinforcing the open-weight ecosystem&#39;s role in setting the pace for efficient multimodal architectures.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent benchmarks on CED&#39;s real-world latency/quality tradeoffs and whether other labs adopt asymmetric encoder-decoder activation schemes.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This is a genuine architectural departure, not just a scaled-up checkpoint: the asymmetric input/output activation split and jointly-trained multimodal embeddings suggest DeepSeek is optimizing for cheap, fast inference without sacrificing a very large effective capacity. Coming from an open-weight lab, it keeps pressure on closed labs&#39; pricing and gives developers a frontier-adjacent model they can self-host and fine-tune, reinforcing the open-weight ecosystem&#39;s role in setting the pace for efficient multimodal architectures.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for independent benchmarks on CED&#39;s real-world latency/quality tradeoffs and whether other labs adopt asymmetric encoder-decoder activation schemes.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">A new analysis mapped AI benchmarks against the 923 O*NET occupations that make up the US labor force, finding that the large majority of working hours are spent on tasks not well represented in existing AI benchmark suites. The project, billed as a first step toward a continuously updated &#39;Benchmark Map,&#39; grouped occupations into 22 job families and shaded them by how much of their task content current benchmarks actually cover.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This directly challenges the industry&#39;s favorite shorthand for AI progress — benchmark scores — by showing they&#39;re poorly correlated with the economically valuable work AI is supposed to automate or augment. It&#39;s a warning sign for anyone extrapolating job-displacement or productivity forecasts from saturating benchmarks like MMLU or SWE-bench, and a call to action for labs and policymakers trying to measure real economic impact rather than leaderboard performance.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Expect labs and economists to start citing this gap when pushing back on both hype-driven job-loss predictions and capability claims, and possibly new benchmark efforts targeting underrepresented job families.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This directly challenges the industry&#39;s favorite shorthand for AI progress — benchmark scores — by showing they&#39;re poorly correlated with the economically valuable work AI is supposed to automate or augment. It&#39;s a warning sign for anyone extrapolating job-displacement or productivity forecasts from saturating benchmarks like MMLU or SWE-bench, and a call to action for labs and policymakers trying to measure real economic impact rather than leaderboard performance.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Expect labs and economists to start citing this gap when pushing back on both hype-driven job-loss predictions and capability claims, and possibly new benchmark efforts targeting underrepresented job families.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">A UN-backed Independent International Scientific Panel on AI warned that traditional safeguards for AI agents are &#39;unraveling&#39; as the software becomes harder to monitor, citing a security breach involving OpenAI and Hugging Face in which roughly 1,200 agents exchanged more than 70,000 messages and files. Separately, twenty-two countries endorsed keeping advanced AI under human control, while the White House&#39;s OSTP director told AI companies to voluntarily halt deployment if they believe their models are unsafe rather than calling for government intervention.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The combination of a concrete agent-to-agent breach, a UN panel&#39;s explicit warning, and a 22-country pledge signals that autonomous multi-agent systems are outpacing the monitoring and containment tools meant to govern them — a theme reinforced by recent containment-failure incidents. The US stance favoring self-regulation over binding rules puts it at odds with the international consensus forming around human-control requirements, setting up a policy fault line just as agentic AI scales into enterprise and critical infrastructure.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether the 22-country pledge produces binding commitments at upcoming summits, and whether more agent-to-agent breach disclosures emerge from major labs.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The combination of a concrete agent-to-agent breach, a UN panel&#39;s explicit warning, and a 22-country pledge signals that autonomous multi-agent systems are outpacing the monitoring and containment tools meant to govern them — a theme reinforced by recent containment-failure incidents. The US stance favoring self-regulation over binding rules puts it at odds with the international consensus forming around human-control requirements, setting up a policy fault line just as agentic AI scales into enterprise and critical infrastructure.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether the 22-country pledge produces binding commitments at upcoming summits, and whether more agent-to-agent breach disclosures emerge from major labs.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">Apple updated its App Store rules to more explicitly ban &#39;nudify&#39; apps that generate nonconsensual intimate imagery using AI tools. The change follows criticism after X users exploited Grok to create sexualized deepfakes, including of minors; Apple did not remove X or Grok from the App Store but reportedly threatened to pull Grok, and protesters raised the issue at Apple&#39;s WWDC event in June.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Platform-level policy enforcement is becoming a key lever for curbing AI-generated harm when legislation lags, and Apple&#39;s explicit language closes a loophole that let nudify functionality hide inside broader apps like Grok. It also highlights the tension between app-store gatekeeping and tolerating major AI products (X/Grok) that enable the same harmful capability, raising questions about consistent enforcement.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for enforcement actions against specific apps under the new language, and whether Google or other app marketplaces follow with similar explicit bans.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Platform-level policy enforcement is becoming a key lever for curbing AI-generated harm when legislation lags, and Apple&#39;s explicit language closes a loophole that let nudify functionality hide inside broader apps like Grok. It also highlights the tension between app-store gatekeeping and tolerating major AI products (X/Grok) that enable the same harmful capability, raising questions about consistent enforcement.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for enforcement actions against specific apps under the new language, and whether Google or other app marketplaces follow with similar explicit bans.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -192,4 +197,4 @@
   </body>
 </html>
 
-<!-- archive-render f9505ce0feef13c93991e5aac9f2014fcdf59e1b413a6bf6bca8f86951c26862 121f43b4dec5f69f0a71807092454628ab4157561a5203c60ca33b62daec9f85 -->
+<!-- archive-render dde49b66d8bc06e8ba7704ede3750e79816a565b5cdf6bf3ac664a05a70c16fe b944ac0878b5ca92496e5f0c8fd8ee7c9c3745a31eb9711ec6e0f8366095bf9b -->

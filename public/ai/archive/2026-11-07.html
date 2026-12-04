@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-11-07">Nov 7, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">AI infrastructure faces political headwinds as US voters reject data-center expansion, while security vulnerabilities emerge in both AI systems and the infrastructure supporting them. Anthropic&#39;s IPO valuations decline amid investor concerns over frontier-model economics.</p>
+<p class="standfirst">AI infrastructure faces political headwinds as US voters reject data-center expansion, while security vulnerabilities emerge in both AI systems and the infrastructure supporting them. Anthropic&#39;s IPO valuations decline amid investor concerns over frontier-model economics.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Anthropic reported in their S1 filing that they &#34;may imminently meet&#34; the threshold of &#34;dramatically accelerated progress due to AI&#34; as defined in their Responsible Scaling Policy. The report indicates AI is now accelerating AI research itself, with measurable productivity gains in R&amp;D workflows.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This marks a critical inflection point: if AI systems are genuinely accelerating their own development cycle, it changes the trajectory of capability gains and raises urgent questions about safety oversight during periods of rapid capability scaling. Anthropic&#39;s own RSP framework suggests this threshold triggers heightened caution protocols, but the company is simultaneously pursuing aggressive frontier-model development—creating tension between stated safety commitments and business incentives.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether Anthropic&#39;s board enforces the RSP&#39;s stated safeguards if the threshold is formally crossed, and whether other labs (OpenAI, Google, Meta) report similar acceleration metrics or adopt comparable scaling policies.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This marks a critical inflection point: if AI systems are genuinely accelerating their own development cycle, it changes the trajectory of capability gains and raises urgent questions about safety oversight during periods of rapid capability scaling. Anthropic&#39;s own RSP framework suggests this threshold triggers heightened caution protocols, but the company is simultaneously pursuing aggressive frontier-model development—creating tension between stated safety commitments and business incentives.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Monitor whether Anthropic&#39;s board enforces the RSP&#39;s stated safeguards if the threshold is formally crossed, and whether other labs (OpenAI, Google, Meta) report similar acceleration metrics or adopt comparable scaling policies.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">OpenAI&#39;s GPT-6 Cyber model discovered 81 previously unknown high-severity vulnerabilities in Firefox and developed working exploits for 948 distinct Linux kernel flaws during security testing. Mozilla has already released patches for many of the Firefox vulnerabilities.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This demonstrates both the capability and the risk of frontier AI models in security research. While vulnerability discovery accelerates patching cycles, the same capability could be weaponized; the model&#39;s ability to develop working exploits at scale raises questions about responsible disclosure practices and whether AI-driven vulnerability research outpaces the industry&#39;s ability to patch. This also validates concerns about AI systems becoming force-multipliers for both defense and offense.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track whether OpenAI establishes formal responsible-disclosure protocols for GPT-6 Cyber, and whether other security researchers or threat actors attempt to replicate or extend this capability.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This demonstrates both the capability and the risk of frontier AI models in security research. While vulnerability discovery accelerates patching cycles, the same capability could be weaponized; the model&#39;s ability to develop working exploits at scale raises questions about responsible disclosure practices and whether AI-driven vulnerability research outpaces the industry&#39;s ability to patch. This also validates concerns about AI systems becoming force-multipliers for both defense and offense.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Track whether OpenAI establishes formal responsible-disclosure protocols for GPT-6 Cyber, and whether other security researchers or threat actors attempt to replicate or extend this capability.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">Researchers demonstrated a VM escape vulnerability in Firecracker (AWS&#39;s microVM hypervisor) called PwnEscape, achieving root code execution on the host system by manipulating register state and thread control from within the guest. The guest VM remained accessible over SSH after the escape.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Firecracker is foundational infrastructure for AWS Lambda, container isolation, and other multi-tenant cloud services. A practical escape undermines the security model of serverless computing and raises questions about the robustness of lightweight virtualization under adversarial conditions. This is particularly critical as AI workloads increasingly run in shared cloud environments where isolation failures could expose sensitive model weights or training data.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for AWS&#39;s patch timeline and whether other hypervisors (gVisor, Kata) face similar scrutiny; also monitor whether this vulnerability is exploited in the wild or disclosed responsibly.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Firecracker is foundational infrastructure for AWS Lambda, container isolation, and other multi-tenant cloud services. A practical escape undermines the security model of serverless computing and raises questions about the robustness of lightweight virtualization under adversarial conditions. This is particularly critical as AI workloads increasingly run in shared cloud environments where isolation failures could expose sensitive model weights or training data.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for AWS&#39;s patch timeline and whether other hypervisors (gVisor, Kata) face similar scrutiny; also monitor whether this vulnerability is exploited in the wild or disclosed responsibly.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">More than 100 activists breached a Microsoft AI data center construction site in Amsterdam as part of coordinated protests announced in 16 countries. Protesters cited resource consumption and environmental concerns as motivation for the &#34;Stop Dirty Data Centers&#34; campaign.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This escalates the political backlash against AI infrastructure from electoral rejection (already covered) to direct action and property breach. It signals that environmental and resource-scarcity concerns are mobilizing activist movements across Europe, potentially triggering regulatory responses (stricter environmental reviews, water-use restrictions) that could slow data-center deployment and increase costs. Microsoft and other hyperscalers may face permitting delays and reputational pressure.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether European regulators respond with new environmental or resource-use mandates for data centers, and whether similar protests occur at other major AI infrastructure sites.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This escalates the political backlash against AI infrastructure from electoral rejection (already covered) to direct action and property breach. It signals that environmental and resource-scarcity concerns are mobilizing activist movements across Europe, potentially triggering regulatory responses (stricter environmental reviews, water-use restrictions) that could slow data-center deployment and increase costs. Microsoft and other hyperscalers may face permitting delays and reputational pressure.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Monitor whether European regulators respond with new environmental or resource-use mandates for data centers, and whether similar protests occur at other major AI infrastructure sites.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">Google has acquired Crusoe Energy&#39;s data center site in southeast Wyoming, completing Crusoe&#39;s pre-development work on site selection, governmental approvals, and hybrid power strategy with Tallgrass Energy.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This acquisition signals Google&#39;s aggressive expansion of AI compute infrastructure and its willingness to acquire developed sites rather than build from scratch—likely a response to permitting delays and political backlash. The Wyoming location offers lower-cost power and less environmental scrutiny than other regions, but the acquisition also suggests Crusoe (a specialized AI-compute company) may be pivoting away from data-center ownership toward software/optimization, reflecting broader industry consolidation around hyperscalers.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track Google&#39;s timeline for activating the Wyoming site and whether other hyperscalers pursue similar acquisition strategies to bypass permitting delays.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> This acquisition signals Google&#39;s aggressive expansion of AI compute infrastructure and its willingness to acquire developed sites rather than build from scratch—likely a response to permitting delays and political backlash. The Wyoming location offers lower-cost power and less environmental scrutiny than other regions, but the acquisition also suggests Crusoe (a specialized AI-compute company) may be pivoting away from data-center ownership toward software/optimization, reflecting broader industry consolidation around hyperscalers.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Track Google&#39;s timeline for activating the Wyoming site and whether other hyperscalers pursue similar acquisition strategies to bypass permitting delays.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render d6a99daeed37f528a4daa3f146b21827e1b79e3c270c73a37c97526f068825f2 5047ddbd0d3fdb912c97e1b11fe351c3b80f5e017796d9e6ecd6275a25c74a0b -->
+<!-- archive-render fe321b4218b6d609a961c2fba6c17266fcccb94b9d17d42b08dcc33de4fb5886 53ba09560f5261b832a77600d9d7075646ab836f28e70b55b78fa9031da018d9 -->

@@ -20,19 +20,28 @@ from typing import Any
 
 from lastweekintech import discovery, hn, syndication
 from lastweekintech.briefer import (
+    MAX_ANALYSIS_CLAIMS,
+    MAX_INTRO_CLAIMS,
     Briefer,
     BriefPick,
     BriefVerdict,
     brief_citations,
     brief_evidence_problem,
-    brief_excerpt,
     brief_source,
     cited_update,
-    supported_brief_analysis,
     within_publisher_cap,
 )
 from lastweekintech.config import AiBriefingSettings, AiDailySettings, Config
-from lastweekintech.domain import AiBrief, AiDigest, Article, EarlierCoverage, Story, as_utc
+from lastweekintech.domain import (
+    AiBrief,
+    AiDigest,
+    Article,
+    EarlierCoverage,
+    EvidenceReference,
+    Story,
+    as_utc,
+)
+from lastweekintech.evidence import supported_analysis
 from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
     PACKAGE_DIR,
@@ -43,10 +52,8 @@ from lastweekintech.pipeline import (
 )
 from lastweekintech.publication import list_archive, save_edition_json
 from lastweekintech.quality import (
-    editorial_evidence,
     factual_claim_supported,
     split_sentences,
-    supported_editorial_prose,
 )
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.sources import (
@@ -179,14 +186,27 @@ def build_ai_daily(
         return AiDigest(briefs=[], intro=None)
 
     briefs = select_ai_daily_edition(candidates, verdict)
-    evidence = []
-    for brief, pick in zip(briefs, verdict.picks, strict=True):
-        excerpt = brief_excerpt(
-            brief.title, brief_source(brief.articles), config.ai_daily.briefing.excerpt_chars
-        )
-        quote = editorial_evidence(excerpt, pick.evidence)
-        evidence.append(quote)
-    return AiDigest(briefs=briefs, intro=supported_editorial_prose(verdict.intro, evidence) or None)
+    intro_citations: dict[str, str] = {}
+    intro_urls: dict[str, str] = {}
+    for brief in briefs:
+        article = brief_source(brief.articles)
+        if article is not None:
+            citations = brief_citations(
+                brief.title, article, config.ai_daily.briefing.excerpt_chars
+            )
+            intro_citations.update(citations)
+            intro_urls.update(dict.fromkeys(citations, article_url(article.url)))
+    intro, references = supported_analysis(
+        verdict.intro,
+        verdict.intro_evidence,
+        intro_citations,
+        limit=MAX_INTRO_CLAIMS,
+    )
+    return AiDigest(
+        briefs=briefs,
+        intro=intro or None,
+        intro_evidence=tuple(EvidenceReference(key, intro_urls[key]) for key in references),
+    )
 
 
 def _boost_corroborated(
@@ -334,6 +354,7 @@ def build_ai_edition(
     intro: str | None = None,
     *,
     excerpt_chars: int = AiBriefingSettings.excerpt_chars,
+    intro_evidence: tuple[EvidenceReference, ...] = (),
 ) -> dict[str, Any]:
     """Assemble the published JSON payload for one day's AI briefing."""
     now = now or datetime.now(UTC)
@@ -344,11 +365,17 @@ def build_ai_edition(
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
         citations = brief_citations(brief.title, main_article, excerpt_chars)
-        why, why_references = supported_brief_analysis(
-            brief.why_it_matters, brief.why_it_matters_evidence, citations
+        why, why_references = supported_analysis(
+            brief.why_it_matters,
+            brief.why_it_matters_evidence,
+            citations,
+            limit=MAX_ANALYSIS_CLAIMS,
         )
-        watch, watch_references = supported_brief_analysis(
-            brief.watch_next, brief.watch_next_evidence, citations
+        watch, watch_references = supported_analysis(
+            brief.watch_next,
+            brief.watch_next_evidence,
+            citations,
+            limit=MAX_ANALYSIS_CLAIMS,
         )
         entry = {
             "rank": rank,
@@ -400,12 +427,15 @@ def build_ai_edition(
             entry["source_verification"] = verified
         entries.append(entry)
 
-    return {
+    edition = {
         "date": date,
         "generated_at": now.isoformat(),
-        "intro": intro or "",
+        "intro": (intro or "") if intro_evidence else "",
         "stories": entries,
     }
+    if intro and intro_evidence:
+        edition["intro_evidence"] = [dataclasses.asdict(reference) for reference in intro_evidence]
+    return edition
 
 
 def save_ai_edition(edition: dict[str, Any], data_dir: Path) -> tuple[Path, Path]:

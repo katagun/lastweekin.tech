@@ -14,6 +14,7 @@ from lastweekintech.publication import ARCHIVE_DIRNAME
 from lastweekintech.syndication import with_safe_links
 
 _CACHE_MARKER = b"\n<!-- archive-render "
+RECENT_EDITION_COUNT = 7
 
 
 def render_edition_pages(
@@ -68,6 +69,7 @@ def render_edition_pages(
             "description": description,
             "newer_edition": labels[i - 1] if i else None,
             "older_edition": labels[i + 1] if i + 1 < len(labels) else None,
+            "recent_editions": labels[1 : RECENT_EDITION_COUNT + 1] if is_latest else [],
         }
 
     home = output / "index.html"

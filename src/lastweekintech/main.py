@@ -242,7 +242,13 @@ def _run_weekly(
             raise typer.Exit(code=1) from e
         logging.warning(f"--skip-gate set; allowing completeness exceptions. {e}")
 
-    edition = pipeline.build_edition(stories, week=week, now=now, intro=digest.intro)
+    edition = pipeline.build_edition(
+        stories,
+        week=week,
+        now=now,
+        intro=digest.intro,
+        intro_evidence=digest.intro_evidence,
+    )
 
     if dry_run:
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))
@@ -389,6 +395,7 @@ def _run_ai_daily(
         now=now,
         intro=digest.intro,
         excerpt_chars=config.ai_daily.briefing.excerpt_chars,
+        intro_evidence=digest.intro_evidence,
     )
 
     if dry_run:

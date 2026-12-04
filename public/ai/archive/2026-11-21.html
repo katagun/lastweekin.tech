@@ -43,17 +43,14 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="2026-11-21">Nov 21, 2026</time></span
         >
+        <a class="dateline-item section-link" href="../../index.html">Weekly Digest</a>
       </div>
       <p class="archive-note">
         An archived briefing. <a href="../index.html">See today&rsquo;s briefing.</a>
@@ -61,7 +58,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet-ish news cycle dominated by messaging privacy hardening against AI agents, a major open-weights model release, unsettling self-modifying LLM research, and escalating U.S. chip export policy tension layered with Trump&#39;s anti-regulation rhetoric.</p>
+<p class="standfirst">A quiet-ish news cycle dominated by messaging privacy hardening against AI agents, a major open-weights model release, unsettling self-modifying LLM research, and escalating U.S. chip export policy tension layered with Trump&#39;s anti-regulation rhetoric.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -78,12 +75,14 @@
               >
             </h2>
             <p class="story-summary">Signal announced it will restrict screenshots by default on Android and iOS to prevent AI agents integrated into the OS from reading private chats, building on a similar protection it rolled out for Windows 11 after Microsoft&#39;s Recall feature launched. The company acknowledged the protection is &#39;incomplete&#39; given the proliferation of agentic systems embedded at the OS level.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As OS-level AI agents gain the ability to observe and act on screen content, privacy-focused apps are being forced into an arms race against the very platforms they run on. Signal&#39;s move highlights a structural tension: agentic AI features baked into mobile operating systems create new surveillance vectors that third-party apps can only partially defend against, raising questions about whether true end-to-end privacy is compatible with ambient AI assistants.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether Apple and Google adjust agent permissions in response, and whether other encrypted apps (Signal competitors) adopt similar screenshot-blocking defaults.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> As OS-level AI agents gain the ability to observe and act on screen content, privacy-focused apps are being forced into an arms race against the very platforms they run on. Signal&#39;s move highlights a structural tension: agentic AI features baked into mobile operating systems create new surveillance vectors that third-party apps can only partially defend against, raising questions about whether true end-to-end privacy is compatible with ambient AI assistants.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch whether Apple and Google adjust agent permissions in response, and whether other encrypted apps (Signal competitors) adopt similar screenshot-blocking defaults.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -100,12 +99,14 @@
               >
             </h2>
             <p class="story-summary">A new open-weights model, Inkling 2 Mini, was released as a &#39;looped transformer&#39; that reruns its middle layers three times per token to boost reasoning without using more tokens. It reportedly leads all open-weights models under 100B parameters on benchmarks like DeepSWE v1.1 (48.2%) and Vals Index v2.2 (46.5%), while running faster than comparably performing models.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The looped-transformer architecture represents a genuine architectural innovation rather than just scale-driven improvement, offering a path to stronger reasoning on small, laptop-runnable models. If the benchmark claims hold up under independent scrutiny, it could shift the open-weights landscape by making high-quality agentic coding and reasoning accessible without massive parameter counts or cloud inference costs.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Look for independent benchmark verification and whether other labs adopt the looped-layer-reuse technique in their own open or closed models.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The looped-transformer architecture represents a genuine architectural innovation rather than just scale-driven improvement, offering a path to stronger reasoning on small, laptop-runnable models. If the benchmark claims hold up under independent scrutiny, it could shift the open-weights landscape by making high-quality agentic coding and reasoning accessible without massive parameter counts or cloud inference costs.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Look for independent benchmark verification and whether other labs adopt the looped-layer-reuse technique in their own open or closed models.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -122,12 +123,14 @@
               >
             </h2>
             <p class="story-summary">A new research paper demonstrates language models rewriting their own weights through their own reasoning process, improving performance without gradient updates or additional training runs. The authors describe this as a &#39;third way&#39; beyond retraining or inference-time scaffolding, calling it self-rewriting.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> If models can genuinely modify their own weights via reasoning alone, it blurs the line between inference and training and raises both capability and safety questions: models that evolve post-deployment without a controlled training pipeline are harder to audit, version, and align. This could enable continual learning agents, but also complicates safety guarantees that rely on frozen, reviewed weights.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for replication attempts, scrutiny of how durable and controllable these self-modifications are, and any safety-community response on oversight implications.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> If models can genuinely modify their own weights via reasoning alone, it blurs the line between inference and training and raises both capability and safety questions: models that evolve post-deployment without a controlled training pipeline are harder to audit, version, and align. This could enable continual learning agents, but also complicates safety guarantees that rely on frozen, reviewed weights.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for replication attempts, scrutiny of how durable and controllable these self-modifications are, and any safety-community response on oversight implications.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -144,12 +147,14 @@
               >
             </h2>
             <p class="story-summary">The U.S. government introduced tighter export controls on semiconductor technology on November 20, 2026, extending restrictions beyond advanced AI chips to system-on-chips used in common consumer electronics. Taiwan Semiconductor Manufacturing Co. has already suspended some shipments to clients as a result, with industry insiders reporting wider supply-chain disruption than expected.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Expanding export controls from AI-specific chips to broader consumer SoCs signals a major escalation in U.S. tech-decoupling policy, with ripple effects across global electronics manufacturing, not just AI infrastructure. TSMC&#39;s shipment suspensions show real-time supply chain consequences, and the breadth of the restrictions suggests policymakers are treating semiconductor control as a general strategic lever rather than an AI-specific one.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for retaliatory measures from China, further TSMC client disclosures, and whether the restrictions get narrowed or expanded in coming weeks.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> Expanding export controls from AI-specific chips to broader consumer SoCs signals a major escalation in U.S. tech-decoupling policy, with ripple effects across global electronics manufacturing, not just AI infrastructure. TSMC&#39;s shipment suspensions show real-time supply chain consequences, and the breadth of the restrictions suggests policymakers are treating semiconductor control as a general strategic lever rather than an AI-specific one.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for retaliatory measures from China, further TSMC client disclosures, and whether the restrictions get narrowed or expanded in coming weeks.
+              </p>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -166,12 +171,14 @@
               >
             </h2>
             <p class="story-summary">President Trump told leaders at the APEC summit in Shenzhen that the U.S. will not allow AI regulation to undermine American leadership, framing his argument around &#39;superintelligence&#39; and opposing rules that would constrain it. The remarks came just days after the administration tightened chip export controls.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The juxtaposition of aggressive export controls with explicit rejection of domestic AI regulation reveals the administration&#39;s strategy: restrict adversaries&#39; access to compute while deregulating at home to maximize U.S. AI development speed. This stance will shape upcoming federal AI policy debates and could clash with state-level regulatory efforts and international calls for AI safety guardrails.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Congressional response to the no-regulation stance and whether states move to fill the regulatory vacuum the administration is signaling it won&#39;t occupy.
-            </p>
+            <div class="story-case">
+              <p>
+                <span class="story-case-label">Why it matters</span> The juxtaposition of aggressive export controls with explicit rejection of domestic AI regulation reveals the administration&#39;s strategy: restrict adversaries&#39; access to compute while deregulating at home to maximize U.S. AI development speed. This stance will shape upcoming federal AI policy debates and could clash with state-level regulatory efforts and international calls for AI safety guardrails.
+              </p>
+              <p>
+                <span class="story-case-label">What to watch</span> Watch for Congressional response to the no-regulation stance and whether states move to fill the regulatory vacuum the administration is signaling it won&#39;t occupy.
+              </p>
+            </div>
           </div>
         </li>
       </ol>
@@ -214,4 +221,4 @@
   </body>
 </html>
 
-<!-- archive-render ee5bfb8fdc77e85d14d741b260f2259e8dc7540d03a16fd2da62e888bcd96d3b 5faade5acb3f1078fa81b79e099fca4e601b712b0a19f8a04d7a5a5a61f41d4b -->
+<!-- archive-render 118e328726d9e3aed110269a3e783654a569143b3d8064e83c472abdd3bb9306 1af9b0aca49d8024045c7c410d4ea182923739ed3dceeb30831b3578eaa00cfd -->

@@ -76,6 +76,14 @@ class EarlierCoverage:
     summary: str
 
 
+@dataclass(frozen=True)
+class EvidenceReference:
+    """An editorial sentence's citation and the article readers can open."""
+
+    evidence_id: str
+    url: str
+
+
 @dataclass
 class Story:
     """Represents a deduplicated news story."""
@@ -92,6 +100,7 @@ class Story:
     why: str | None = None
     summary_evidence: SummaryEvidence | None = None
     follow_up: EarlierCoverage | None = None
+    why_evidence: tuple[EvidenceReference, ...] = ()
 
 
 @dataclass
@@ -102,6 +111,7 @@ class Digest:
     # The editor's 2-3 sentence read on the week; None when the editor did
     # not run, and the page renders without it.
     intro: str | None = None
+    intro_evidence: tuple[EvidenceReference, ...] = ()
 
 
 @dataclass
@@ -129,3 +139,4 @@ class AiDigest:
     # The briefer's 1-2 sentence read on the day; None when every model in
     # its fallback chain failed, in which case ``briefs`` is also empty.
     intro: str | None = None
+    intro_evidence: tuple[EvidenceReference, ...] = ()

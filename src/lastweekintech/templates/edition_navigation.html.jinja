@@ -1,8 +1,19 @@
 {% from "date_format.html.jinja" import pretty_date %}
 <nav class="archive" aria-labelledby="archive-heading">
   <h2 id="archive-heading">Archive</h2>
+  {% if recent_editions %}
+  <ul class="recent-editions">
+    {% for label in recent_editions %}
+    <li>
+      <a href="{{ root }}archive/{{ label }}.html"{% if loop.first %} rel="prev"{% endif %}>
+        {{ pretty_date(label) }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
   <ul class="edition-navigation">
-    {% if older_edition %}
+    {% if older_edition and not recent_editions %}
     <li>
       <a href="{{ root }}archive/{{ older_edition }}.html" rel="prev">
         Older edition · {{ pretty_date(older_edition) }}

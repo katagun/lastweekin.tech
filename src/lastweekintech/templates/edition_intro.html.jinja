@@ -1,0 +1,10 @@
+{% if edition.intro %}
+<p class="standfirst">{{ edition.intro }}</p>
+{% if edition.intro_source_urls %}
+<p class="intro-sources">
+  {% for url in edition.intro_source_urls %}
+  <a href="{{ url }}">Source {{ loop.index }}</a>
+  {% endfor %}
+</p>
+{% endif %}
+{% endif %}
