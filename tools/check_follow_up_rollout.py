@@ -4,10 +4,12 @@ import json
 import logging
 import os
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime
 from functools import cache
+from html import unescape
 from pathlib import Path
 from unittest.mock import patch
 
@@ -164,14 +166,17 @@ def main():
             out = scratch / mode
             ai_daily.generate_ai_site([edition, *archive], out)
             home = (out / "ai/index.html").read_text()
-            feed = (out / "ai/feed.xml").read_text()
+            feed = ET.parse(out / "ai/feed.xml").getroot()  # noqa: S314 - generated locally
+            atom = feed.findtext("{*}entry/{*}content", "")
             assert (out / "ai/archive" / f"{label}.html").is_file()
             for follow_up in follow_ups:
                 relative = f"archive/{follow_up['previous_date']}.html"
                 assert (out / "ai" / relative).is_file()
                 assert f'href="{relative}"' in home
-                assert f"{config.site_url.rstrip('/')}/ai/{relative}" in feed
-            assert home.count("Previously covered") == len(follow_ups)
+                assert f"{config.site_url.rstrip('/')}/ai/{relative}" in atom
+                change = follow_up["what_changed"]
+                assert change in unescape(home)
+                assert change in unescape(atom)
             mode_result["scratch_render_passed"] = True
     result["same_candidates"] = candidates_by_mode["baseline"] == candidates_by_mode["opt_in"]
     report = json.dumps(result, indent=2)
