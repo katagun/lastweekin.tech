@@ -176,8 +176,11 @@ edition that covered the article. The scheduled configuration keeps the
 feature off for the rollout check.
 Each AI Daily factual sentence cites a complete sentence from the linked
 article. New editions record the evidence IDs in sentence order under
-`what_happened_evidence`. If the validated picks and reserves fall below the
-briefing minimum, the previous edition stays live.
+`what_happened_evidence`, `why_it_matters_evidence`, and `watch_next_evidence`.
+An optional analysis note can draw a qualitative implication from a cited
+premise if it states the implication conditionally. Unsupported notes are
+omitted from the site and feed. If the validated picks and reserves fall below
+the briefing minimum, the previous edition stays live.
 
 ## Configuration
 

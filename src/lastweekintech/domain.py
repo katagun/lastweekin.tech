@@ -117,6 +117,8 @@ class AiBrief:
     score: float = 0.0
     what_happened_evidence: tuple[str, ...] = ()
     follow_up: EarlierCoverage | None = None
+    why_it_matters_evidence: tuple[str, ...] = ()
+    watch_next_evidence: tuple[str, ...] = ()
 
 
 @dataclass

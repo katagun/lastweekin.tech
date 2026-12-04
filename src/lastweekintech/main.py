@@ -383,7 +383,13 @@ def _run_ai_daily(
         )
         raise typer.Exit(code=1)
 
-    edition = ai_daily.build_ai_edition(digest.briefs, date=date, now=now, intro=digest.intro)
+    edition = ai_daily.build_ai_edition(
+        digest.briefs,
+        date=date,
+        now=now,
+        intro=digest.intro,
+        excerpt_chars=config.ai_daily.briefing.excerpt_chars,
+    )
 
     if dry_run:
         typer.echo(json.dumps(edition, indent=2, ensure_ascii=False))

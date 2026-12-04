@@ -207,6 +207,13 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
         if summary or isinstance(follow_up, dict):
             if source_url := _esc(article_url(story.get("summary_source_url"))):
                 body += f'<p><a href="{source_url}">Read the source</a></p>'
+        if ai_daily_base:
+            for field, label in (
+                ("why_it_matters", "Why it matters"),
+                ("watch_next", "What to watch"),
+            ):
+                if story.get(f"{field}_evidence") and (analysis := _esc(story.get(field))):
+                    body += f"<p><strong>{label}</strong> {analysis}</p>"
         items.append(f"<li>{body}</li>")
 
     return "<ol>" + "".join(items) + "</ol>"

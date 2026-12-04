@@ -783,6 +783,38 @@ def factual_claim_supported(claim: str, sentence: str) -> bool:
     )
 
 
+_CONDITIONAL_ANALYSIS = re.compile(
+    r"(?:If|Given that) (?P<premise>.+), "
+    r"(?P<subject>[^,;:.!?]+?) (?:could|may|might) (?P<outcome>[^,;:.!?]+)\."
+)
+_OUTCOME_ASSERTION = re.compile(
+    r"\b(?:already|and|but|because|since|that|though|although|while|who|whose|which|will|shall|"
+    r"must|definitely|certainly|guaranteed|tomorrow|next (?:week|month|quarter|year))\b",
+    re.IGNORECASE,
+)
+
+
+def analysis_claim_supported(claim: str, source: str) -> bool:
+    """Check a reported sentence or a qualitative inference from an explicit cited premise."""
+    if _EDITORIAL_DIRECTIVE.search(claim) or not check_contract(claim).passed:
+        return False
+    if factual_claim_supported(claim, source):
+        return True
+
+    conditional = _CONDITIONAL_ANALYSIS.fullmatch(" ".join(normalize_text(claim).split()))
+    if conditional is None:
+        return False
+    premise, subject, outcome = conditional.group("premise", "subject", "outcome")
+    return (
+        factual_claim_supported(f"{premise}.", source)
+        and (subject.casefold() in {"it", "they", "this"} or _mentions(source, subject))
+        and not _OUTCOME_ASSERTION.search(f"{subject} {outcome}")
+        and not re.search(r"\d", outcome)
+        and not _SPELLED_NUMBER_PATTERN.search(outcome)
+        and check_entity_grounding(source, outcome).passed
+    )
+
+
 def supported_editorial_prose(text: str, evidence: list[str]) -> str:
     """Keep bounded editorial prose whose sentences share evidence with a source."""
     text = text.strip()

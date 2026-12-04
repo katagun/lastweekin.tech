@@ -24,6 +24,7 @@ from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import Article, Story
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.quality import (
+    analysis_claim_supported,
     article_evidence_sentences,
     check_contract,
     check_number_grounding,
@@ -46,6 +47,8 @@ THEMES = (
     "Industry & Economics",
 )
 MAX_CLAIMS = 4
+MAX_ANALYSIS_CLAIMS = 2
+MAX_ANALYSIS_CHARS = 650
 MAX_RESERVES = 2
 
 SYSTEM_PROMPT = (
@@ -81,10 +84,15 @@ SYSTEM_PROMPT = (
     'supporting "evidence_id" from that candidate. Prefer copying the source '
     "sentence. When paraphrasing, keep the same facts, attribution, negation, "
     "qualifications, and numbers. Use just one cited source sentence per item.\n"
-    '- "why_it_matters": optional significance, grounded in the excerpt.\n'
-    '- "watch_next": optional follow-up, with predictions framed conditionally.\n'
-    '- "evidence": one complete sentence copied from the excerpt that supports '
-    "the factual premises of the optional prose. Omit notes without support. "
+    '- "why_it_matters" and "watch_next": optional arrays of up to two items, '
+    'each with one complete sentence and its "evidence_id", using the same format. '
+    "Cite reported facts directly. For analysis, write one qualitative implication as "
+    '"Given that <cited fact>, <subject> could <outcome>." You may also use "If" '
+    'for a supported condition and "may" or "might" for the outcome. Keep the '
+    "premise faithful to the cited sentence. Use a subject from that sentence and "
+    "avoid new names, figures, dates, or additional factual claims in the outcome. "
+    "Leave either array empty if you have no supported analysis.\n"
+    '- "evidence": one complete sentence copied from the excerpt for the intro. '
     "Write the intro using only the retained picks' evidence or leave it empty.\n"
     'You may include up to {max_reserves} alternate picks in "reserves", using '
     "the same format, for replacement if a main pick fails validation.\n"
@@ -93,7 +101,8 @@ SYSTEM_PROMPT = (
     '{{"intro": "1-2 sentences on the day\'s overall AI news shape", '
     '"picks": [{{"n": <candidate number>, "theme": "<theme>", '
     '"what_happened": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
-    '"why_it_matters": "<...>", "watch_next": "<...>", '
+    '"why_it_matters": [{{"text": "<one sentence>", "evidence_id": "<source ID>"}}], '
+    '"watch_next": [], '
     '"evidence": "<complete source sentence>"}}], "reserves": []}}'
 )
 
@@ -109,6 +118,8 @@ class BriefPick:
     watch_next: str
     evidence: str = ""
     what_happened_evidence: tuple[str, ...] = ()
+    why_it_matters_evidence: tuple[str, ...] = ()
+    watch_next_evidence: tuple[str, ...] = ()
 
 
 @dataclass
@@ -339,19 +350,23 @@ def _parse_pick(entry: object, pool: int, seen: set[int]) -> BriefPick | None:
         return None
     seen.add(n)
     facts, references = _parse_claims(entry.get("what_happened"))
+    why, why_references = _parse_claims(entry.get("why_it_matters"), MAX_ANALYSIS_CLAIMS)
+    watch, watch_references = _parse_claims(entry.get("watch_next"), MAX_ANALYSIS_CLAIMS)
     return BriefPick(
         n=n,
         theme=theme,
         what_happened=facts,
-        why_it_matters=_text_field(entry.get("why_it_matters")),
-        watch_next=_text_field(entry.get("watch_next")),
+        why_it_matters=why,
+        watch_next=watch,
         evidence=_text_field(entry.get("evidence")),
         what_happened_evidence=references,
+        why_it_matters_evidence=why_references,
+        watch_next_evidence=watch_references,
     )
 
 
-def _parse_claims(value: object) -> tuple[str, tuple[str, ...]]:
-    if not isinstance(value, list) or not 1 <= len(value) <= MAX_CLAIMS:
+def _parse_claims(value: object, limit: int = MAX_CLAIMS) -> tuple[str, tuple[str, ...]]:
+    if not isinstance(value, list) or not 1 <= len(value) <= limit:
         return "", ()
     texts = []
     references = []
@@ -365,6 +380,25 @@ def _parse_claims(value: object) -> tuple[str, tuple[str, ...]]:
         texts.append(text)
         references.append(reference)
     return " ".join(texts), tuple(references)
+
+
+def supported_brief_analysis(
+    text: str, references: tuple[str, ...], citations: dict[str, str]
+) -> tuple[str, tuple[str, ...]]:
+    """Omit an optional field if any sentence lacks support in the selected article."""
+    sentences = split_sentences(text)
+    if (
+        len(text) <= MAX_ANALYSIS_CHARS
+        and 1 <= len(sentences) <= MAX_ANALYSIS_CLAIMS
+        and len(references) == len(sentences)
+        and not trailing_fragment(text)
+        and all(
+            reference in citations and analysis_claim_supported(sentence, citations[reference])
+            for sentence, reference in zip(sentences, references, strict=True)
+        )
+    ):
+        return text, references
+    return "", ()
 
 
 def _text_field(value: object) -> str:
