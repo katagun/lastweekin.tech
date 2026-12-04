@@ -9,6 +9,10 @@ on:
         description: "Edition date in UTC (YYYY-MM-DD, defaults to today)"
         type: string
         required: false
+      preview:
+        description: "Render a downloadable HTML and RSS preview without publishing"
+        type: boolean
+        default: false
       skip_gate:
         description: "Allow story-count and missing-summary exceptions"
         type: boolean
@@ -28,12 +32,14 @@ on:
 permissions: {}
 
 concurrency:
-  group: weekly-digest
+  group: ${{ inputs.preview && 'weekly-digest-preview' || 'weekly-digest' }}
   cancel-in-progress: false
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/main' && inputs.draft_source == '' && inputs.draft_sha256 == ''
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (inputs.preview || (inputs.draft_source == '' && inputs.draft_sha256 == ''))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -43,6 +49,12 @@ jobs:
       artifact: ${{ steps.prepare.outputs.artifact }}
       sha256: ${{ steps.prepare.outputs.sha256 }}
     steps:
+      - name: Reject conflicting preview and recovery inputs
+        if: inputs.preview && (inputs.draft_source != '' || inputs.draft_sha256 != '')
+        run: |
+          echo "Preview generates a fresh draft. Clear the recovery inputs." >&2
+          exit 2
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,7 +74,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           EDITION_DATE: ${{ inputs.edition_date }}
-          FORCE: ${{ inputs.force }}
+          FORCE: ${{ inputs.force || inputs.preview }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           SKIP_GATE: ${{ inputs.skip_gate }}
           LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
@@ -74,6 +86,23 @@ jobs:
         with:
           name: ${{ steps.prepare.outputs.artifact }}
           path: ${{ runner.temp }}/validated-edition.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Render Weekly preview
+        if: inputs.preview
+        env:
+          DRAFT_SHA256: ${{ steps.prepare.outputs.sha256 }}
+          EDITION_DATE: ${{ steps.prepare.outputs.edition }}
+          SKIP_GATE: ${{ inputs.skip_gate }}
+        run: bash scripts/render_weekly_preview.sh
+
+      - name: Upload Weekly preview
+        if: inputs.preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-preview-${{ steps.prepare.outputs.edition }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/weekly-preview/
           if-no-files-found: error
           retention-days: 7
 
@@ -91,7 +120,7 @@ jobs:
   publish:
     needs: generate
     if: >-
-      !cancelled() && github.ref == 'refs/heads/main' &&
+      !cancelled() && !inputs.preview && github.ref == 'refs/heads/main' &&
       ((needs.generate.result == 'success' && needs.generate.outputs.artifact != '') ||
        (needs.generate.result == 'skipped' && (inputs.draft_source != '' || inputs.draft_sha256 != '')))
     permissions:
@@ -111,7 +140,7 @@ jobs:
   notify-failure:
     # A failed scheduled run is an email nobody reads. Turn it into an issue.
     needs: [generate, publish]
-    if: failure()
+    if: failure() && !inputs.preview
     runs-on: ubuntu-latest
     timeout-minutes: 5
 

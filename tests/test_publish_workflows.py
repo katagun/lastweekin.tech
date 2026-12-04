@@ -30,7 +30,10 @@ def test_generation_passes_the_attempt_artifact_to_a_separate_writer(
     }
 
     generate = jobs["generate"]
-    assert generate["steps"][0]["with"]["persist-credentials"] is False
+    checkout = next(
+        step for step in generate["steps"] if "actions/checkout@" in step.get("uses", "")
+    )
+    assert checkout["with"]["persist-credentials"] is False
     prepare = next(step for step in generate["steps"] if step.get("id") == "prepare")
     assert prepare["run"] == f"bash scripts/prepare_publication.sh {product}"
     assert {key for key, expr in prepare["env"].items() if "secrets." in expr} == provider_keys
@@ -70,3 +73,23 @@ def test_writer_has_no_generation_secrets_or_shared_dependency_cache():
     assert steps["Install uv"]["with"]["enable-cache"] is False
     assert steps["Download this run's validated draft"]["with"]["name"] == "${{ inputs.artifact }}"
     assert "publish-draft" in steps["Render the validated draft"]["run"]
+
+
+def test_weekly_preview_cannot_enter_the_git_writer_or_issue_notifier():
+    workflow = yaml.safe_load((WORKFLOWS / "main.yml").read_text())
+    triggers = workflow.get("on") or workflow[True]
+    assert triggers["workflow_dispatch"]["inputs"]["preview"]["default"] is False
+    assert "inputs.preview && 'weekly-digest-preview'" in workflow["concurrency"]["group"]
+    jobs = workflow["jobs"]
+    assert "!inputs.preview" in jobs["publish"]["if"]
+    assert "!inputs.preview" in jobs["notify-failure"]["if"]
+
+    generate = jobs["generate"]
+    assert generate["permissions"] == {"contents": "read"}
+    steps = {step["name"]: step for step in generate["steps"]}
+    render = steps["Render Weekly preview"]
+    upload = steps["Upload Weekly preview"]
+    assert render["if"] == upload["if"] == "inputs.preview"
+    assert render["env"]["DRAFT_SHA256"] == "${{ steps.prepare.outputs.sha256 }}"
+    assert "secrets." not in json.dumps(render)
+    assert upload["with"]["path"] == "${{ runner.temp }}/weekly-preview/"

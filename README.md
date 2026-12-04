@@ -107,6 +107,15 @@ uv run --locked lastweekintech publish-draft /tmp/lwit-weekly-draft.json --sha25
 Use drafts from a trusted generator. The digest pins the reviewed bytes.
 Pass `--force` to replace a different edition already published for that date.
 
+For a hosted Weekly preview, dispatch **Weekly Tech Digest** on `main` with
+`preview` enabled and the UTC edition date. Once that date has arrived, the
+workflow generates a fresh draft and uploads `weekly-preview-DATE-ATTEMPT`
+with the rendered HTML and Atom feed. The preview runs with read-only Git
+permissions. Download and unzip the artifact, then open the dated page under
+`archive/`. Serving the extracted directory over HTTP also lets you follow
+the edition navigation locally. Use the normal publish inputs when you are
+ready to release an edition.
+
 ## Development
 
 Install Node.js 22 (see `.node-version`) with npm 10 for the formatting hooks.
