@@ -148,8 +148,8 @@
       "hn_points": null,
       "score": 0.91,
       "what_happened": "The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "Real footage can make a generated camera angle look like eyewitness footage, even when no camera recorded that viewpoint.",
+      "watch_next": "Watch whether editing tools label generated angles in exported clips, where viewers may never see the original footage.",
       "summary": "The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake.",
       "summary_source_url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
       "what_happened_evidence": [
@@ -170,6 +170,12 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "6-e44abb939f23"
+      ],
+      "watch_next_evidence": [
+        "6-e44abb939f23"
       ]
     }
   ],

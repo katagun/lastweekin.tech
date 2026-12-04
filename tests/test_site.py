@@ -3,7 +3,7 @@
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import pytest
 from conftest import NOW, make_article, make_story
@@ -378,6 +378,23 @@ def test_homepage_restores_recent_dates_with_a_bounded_list(tmp_path, archive_si
     assert re.findall(r'href="archive/(2026-01-\d\d)\.html"', home) == dates[-2:-9:-1]
     assert "Browse all editions" in home
     assert 'class="recent-editions"' not in dated
+
+
+def test_masthead_links_to_both_latest_editions_from_home_and_archive(tmp_path, archive_site):
+    make_edition, build, section, _ = archive_site
+    build([make_edition("2026-12-04")], tmp_path)
+    section_url = "https://example.test/" if section == Path(".") else "https://example.test/ai/"
+    for path, current in (("index.html", "page"), ("archive/2026-12-04.html", "location")):
+        page = (tmp_path / section / path).read_text()
+        nav = re.search(r'<nav class="section-navigation"[^>]*>(.*?)</nav>', page, re.DOTALL)
+        assert nav is not None
+        links = re.findall(r'<a class="section-link" href="([^"]+)"([^>]*)>([^<]+)</a>', nav[1])
+        assert [(urljoin(section_url + path, href), label) for href, _, label in links] == [
+            ("https://example.test/", "Weekly Digest"),
+            ("https://example.test/ai/", "AI Daily"),
+        ]
+        active = [label for _, attrs, label in links if f'aria-current="{current}"' in attrs]
+        assert active == (["Weekly Digest"] if section == Path(".") else ["AI Daily"])
 
 
 def test_in_place_build_updates_content_and_repairs_cached_html(tmp_path, archive_site):

@@ -195,46 +195,29 @@ body {
   color: var(--accent);
 }
 
-/* A section line in the same display font as the wordmark, not a
-   separate sans-serif label — an uppercase sans-serif kicker under the
-   nameplate read as two unrelated pieces of type (different family,
-   ~5x size gap) rather than one masthead with a section. Staying in
-   Fraunces at a moderate scale keeps it one cohesive lockup.
-
-   Deliberately its own block-level line rather than packed onto the
-   wordmark's line: at the site's real column width, "LastWeekIn.Tech /
-   AI Daily" never fits on one line even on a full desktop viewport, so
-   relying on the browser to wrap it produces an inconsistent break
-   point across widths. A forced second line is the reliable version of
-   the same idea. */
-.section-suffix {
-  margin: 0.1rem 0 0;
+/* Keep both edition links beside the masthead on every reading page. */
+.section-navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-top: 0.4rem;
   font-family: var(--display);
   font-optical-sizing: auto;
-  font-size: clamp(1.2rem, 4.2vw, 2rem);
+  font-size: clamp(1.05rem, 3.8vw, 1.5rem);
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: var(--ink);
+}
+
+.section-link {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
   white-space: nowrap;
 }
 
-.section-divider {
-  font-weight: 300;
-  color: var(--ink-muted);
-  margin-right: 0.15em;
-}
-
-/* The weekly digest's reciprocal of the above: a link to the other section,
-   in the same slot under the wordmark. Colored so it reads as a link where
-   .section-suffix's plain text (used on the AI Daily page itself) does not
-   need to. */
-.section-link {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.section-link:hover {
-  text-decoration: underline;
+.section-link[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 /* The classic double rule under a nameplate. */

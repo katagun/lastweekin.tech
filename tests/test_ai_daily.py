@@ -339,6 +339,7 @@ class TestBuildAiDaily:
         settings = config.ai_daily.briefing
         settings.model_name = "test/primary"
         settings.fallback_models = ["test/fallback"]
+        settings.excerpt_chars = 85
         stories = {
             "Northstar buys Meridian": (
                 "https://ars.example/meridian",
@@ -364,6 +365,9 @@ class TestBuildAiDaily:
             data = json.loads(messages[1]["content"])
             calls.append((model, data))
             if "candidates" in data:
+                assert all(
+                    len(candidate["source_sentences"]) == 1 for candidate in data["candidates"]
+                )
                 picks = [
                     {
                         "n": candidate["n"],
@@ -418,6 +422,7 @@ class TestBuildAiDaily:
             "2026-12-04",
             now=NOW,
             intro=digest.intro,
+            excerpt_chars=settings.excerpt_chars,
             intro_evidence=digest.intro_evidence,
         )
         assert len(edition["intro_evidence"]) == 2
@@ -1066,10 +1071,8 @@ class TestGenerateAiSite:
         assert "OpenAI ships a new model" in page
         assert "A paragraph on why this matters" in page
         assert "What to watch for next" in page
-        assert (
-            '<p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>' in page
-        )
-        assert 'href="../index.html">Weekly Digest</a>' in page
+        assert '<nav class="section-navigation" aria-label="Editions">' in page
+        assert 'href="../">Weekly Digest</a>' in page
         assert 'class="story-source-links"' in page
         assert "Read the source" in page
         assert page.count(f'href="{edition["stories"][0]["url"]}"') == 2

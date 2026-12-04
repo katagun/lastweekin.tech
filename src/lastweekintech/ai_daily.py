@@ -24,7 +24,7 @@ from lastweekintech.briefer import (
     Briefer,
     BriefPick,
     BriefVerdict,
-    brief_citations,
+    brief_editorial_citations,
     brief_evidence_problem,
     brief_source,
     cited_update,
@@ -190,7 +190,7 @@ def build_ai_daily(
     for brief in briefs:
         article = brief_source(brief.articles)
         if article is not None:
-            citations = brief_citations(
+            citations = brief_editorial_citations(
                 brief.title, article, config.ai_daily.briefing.excerpt_chars
             )
             intro_citations.update(citations)
@@ -363,7 +363,7 @@ def build_ai_edition(
         main_article = brief_source(brief.articles)
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
-        citations = brief_citations(brief.title, main_article, excerpt_chars)
+        citations = brief_editorial_citations(brief.title, main_article, excerpt_chars)
         why, why_references = supported_analysis(
             brief.why_it_matters,
             brief.why_it_matters_evidence,

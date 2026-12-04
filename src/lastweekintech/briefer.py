@@ -42,6 +42,7 @@ MAX_INTRO_CLAIMS = 2
 MAX_RESERVES = 2
 MAX_EDITORIAL_ATTEMPTS = 2
 MAX_EDITORIAL_TOKENS = 4000
+EDITORIAL_CONTEXT_CHARS = 1200
 
 SYSTEM_PROMPT = (
     "You are the AI editor for LastWeekIn.Tech's daily AI briefing. From the "
@@ -271,6 +272,15 @@ class Briefer:
         before = _editorial_gaps(verdict)
         verdict = _validate_editorial(verdict, citations, intro_sources)
         validated = _editorial_gaps(verdict)
+        if any(validated):
+            for pick in verdict.picks:
+                story = candidates[pick.n - 1]
+                citations[pick.n] = brief_editorial_citations(
+                    story.title, brief_source(story.articles), self.settings.excerpt_chars
+                )
+            intro_sources = {
+                key: text for source in citations.values() for key, text in source.items()
+            }
         models = list(dict.fromkeys((self.models[0], selection_model, *self.models)))
         for model in models[:MAX_EDITORIAL_ATTEMPTS]:
             if not any(_editorial_gaps(verdict)):
@@ -500,11 +510,20 @@ def _apply_editorial_response(
                 watch_next_evidence=watch[1],
             )
         )
-    return _validate_editorial(
+    repaired = _validate_editorial(
         replace(verdict, intro=intro, intro_evidence=intro_refs, picks=picks),
         citations,
         intro_sources,
     )
+    for pick in repaired.picks:
+        missing = [field for field in ("why_it_matters", "watch_next") if not getattr(pick, field)]
+        if missing:
+            logging.info(
+                "AI Daily candidate %d still lacks supported %s after editorial repair.",
+                pick.n,
+                ", ".join(missing),
+            )
+    return repaired
 
 
 def _conditional_note(raw: object, citations: dict[str, str]) -> tuple[str, tuple[str, ...]]:
@@ -571,6 +590,13 @@ def brief_citations(title: str, article: Article | None, limit: int) -> dict[str
         citations = {key: text for key, text in citations.items() if text != sentence}
         citations[reference] = sentence
     return citations
+
+
+def brief_editorial_citations(title: str, article: Article | None, limit: int) -> dict[str, str]:
+    """Give selected stories extra context without replacing their original citations."""
+    return brief_citations(title, article, limit + EDITORIAL_CONTEXT_CHARS) | brief_citations(
+        title, article, limit
+    )
 
 
 def _update_citation(article: Article | None) -> tuple[str, str] | None:
