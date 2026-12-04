@@ -1,0 +1,258 @@
+{
+  "week": "2026-12-04",
+  "started_at": "2026-12-04T13:55:59.465108+00:00",
+  "attempt_id": "15c48537f9fc45d68e064f7ab52418e7",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 7.207
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "rejected",
+        "elapsed_seconds": 58.501
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 11.229
+      }
+    ]
+  },
+  "articles_from_feeds": 179,
+  "articles_from_hn": 71,
+  "articles_before_dedupe": 267,
+  "articles_after_dedupe": 124,
+  "source_verification_rejected": {
+    "feed:outside_window": 33,
+    "feed:unavailable": 16,
+    "hacker_news:undated": 36,
+    "hacker_news:unavailable": 7,
+    "hacker_news:outside_window": 9,
+    "hacker_news:unconfirmed_update": 4,
+    "search:unavailable": 4,
+    "search:undated": 4,
+    "feed:unconfirmed_update": 19
+  },
+  "source_publishers": {
+    "arstechnica.com": 14,
+    "wired.com": 12,
+    "theverge.com": 10,
+    "techspot.com": 17,
+    "bleepingcomputer.com": 11,
+    "thehackernews.com": 13,
+    "androidpolice.com": 10,
+    "extremetech.com": 6,
+    "engadget.com": 13,
+    "technologyreview.com": 5,
+    "ycombinator.com": 1,
+    "timdbg.com": 1,
+    "tornikeo.com": 1,
+    "bexx.io": 1,
+    "blog.google": 1,
+    "eff.org": 1,
+    "fzakaria.com": 1,
+    "techcrunch.com": 1,
+    "x.com": 1,
+    "tailscale.com": 1,
+    "github.com": 1,
+    "sebastianraschka.com": 1,
+    "youtube.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gotpqc.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://noemamag.com/intellectual-debt-after-generative-ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lr0.org/blog/p/winxp",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://plaintextaccounting.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ctlogs.dev",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://latacora.com/blog/post-quantum-right-answers-december-2026",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ismywebsitepostquantum.vercel.app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.infected.systems/posts/2026-12-01-no-nat-november-2",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lwn.net/Articles/1111126",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://technology.doximity.com/articles/how-i-stopped-dreading-9000-line-prs-and-remain-the-engineer",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://propublica.org/article/sports-betting-draftkings-fanduel-addiction-profile",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://superlogical.com/rex",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arktype.io/docs/blog/3.0",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://healeycodes.com/fingerprinting-chess-players-by-their-move-timings",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "stories": 121,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 33,
+  "extraction_succeeded": 33,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.285,
+    "consensus": 7.208,
+    "verify_sources": 20.615,
+    "rank": 0.112,
+    "exclude_repeats": 0.009,
+    "brief": 69.789,
+    "validate": 0.003
+  }
+}
