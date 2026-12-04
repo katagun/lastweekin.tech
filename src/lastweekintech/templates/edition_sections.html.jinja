@@ -1,0 +1,4 @@
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="{{ weekly_href }}"{% if current_section == 'weekly' %} aria-current="{{ 'page' if is_latest else 'location' }}"{% endif %}>Weekly Digest</a>
+  <a class="section-link" href="{{ daily_href }}"{% if current_section == 'daily' %} aria-current="{{ 'page' if is_latest else 'location' }}"{% endif %}>AI Daily</a>
+</nav>

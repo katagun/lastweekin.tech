@@ -55,14 +55,15 @@
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix"><span class="section-divider">/</span> AI Daily</p>
+      {% with weekly_href = weekly_root, daily_href = root or './', current_section = 'daily' %}
+      {% include "edition_sections.html.jinja" %}
+      {% endwith %}
       <div class="dateline" role="presentation">
         <span class="dateline-item">The {{ edition.stories | length }} AI stories that mattered</span>
         <span class="dateline-item"
           >Briefing for
           <time datetime="{{ edition.date }}">{{ pretty_date(edition.date) }}</time></span
         >
-        <a class="dateline-item section-link" href="{{ weekly_root }}index.html">Weekly Digest</a>
       </div>
       {% if not is_latest %}
       <p class="archive-note">
