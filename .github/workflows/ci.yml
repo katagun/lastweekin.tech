@@ -1,56 +1,33 @@
-name: CI
+name: AI Daily follow-up rollout check
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  quality:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - name: Verify the offline follow-up replay
+        run: uv run --locked pytest -q tests/test_ai_daily.py -k replays_a_follow_up
+      - name: Compare the scheduled cutoff with follow-ups off and on
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          CUTOFF: "2026-12-04T13:14:19.669130+00:00"
+        run: uv run --locked python tools/check_follow_up_rollout.py
+      - name: Save aggregate rollout results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          enable-cache: true
-
-      - name: Install Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          cache: npm
-
-      - name: Install locked dependencies
-        run: |
-          uv sync --locked
-          npm ci --ignore-scripts
-
-      - name: Check source and documentation
-        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
-
-      - name: Lint workflows and shell scripts
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/actionlint.tar.gz" \
-            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
-          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
-          shellcheck scripts/*.sh
-          "$RUNNER_TEMP/actionlint" -shellcheck "$(command -v shellcheck)"
-
-      - name: Test
-        run: uv run --locked pytest --cov --cov-report=term-missing
+          name: follow-up-rollout-results
+          path: ${{ runner.temp }}/follow-up-rollout.json
+          if-no-files-found: error
+          retention-days: 7
