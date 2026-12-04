@@ -75,7 +75,7 @@ def test_writer_has_no_generation_secrets_or_shared_dependency_cache():
     assert "publish-draft" in steps["Render the validated draft"]["run"]
 
 
-def test_weekly_preview_cannot_enter_the_git_writer_or_issue_notifier():
+def test_weekly_preview_cannot_enter_the_git_writer_issue_notifier_or_pages_deploy():
     workflow = yaml.safe_load((WORKFLOWS / "main.yml").read_text())
     triggers = workflow.get("on") or workflow[True]
     assert triggers["workflow_dispatch"]["inputs"]["preview"]["default"] is False
@@ -83,6 +83,9 @@ def test_weekly_preview_cannot_enter_the_git_writer_or_issue_notifier():
     jobs = workflow["jobs"]
     assert "!inputs.preview" in jobs["publish"]["if"]
     assert "!inputs.preview" in jobs["notify-failure"]["if"]
+    assert "inputs.preview && 'Weekly Tech Digest preview'" in workflow["run-name"]
+    pages = yaml.safe_load((WORKFLOWS / "deploy-pages.yml").read_text())
+    assert "display_title != 'Weekly Tech Digest preview'" in pages["jobs"]["deploy"]["if"]
 
     generate = jobs["generate"]
     assert generate["permissions"] == {"contents": "read"}

@@ -1,4 +1,5 @@
 name: Weekly Tech Digest
+run-name: ${{ inputs.preview && 'Weekly Tech Digest preview' || 'Weekly Tech Digest' }}
 
 on:
   schedule:
