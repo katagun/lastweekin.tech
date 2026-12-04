@@ -1,7 +1,7 @@
 {
   "week": "2026-12-04",
-  "started_at": "2026-12-04T13:55:59.465108+00:00",
-  "attempt_id": "15c48537f9fc45d68e064f7ab52418e7",
+  "started_at": "2026-12-04T14:09:22.988073+00:00",
+  "attempt_id": "dc28d8d633534855a426aee57c970006",
   "product": "ai_daily",
   "status": "published",
   "error_type": "",
@@ -12,7 +12,7 @@
         "provider": "Perplexity",
         "model": "sonar-pro",
         "outcome": "accepted",
-        "elapsed_seconds": 7.207
+        "elapsed_seconds": 6.387
       }
     ],
     "briefer": [
@@ -20,47 +20,66 @@
         "provider": "https://openrouter.ai/api/v1",
         "model": "anthropic/claude-sonnet-5",
         "outcome": "rejected",
-        "elapsed_seconds": 58.501
+        "elapsed_seconds": 42.05
       },
       {
         "provider": "https://openrouter.ai/api/v1",
         "model": "anthropic/claude-haiku-4.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 9.355
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
         "outcome": "accepted",
-        "elapsed_seconds": 11.229
+        "elapsed_seconds": 23.979
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 8.233
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.065
       }
     ]
   },
-  "articles_from_feeds": 179,
+  "articles_from_feeds": 169,
   "articles_from_hn": 71,
-  "articles_before_dedupe": 267,
-  "articles_after_dedupe": 124,
+  "articles_before_dedupe": 250,
+  "articles_after_dedupe": 119,
   "source_verification_rejected": {
-    "feed:outside_window": 33,
-    "feed:unavailable": 16,
-    "hacker_news:undated": 36,
-    "hacker_news:unavailable": 7,
+    "feed:outside_window": 32,
+    "feed:unavailable": 15,
+    "hacker_news:unavailable": 8,
+    "hacker_news:undated": 34,
     "hacker_news:outside_window": 9,
     "hacker_news:unconfirmed_update": 4,
-    "search:unavailable": 4,
-    "search:undated": 4,
+    "search:unavailable": 5,
+    "search:undated": 2,
     "feed:unconfirmed_update": 19
   },
   "source_publishers": {
-    "arstechnica.com": 14,
-    "wired.com": 12,
+    "arstechnica.com": 13,
+    "wired.com": 9,
     "theverge.com": 10,
     "techspot.com": 17,
-    "bleepingcomputer.com": 11,
+    "bleepingcomputer.com": 12,
     "thehackernews.com": 13,
     "androidpolice.com": 10,
     "extremetech.com": 6,
-    "engadget.com": 13,
-    "technologyreview.com": 5,
+    "engadget.com": 10,
+    "technologyreview.com": 3,
     "ycombinator.com": 1,
     "timdbg.com": 1,
     "tornikeo.com": 1,
     "bexx.io": 1,
     "blog.google": 1,
+    "substack.com": 1,
     "eff.org": 1,
     "fzakaria.com": 1,
     "techcrunch.com": 1,
@@ -68,6 +87,8 @@
     "tailscale.com": 1,
     "github.com": 1,
     "sebastianraschka.com": 1,
+    "swissinfo.ch": 1,
+    "bnnbloomberg.ca": 1,
     "youtube.com": 1
   },
   "source_review": [
@@ -222,12 +243,12 @@
       "reason": "undated"
     }
   ],
-  "stories": 121,
+  "stories": 116,
   "multi_source_stories": 0,
   "max_sources": 0,
   "repeats_dropped": 0,
   "repeats_restored": 0,
-  "consensus_stories": 15,
+  "consensus_stories": 10,
   "consensus_matched": 0,
   "candidate_stories": 30,
   "candidate_articles": 33,
@@ -247,12 +268,12 @@
   "summaries": 0,
   "summaries_failed": 0,
   "stage_seconds": {
-    "fetch": 3.285,
-    "consensus": 7.208,
-    "verify_sources": 20.615,
-    "rank": 0.112,
-    "exclude_repeats": 0.009,
-    "brief": 69.789,
-    "validate": 0.003
+    "fetch": 3.679,
+    "consensus": 6.387,
+    "verify_sources": 19.46,
+    "rank": 0.067,
+    "exclude_repeats": 0.007,
+    "brief": 92.729,
+    "validate": 0.002
   }
 }
