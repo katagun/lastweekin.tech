@@ -30,20 +30,19 @@ def make_briefer(payload, **settings):
 def pick(n, theme=THEMES[0], *, facts=FACTS, article=None, reference=None):
     article = article or candidate_article(n - 1, "Example")
     reference = reference or next(iter(brief_citations(article.title, article, 600)))
+    claim = {"text": facts, "evidence_id": reference}
     return {
         "n": n,
         "theme": theme,
-        "what_happened": [{"text": facts, "evidence_id": reference}],
-        "why_it_matters": f"Pick {n} matters because of X.",
-        "watch_next": f"Watch for Y after pick {n}.",
+        "what_happened": [claim.copy()],
+        "why_it_matters": [claim.copy()],
+        "watch_next": [claim.copy()],
     }
 
 
-def verdict_for(*ns, intro="A big day for AI."):
-    return {
-        "intro": [{"text": intro, "evidence_id": "intro-reference"}],
-        "picks": [pick(n) for n in ns],
-    }
+def verdict_for(*ns):
+    picks = [pick(n) for n in ns]
+    return {"intro": picks[0]["what_happened"] if picks else [], "picks": picks}
 
 
 def candidate_article(i, source):
@@ -134,8 +133,8 @@ class TestBrief:
         assert [p.n for p in verdict.picks] == [2, 1, 3]
         assert verdict.picks[0].theme == THEMES[0]
         assert verdict.picks[0].what_happened == FACTS
-        assert verdict.intro == "A big day for AI."
-        assert verdict.intro_evidence == ("intro-reference",)
+        assert verdict.intro == FACTS
+        assert verdict.intro_evidence == verdict.picks[0].what_happened_evidence
 
     def test_accepts_a_pick_count_within_the_min_max_range(self):
         briefer = make_briefer(verdict_for(1, 2, 3, 4))
@@ -182,11 +181,115 @@ class TestBrief:
             "",
         )
 
-    def test_keeps_intro_claims_for_validation_against_the_final_picks(self):
-        result = make_briefer(verdict_for(1, 2, 3)).brief(pool(), 2, 2, 0, [])
+    def test_drops_intro_claims_outside_the_final_picks(self):
+        payload = verdict_for(1, 2, 3)
+        payload["intro"] = payload["picks"][2]["what_happened"]
+        result = make_briefer(payload).brief(pool(), 2, 2, 0, [])
         assert result is not None
         assert [p.n for p in result.picks] == [1, 2]
-        assert result.intro_evidence == ("intro-reference",)
+        assert result.intro == "" and result.intro_evidence == ()
+
+    def test_does_not_request_editorial_repair_for_a_complete_briefing(self):
+        calls = []
+
+        def complete(model, messages, max_tokens):
+            calls.append(json.loads(messages[1]["content"]))
+            return Completion(text=json.dumps(verdict_for(1)))
+
+        result = Briefer(AiBriefingSettings(), complete=complete).brief(pool(), 1, 1, 0, [])
+        assert result is not None
+        assert len(calls) == 1 and "candidates" in calls[0]
+        assert result.intro and result.picks[0].why_it_matters and result.picks[0].watch_next
+
+    def test_editorial_repair_preserves_existing_notes_and_targets_only_open_gaps(self):
+        article = make_article(
+            title="Northstar buys Meridian",
+            content="Northstar acquired Meridian for 40 million dollars.",
+        )
+        candidates = [make_story(title=article.title, articles=[article]), *pool(1)]
+        proposal = pick(1, article=article, facts=article.content)
+        note = proposal["why_it_matters"][0]
+        original = note["text"]
+        ref = note["evidence_id"]
+        unselected = next(iter(brief_citations("story 0", candidates[1].articles[0], 600)))
+        proposal["watch_next"] = [
+            note | {"text": "Meridian acquired Northstar for 40 million dollars."}
+        ]
+        calls = []
+        responses = iter([
+            {"picks": [proposal], "intro": []},
+            {
+                "intro": [unselected, ref],
+                "picks": [
+                    {
+                        "n": 1,
+                        "why_it_matters": {
+                            "evidence_id": ref,
+                            "subject": "Northstar",
+                            "outcome": "expand",
+                        },
+                        "watch_next": {
+                            "evidence_id": ref,
+                            "subject": "Northstar",
+                            "outcome": "reach 500 new markets",
+                        },
+                    }
+                ],
+            },
+            {
+                "picks": [
+                    {
+                        "n": 1,
+                        "theme": "Companies",
+                        "what_happened": [],
+                        "watch_next": {
+                            "evidence_id": ref,
+                            "subject": "Northstar",
+                            "outcome": "face closer scrutiny",
+                        },
+                    }
+                ]
+            },
+        ])
+
+        def complete(model, messages, max_tokens):
+            calls.append((model, json.loads(messages[1]["content"]), max_tokens))
+            return Completion(text=json.dumps(next(responses)))
+
+        settings = AiBriefingSettings(model_name="test/primary", fallback_models=["test/backup"])
+        briefer = Briefer(settings, complete=complete)
+        result = briefer.brief(candidates, 1, 1, 0, [])
+        assert result is not None
+        [selected] = result.picks
+        assert [model for model, _, _ in calls] == ["test/primary", "test/primary", "test/backup"]
+        _, first, first_tokens = calls[1]
+        _, second, second_tokens = calls[2]
+        assert first_tokens == second_tokens < settings.max_tokens
+        assert first["needs_intro"] and not second["needs_intro"]
+        assert [row["n"] for row in first["stories"]] == [1]
+        assert first["stories"][0]["missing"] == second["stories"][0]["missing"] == ["watch_next"]
+        assert unselected not in first["stories"][0]["source_sentences"]
+        assert result.intro == original and result.intro_evidence == (ref,)
+        assert selected.theme == proposal["theme"] and selected.what_happened == original
+        assert selected.what_happened_evidence == (ref,)
+        assert selected.why_it_matters == original and selected.why_it_matters_evidence == (ref,)
+        assert selected.watch_next.endswith("Northstar could face closer scrutiny.")
+        assert selected.watch_next_evidence == (ref,)
+
+    def test_editorial_repair_stops_at_the_selection_stage_deadline(self):
+        calls = []
+
+        def complete(model, messages, max_tokens):
+            calls.append(model)
+            briefer.budget.deadline = 0
+            return Completion(text=json.dumps({"picks": [pick(1) | {"watch_next": []}]}))
+
+        briefer = Briefer(AiBriefingSettings(), complete=complete)
+        result = briefer.brief(pool(), 1, 1, 0, [])
+        assert result is not None
+        assert len(calls) == 1
+        assert result.picks[0].what_happened == result.picks[0].why_it_matters == FACTS
+        assert not result.intro and not result.picks[0].watch_next
 
     def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):
         candidates = pool(count=2)

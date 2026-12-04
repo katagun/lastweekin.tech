@@ -333,6 +333,113 @@ class TestBuildAiDaily:
         assert atom.startswith(f"<p>{fact}</p>")
         assert discarded not in html and discarded not in atom
 
+    def test_completes_a_facts_only_fallback_before_saving_and_rendering(self, config, tmp_path):
+        config = small_config(config)
+        config.ai_daily.min_story_count = 2
+        settings = config.ai_daily.briefing
+        settings.model_name = "test/primary"
+        settings.fallback_models = ["test/fallback"]
+        stories = {
+            "Northstar buys Meridian": (
+                "https://ars.example/meridian",
+                "Northstar acquired Meridian for 40 million dollars.",
+                "Northstar is combining two chip-design teams.",
+            ),
+            "Borealis publishes model benchmarks": (
+                "https://wired.example/borealis",
+                "Borealis published independent benchmarks for its new model.",
+                "Borealis included results from external evaluators.",
+            ),
+        }
+        parse = feeds_for({
+            feed: [entry(title, url)]
+            for feed, (title, (url, _, _)) in zip(
+                (ARS_FEED, WIRED_FEED), stories.items(), strict=True
+            )
+        })
+        bodies = {url: f"{fact} {context}" for url, fact, context in stories.values()}
+        calls = []
+
+        def complete(model, messages, _max_tokens):
+            data = json.loads(messages[1]["content"])
+            calls.append((model, data))
+            if "candidates" in data:
+                picks = [
+                    {
+                        "n": candidate["n"],
+                        "theme": "Companies",
+                        "what_happened": candidate["source_sentences"][:1],
+                    }
+                    for candidate in data["candidates"]
+                ]
+                return Completion(
+                    text=json.dumps({
+                        "picks": picks[:1] if model == settings.model_name else picks,
+                    })
+                )
+
+            repaired = {"intro": [], "picks": []}
+            for story in data["stories"]:
+                fact_ref, context_ref = story["source_sentences"]
+                repaired["intro"].append(context_ref)
+                issuer = story["title"].split()[0]
+                repaired["picks"].append({
+                    "n": story["n"],
+                    "why_it_matters": {
+                        "evidence_id": fact_ref,
+                        "subject": issuer,
+                        "outcome": "reach more customers",
+                    },
+                    "watch_next": {
+                        "evidence_id": context_ref,
+                        "subject": issuer,
+                        "outcome": "publish more details about its plans",
+                    },
+                })
+            return Completion(text=json.dumps(repaired))
+
+        briefer = Briefer(settings, complete=complete)
+        digest = run(config, briefer, parse=parse, download=bodies.__getitem__)
+        assert ai_daily.briefing_problem(digest.briefs, config.ai_daily) is None
+        assert briefer.last_model == settings.fallback_models[0]
+        assert [model for model, _ in calls] == [
+            settings.model_name,
+            settings.fallback_models[0],
+            settings.model_name,
+        ]
+        repair_input = calls[2][1]
+        assert repair_input["needs_intro"]
+        assert all(
+            s["missing"] == ["why_it_matters", "watch_next"] for s in repair_input["stories"]
+        )
+
+        edition = ai_daily.build_ai_edition(
+            digest.briefs,
+            "2026-12-04",
+            now=NOW,
+            intro=digest.intro,
+            intro_evidence=digest.intro_evidence,
+        )
+        assert len(edition["intro_evidence"]) == 2
+        for story in edition["stories"]:
+            url, fact, context = stories[story["title"]]
+            assert story["what_happened"] == fact and story["summary_source_url"] == url
+            assert context in edition["intro"]
+            assert story["why_it_matters_evidence"] == story["what_happened_evidence"]
+            assert context.rstrip(".") in story["watch_next"]
+            assert story["watch_next_evidence"] != story["why_it_matters_evidence"]
+
+        generate(tmp_path, [edition])
+        html = (tmp_path / "ai" / "archive" / "2026-12-04.html").read_text()
+        feed = ET.parse(tmp_path / "ai" / "feed.xml").getroot()  # noqa: S314 - generated fixture
+        atom = feed.findtext("{*}entry/{*}content")
+        assert atom is not None
+        for output in (html, atom):
+            assert edition["intro"] in output
+            assert output.count(">Why it matters<") == output.count(">What to watch<") == 2
+            for url, _, _ in stories.values():
+                assert f'href="{url}"' in output
+
     def test_a_failed_briefer_yields_an_empty_digest(self, config):
         parse = feeds_for({ARS_FEED: unique_entries(5), WIRED_FEED: []})
         digest = run(small_config(config), FakeBriefer(None), parse=parse)
