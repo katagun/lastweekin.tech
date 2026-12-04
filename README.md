@@ -182,8 +182,11 @@ Both intros cite the stories that made the final edition and record source
 URLs and evidence IDs in sentence order under `intro_evidence`.
 Optional analysis can draw a conditional, qualitative implication from a
 cited premise. Supported sentences can still appear when another sentence
-in the field fails validation. AI Daily keeps the previous edition live when
-the supported stories and reserves fall below the briefing minimum.
+in the field fails validation. If the accepted stories are missing their
+intro or analysis, AI Daily retries those fields within the briefing model
+budget using only the final stories' citations. AI Daily keeps the previous
+edition live when the supported stories and reserves fall below the
+briefing minimum.
 
 ## Configuration
 

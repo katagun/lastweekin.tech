@@ -4,10 +4,9 @@ Reuses the weekly digest's feed intake, clustering and scoring with a
 24-hour window and daily-tuned HN thresholds. Verifies linked articles before
 ranking. No mechanical category filter narrows the candidate pool (a chip
 export-control story would be tagged Hardware or Policy, not AI, so
-relevance is judged by the briefing model itself against a broad pool), and
-one model call (``briefer.Briefer``) both selects the day's stories and
-writes the analysis for each, rather than an editor-picks-then-summarizer-
-writes split.
+relevance is judged by the briefing model itself against a broad pool).
+``briefer.Briefer`` selects the day's stories, writes their factual accounts
+and fills gaps in the intro and analysis from cited evidence.
 """
 
 import dataclasses
