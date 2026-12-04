@@ -1,0 +1,72 @@
+"""Guard the Actions permission boundary and the draft handoff."""
+
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+WRITE_PERMISSIONS = {"contents": "write", "actions": "read"}
+
+
+@pytest.mark.parametrize(
+    ("filename", "product", "provider_keys"),
+    [
+        ("main.yml", "weekly", {"OPENROUTER_API_KEY", "PERPLEXITY_API_KEY", "HF_TOKEN"}),
+        ("ai-daily.yml", "ai_daily", {"OPENROUTER_API_KEY", "PERPLEXITY_API_KEY"}),
+    ],
+)
+def test_generation_passes_the_attempt_artifact_to_a_separate_writer(
+    filename, product, provider_keys
+):
+    workflow = yaml.safe_load((WORKFLOWS / filename).read_text())
+    assert workflow["permissions"] == {}
+    jobs = workflow["jobs"]
+    assert {job_id: job["permissions"] for job_id, job in jobs.items()} == {
+        "generate": {"contents": "read"},
+        "publish": WRITE_PERMISSIONS,
+        "notify-failure": {"issues": "write"},
+    }
+
+    generate = jobs["generate"]
+    assert generate["steps"][0]["with"]["persist-credentials"] is False
+    prepare = next(step for step in generate["steps"] if step.get("id") == "prepare")
+    assert prepare["run"] == f"bash scripts/prepare_publication.sh {product}"
+    assert {key for key, expr in prepare["env"].items() if "secrets." in expr} == provider_keys
+    for key in provider_keys:
+        assert json.dumps(workflow).count(f"secrets.{key}") == 1
+    assert generate["outputs"] == {
+        field: f"${{{{ steps.prepare.outputs.{field} }}}}"
+        for field in ("edition", "artifact", "sha256")
+    }
+    upload = next(step for step in generate["steps"] if step["name"] == "Upload validated draft")
+    assert upload["with"]["name"] == "${{ steps.prepare.outputs.artifact }}"
+    assert upload["with"]["if-no-files-found"] == "error"
+
+    publish = jobs["publish"]
+    assert publish["needs"] == "generate"
+    assert (
+        "needs.generate.result == 'success' && needs.generate.outputs.artifact != ''"
+        in publish["if"]
+    )
+    assert "needs.generate.result == 'skipped'" in publish["if"]
+    assert publish["uses"] == "./.github/workflows/publish-edition.yml"
+    assert "secrets" not in publish
+    assert publish["with"]["product"] == product
+    assert publish["with"]["artifact"] == "${{ needs.generate.outputs.artifact }}"
+    assert "needs.generate.outputs.sha256" in publish["with"]["sha256"]
+
+
+def test_writer_has_no_generation_secrets_or_shared_dependency_cache():
+    workflow = yaml.safe_load((WORKFLOWS / "publish-edition.yml").read_text())
+    triggers = workflow.get("on") or workflow[True]  # PyYAML treats unquoted 'on' as a boolean.
+    assert "secrets" not in triggers["workflow_call"]
+    assert "secrets." not in json.dumps(workflow)
+    publish = workflow["jobs"]["publish"]
+    assert publish["permissions"] == WRITE_PERMISSIONS
+    steps = {step["name"]: step for step in publish["steps"]}
+    assert steps["Checkout current main"]["with"]["ref"] == "main"
+    assert steps["Install uv"]["with"]["enable-cache"] is False
+    assert steps["Download this run's validated draft"]["with"]["name"] == "${{ inputs.artifact }}"
+    assert "publish-draft" in steps["Render the validated draft"]["run"]
