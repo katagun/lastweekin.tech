@@ -106,7 +106,11 @@ def main():
 
     briefer.brief = capture_candidates
     logging.disable(logging.CRITICAL)
-    result = {"cutoff_utc": cutoff.isoformat(), "minimum_stories": config.ai_daily.min_story_count}
+    result = {
+        "cutoff_utc": cutoff.isoformat(),
+        "scheduled_revision": os.environ["SCHEDULED_REVISION"],
+        "minimum_stories": config.ai_daily.min_story_count,
+    }
     for mode in ("baseline", "opt_in"):
         config.ai_daily.follow_ups_enabled = mode == "opt_in"
         record = RunMetrics(week=label, product="ai_daily")

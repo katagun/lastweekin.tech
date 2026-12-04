@@ -2,6 +2,15 @@ name: AI Daily follow-up rollout check
 
 on:
   workflow_dispatch:
+    inputs:
+      cutoff:
+        description: "Generation cutoff from the scheduled attempt record, in UTC"
+        required: true
+        type: string
+      scheduled_revision:
+        description: "Commit SHA checked out by the scheduled AI Daily run"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -14,15 +23,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check out the scheduled revision separately
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.scheduled_revision }}
+          path: scheduled
+          persist-credentials: false
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
       - name: Verify the offline follow-up replay
+        working-directory: scheduled
         run: uv run --locked pytest -q tests/test_ai_daily.py -k replays_a_follow_up
       - name: Compare the scheduled cutoff with follow-ups off and on
+        working-directory: scheduled
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          CUTOFF: "2026-12-04T13:14:19.669130+00:00"
-        run: uv run --locked python tools/check_follow_up_rollout.py
+          CUTOFF: ${{ inputs.cutoff }}
+          SCHEDULED_REVISION: ${{ inputs.scheduled_revision }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SCHEDULED_REVISION"
+          uv run --locked python ../tools/check_follow_up_rollout.py
       - name: Save aggregate rollout results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
