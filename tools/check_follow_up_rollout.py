@@ -50,6 +50,26 @@ def cached_input(fetch):
     return replay
 
 
+def verify_render(output, edition_date, follow_ups, site_url):
+    section = output / "ai"
+    home = (section / "index.html").read_text(encoding="utf-8")
+    dated = (section / "archive" / f"{edition_date}.html").read_text(encoding="utf-8")
+    feed = ET.parse(section / "feed.xml").getroot()  # noqa: S314 - generated locally
+    atom = feed.findtext("{*}entry/{*}content", "")
+    for follow_up in follow_ups:
+        relative = f"archive/{follow_up['previous_date']}.html"
+        assert (section / relative).is_file()
+        for rendered, href in (
+            (home, relative),
+            (dated, f"../{relative}"),
+            (atom, f"{site_url.rstrip('/')}/ai/{relative}"),
+        ):
+            assert re.search(rf'<a href="{re.escape(href)}"\s*>\s*Previously covered', rendered), (
+                f"Missing follow-up link to {relative}"
+            )
+            assert follow_up["what_changed"] in unescape(rendered)
+
+
 def main():
     if not os.environ.get("OPENROUTER_API_KEY"):
         raise SystemExit("The rollout check needs the scheduled model credential.")
@@ -152,6 +172,7 @@ def main():
             "eligible_follow_ups": sum(flag for _, flag in candidates),
             "accepted_stories": len(digest.briefs),
             "selected_follow_ups": len(follow_ups),
+            "previous_coverage_dates": sorted({item["previous_date"] for item in follow_ups}),
             "gate_result": problem or "passed",
             "facts_rejected": dict(log.reasons),
             "model_attempts": [
@@ -164,19 +185,8 @@ def main():
         result[mode] = mode_result
         if not problem:
             out = scratch / mode
-            ai_daily.generate_ai_site([edition, *archive], out)
-            home = (out / "ai/index.html").read_text()
-            feed = ET.parse(out / "ai/feed.xml").getroot()  # noqa: S314 - generated locally
-            atom = feed.findtext("{*}entry/{*}content", "")
-            assert (out / "ai/archive" / f"{label}.html").is_file()
-            for follow_up in follow_ups:
-                relative = f"archive/{follow_up['previous_date']}.html"
-                assert (out / "ai" / relative).is_file()
-                assert f'href="{relative}"' in home
-                assert f"{config.site_url.rstrip('/')}/ai/{relative}" in atom
-                change = follow_up["what_changed"]
-                assert change in unescape(home)
-                assert change in unescape(atom)
+            ai_daily.generate_ai_site([edition, *archive], out, site_url=config.site_url)
+            verify_render(out, label, follow_ups, config.site_url)
             mode_result["scratch_render_passed"] = True
     result["same_candidates"] = candidates_by_mode["baseline"] == candidates_by_mode["opt_in"]
     report = json.dumps(result, indent=2)
