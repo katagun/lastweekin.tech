@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T13:12:12.645817+00:00",
+  "intro": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Is Anyone at Anthropic Listening?",
+      "source": "ieee.org",
+      "sources": [
+        "ieee.org"
+      ],
+      "source_count": 1,
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "theme": "Security & Safety",
+      "hn_points": 373,
+      "score": 5.033,
+      "what_happened": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
+      "summary_source_url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "what_happened_evidence": [
+        "3-8e9afc0bc9f8"
+      ],
+      "source_verification": [
+        {
+          "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+          "publisher": "ieee.org",
+          "timestamp": "2026-12-04T14:00:01+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+              "discovered_at": "2026-12-04T18:03:19+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.92,
+      "what_happened": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
+      "why_it_matters": "",
+      "watch_next": "From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
+      "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
+      "summary_source_url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "what_happened_evidence": [
+        "1-5d65d2559e39",
+        "4-f7c79f53e736"
+      ],
+      "watch_next_evidence": [
+        "2-5d42f5363d76"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-05T11:17:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Jensen Huang Reportedly Had a Q-Level Nuclear Security Clearance While Alleged Spy Affair Was Unfolding",
+      "source": "futurism.com",
+      "sources": [
+        "futurism.com"
+      ],
+      "source_count": 1,
+      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+      "theme": "Companies",
+      "hn_points": 32,
+      "score": 0.758,
+      "what_happened": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
+      "summary_source_url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+      "what_happened_evidence": [
+        "1-d73990c57f79",
+        "2-6233c53c8719"
+      ],
+      "source_verification": [
+        {
+          "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+          "publisher": "futurism.com",
+          "timestamp": "2026-12-04T18:35:14+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+              "discovered_at": "2026-12-04T19:11:31+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Your attention costs $100k",
+      "source": "tornikeo.com",
+      "sources": [
+        "tornikeo.com"
+      ],
+      "source_count": 1,
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "theme": "Industry & Economics",
+      "hn_points": 294,
+      "score": 5.655,
+      "what_happened": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
+      "summary_source_url": "https://tornikeo.com/your-attention-costs-100k/",
+      "what_happened_evidence": [
+        "3-156d55612c8f",
+        "4-0ca2cd461f57"
+      ],
+      "source_verification": [
+        {
+          "url": "https://tornikeo.com/your-attention-costs-100k/",
+          "publisher": "tornikeo.com",
+          "timestamp": "2026-12-05T07:20:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://tornikeo.com/your-attention-costs-100k/",
+              "discovered_at": "2026-12-05T10:41:53+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "The State of Cybersecurity in the Age of AI",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.919,
+      "what_happened": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
+      "summary_source_url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "what_happened_evidence": [
+        "2-8cfeca0842ea"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-05T11:16:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "1-d73990c57f79",
+      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy"
+    }
+  ]
+}

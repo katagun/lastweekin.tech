@@ -1,46 +1,39 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T14:09:22.987635+00:00",
-  "intro": "According to the notice released by DoorDash, hackers accessed its systems using automated AI tools, and users who have had their information exposed have been directly contacted. As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1).",
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T13:12:12.645817+00:00",
+  "intro": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy.",
   "stories": [
     {
       "rank": 1,
-      "title": "Keeping HTTPS Connections Safe in Chrome",
-      "source": "blog.google",
+      "title": "Is Anyone at Anthropic Listening?",
+      "source": "ieee.org",
       "sources": [
-        "blog.google"
+        "ieee.org"
       ],
       "source_count": 1,
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
       "theme": "Security & Safety",
-      "hn_points": 364,
-      "score": 5.345,
-      "what_happened": "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome.",
-      "why_it_matters": "Keeping HTTPS Connections Safe in Chrome Chrome has been making substantial progress towards advancing PQC across the web for over a decade, and is working to shift the ecosystem at a further accelerated pace to reflect increased urgency.",
-      "watch_next": "The new certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant.",
-      "summary": "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome.",
-      "summary_source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "hn_points": 373,
+      "score": 5.033,
+      "what_happened": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
+      "summary_source_url": "https://spectrum.ieee.org/anthropic-ipo-security",
       "what_happened_evidence": [
-        "2-c57f1cdbff48",
-        "3-ca11d74cb9c1"
-      ],
-      "why_it_matters_evidence": [
-        "1-e7a26ed74de9"
-      ],
-      "watch_next_evidence": [
-        "4-ce784f00a2c4"
+        "3-8e9afc0bc9f8"
       ],
       "source_verification": [
         {
-          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-          "publisher": "blog.google",
-          "timestamp": "2026-12-03T22:26:00+00:00",
+          "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+          "publisher": "ieee.org",
+          "timestamp": "2026-12-04T14:00:01+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "hacker_news",
-              "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-              "discovered_at": "2026-12-04T05:16:56+00:00",
+              "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+              "discovered_at": "2026-12-04T18:03:19+00:00",
               "timestamp_basis": "hn_submission"
             }
           ]
@@ -49,42 +42,39 @@
     },
     {
       "rank": 2,
-      "title": "DoorDash systems were hacked using ‘automated AI tools’",
-      "source": "theverge.com",
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "source": "thehackernews.com",
       "sources": [
-        "theverge.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
       "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.992,
-      "what_happened": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using automated AI tools, and users who have had their information exposed have been directly contacted.",
-      "why_it_matters": "Given that According to the notice released by DoorDash, hackers accessed its systems using automated AI tools, and users who have had their information exposed have been directly contacted, hackers could scale complex cyberattacks more efficiently against corporate networks.",
-      "watch_next": "Given that DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November, DoorDash could face regulatory scrutiny over consumer data protection practices.",
-      "summary": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using automated AI tools, and users who have had their information exposed have been directly contacted.",
-      "summary_source_url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+      "score": 0.92,
+      "what_happened": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
+      "why_it_matters": "",
+      "watch_next": "From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
+      "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
+      "summary_source_url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
       "what_happened_evidence": [
-        "1-9523423d0fea",
-        "2-ae86526aa17f"
-      ],
-      "why_it_matters_evidence": [
-        "2-ae86526aa17f"
+        "1-5d65d2559e39",
+        "4-f7c79f53e736"
       ],
       "watch_next_evidence": [
-        "1-9523423d0fea"
+        "2-5d42f5363d76"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-04T13:57:34+00:00",
+          "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-05T11:17:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
-              "discovered_at": "2026-12-04T14:09:33.140638+00:00",
+              "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -93,43 +83,37 @@
     },
     {
       "rank": 3,
-      "title": "Arm CEO Rene Haas lands pay package worth \"hundreds of millions\" after Nvidia approached him to replace Jensen Huang",
-      "source": "techspot.com",
+      "title": "Jensen Huang Reportedly Had a Q-Level Nuclear Security Clearance While Alleged Spy Affair Was Unfolding",
+      "source": "futurism.com",
       "sources": [
-        "techspot.com"
+        "futurism.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114821-arm-ceo-rene-haas-lands-pay-package-worth.html",
+      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
       "theme": "Companies",
-      "hn_points": null,
-      "score": 0.973,
-      "what_happened": "Arm CEO Rene Haas has reportedly negotiated a pay package worth hundreds of millions of dollars to remain the company's chief executive for the next five years. Arm's board approved the exorbitant amount to prevent him from accepting an offer from Nvidia to replace Jensen Huang as the company's CEO after Huang resigned following his much-publicized sex scandal.",
-      "why_it_matters": "Given that Arm's board approved the exorbitant amount to prevent him from accepting an offer from Nvidia to replace Jensen Huang as the company's CEO after Huang resigned following his much-publicized sex scandal, Arm's board could set a new benchmark for executive retention pay in the chip industry.",
-      "watch_next": "Given that Arm CEO Rene Haas has reportedly negotiated a pay package worth hundreds of millions of dollars to remain the company's chief executive for the next five years, Rene Haas could shape Arm's strategic direction over the coming years.",
-      "summary": "Arm CEO Rene Haas has reportedly negotiated a pay package worth hundreds of millions of dollars to remain the company's chief executive for the next five years. Arm's board approved the exorbitant amount to prevent him from accepting an offer from Nvidia to replace Jensen Huang as the company's CEO after Huang resigned following his much-publicized sex scandal.",
-      "summary_source_url": "https://www.techspot.com/news/114821-arm-ceo-rene-haas-lands-pay-package-worth.html",
+      "hn_points": 32,
+      "score": 0.758,
+      "what_happened": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
+      "summary_source_url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
       "what_happened_evidence": [
-        "1-1f7360dc4071",
-        "2-584fd9d2fdb5"
-      ],
-      "why_it_matters_evidence": [
-        "2-584fd9d2fdb5"
-      ],
-      "watch_next_evidence": [
-        "1-1f7360dc4071"
+        "1-d73990c57f79",
+        "2-6233c53c8719"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114821-arm-ceo-rene-haas-lands-pay-package-worth.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-04T13:31:00+00:00",
+          "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+          "publisher": "futurism.com",
+          "timestamp": "2026-12-04T18:35:14+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.techspot.com/news/114821-arm-ceo-rene-haas-lands-pay-package-worth.html",
-              "discovered_at": "2026-12-04T14:09:33.140638+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+              "discovered_at": "2026-12-04T19:11:31+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -137,56 +121,84 @@
     },
     {
       "rank": 4,
-      "title": "AI video can now reframe reality, making it harder than ever to tell what’s real",
-      "source": "theverge.com",
+      "title": "Your attention costs $100k",
+      "source": "tornikeo.com",
       "sources": [
-        "theverge.com"
+        "tornikeo.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-      "theme": "Capabilities",
-      "hn_points": null,
-      "score": 0.91,
-      "what_happened": "The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake.",
-      "why_it_matters": "Real footage can make a generated camera angle look like eyewitness footage, even when no camera recorded that viewpoint.",
-      "watch_next": "Watch whether editing tools label generated angles in exported clips, where viewers may never see the original footage.",
-      "summary": "The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake.",
-      "summary_source_url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "theme": "Industry & Economics",
+      "hn_points": 294,
+      "score": 5.655,
+      "what_happened": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
+      "summary_source_url": "https://tornikeo.com/your-attention-costs-100k/",
       "what_happened_evidence": [
-        "5-ac8dad28252c"
+        "3-156d55612c8f",
+        "4-0ca2cd461f57"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-04T12:00:00+00:00",
+          "url": "https://tornikeo.com/your-attention-costs-100k/",
+          "publisher": "tornikeo.com",
+          "timestamp": "2026-12-05T07:20:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://tornikeo.com/your-attention-costs-100k/",
+              "discovered_at": "2026-12-05T10:41:53+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "The State of Cybersecurity in the Age of AI",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.919,
+      "what_happened": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
+      "summary_source_url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "what_happened_evidence": [
+        "2-8cfeca0842ea"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-05T11:16:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-              "discovered_at": "2026-12-04T14:09:33.140638+00:00",
+              "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
-      ],
-      "why_it_matters_evidence": [
-        "6-e44abb939f23"
-      ],
-      "watch_next_evidence": [
-        "6-e44abb939f23"
       ]
     }
   ],
   "intro_evidence": [
     {
-      "evidence_id": "2-ae86526aa17f",
-      "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
-    },
-    {
-      "evidence_id": "2-c57f1cdbff48",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+      "evidence_id": "1-d73990c57f79",
+      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy"
     }
   ]
 }
