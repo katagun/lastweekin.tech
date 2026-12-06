@@ -1,80 +1,76 @@
 {
-  "date": "2026-12-05",
-  "generated_at": "2026-12-05T13:12:12.645817+00:00",
-  "intro": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy.",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T13:12:09.010476+00:00",
+  "intro": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons.",
   "stories": [
     {
       "rank": 1,
-      "title": "Is Anyone at Anthropic Listening?",
-      "source": "ieee.org",
-      "sources": [
-        "ieee.org"
-      ],
-      "source_count": 1,
-      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "theme": "Security & Safety",
-      "hn_points": 373,
-      "score": 5.033,
-      "what_happened": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
-      "why_it_matters": "",
-      "watch_next": "",
-      "summary": "Anthropic has consistently positioned itself as the responsible, safety-conscious AI company.",
-      "summary_source_url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "what_happened_evidence": [
-        "3-8e9afc0bc9f8"
-      ],
-      "source_verification": [
-        {
-          "url": "https://spectrum.ieee.org/anthropic-ipo-security",
-          "publisher": "ieee.org",
-          "timestamp": "2026-12-04T14:00:01+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "hacker_news",
-              "url": "https://spectrum.ieee.org/anthropic-ipo-security",
-              "discovered_at": "2026-12-04T18:03:19+00:00",
-              "timestamp_basis": "hn_submission"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
       "source": "thehackernews.com",
       "sources": [
-        "thehackernews.com"
+        "bleepingcomputer.com",
+        "thehackernews.com",
+        "theverge.com"
       ],
-      "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "source_count": 3,
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
       "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.92,
-      "what_happened": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
-      "why_it_matters": "",
-      "watch_next": "From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
-      "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. The change comes a day after a U.S. government warning about cryptographic discoveries disclosed by artificial intelligence companies.",
-      "summary_source_url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "score": 6.276,
+      "what_happened": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on.",
+      "why_it_matters": "\"The weaknesses are in the underlying mathematics and have always existed,\" the companies said.",
+      "watch_next": "According to the statement, the findings leave NIST's post-quantum standards untouched and pose no immediate threat to the public.",
+      "summary": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on.",
+      "summary_source_url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
       "what_happened_evidence": [
-        "1-5d65d2559e39",
-        "4-f7c79f53e736"
+        "1-636003767dbd",
+        "2-0ac0c9b91e08"
+      ],
+      "why_it_matters_evidence": [
+        "3-7a997eeec67e"
       ],
       "watch_next_evidence": [
-        "2-5d42f5363d76"
+        "4-6c1868fec904"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+          "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
           "publisher": "thehackernews.com",
-          "timestamp": "2026-12-05T11:17:00+00:00",
+          "timestamp": "2026-12-05T18:12:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
+              "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-05T19:29:11+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-05T19:49:32+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -82,37 +78,78 @@
       ]
     },
     {
-      "rank": 3,
-      "title": "Jensen Huang Reportedly Had a Q-Level Nuclear Security Clearance While Alleged Spy Affair Was Unfolding",
-      "source": "futurism.com",
+      "rank": 2,
+      "title": "How the AI Cyberattack on the Government of Canada has left defence contractors vulnerable",
+      "source": "ctvnews.ca",
       "sources": [
-        "futurism.com"
+        "ctvnews.ca"
       ],
       "source_count": 1,
-      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
-      "theme": "Companies",
-      "hn_points": 32,
-      "score": 0.758,
-      "what_happened": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
-      "why_it_matters": "",
+      "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+      "theme": "Security & Safety",
+      "hn_points": 81,
+      "score": 1.413,
+      "what_happened": "OTTAWA - The Government of Canada says it has contained a cyberattack enabled by artificial intelligence from an unidentified enemy hiding in its digital trenches, but some defence contractors are concerned the data breach leaves them vulnerable to corporate espionage. GAC estimated that 4,600 people or businesses had data stolen through the NEXCOL breach.",
+      "why_it_matters": "125,000 documents were accessed.",
       "watch_next": "",
-      "summary": "Embattled Nvidia CEO Jensen Huang reportedly held a top government security clearance during his relationship with an alleged Chinese spy. According to CNN, Huang was granted a Q-level security clearance by the US Department of Energy back in 2019.",
-      "summary_source_url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
+      "summary": "OTTAWA - The Government of Canada says it has contained a cyberattack enabled by artificial intelligence from an unidentified enemy hiding in its digital trenches, but some defence contractors are concerned the data breach leaves them vulnerable to corporate espionage. GAC estimated that 4,600 people or businesses had data stolen through the NEXCOL breach.",
+      "summary_source_url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
       "what_happened_evidence": [
-        "1-d73990c57f79",
-        "2-6233c53c8719"
+        "1-dc59a7e1ca08",
+        "3-ae591abdb38e"
+      ],
+      "why_it_matters_evidence": [
+        "4-2d1e2754ddd4"
       ],
       "source_verification": [
         {
-          "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
-          "publisher": "futurism.com",
-          "timestamp": "2026-12-04T18:35:14+00:00",
+          "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+          "publisher": "ctvnews.ca",
+          "timestamp": "2026-12-05T14:42:55.376000+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "hacker_news",
-              "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy",
-              "discovered_at": "2026-12-04T19:11:31+00:00",
+              "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+              "discovered_at": "2026-12-05T15:34:07+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Google Antigravity hits 5 million weekly users and resets Gemini quotas | Koody UK",
+      "source": "koody.co.uk",
+      "sources": [
+        "koody.co.uk"
+      ],
+      "source_count": 1,
+      "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
+      "theme": "Companies",
+      "hn_points": 27,
+      "score": 0.901,
+      "what_happened": "Varun Mohan had just announced that Antigravity had reached five million weekly active users and that Google was resetting everyone's Gemini quota to mark the occasion. Antigravity lets developers hand a job to an AI agent, such as asking it to fix a bug and test the repair.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Varun Mohan had just announced that Antigravity had reached five million weekly active users and that Google was resetting everyone's Gemini quota to mark the occasion. Antigravity lets developers hand a job to an AI agent, such as asking it to fix a bug and test the repair.",
+      "summary_source_url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
+      "what_happened_evidence": [
+        "4-8bdf64c15284",
+        "5-568cd6b39c68"
+      ],
+      "source_verification": [
+        {
+          "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
+          "publisher": "koody.co.uk",
+          "timestamp": "2026-12-06T00:01:01+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
+              "discovered_at": "2026-12-06T03:58:14+00:00",
               "timestamp_basis": "hn_submission"
             }
           ]
@@ -121,73 +158,36 @@
     },
     {
       "rank": 4,
-      "title": "Your attention costs $100k",
-      "source": "tornikeo.com",
+      "title": "MI6 chief warns of 'potentially catastrophic' AI risks and cyber threats",
+      "source": "yahoo.com",
       "sources": [
-        "tornikeo.com"
+        "yahoo.com"
       ],
       "source_count": 1,
-      "url": "https://tornikeo.com/your-attention-costs-100k/",
-      "theme": "Industry & Economics",
-      "hn_points": 294,
-      "score": 5.655,
-      "what_happened": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
-      "why_it_matters": "",
-      "watch_next": "",
-      "summary": "In reality, they paid Doomers AI $100,000 (actually $200,000 now) to organize it. All four of these are listed on Doomers AI's homepage as their client launches.",
-      "summary_source_url": "https://tornikeo.com/your-attention-costs-100k/",
-      "what_happened_evidence": [
-        "3-156d55612c8f",
-        "4-0ca2cd461f57"
-      ],
-      "source_verification": [
-        {
-          "url": "https://tornikeo.com/your-attention-costs-100k/",
-          "publisher": "tornikeo.com",
-          "timestamp": "2026-12-05T07:20:00+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "hacker_news",
-              "url": "https://tornikeo.com/your-attention-costs-100k/",
-              "discovered_at": "2026-12-05T10:41:53+00:00",
-              "timestamp_basis": "hn_submission"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "title": "The State of Cybersecurity in the Age of AI",
-      "source": "thehackernews.com",
-      "sources": [
-        "thehackernews.com"
-      ],
-      "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
-      "theme": "Security & Safety",
+      "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.919,
-      "what_happened": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
+      "score": 0.702,
+      "what_happened": "The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons. Speaking at the Doha Forum, Blaise Metreweli said AI was already being used to accelerate conflict and spread mistrust.",
       "why_it_matters": "",
       "watch_next": "",
-      "summary": "Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility.",
-      "summary_source_url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "summary": "The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons. Speaking at the Doha Forum, Blaise Metreweli said AI was already being used to accelerate conflict and spread mistrust.",
+      "summary_source_url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
       "what_happened_evidence": [
-        "2-8cfeca0842ea"
+        "2-49ddcf9270a2",
+        "3-fc984e6a0d71"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-05T11:16:00+00:00",
+          "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
+          "publisher": "yahoo.com",
+          "timestamp": "2026-12-06T06:03:42+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
-              "discovered_at": "2026-12-05T13:12:23.960547+00:00",
+              "channel": "search",
+              "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
+              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -197,8 +197,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "1-d73990c57f79",
-      "url": "https://futurism.com/artificial-intelligence/jensen-huang-nuclear-security-clearance-spy"
+      "evidence_id": "1-636003767dbd",
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+    },
+    {
+      "evidence_id": "2-49ddcf9270a2",
+      "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html"
     }
   ]
 }
