@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LastWeekIn.Tech</title>
-    <meta name="description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
+    <meta name="description" content="The 7 most important tech and AI stories of the week ending 2026-12-07, summarized with links to the original reporting." />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:site_name" content="LastWeekIn.Tech" />
     <meta property="og:title" content="LastWeekIn.Tech" />
-    <meta property="og:description" content="The 7 most important tech and AI stories of the week ending 2026-11-30, summarized with links to the original reporting." />
+    <meta property="og:description" content="The 7 most important tech and AI stories of the week ending 2026-12-07, summarized with links to the original reporting." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://lastweekin.tech/" />
@@ -51,13 +51,12 @@
         <span class="dateline-item">The 7 stories that mattered</span>
         <span class="dateline-item"
           >Week ending
-          <time datetime="2026-11-30">Nov 30, 2026</time></span
+          <time datetime="2026-12-07">Dec 7, 2026</time></span
         >
       </div>
     </header>
 
     <main>
-<p class="standfirst">A week dominated by security breaches at trusted vendors and ongoing anxiety about AI agents behaving unpredictably, bookended by a few genuinely novel research results. Consumer rights also took a hit as platforms quietly stripped away ownership rights users assumed they had.</p>
 
       <ol class="story-list" id="stories">
         <li
@@ -67,22 +66,25 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
-              <span class="story-category category-security"
-                >Security</span
+              <span class="story-category category-ai"
+                >AI</span
               >
-              <span class="story-source">The Register</span>
+              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.theregister.com/security/2026/11/26/hackers-help-themselves-to-1passwords-source-code-and-customer-data/5312317" target="_blank" rel="noopener noreferrer"
-                >1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach</a
+              <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer"
+                >OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing</a
               >
             </h2>
-            <p class="story-summary">An attacker compromised 1Password&#39;s systems by gaining access to an employee&#39;s corporate GitHub account, stealing private source code and deploying malicious code to backend services to extract customer data including names, email addresses, account identifiers, and metadata. 1Password confirmed that customer vault contents—the encrypted passwords and sensitive information users pay the company to protect—were not accessed, though the attacker did obtain tokens used in account invitations, provisioning, and recovery processes. The breach also exposed the attacker to 1Password&#39;s continuous integration and continuous delivery infrastructure containing credentials for running its products, though the company says it has rotated or revoked potentially exposed credentials and found no evidence of account takeovers. 1Password has removed the attacker&#39;s access, rolled back affected backend services, upgraded verification codes from six-digit numeric to ten-character alphanumeric codes, and engaged outside security specialists to review its security measures.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A breach of 1Password&#39;s own GitHub and backend systems is a wake-up call about supply-chain risk at the companies millions trust to secure everything else.
-            </p>
-            <p class="story-why" title="The Hacker News, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            <p class="story-summary">OpenAI and Anthropic separately discovered cryptographic weaknesses in mathematics underlying internet security systems during tests of unreleased AI models, which prompted the U.S. National Security Agency to issue a migration warning on Wednesday urging organizations to accelerate adoption of quantum-resistant cryptography standards. Both companies are moving their systems to post-quantum cryptography by mid-2027, years ahead of schedule, while withholding details about their discoveries and implementing safeguards to prevent their models from enabling new attacks on widely used cryptography. The weaknesses pose no immediate threat to the public and do not affect NIST&#39;s post-quantum standards, according to statements from OpenAI, Anthropic, the NSA, and the Office of the National Cyber Director. Major technology companies including Google, Microsoft, Amazon, and Apple have signed an industry pledge supporting faster adoption of the new standards, with Google Chrome, Mozilla, Cloudflare, and Let&#39;s Encrypt all accelerating their transitions to quantum-resistant cryptography.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer"
+    aria-label="The Hacker News · Read the source for OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing"
+    >The Hacker News</a>
+</p>
+            <p class="story-why" title="BleepingComputer, The Hacker News, The Verge">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 3 outlets
             </p>
           </div>
         </li>
@@ -93,22 +95,25 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
-              <span class="story-category category-security"
-                >Security</span
+              <span class="story-category category-ai"
+                >AI</span
               >
               <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163" target="_blank" rel="noopener noreferrer"
-                >US Air Force&#39;s cloud computing platform hacked</a
+              <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener noreferrer"
+                >How far behind are open-weight models?</a
               >
             </h2>
-            <p class="story-summary">The US Air Force&#39;s Cloud One computing platform was breached within the past month after hackers exploited an unidentified software vulnerability, disrupting application migrations and software updates across the Department of Defense enterprise cloud system that manages military operations, personnel management, logistics, and maintenance. The breach is part of a broader wave of cyberattacks on US government agencies, including recent incidents at the FBI&#39;s National Crime Information Center, the CIA&#39;s open-source intelligence analysis system, and the Treasury Department&#39;s Financial Crimes Enforcement Network, though it remains unclear whether these attacks are connected. US Cyber Command is assessing the impact of the Air Force breach, with the identity of attackers, scope of the intrusion, and whether data was stolen currently unknown. The CIA breach was reportedly conducted using ARTEX, an AI-powered penetration testing platform that the FBI warned is being used by multiple threat actors to automate cyberattacks against government, defense, healthcare, financial, and technology organizations worldwide.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A breach of the US Air Force&#39;s cloud platform, amid a wave of hits on federal agencies, signals that government cloud infrastructure is now a persistent target.
-            </p>
-            <p class="story-why" title="BleepingComputer, Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>364 points on Hacker News · Covered by 2 outlets
+            <p class="story-summary">Chinese open-weight AI models have narrowed their performance gap with proprietary US models to approximately six months, according to recent analysis by Epoch AI, with Moonshot AI&#39;s Kimi K3.1 Pro matching Anthropic&#39;s Claude Fable 5.1 just 93 days after release. US open-weight models like Amazon Ergo and Meta&#39;s Llama have fallen further behind their proprietary counterparts, with gaps ranging from 71 days to over a year, though security researchers at Novee found that Western open-weight models have recently improved in AI security benchmarking and now perform comparably to Chinese mid-tier alternatives. The narrowing gap may be partly attributed to anti-distillation measures implemented by Anthropic and OpenAI in 2026 to prevent model copying, while Chinese companies continue aggressive release cycles, particularly in December and January.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471" target="_blank" rel="noopener noreferrer"
+    aria-label="Reporting · Read the source for How far behind are open-weight models?"
+    >Reporting</a>
+</p>
+            <p class="story-why" title="Hacker News, The Register">
+              <span class="visually-hidden">Why it made the cut: </span>824 points on Hacker News · Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -119,22 +124,25 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
-              <span class="story-category category-policy"
-                >Policy</span
+              <span class="story-category category-security"
+                >Security</span
               >
-              <span class="story-source">Hacker News</span>
+              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" target="_blank" rel="noopener noreferrer"
-                >Audible removes download option for purchased audiobooks</a
+              <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer"
+                >Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a
               >
             </h2>
-            <p class="story-summary">Audible has removed the direct download option for purchased audiobooks from its US website, requiring users to stream content through its Cloud Player or use the AudibleSync Windows app instead, according to reporting by Good e-Reader on August 11, 2026. The change affects customers who purchased audiobooks with a credit card or Audible credit, though international Audible sites like Canada&#39;s still retain download buttons. Audible&#39;s terms state that purchased content is licensed for personal use and that the company does not guarantee continued availability for re-download, though its homepage claims titles purchased with credits are &#34;yours to keep forever.&#34; The removal has prompted some users to turn to third-party tools like Libation and OpenAudible to download their libraries, though bypassing Audible&#39;s digital rights management is illegal in the US under the Digital Millennium Copyright Act.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Audible quietly pulling downloads from paid purchases crystallizes the broader erosion of digital ownership that affects anyone who&#39;s ever bought media online.
-            </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>1495 points on Hacker News
+            <p class="story-summary">JetBrains disclosed a critical authentication bypass vulnerability (CVE-2026-136858, CVSS 9.1) affecting all on-premises versions of TeamCity that allows unauthenticated attackers to impersonate authorized build agents and intercept builds, access secrets, and tamper with artifacts. The flaw has been patched in versions 2026.1.7, 2026.2.3, and 2026.3, with a security plugin available for earlier versions, while TeamCity Cloud users are unaffected. Security researcher watchTowr reported observing active exploitation attempts that require guessing build agent IDs, which start at &#34;1&#34; and increment sequentially, making the attack relatively straightforward. JetBrains recommends customers update immediately or apply mitigations such as restricting access to the /app/agents endpoint through reverse proxy configuration.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer"
+    aria-label="The Hacker News · Read the source for Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication"
+    >The Hacker News</a>
+</p>
+            <p class="story-why" title="BleepingComputer, The Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -148,16 +156,22 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">The Verge</span>
+              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas" target="_blank" rel="noopener noreferrer"
-                >The best Cyber Monday deals you can already shop</a
+              <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer"
+                >MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a
               >
             </h2>
-            <p class="story-summary">The Verge is highlighting Cyber Monday deals available now on tech products including Apple AirPods Pro 3, Nintendo Switch 2, streaming services like Disney Plus and HBO Max, and various accessories from brands like Anker, Sony, and Samsung. The article notes that many deals from Black Friday remain available, with some discounts reflecting higher baseline prices due to inflation and component costs, such as Apple&#39;s MacBook Air returning to pre-price-hike levels for the first time since July. The publication has curated deals specifically on products tested by The Verge staff, covering categories from gaming monitors and handhelds to smart home devices, chargers, and e-readers.</p>
-            <p class="story-why" title="The Verge, WIRED">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
+            <p class="story-summary">MiniMax has released MiniMax-M4, an open-weight multimodal Mixture-of-Experts model with 2.74 trillion total parameters and a 1 million-token context window designed for high compute efficiency. The model incorporates hardware-aware optimizations including MiniMax Sparse Attention 2 and MFlashKV to enable KV cache offloading to SSDs, and uses multi-teacher on-policy distillation to consolidate capabilities from specialized models trained across multiple clusters. According to MiniMax&#39;s technical report, M4 demonstrates competitive performance on long-horizon coding and agentic tasks while achieving higher throughput and lower latency than smaller open-weight models on certain accelerators like the Ascend 950DT.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer"
+    aria-label="Hacker News · Read the source for MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model"
+    >Hacker News</a>
+</p>
+            <p class="story-why" title="Hacker News">
+              <span class="visually-hidden">Why it made the cut: </span>567 points on Hacker News
             </p>
           </div>
         </li>
@@ -174,16 +188,19 @@
               <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
-              <a href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener noreferrer"
-                >Google&#39;s DeepCrossAttention achieves comparable model quality up to 3x faster</a
+              <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer"
+                >Joint statement from Anthropic and OpenAI on recent advances in cryptography</a
               >
             </h2>
-            <p class="story-summary">Google Research scientists Kyriakos Axiotis and Thomas Fu introduced DeepCrossAttention (DCA), a new transformer architecture presented at ICML 2025 that replaces traditional residual connections with learnable, dynamic cross-attention mechanisms to prevent information loss in deep neural networks. DCA allows models to achieve the same performance up to three times faster while adding less than 0.2% additional parameters, and demonstrated significant improvements across language modeling benchmarks like C4 and LM1B, reaching standard transformer performance in up to five times fewer training steps. On the LM1B dataset, DCA achieved lower perplexity with 30 layers compared to standard transformers requiring 42 layers, representing a 29% reduction in depth and parameters. The research was developed collaboratively with academic partners including Mike Heddes, Adel Javanmard, MohammadHossein Bateni, and Vahab Mirrokni, and similar dynamic routing techniques are already being adopted by other AI companies like Moonshot AI and Thinking Machines.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Google Research&#39;s DeepCrossAttention offers a genuine architectural improvement promising faster models at comparable quality, not just another incremental LLM release.
-            </p>
+            <p class="story-summary">OpenAI and Anthropic researchers separately discovered weaknesses in internet cryptography while testing unreleased models, which the companies promptly reported to the US government and that were referenced in the government&#39;s December 2 announcement. The weaknesses exist in underlying mathematics and do not affect NIST&#39;s post-quantum standards or pose an immediate threat to the public. Both companies are accelerating their migration to post-quantum cryptography, moving their critical systems to complete the transition by the first half of 2027, and have restricted access to their findings while increasing safeguards around their most capable models to prevent misuse.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener noreferrer"
+    aria-label="Reporting · Read the source for Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+    >Reporting</a>
+</p>
             <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>627 points on Hacker News
+              <span class="visually-hidden">Why it made the cut: </span>1228 points on Hacker News
             </p>
           </div>
         </li>
@@ -194,22 +211,25 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 6. </span>
-              <span class="story-category category-ai"
-                >AI</span
+              <span class="story-category category-hardware"
+                >Hardware</span
               >
-              <span class="story-source">Hacker News</span>
+              <span class="story-source">TechSpot</span>
             </p>
             <h2 class="story-title">
-              <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864" target="_blank" rel="noopener noreferrer"
-                >Anthropic has made a major breakthrough in theoretical cryptanalysis</a
+              <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer"
+                >AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology</a
               >
             </h2>
-            <p class="story-summary">Anthropic has made an undisclosed breakthrough in cryptanalysis that was presented at MIT&#39;s Lattice Frontier Workshop on November 17th, prompting the creation of a new 21-member Cryptography Incident Review Group composed of the workshop&#39;s organizers and speakers. Anthropic engineer Steve Weis previously demonstrated using Claude to factor an 896-bit RSA test key in September. MIT Professor Vinod Vaikuntanathan posted that the discovery suggests AI has advanced lattice cryptanalysis beyond current human capabilities, indicating that existing cryptographic assumptions may not remain secure against future AI systems, though he did not specify details of the breakthrough.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A claimed breakthrough in theoretical cryptanalysis from Anthropic, presented to NIST&#39;s post-quantum team, would matter enormously for the future of encryption if it holds up.
-            </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>485 points on Hacker News
+            <p class="story-summary">AMD is advancing its neural rendering capabilities to compete with Nvidia&#39;s DLSS 5, with executive Jack Huynh confirming the company&#39;s ongoing work in this area while simultaneously announcing Shader Model 6.10, a new cross-vendor framework released by Microsoft. Shader Model 6.10 introduces Linear Algebra features that enable developers to implement neural rendering, machine learning, and image processing using a common codebase across AMD Radeon RX 9000, Intel Battlemage, and Nvidia RTX cards, eliminating the need for separate implementations for each vendor. AMD&#39;s neural rendering efforts are expected to include neural radiance caching technology as part of FSR Redstone, which aims to improve ray-tracing performance by leveraging machine learning hardware. Huynh also indicated that AMD plans to extend FSR support to GPUs from upcoming and previous generations, though the company has not yet brought the technology to devices like the Steam Deck.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer"
+    aria-label="TechSpot · Read the source for AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology"
+    >TechSpot</a>
+</p>
+            <p class="story-why" title="ExtremeTech, TechSpot">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -220,22 +240,25 @@
           <div class="story-content">
             <p class="story-meta">
               <span class="visually-hidden">Number 7. </span>
-              <span class="story-category category-ai"
-                >AI</span
+              <span class="story-category category-general-tech"
+                >General Tech</span
               >
-              <span class="story-source">Hacker News</span>
+              <span class="story-source">The Register</span>
             </p>
             <h2 class="story-title">
-              <a href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener noreferrer"
-                >Michael Nielsen took down his book on neural nets</a
+              <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer"
+                >Amazon&#39;s mega-order from Blue Origin: 120 New Glenn launches</a
               >
             </h2>
-            <p class="story-summary">Michael Nielsen, author of a book on neural networks written between 2011 and 2015, has removed his work from publication because he believes frontier AI labs are recklessly developing advanced systems that pose catastrophic risks to humanity much faster than he previously anticipated. Nielsen argues that the fundamental danger is not loss of control to AI systems themselves, but rather that advanced AI will enable destructive technologies that develop faster than society can build defenses against them, comparing the challenge to defending against matchsticks when fire is easy to create. He contends that frontier labs including Anthropic and OpenAI—whose leaders acknowledge believing there is a 10% or higher chance of AI causing human extinction—cannot credibly claim they are reducing risk through safety work, pointing to broken promises like Anthropic&#39;s 2023 pledge to pause development if safety couldn&#39;t be guaranteed, which was dropped in 2026.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A pioneering AI educator pulling his own foundational textbook is a striking signal of how unease about AI&#39;s trajectory has reached even its most optimistic early explainers.
-            </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>679 points on Hacker News
+            <p class="story-summary">Amazon has ordered 120 additional New Glenn launches from Blue Origin to deploy its Leo Gen 2 satellite constellation, with launches scheduled to begin in 2029, consisting of 50 launches on the New Glenn 7x2 variant and 70 on the 9x4 variant. The deal includes dedicated launch infrastructure at Cape Canaveral, Florida, and will expand Amazon&#39;s constellation to more than 7,000 satellites with larger, more powerful spacecraft. Blue Origin&#39;s New Glenn rocket has experienced significant setbacks, including a May ground test explosion caused by a main oxygen valve issue on a BE-4 engine, pushing its return to flight to no earlier than January 2027. Amazon has deployed only about 400 satellites across 15 missions so far and is turning to multiple launch providers including SpaceX, ULA, and Ariane to build out its satellite internet service.</p>
+<p class="story-source-links">
+  <span>Source</span>
+  <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer"
+    aria-label="The Register · Read the source for Amazon&#39;s mega-order from Blue Origin: 120 New Glenn launches"
+    >The Register</a>
+</p>
+            <p class="story-why" title="ExtremeTech, The Register">
+              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
             </p>
           </div>
         </li>
@@ -253,7 +276,12 @@
   <h2 id="archive-heading">Archive</h2>
   <ul class="recent-editions">
     <li>
-      <a href="archive/2026-11-23.html" rel="prev">
+      <a href="archive/2026-11-30.html" rel="prev">
+        Nov 30, 2026
+      </a>
+    </li>
+    <li>
+      <a href="archive/2026-11-23.html">
         Nov 23, 2026
       </a>
     </li>
@@ -282,11 +310,6 @@
         Oct 19, 2026
       </a>
     </li>
-    <li>
-      <a href="archive/2026-10-12.html">
-        Oct 12, 2026
-      </a>
-    </li>
   </ul>
   <ul class="edition-navigation">
     <li><a href="archive/index.html">Browse all editions</a></li>
@@ -296,9 +319,9 @@
 
     <footer>
       <p>
-        Curated automatically from 3 sources. No trackers, no ads.
+        Curated automatically from 4 sources. No trackers, no ads.
       </p>
-      <p class="generated">Generated 2026-11-30.</p>
+      <p class="generated">Generated 2026-12-07.</p>
       <p class="ai-daily-link"><a href="ai/">Also: AI Daily, a shorter briefing every day</a></p>
     </footer>
   </body>

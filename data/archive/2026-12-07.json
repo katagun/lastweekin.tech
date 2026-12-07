@@ -1,0 +1,132 @@
+{
+  "week": "2026-12-07",
+  "generated_at": "2026-12-07T08:15:30.759180+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+      "source": "The Hacker News",
+      "sources": [
+        "BleepingComputer",
+        "The Hacker News",
+        "The Verge"
+      ],
+      "source_count": 3,
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "category": "AI",
+      "hn_points": null,
+      "score": 6.783,
+      "summary": "OpenAI and Anthropic separately discovered cryptographic weaknesses in mathematics underlying internet security systems during tests of unreleased AI models, which prompted the U.S. National Security Agency to issue a migration warning on Wednesday urging organizations to accelerate adoption of quantum-resistant cryptography standards. Both companies are moving their systems to post-quantum cryptography by mid-2027, years ahead of schedule, while withholding details about their discoveries and implementing safeguards to prevent their models from enabling new attacks on widely used cryptography. The weaknesses pose no immediate threat to the public and do not affect NIST's post-quantum standards, according to statements from OpenAI, Anthropic, the NSA, and the Office of the National Cyber Director. Major technology companies including Google, Microsoft, Amazon, and Apple have signed an industry pledge supporting faster adoption of the new standards, with Google Chrome, Mozilla, Cloudflare, and Let's Encrypt all accelerating their transitions to quantum-resistant cryptography.",
+      "summary_source_url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 2,
+      "title": "How far behind are open-weight models?",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News",
+        "The Register"
+      ],
+      "source_count": 2,
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "category": "AI",
+      "hn_points": 824,
+      "score": 7.657,
+      "summary": "Chinese open-weight AI models have narrowed their performance gap with proprietary US models to approximately six months, according to recent analysis by Epoch AI, with Moonshot AI's Kimi K3.1 Pro matching Anthropic's Claude Fable 5.1 just 93 days after release. US open-weight models like Amazon Ergo and Meta's Llama have fallen further behind their proprietary counterparts, with gaps ranging from 71 days to over a year, though security researchers at Novee found that Western open-weight models have recently improved in AI security benchmarking and now perform comparably to Chinese mid-tier alternatives. The narrowing gap may be partly attributed to anti-distillation measures implemented by Anthropic and OpenAI in 2026 to prevent model copying, while Chinese companies continue aggressive release cycles, particularly in December and January.",
+      "summary_source_url": "https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 3,
+      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+      "source": "The Hacker News",
+      "sources": [
+        "BleepingComputer",
+        "The Hacker News"
+      ],
+      "source_count": 2,
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+      "category": "Security",
+      "hn_points": null,
+      "score": 3.637,
+      "summary": "JetBrains disclosed a critical authentication bypass vulnerability (CVE-2026-136858, CVSS 9.1) affecting all on-premises versions of TeamCity that allows unauthenticated attackers to impersonate authorized build agents and intercept builds, access secrets, and tamper with artifacts. The flaw has been patched in versions 2026.1.7, 2026.2.3, and 2026.3, with a security plugin available for earlier versions, while TeamCity Cloud users are unaffected. Security researcher watchTowr reported observing active exploitation attempts that require guessing build agent IDs, which start at \"1\" and increment sequentially, making the attack relatively straightforward. JetBrains recommends customers update immediately or apply mitigations such as restricting access to the /app/agents endpoint through reverse proxy configuration.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 4,
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "category": "AI",
+      "hn_points": 567,
+      "score": 3.309,
+      "summary": "MiniMax has released MiniMax-M4, an open-weight multimodal Mixture-of-Experts model with 2.74 trillion total parameters and a 1 million-token context window designed for high compute efficiency. The model incorporates hardware-aware optimizations including MiniMax Sparse Attention 2 and MFlashKV to enable KV cache offloading to SSDs, and uses multi-teacher on-policy distillation to consolidate capabilities from specialized models trained across multiple clusters. According to MiniMax's technical report, M4 demonstrates competitive performance on long-horizon coding and agentic tasks while achieving higher throughput and lower latency than smaller open-weight models on certain accelerators like the Ascend 950DT.",
+      "summary_source_url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 5,
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "category": "AI",
+      "hn_points": 1228,
+      "score": 5.769,
+      "summary": "OpenAI and Anthropic researchers separately discovered weaknesses in internet cryptography while testing unreleased models, which the companies promptly reported to the US government and that were referenced in the government's December 2 announcement. The weaknesses exist in underlying mathematics and do not affect NIST's post-quantum standards or pose an immediate threat to the public. Both companies are accelerating their migration to post-quantum cryptography, moving their critical systems to complete the transition by the first half of 2027, and have restricted access to their findings while increasing safeguards around their most capable models to prevent misuse.",
+      "summary_source_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 6,
+      "title": "AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology",
+      "source": "TechSpot",
+      "sources": [
+        "ExtremeTech",
+        "TechSpot"
+      ],
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html",
+      "category": "Hardware",
+      "hn_points": null,
+      "score": 3.762,
+      "summary": "AMD is advancing its neural rendering capabilities to compete with Nvidia's DLSS 5, with executive Jack Huynh confirming the company's ongoing work in this area while simultaneously announcing Shader Model 6.10, a new cross-vendor framework released by Microsoft. Shader Model 6.10 introduces Linear Algebra features that enable developers to implement neural rendering, machine learning, and image processing using a common codebase across AMD Radeon RX 9000, Intel Battlemage, and Nvidia RTX cards, eliminating the need for separate implementations for each vendor. AMD's neural rendering efforts are expected to include neural radiance caching technology as part of FSR Redstone, which aims to improve ray-tracing performance by leveraging machine learning hardware. Huynh also indicated that AMD plans to extend FSR support to GPUs from upcoming and previous generations, though the company has not yet brought the technology to devices like the Steam Deck.",
+      "summary_source_url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html",
+      "why": "",
+      "consensus": false
+    },
+    {
+      "rank": 7,
+      "title": "Amazon's mega-order from Blue Origin: 120 New Glenn launches",
+      "source": "The Register",
+      "sources": [
+        "ExtremeTech",
+        "The Register"
+      ],
+      "source_count": 2,
+      "url": "https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320",
+      "category": "General Tech",
+      "hn_points": null,
+      "score": 3.6,
+      "summary": "Amazon has ordered 120 additional New Glenn launches from Blue Origin to deploy its Leo Gen 2 satellite constellation, with launches scheduled to begin in 2029, consisting of 50 launches on the New Glenn 7x2 variant and 70 on the 9x4 variant. The deal includes dedicated launch infrastructure at Cape Canaveral, Florida, and will expand Amazon's constellation to more than 7,000 satellites with larger, more powerful spacecraft. Blue Origin's New Glenn rocket has experienced significant setbacks, including a May ground test explosion caused by a main oxygen valve issue on a BE-4 engine, pushing its return to flight to no earlier than January 2027. Amazon has deployed only about 400 satellites across 15 missions so far and is turning to multiple launch providers including SpaceX, ULA, and Ariane to build out its satellite internet service.",
+      "summary_source_url": "https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320",
+      "why": "",
+      "consensus": false
+    }
+  ]
+}
