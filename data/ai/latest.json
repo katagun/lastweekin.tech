@@ -1,76 +1,43 @@
 {
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T13:12:09.010476+00:00",
-  "intro": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons.",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T13:14:41.705576+00:00",
+  "intro": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology.",
   "stories": [
     {
       "rank": 1,
-      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
-      "source": "thehackernews.com",
+      "title": "Microsoft president warns AI is 'slipping beyond our control'",
+      "source": "6abc.com",
       "sources": [
-        "bleepingcomputer.com",
-        "thehackernews.com",
-        "theverge.com"
+        "6abc.com"
       ],
-      "source_count": 3,
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-      "theme": "Security & Safety",
+      "source_count": 1,
+      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 6.276,
-      "what_happened": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on.",
-      "why_it_matters": "\"The weaknesses are in the underlying mathematics and have always existed,\" the companies said.",
-      "watch_next": "According to the statement, the findings leave NIST's post-quantum standards untouched and pose no immediate threat to the public.",
-      "summary": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on.",
-      "summary_source_url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "score": 0.974,
+      "what_happened": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
+      "why_it_matters": "Smith warned that \"leaders in Silicon Valley and world capitals will soon be outrun by an intelligence no one fully understands.\"",
+      "watch_next": "",
+      "summary": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
+      "summary_source_url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
       "what_happened_evidence": [
-        "1-636003767dbd",
-        "2-0ac0c9b91e08"
+        "2-abc2aa68022d",
+        "3-506160daf75f"
       ],
       "why_it_matters_evidence": [
-        "3-7a997eeec67e"
-      ],
-      "watch_next_evidence": [
-        "4-6c1868fec904"
+        "4-c16a4713d2a0"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-05T18:12:00+00:00",
+          "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
+          "publisher": "6abc.com",
+          "timestamp": "2026-12-08T12:37:23+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-05T19:29:11+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-05T19:49:32+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
+              "channel": "search",
+              "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
+              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -79,40 +46,37 @@
     },
     {
       "rank": 2,
-      "title": "How the AI Cyberattack on the Government of Canada has left defence contractors vulnerable",
-      "source": "ctvnews.ca",
+      "title": "A new material discovered by AI could double hard drive storage density",
+      "source": "techspot.com",
       "sources": [
-        "ctvnews.ca"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
-      "theme": "Security & Safety",
-      "hn_points": 81,
-      "score": 1.413,
-      "what_happened": "OTTAWA - The Government of Canada says it has contained a cyberattack enabled by artificial intelligence from an unidentified enemy hiding in its digital trenches, but some defence contractors are concerned the data breach leaves them vulnerable to corporate espionage. GAC estimated that 4,600 people or businesses had data stolen through the NEXCOL breach.",
-      "why_it_matters": "125,000 documents were accessed.",
+      "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.975,
+      "what_happened": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
+      "why_it_matters": "",
       "watch_next": "",
-      "summary": "OTTAWA - The Government of Canada says it has contained a cyberattack enabled by artificial intelligence from an unidentified enemy hiding in its digital trenches, but some defence contractors are concerned the data breach leaves them vulnerable to corporate espionage. GAC estimated that 4,600 people or businesses had data stolen through the NEXCOL breach.",
-      "summary_source_url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+      "summary": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
+      "summary_source_url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
       "what_happened_evidence": [
-        "1-dc59a7e1ca08",
-        "3-ae591abdb38e"
-      ],
-      "why_it_matters_evidence": [
-        "4-2d1e2754ddd4"
+        "3-de092218e240",
+        "5-06b6f535dc69"
       ],
       "source_verification": [
         {
-          "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
-          "publisher": "ctvnews.ca",
-          "timestamp": "2026-12-05T14:42:55.376000+00:00",
+          "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-08T12:38:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
-              "discovered_at": "2026-12-05T15:34:07+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
+              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -120,37 +84,40 @@
     },
     {
       "rank": 3,
-      "title": "Google Antigravity hits 5 million weekly users and resets Gemini quotas | Koody UK",
-      "source": "koody.co.uk",
+      "title": "California Becomes the First State to Require Human Customer Service Agents at Large Companies",
+      "source": "extremetech.com",
       "sources": [
-        "koody.co.uk"
+        "extremetech.com"
       ],
       "source_count": 1,
-      "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
-      "theme": "Companies",
-      "hn_points": 27,
-      "score": 0.901,
-      "what_happened": "Varun Mohan had just announced that Antigravity had reached five million weekly active users and that Google was resetting everyone's Gemini quota to mark the occasion. Antigravity lets developers hand a job to an AI agent, such as asking it to fix a bug and test the repair.",
+      "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.948,
+      "what_happened": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
       "why_it_matters": "",
-      "watch_next": "",
-      "summary": "Varun Mohan had just announced that Antigravity had reached five million weekly active users and that Google was resetting everyone's Gemini quota to mark the occasion. Antigravity lets developers hand a job to an AI agent, such as asking it to fix a bug and test the repair.",
-      "summary_source_url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
+      "watch_next": "Given that Though consumers can't sue companies directly under this law, a company faces a civil penalty of up to $5,000 for a first violation and up to $10,000 for each violation thereafter, companies could face escalating fines for repeated violations.",
+      "summary": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
+      "summary_source_url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
       "what_happened_evidence": [
-        "4-8bdf64c15284",
-        "5-568cd6b39c68"
+        "3-d96a1e51e73d",
+        "1-5ae2e0fec021"
+      ],
+      "watch_next_evidence": [
+        "8-c824bb264862"
       ],
       "source_verification": [
         {
-          "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
-          "publisher": "koody.co.uk",
-          "timestamp": "2026-12-06T00:01:01+00:00",
+          "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-08T12:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset",
-              "discovered_at": "2026-12-06T03:58:14+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -158,36 +125,39 @@
     },
     {
       "rank": 4,
-      "title": "MI6 chief warns of 'potentially catastrophic' AI risks and cyber threats",
-      "source": "yahoo.com",
+      "title": "Nvidia shareholder sues board for bringing back Jensen Huang",
+      "source": "techspot.com",
       "sources": [
-        "yahoo.com"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
-      "theme": "Policy & Regulation",
+      "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
+      "theme": "Industry & Economics",
       "hn_points": null,
-      "score": 0.702,
-      "what_happened": "The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons. Speaking at the Doha Forum, Blaise Metreweli said AI was already being used to accelerate conflict and spread mistrust.",
-      "why_it_matters": "",
+      "score": 0.956,
+      "what_happened": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
+      "why_it_matters": "Given that \"Nvidia's business depends on the government's trust,\" the lawsuit said, Nvidia could risk losing government trust over leadership decisions.",
       "watch_next": "",
-      "summary": "The head of Britain's foreign intelligence agency, MI6, has warned that artificial intelligence poses potentially catastrophic risks, including cyberattacks and the development of chemical, biological and autonomous weapons. Speaking at the Doha Forum, Blaise Metreweli said AI was already being used to accelerate conflict and spread mistrust.",
-      "summary_source_url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
+      "summary": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
+      "summary_source_url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
       "what_happened_evidence": [
-        "2-49ddcf9270a2",
-        "3-fc984e6a0d71"
+        "3-33555c0fcfcb",
+        "4-df2551e2d242"
+      ],
+      "why_it_matters_evidence": [
+        "12-04b8a8f2e4c4"
       ],
       "source_verification": [
         {
-          "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
-          "publisher": "yahoo.com",
-          "timestamp": "2026-12-06T06:03:42+00:00",
+          "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-08T12:11:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "search",
-              "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html",
-              "discovered_at": "2026-12-06T13:12:20.156860+00:00",
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
+              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -197,12 +167,8 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "1-636003767dbd",
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
-    },
-    {
-      "evidence_id": "2-49ddcf9270a2",
-      "url": "https://www.yahoo.com/news/world/articles/mi6-chief-warns-potentially-catastrophic-060342110.html"
+      "evidence_id": "2-abc2aa68022d",
+      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/"
     }
   ]
 }
