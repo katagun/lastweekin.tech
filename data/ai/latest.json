@@ -1,43 +1,60 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-08T13:14:41.705576+00:00",
-  "intro": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology.",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:17:26.927119+00:00",
+  "intro": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography. New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
   "stories": [
     {
       "rank": 1,
-      "title": "Microsoft president warns AI is 'slipping beyond our control'",
-      "source": "6abc.com",
+      "title": "Anthropic bans Claude from developing new ways to crack encryption",
+      "source": "techspot.com",
       "sources": [
-        "6abc.com"
+        "techspot.com",
+        "theverge.com"
       ],
-      "source_count": 1,
-      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
-      "theme": "Policy & Regulation",
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.974,
-      "what_happened": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
-      "why_it_matters": "Smith warned that \"leaders in Silicon Valley and world capitals will soon be outrun by an intelligence no one fully understands.\"",
-      "watch_next": "",
-      "summary": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
-      "summary_source_url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
+      "score": 3.938,
+      "what_happened": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography.",
+      "why_it_matters": "\"AI's capabilities in math and cryptography are improving rapidly, and our safeguards need to keep pace,\" the Anthropic co-founder Sam McCandlish said on X. \"Our goal is to make Claude as hard as possible to misuse while putting increasingly powerful AI in the hands of defenders.\"",
+      "watch_next": "Given that the company acknowledges that someone working on a number theory problem or designing a new encryption scheme could trigger the safeguards even if their research doesn't violate Anthropic's policies, the company could need to calibrate its filters to limit false positives.",
+      "summary": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography.",
+      "summary_source_url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
       "what_happened_evidence": [
-        "2-abc2aa68022d",
-        "3-506160daf75f"
+        "1-7d0d8b8ec828"
       ],
       "why_it_matters_evidence": [
-        "4-c16a4713d2a0"
+        "2-f7f080293bdb"
+      ],
+      "watch_next_evidence": [
+        "7-caf22af3b423"
       ],
       "source_verification": [
         {
-          "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
-          "publisher": "6abc.com",
-          "timestamp": "2026-12-08T12:37:23+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-08T21:31:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "search",
-              "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
-              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-09T11:48:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -46,36 +63,41 @@
     },
     {
       "rank": 2,
-      "title": "A new material discovered by AI could double hard drive storage density",
-      "source": "techspot.com",
+      "title": "New York Is Using AI to Clean Up ‘Policy Sludge’",
+      "source": "wired.com",
       "sources": [
-        "techspot.com"
+        "wired.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
-      "theme": "Capabilities",
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.975,
-      "what_happened": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
-      "why_it_matters": "",
-      "watch_next": "",
-      "summary": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
-      "summary_source_url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
+      "score": 0.946,
+      "what_happened": "New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
+      "why_it_matters": "Dubbed the \"Regulatory Reset,\" the effort identified 516 rules and 145 fees to eliminate or revise, and comes less than six months after Hochul signed an executive order mandating that state agencies get rid of outdated regulations.",
+      "watch_next": "Given that Dubbed the \"Regulatory Reset,\" the effort identified 516 rules and 145 fees to eliminate or revise, and comes less than six months after Hochul signed an executive order mandating that state agencies get rid of outdated regulations, state agencies could move forward with repealing or updating the identified regulations.",
+      "summary": "New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
+      "summary_source_url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
       "what_happened_evidence": [
-        "3-de092218e240",
-        "5-06b6f535dc69"
+        "1-300f3d163add"
+      ],
+      "why_it_matters_evidence": [
+        "2-dd4726bd15d1"
+      ],
+      "watch_next_evidence": [
+        "2-dd4726bd15d1"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-08T12:38:00+00:00",
+          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-09T12:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
-              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -84,39 +106,41 @@
     },
     {
       "rank": 3,
-      "title": "California Becomes the First State to Require Human Customer Service Agents at Large Companies",
+      "title": "As Music Platforms Deny AI Tracks Revenue, Suno Offers a New Way for AI Artists to Get Paid",
       "source": "extremetech.com",
       "sources": [
         "extremetech.com"
       ],
       "source_count": 1,
-      "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
-      "theme": "Policy & Regulation",
+      "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+      "theme": "Industry & Economics",
       "hn_points": null,
-      "score": 0.948,
-      "what_happened": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
-      "why_it_matters": "",
-      "watch_next": "Given that Though consumers can't sue companies directly under this law, a company faces a civil penalty of up to $5,000 for a first violation and up to $10,000 for each violation thereafter, companies could face escalating fines for repeated violations.",
-      "summary": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
-      "summary_source_url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+      "score": 0.988,
+      "what_happened": "The AI music company Suno plans to launch a new labeling system that differentiates fully AI-generated songs from songs with human input, according to CEO Mikey Shulman.",
+      "why_it_matters": "In a blog post published Monday, Shulman said Suno agrees with the spirit of YouTube's recent decision to stop paying subscription royalties for fully AI-generated tracks, especially as platforms like Tidal ban all fully AI-generated songs.",
+      "watch_next": "Given that Interestingly, Suno hasn't explained how it will verify whether these badges are used accurately, Suno could face pressure to clarify how it verifies human-authored badges.",
+      "summary": "The AI music company Suno plans to launch a new labeling system that differentiates fully AI-generated songs from songs with human input, according to CEO Mikey Shulman.",
+      "summary_source_url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
       "what_happened_evidence": [
-        "3-d96a1e51e73d",
-        "1-5ae2e0fec021"
+        "1-df70e6bdd64c"
+      ],
+      "why_it_matters_evidence": [
+        "2-0a2062df8412"
       ],
       "watch_next_evidence": [
-        "8-c824bb264862"
+        "6-d80870ee3c5f"
       ],
       "source_verification": [
         {
-          "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+          "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
           "publisher": "extremetech.com",
-          "timestamp": "2026-12-08T12:00:00+00:00",
+          "timestamp": "2026-12-09T13:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
-              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -125,39 +149,41 @@
     },
     {
       "rank": 4,
-      "title": "Nvidia shareholder sues board for bringing back Jensen Huang",
-      "source": "techspot.com",
+      "title": "New Hampshire Wants a Word With Apple's Eavesdropping Watch",
+      "source": "extremetech.com",
       "sources": [
-        "techspot.com"
+        "extremetech.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
-      "theme": "Industry & Economics",
+      "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.956,
-      "what_happened": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
-      "why_it_matters": "Given that \"Nvidia's business depends on the government's trust,\" the lawsuit said, Nvidia could risk losing government trust over leadership decisions.",
-      "watch_next": "",
-      "summary": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
-      "summary_source_url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
+      "score": 0.946,
+      "what_happened": "The New Hampshire Department of Justice is reviewing Live Rewind and Siri Recap, two new Apple Watch features, amid privacy and legal concerns.",
+      "why_it_matters": "This means it has to passively record all surrounding audio.",
+      "watch_next": "Given that it's unclear whether the State of New Hampshire is prepared to leverage enforcement action against Apple if it finds that either feature violates the law, New Hampshire could pursue enforcement action against Apple.",
+      "summary": "The New Hampshire Department of Justice is reviewing Live Rewind and Siri Recap, two new Apple Watch features, amid privacy and legal concerns.",
+      "summary_source_url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
       "what_happened_evidence": [
-        "3-33555c0fcfcb",
-        "4-df2551e2d242"
+        "1-b0d5aea9a635"
       ],
       "why_it_matters_evidence": [
-        "12-04b8a8f2e4c4"
+        "3-34c1b9931336"
+      ],
+      "watch_next_evidence": [
+        "11-2146ee50e2f6"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-08T12:11:00+00:00",
+          "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-09T12:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
-              "discovered_at": "2026-12-08T13:14:52.385900+00:00",
+              "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -167,8 +193,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "2-abc2aa68022d",
-      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/"
+      "evidence_id": "1-7d0d8b8ec828",
+      "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html"
+    },
+    {
+      "evidence_id": "1-300f3d163add",
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
     }
   ]
 }

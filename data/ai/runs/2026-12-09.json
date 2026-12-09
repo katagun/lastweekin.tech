@@ -1,0 +1,275 @@
+{
+  "week": "2026-12-09",
+  "started_at": "2026-12-09T13:17:26.927789+00:00",
+  "attempt_id": "2fce93fe14bc428cba3670ff0972033d",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.892
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "rejected",
+        "elapsed_seconds": 44.689
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 10.075
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 21.019
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 12.497
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 8.125
+      }
+    ]
+  },
+  "articles_from_feeds": 174,
+  "articles_from_hn": 58,
+  "articles_before_dedupe": 248,
+  "articles_after_dedupe": 127,
+  "source_verification_rejected": {
+    "feed:outside_window": 30,
+    "feed:unavailable": 18,
+    "hacker_news:outside_window": 13,
+    "hacker_news:undated": 20,
+    "hacker_news:unavailable": 10,
+    "hacker_news:unconfirmed_update": 3,
+    "search:unavailable": 3,
+    "search:undated": 2,
+    "feed:unconfirmed_update": 15
+  },
+  "source_publishers": {
+    "arstechnica.com": 17,
+    "wired.com": 8,
+    "theverge.com": 10,
+    "techspot.com": 16,
+    "bleepingcomputer.com": 12,
+    "thehackernews.com": 11,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 20,
+    "technologyreview.com": 2,
+    "ycombinator.com": 4,
+    "sfstandard.com": 1,
+    "cnbc.com": 1,
+    "hollywoodreporter.com": 1,
+    "blog.google": 1,
+    "experimental-history.com": 1,
+    "neatread.net": 1,
+    "bloomberglaw.com": 1,
+    "wsvn.com": 1,
+    "aljazeera.com": 1,
+    "jiji.com": 1,
+    "x.com": 2
+  },
+  "source_review": [
+    {
+      "url": "http://righto.com/2026/12/intel-8087-logarithm-microcode.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/legal/aup",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sqlite.org/changes.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://daemonless.io",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/google/anneal",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wrapped.flockout.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://slcyber.io/research/nemesiis",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://iis2bleed.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nianticspatial.com/blog/vega",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://amplifypartners.com/blog-posts/a-brief-story-about-file-formats-and-shipping-containers",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fusionenergybase.com/articles/fusion-physics-part-2-plasma-physics-progress-towards-fusion-energy-lawson-criteria",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://shopify.engineering/rust",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://zydra.sh/articles/every-infra-tool-eventually-hosts-a-minecraft-server",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://theworldofai.org/ai-news",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aiweekly.co/ai-news-today",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wired.com/story/best-motorola-phones",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://wired.com/story/rover-promo-code",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://wired.com/story/best-buy-discount-code",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://wired.com/story/top-walmart-promo-codes",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://wired.com/story/udemy-promo-code",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    }
+  ],
+  "stories": 122,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 34,
+  "extraction_succeeded": 34,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 7.152,
+    "consensus": 6.893,
+    "verify_sources": 17.808,
+    "rank": 0.091,
+    "exclude_repeats": 0.006,
+    "brief": 96.465,
+    "validate": 0.002
+  }
+}

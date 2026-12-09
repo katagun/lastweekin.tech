@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:17:26.927119+00:00",
+  "intro": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography. New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Anthropic bans Claude from developing new ways to crack encryption",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com",
+        "theverge.com"
+      ],
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 3.938,
+      "what_happened": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography.",
+      "why_it_matters": "\"AI's capabilities in math and cryptography are improving rapidly, and our safeguards need to keep pace,\" the Anthropic co-founder Sam McCandlish said on X. \"Our goal is to make Claude as hard as possible to misuse while putting increasingly powerful AI in the hands of defenders.\"",
+      "watch_next": "Given that the company acknowledges that someone working on a number theory problem or designing a new encryption scheme could trigger the safeguards even if their research doesn't violate Anthropic's policies, the company could need to calibrate its filters to limit false positives.",
+      "summary": "Less than a week after tech companies and US security agencies warned that recent advances in AI could expose weaknesses in cryptography currently in use, Anthropic has said it is banning the use of Claude for developing new or improved ways to break widely used cryptography.",
+      "summary_source_url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+      "what_happened_evidence": [
+        "1-7d0d8b8ec828"
+      ],
+      "why_it_matters_evidence": [
+        "2-f7f080293bdb"
+      ],
+      "watch_next_evidence": [
+        "7-caf22af3b423"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-08T21:31:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-09T11:48:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "New York Is Using AI to Clean Up ‘Policy Sludge’",
+      "source": "wired.com",
+      "sources": [
+        "wired.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.946,
+      "what_happened": "New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
+      "why_it_matters": "Dubbed the \"Regulatory Reset,\" the effort identified 516 rules and 145 fees to eliminate or revise, and comes less than six months after Hochul signed an executive order mandating that state agencies get rid of outdated regulations.",
+      "watch_next": "Given that Dubbed the \"Regulatory Reset,\" the effort identified 516 rules and 145 fees to eliminate or revise, and comes less than six months after Hochul signed an executive order mandating that state agencies get rid of outdated regulations, state agencies could move forward with repealing or updating the identified regulations.",
+      "summary": "New York State has used AI to help review the state's vast regulatory landscape and identify outdated or redundant rules in need of reform, Governor Kathy Hochul announced in a report today.",
+      "summary_source_url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+      "what_happened_evidence": [
+        "1-300f3d163add"
+      ],
+      "why_it_matters_evidence": [
+        "2-dd4726bd15d1"
+      ],
+      "watch_next_evidence": [
+        "2-dd4726bd15d1"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-09T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "As Music Platforms Deny AI Tracks Revenue, Suno Offers a New Way for AI Artists to Get Paid",
+      "source": "extremetech.com",
+      "sources": [
+        "extremetech.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.988,
+      "what_happened": "The AI music company Suno plans to launch a new labeling system that differentiates fully AI-generated songs from songs with human input, according to CEO Mikey Shulman.",
+      "why_it_matters": "In a blog post published Monday, Shulman said Suno agrees with the spirit of YouTube's recent decision to stop paying subscription royalties for fully AI-generated tracks, especially as platforms like Tidal ban all fully AI-generated songs.",
+      "watch_next": "Given that Interestingly, Suno hasn't explained how it will verify whether these badges are used accurately, Suno could face pressure to clarify how it verifies human-authored badges.",
+      "summary": "The AI music company Suno plans to launch a new labeling system that differentiates fully AI-generated songs from songs with human input, according to CEO Mikey Shulman.",
+      "summary_source_url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+      "what_happened_evidence": [
+        "1-df70e6bdd64c"
+      ],
+      "why_it_matters_evidence": [
+        "2-0a2062df8412"
+      ],
+      "watch_next_evidence": [
+        "6-d80870ee3c5f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-09T13:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/as-music-platforms-deny-ai-tracks-revenue-suno-offers-a-new-way-for-ai",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "New Hampshire Wants a Word With Apple's Eavesdropping Watch",
+      "source": "extremetech.com",
+      "sources": [
+        "extremetech.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.946,
+      "what_happened": "The New Hampshire Department of Justice is reviewing Live Rewind and Siri Recap, two new Apple Watch features, amid privacy and legal concerns.",
+      "why_it_matters": "This means it has to passively record all surrounding audio.",
+      "watch_next": "Given that it's unclear whether the State of New Hampshire is prepared to leverage enforcement action against Apple if it finds that either feature violates the law, New Hampshire could pursue enforcement action against Apple.",
+      "summary": "The New Hampshire Department of Justice is reviewing Live Rewind and Siri Recap, two new Apple Watch features, amid privacy and legal concerns.",
+      "summary_source_url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+      "what_happened_evidence": [
+        "1-b0d5aea9a635"
+      ],
+      "why_it_matters_evidence": [
+        "3-34c1b9931336"
+      ],
+      "watch_next_evidence": [
+        "11-2146ee50e2f6"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-09T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/new-hampshire-wants-a-word-with-apples-eavesdropping-watch",
+              "discovered_at": "2026-12-09T13:17:41.069752+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "1-7d0d8b8ec828",
+      "url": "https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html"
+    },
+    {
+      "evidence_id": "1-300f3d163add",
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
+    }
+  ]
+}
