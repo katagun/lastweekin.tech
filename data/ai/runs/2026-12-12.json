@@ -1,0 +1,269 @@
+{
+  "week": "2026-12-12",
+  "started_at": "2026-12-12T13:14:26.379804+00:00",
+  "attempt_id": "9169d822dc55452eb13736d884efbf71",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.882
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "rejected",
+        "elapsed_seconds": 41.53
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 10.493
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 24.538
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "rejected",
+        "elapsed_seconds": 6.82
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 8.301
+      }
+    ]
+  },
+  "articles_from_feeds": 140,
+  "articles_from_hn": 63,
+  "articles_before_dedupe": 220,
+  "articles_after_dedupe": 96,
+  "source_verification_rejected": {
+    "feed:outside_window": 10,
+    "feed:unavailable": 27,
+    "hacker_news:unavailable": 13,
+    "hacker_news:undated": 24,
+    "hacker_news:unconfirmed_update": 3,
+    "hacker_news:outside_window": 14,
+    "search:undated": 3,
+    "search:unavailable": 4,
+    "feed:unconfirmed_update": 18
+  },
+  "source_publishers": {
+    "arstechnica.com": 15,
+    "wired.com": 11,
+    "theverge.com": 8,
+    "techspot.com": 12,
+    "bleepingcomputer.com": 7,
+    "thehackernews.com": 5,
+    "androidpolice.com": 10,
+    "extremetech.com": 4,
+    "engadget.com": 12,
+    "technologyreview.com": 1,
+    "ycombinator.com": 5,
+    "consumerrights.wiki": 1,
+    "x.com": 2,
+    "newsweek.com": 1,
+    "aiedgebriefing.com": 1,
+    "aitoolly.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://github.com/plainprince/pwb",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://spectrum.ieee.org/human-vs-machine-rights",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://neilmacintyre.com/posts/trace-act",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blue-continuum.com/the-invention-of-immortality",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eraofai.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lefttosolve.com/biology",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pbs.org/newshour/show/this-is-torture-mississippi-residents-describe-toll-of-living-near-xai-data-center",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://portablemarkdown.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://iiotjob.com/blog/designing-fault-tolerant-industrial-networks-lessons-only-senior-engineers-learn",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/changelog",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jank-lang.org/blog/2026-12-11-clojurenative",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://swissre.com/reinsurance/insights/waymo-safety.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://statewatch.org/news/2026/november/uk-police-using-israeli-tools-to-scrape-devices-of-pro-palestine-activists",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.24372",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://datacenterdynamics.com/en/news/nvidia-to-stop-selling-gpus-to-some-regional-cloud-providers-will-instead-supply-integrated-computer-systems",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gumtree.com/info/safety/protecting-users",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://github-unwrapped.netlify.app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://earendil.com/posts/radius",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://daimonia.ai/ai-news/2026-12-12",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://inscraper.com/day/2026-12-12",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://balcom.ai/news/briefing/2026-12-12",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wired.com/story/gifts-for-book-lovers",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    }
+  ],
+  "stories": 96,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.251,
+    "consensus": 6.882,
+    "verify_sources": 18.711,
+    "rank": 0.058,
+    "exclude_repeats": 0.006,
+    "brief": 91.741,
+    "validate": 0.002
+  }
+}
