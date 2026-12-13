@@ -12,6 +12,7 @@ from functools import cache
 from html import unescape
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 from lastweekintech import ai_daily, discovery, hn, pipeline, sources
 from lastweekintech.briefer import Briefer, brief_source
@@ -72,7 +73,7 @@ def verify_render(output, edition_date, follow_ups, site_url):
 
 
 class FollowUpDiagnostics:
-    """Observe the production stages and report counts without sharing source URLs."""
+    """Keep redacted matches in the artifact and aggregate counts in public logs."""
 
     def __init__(self, archive):
         self.prior = {}
@@ -81,11 +82,39 @@ class FollowUpDiagnostics:
                 if key := normalize_url(story.get("url", "")):
                     self.prior[key] = (edition, story)
         self.counts = Counter()
+        self.matches = []
         self.rejected = Counter()
 
     def observe_verification(self, candidates, verified):
         incoming = {normalize_url(candidate.article.url) for candidate in candidates}
         accepted = {normalize_url(article.url) for article in verified.articles}
+        if hasattr(verified, "archive_matches"):
+            # Include articles reached through a collection in the intake totals.
+            incoming.update(verified.outcomes)
+            self.matches = verified.archive_matches({
+                url: edition["date"] for url, (edition, _) in self.prior.items()
+            })
+        else:
+            # Older scheduled revisions only retained a limited review sample.
+            # Never infer an individual rejection from aggregate counts.
+            review = {normalize_url(row["url"]): row["reason"] for row in verified.review}
+            for key in sorted(self.prior.keys() & incoming):
+                clean = urlsplit(key)._replace(query="", fragment="").geturl()
+                channels = sorted({
+                    c.channel for c in candidates if normalize_url(c.article.url) == key
+                })
+                if key in verified.resolved:
+                    reason = "verified" if verified.resolved[key] == key else "redirected"
+                elif key in accepted:
+                    reason = "verified"
+                else:
+                    reason = review.get(key, "unrecorded")
+                self.matches.append({
+                    "url": clean,
+                    "channels": ", ".join(channels),
+                    "previous_date": self.prior[key][0]["date"],
+                    "reason": reason,
+                })
         self.counts["intake_matching_archived_urls"] = len(self.prior.keys() & incoming)
         self.counts["verified_matching_archived_urls"] = len(self.prior.keys() & accepted)
 
@@ -274,9 +303,14 @@ def main():
             verify_render(out, label, follow_ups, config.site_url)
             mode_result["scratch_render_passed"] = True
     result["same_candidates"] = candidates_by_mode["baseline"] == candidates_by_mode["opt_in"]
-    report = json.dumps(result, indent=2)
-    (scratch / "follow-up-rollout.json").write_text(report + "\n")
-    print(report)
+    save_report(result, follow_up_diagnostics.matches, scratch)
+
+
+def save_report(result, matches, scratch):
+    # The artifact is short-lived. Keep the job log free of URLs.
+    print(json.dumps(result, indent=2))
+    report = {**result, "archived_source_matches": matches}
+    (scratch / "follow-up-rollout.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

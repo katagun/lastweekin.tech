@@ -1,6 +1,8 @@
+import json
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 
-from check_follow_up_rollout import FollowUpDiagnostics
+from check_follow_up_rollout import FollowUpDiagnostics, save_report
 
 from lastweekintech.ai_daily import _attach_follow_ups
 from lastweekintech.domain import Article, Story, VerifiedSource, VerifiedUpdate
@@ -56,3 +58,51 @@ def test_diagnostics_distinguish_verification_rejection_and_shortlist_cutoff():
         "eligible_below_shortlist": 1,
         "eligible_on_shortlist": 1,
     }
+
+
+def test_archive_matches_only_in_artifact(tmp_path, capsys):
+    url = "https://publisher.com/news"
+    archive = [{"date": "2026-11-27", "stories": [{"url": url}]}]
+    candidates = [
+        SourceCandidate(Article("News", url + "?utm_source=private#fragment", ""), "search")
+    ]
+    diagnostics = FollowUpDiagnostics(archive)
+    verified = SimpleNamespace(articles=[], resolved={}, review=[{"url": url, "reason": "undated"}])
+    diagnostics.observe_verification(candidates, verified)
+    save_report({"opt_in": diagnostics.report(0)}, diagnostics.matches, tmp_path)
+    assert url not in capsys.readouterr().out
+    report = json.loads((tmp_path / "follow-up-rollout.json").read_text())
+    assert report["archived_source_matches"] == [
+        {"url": url, "channels": "search", "previous_date": "2026-11-27", "reason": "undated"}
+    ]
+    assert "private" not in str(report)
+
+
+def test_records_verification_outcome_outside_review_sample():
+    url = "https://example.com/archive"
+    archive = [{"date": "2026-11-27", "stories": [{"url": url}]}]
+    diagnostics = FollowUpDiagnostics(archive)
+    verified = SimpleNamespace(
+        articles=[],
+        resolved={},
+        review=[],
+        outcomes={url: ("collection", "outside_window")},
+        archive_matches=lambda prior: [
+            {
+                "url": url,
+                "channels": "collection",
+                "previous_date": prior[url],
+                "reason": "outside_window",
+            }
+        ],
+    )
+    diagnostics.observe_verification([], verified)
+    assert diagnostics.report(0)["intake_matching_archived_urls"] == 1
+    assert diagnostics.matches == [
+        {
+            "url": url,
+            "channels": "collection",
+            "previous_date": "2026-11-27",
+            "reason": "outside_window",
+        }
+    ]
