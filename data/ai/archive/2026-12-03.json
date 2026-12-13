@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "generated_at": "2026-12-03T13:19:40.446356+00:00",
-  "intro": "",
+  "intro": "Technology companies urged a faster shift to post-quantum cryptography. In Amsterdam, a dispute over product catalogs put the price of collecting data for AI before a court.",
   "stories": [
     {
       "rank": 1,
@@ -16,8 +16,8 @@
       "hn_points": null,
       "score": 0.947,
       "what_happened": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "Moving to new encryption standards takes coordination across vendors, so a shorter timetable could put long-lived systems first in line for upgrades.",
+      "watch_next": "Look for vendors to publish support dates that customers can use to plan migrations.",
       "summary": "Tech companies and US security agencies are now warning that recent advances in AI could expose weaknesses in cryptography currently in use. The group, which includes OpenAI and Microsoft, wants organizations to speed up the switch to post-quantum cryptography. The warnings started on Wednesday when the National Security Agency said AI companies had privately disclosed discoveries affecting some cryptographic systems.",
       "summary_source_url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
       "what_happened_evidence": [
@@ -40,6 +40,12 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "3-257a5ec66d3f"
+      ],
+      "watch_next_evidence": [
+        "3-257a5ec66d3f"
       ]
     },
     {
@@ -55,8 +61,8 @@
       "hn_points": 26,
       "score": 0.977,
       "what_happened": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "If the court accepts Icecat’s argument, access to public product pages could carry a licensing cost for AI developers.",
+      "watch_next": "Will the court distinguish reading a public catalog from reusing its contents commercially?",
       "summary": "Icecat, an Amsterdam company that sells product data to online stores, is suing OpenAI for 155 million euros, an estimate that covers license fees it says it lost over four years. Icecat says OpenAI's crawler, software that copies web pages, took its product datasheets even though its sites opted out. It wants all its scraped data removed from ChatGPT's training model and says the chatbot now repeats it.",
       "summary_source_url": "https://maccus.fr/en/icecat-openai-lawsuit/",
       "what_happened_evidence": [
@@ -79,6 +85,12 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "3-b00e2a97ef32"
+      ],
+      "watch_next_evidence": [
+        "3-b00e2a97ef32"
       ]
     },
     {
@@ -94,8 +106,8 @@
       "hn_points": null,
       "score": 0.945,
       "what_happened": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "A joint warning gives technology buyers a common basis for asking suppliers about their plans.",
+      "watch_next": "Which signatories will give customers a timetable for the transition?",
       "summary": "A coalition of tech titans have urged organizations around the world to update their cryptography to more secure standards \"as soon as possible,\" to protect communications systems and other digital infrastructure from increasingly capable artificial intelligence models.",
       "summary_source_url": "https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/",
       "what_happened_evidence": [
@@ -116,6 +128,12 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "3-a0ebe222196c"
+      ],
+      "watch_next_evidence": [
+        "3-a0ebe222196c"
       ]
     },
     {
@@ -131,8 +149,8 @@
       "hn_points": null,
       "score": 0.945,
       "what_happened": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "A sale could put intimate conversations, including those of minors, under the control of a company the users never chose.",
+      "watch_next": "Will the sale terms let people delete their conversations before any transfer?",
       "summary": "After filing for Chapter 11 bankruptcy and Disney hoovering up many of its assets, AI companion developer Character.ai is set to sell the chat logs of its 21 million users to the highest bidder. TechCrunch reports that so far, an investment firm has offered $10 million for the data, which includes chats from some 2 million minors who used the service before it was restricted to 18+.",
       "summary_source_url": "https://www.extremetech.com/internet/characterai-to-auction-off-millions-of-user-chatlogs-as-bankruptcy-looms",
       "what_happened_evidence": [
@@ -154,7 +172,23 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "2-e905d7f3209d"
+      ],
+      "watch_next_evidence": [
+        "2-e905d7f3209d"
       ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "url": "https://www.techspot.com/news/114807-tech-giants-nsa-urge-encryption-overhaul-following-undisclosed.html",
+      "evidence_id": "3-257a5ec66d3f"
+    },
+    {
+      "url": "https://maccus.fr/en/icecat-openai-lawsuit/",
+      "evidence_id": "2-27fc007d896a"
     }
   ]
 }

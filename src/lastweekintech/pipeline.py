@@ -35,7 +35,7 @@ from lastweekintech.domain import (
     representative_article,
 )
 from lastweekintech.download import fetch_public
-from lastweekintech.evidence import source_citations, supported_analysis
+from lastweekintech.evidence import source_citations, supported_analysis, supported_note
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
 from lastweekintech.quality import assess_summary
@@ -986,7 +986,7 @@ def build_digest(
                 if id(story) in final:
                     url, excerpt = editorial.editor_source(story, config.editor.excerpt_chars)
                     citations = source_citations(url, excerpt)
-                    why, references = supported_analysis(
+                    why, references = supported_note(
                         pick.why, pick.why_evidence, citations, limit=editorial.MAX_WHY_CLAIMS
                     )
                     story.why = why or None
@@ -1010,9 +1010,13 @@ def build_digest(
                 metrics=record,
             )
 
+    digest = Digest(stories=selected, intro=intro, intro_evidence=intro_evidence)
+    if isinstance(editor, editorial.Editor) and (not intro or any(not s.why for s in selected)):
+        with record.stage("editorial_repair"):
+            editor.repair(digest)
     with record.stage("summarize"):
-        summarized = summarize_stories(selected, summarizer, metrics=record)
-    return Digest(stories=summarized, intro=intro, intro_evidence=intro_evidence)
+        digest.stories = summarize_stories(selected, summarizer, metrics=record)
+    return digest
 
 
 def build_edition(

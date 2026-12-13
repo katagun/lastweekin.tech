@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-13T01:51:19.950337+00:00",
+  "intro": "Who gets to set the rules for AI? Four technology companies want agents to work across platforms, while a California legislator wants to reserve lawmaking decisions for people.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "OpenAI, Nvidia, Microsoft and Notion back shared standards for AI agents",
+      "source": "theverge.com",
+      "sources": [
+        "theverge.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "theme": "Companies",
+      "hn_points": 6,
+      "score": 0.868,
+      "what_happened": "OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative that aims to connect AI agents across platforms, as reported earlier by Bloomberg.",
+      "why_it_matters": "A shared format could let teams switch assistants without rewriting the instructions behind every workflow.",
+      "watch_next": "Can an agent from one vendor use another vendor’s instructions without a custom adapter?",
+      "summary": "OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative that aims to connect AI agents across platforms, as reported earlier by Bloomberg.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "what_happened_evidence": [
+        "1-29c2934dbb8e"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-07T18:26:12+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+              "discovered_at": "2026-12-08T03:01:28+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "1-29c2934dbb8e"
+      ],
+      "watch_next_evidence": [
+        "1-29c2934dbb8e"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Brazil announces investment in domestic AI computing capacity",
+      "source": "ieee.org",
+      "sources": [
+        "ieee.org"
+      ],
+      "source_count": 1,
+      "url": "https://spectrum.ieee.org/brazil-ai-supercomputers-llms",
+      "theme": "Infrastructure & Chips",
+      "hn_points": 3,
+      "score": 0.633,
+      "what_happened": "Brazil has announced it would invest 2.3 billion reais (about US $410 million) into two projects to expand its computing capacity with the goal of training and running its own AI systems.",
+      "why_it_matters": "Access to domestic computing capacity could give Brazilian researchers more control over when and where they train models.",
+      "watch_next": "Look for allocations to research groups and the first dates they can run training jobs.",
+      "summary": "Brazil has announced it would invest 2.3 billion reais (about US $410 million) into two projects to expand its computing capacity with the goal of training and running its own AI systems.",
+      "summary_source_url": "https://spectrum.ieee.org/brazil-ai-supercomputers-llms",
+      "what_happened_evidence": [
+        "1-c991a1b4325b"
+      ],
+      "source_verification": [
+        {
+          "url": "https://spectrum.ieee.org/brazil-ai-supercomputers-llms",
+          "publisher": "ieee.org",
+          "timestamp": "2026-12-07T14:00:01+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://spectrum.ieee.org/brazil-ai-supercomputers-llms",
+              "discovered_at": "2026-12-08T16:41:25+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "1-c991a1b4325b"
+      ],
+      "watch_next_evidence": [
+        "1-c991a1b4325b"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "California Assembly member plans limits on AI in lawmaking",
+      "source": "npr.org",
+      "sources": [
+        "npr.org"
+      ],
+      "source_count": 1,
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+      "theme": "Policy & Regulation",
+      "hn_points": 30,
+      "score": 0.917,
+      "what_happened": "A member of the California Assembly, Krell plans to introduce a constitutional amendment on Dec. 7 to prohibit artificial intelligence from replacing human decision-making in the process of making laws.",
+      "why_it_matters": "The proposed boundary puts responsibility for legislative judgment on elected officials, even if software helps draft the text.",
+      "watch_next": "How would the amendment distinguish help with wording from a decision about what the law should do?",
+      "summary": "A member of the California Assembly, Krell plans to introduce a constitutional amendment on Dec. 7 to prohibit artificial intelligence from replacing human decision-making in the process of making laws.",
+      "summary_source_url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+      "what_happened_evidence": [
+        "3-bdcdac1469b0"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+          "publisher": "npr.org",
+          "timestamp": "2026-12-07T10:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+              "discovered_at": "2026-12-07T14:40:50+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "3-bdcdac1469b0"
+      ],
+      "watch_next_evidence": [
+        "3-bdcdac1469b0"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Nvidia executives give conflicting accounts of the Megaspeed sales decision",
+      "source": "cnbc.com",
+      "sources": [
+        "cnbc.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+      "theme": "Companies",
+      "hn_points": 4,
+      "score": 0.942,
+      "what_happened": "Nvidia general counsel Tim Teter, in congressional testimony last week, contradicted CEO Jensen Huang's account of when Huang first learned the company blocked sales of its semiconductor chips to Megaspeed in October 2025.",
+      "why_it_matters": "The discrepancy makes it harder for lawmakers to establish who knew about the sales block and when.",
+      "watch_next": "Contemporaneous notices to executives could help resolve the conflicting testimony.",
+      "summary": "Nvidia general counsel Tim Teter, in congressional testimony last week, contradicted CEO Jensen Huang's account of when Huang first learned the company blocked sales of its semiconductor chips to Megaspeed in October 2025.",
+      "summary_source_url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+      "what_happened_evidence": [
+        "1-602a2975509e"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+          "publisher": "cnbc.com",
+          "timestamp": "2026-12-07T21:00:26+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+              "discovered_at": "2026-12-07T21:36:22+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "1-602a2975509e"
+      ],
+      "watch_next_evidence": [
+        "1-602a2975509e"
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "evidence_id": "1-29c2934dbb8e"
+    },
+    {
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+      "evidence_id": "3-bdcdac1469b0"
+    }
+  ]
+}

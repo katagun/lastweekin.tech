@@ -178,24 +178,27 @@ when a source's date or update could not be confirmed.
 
 To preview AI Daily follow-ups, copy the bundled config, set
 `ai_daily.follow_ups_enabled` to `true`, and pass the copy with `--config`.
-A later, dated update
-to the same article can re-enter selection. A selected follow-up cites the
-update in **What changed** and links to the most recent earlier AI Daily
-edition that covered the article. The scheduled configuration keeps the
-feature off for the rollout check.
-Each AI Daily factual sentence cites a complete sentence from the linked
-article. New editions record the evidence IDs in sentence order under
+A later, dated update to the same article can re-enter selection.
+A selected follow-up cites the update in **What changed** and links to the most recent
+earlier AI Daily edition that covered the article. The scheduled configuration keeps the
+feature off for the rollout check. Numeric month/day/year notes require
+an explicit US English page locale. A date-only note must match the
+modification day, and the start of that day must fall inside the window.
+A later modification alone cannot refresh an old note.
+
+AI Daily asks for sentence IDs and resolves them against the selected
+article before checking the factual account and any reserve picks.
+New editions record the evidence IDs in sentence order under
 `what_happened_evidence`, `why_it_matters_evidence`, and `watch_next_evidence`.
 Weekly “Why it matters” notes record their citation under `why_evidence`.
 Both intros cite the stories that made the final edition and record source
 URLs and evidence IDs in sentence order under `intro_evidence`.
-Optional analysis can draw a conditional, qualitative implication from a
-cited premise. Supported sentences can still appear when another sentence
-in the field fails validation. If the accepted stories are missing their
-intro or analysis, AI Daily retries those fields within the briefing model
-budget using only the final stories' citations. AI Daily keeps the previous
-edition live when the supported stories and reserves fall below the
-briefing minimum.
+Generated analysis must add a conditional implication to its cited premise.
+A repeated fact can appear in an intro but cannot stand alone as analysis.
+Both pipelines retry missing fields within their model budgets using only
+the final stories' citations, including Weekly stories promoted by the
+selection rules. AI Daily keeps the previous edition live when the supported
+stories and reserves fall below the briefing minimum.
 
 ## Configuration
 
