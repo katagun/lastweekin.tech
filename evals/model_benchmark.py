@@ -16,7 +16,7 @@ from lastweekintech.config import AiBriefingSettings, get_config
 from lastweekintech.domain import Article, Digest, EditorialCopy, Story
 from lastweekintech.editor import Editor
 from lastweekintech.model_budget import ModelAttempt
-from lastweekintech.quality import assess_summary
+from lastweekintech.quality import assess_summary, check_contract
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.validation import BLOCKING_CHECKS
 
@@ -66,7 +66,9 @@ def _summarize(summarizer: Summarizer, story: Story) -> str:
             assess_summary(story.title, text, value).failed_checks
         )
         if failed:
-            print(f"REJECT summary checks={sorted(failed)}")
+            print(
+                f"REJECT summary checks={sorted(failed)} contract={check_contract(value).details}"
+            )
         return not failed
 
     return summarizer.summarize(text, accept=accept)

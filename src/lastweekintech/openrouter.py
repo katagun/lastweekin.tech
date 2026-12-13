@@ -1,5 +1,6 @@
 """OpenAI-compatible transport, with stage-specific OpenRouter controls."""
 
+import json
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -109,6 +110,50 @@ def _options(stage: str, model: str, temperature: float) -> dict[str, Any]:
     return options
 
 
+def _shorten_citations(
+    messages: list[dict[str, str]],
+) -> tuple[list[dict[str, str]], dict[str, str]]:
+    """Offer short, request-local IDs so a typo cannot corrupt a long hash."""
+    payload = json.loads(messages[-1]["content"])
+    aliases: dict[str, str] = {}
+
+    def alias(key: str) -> str:
+        return aliases.setdefault(key, f"S{len(aliases) + 1}")
+
+    for row in payload.get("candidates", payload.get("stories", [])):
+        sentences = row["source_sentences"]
+        if isinstance(sentences, dict):
+            row["source_sentences"] = {alias(key): value for key, value in sentences.items()}
+        else:
+            for sentence in sentences:
+                sentence["evidence_id"] = alias(sentence["evidence_id"])
+        if follow_up := row.get("follow_up"):
+            follow_up["update_evidence_id"] = alias(follow_up["update_evidence_id"])
+    content = json.dumps(payload, ensure_ascii=False)
+    return [*messages[:-1], {**messages[-1], "content": content}], {
+        v: k for k, v in aliases.items()
+    }
+
+
+def _restore_citations(text: str, references: dict[str, str]) -> str:
+    """Expand only citation fields. Local checks still require the correct source."""
+
+    def restore(row: dict[str, Any]) -> dict[str, Any]:
+        if isinstance(ref := row.get("evidence_id"), str):
+            row["evidence_id"] = references.get(ref, "")
+        for key in ("intro", "what_happened"):
+            if isinstance(row.get(key), list):
+                row[key] = [
+                    references.get(item, "") if isinstance(item, str) else item for item in row[key]
+                ]
+        return row
+
+    try:
+        return json.dumps(json.loads(text, object_hook=restore), ensure_ascii=False)
+    except (json.JSONDecodeError, RecursionError):
+        return ""
+
+
 def complete_chat(
     client: OpenAI,
     budget: ModelBudget,
@@ -124,6 +169,14 @@ def complete_chat(
         if attempt and attempt.provider == OPENROUTER_BASE_URL
         else {"temperature": temperature}
     )
+    references: dict[str, str] = {}
+    if attempt and attempt.stage in {
+        "daily_selection",
+        "daily_repair",
+        "weekly_selection",
+        "weekly_repair",
+    }:
+        messages, references = _shorten_citations(messages)
     response: Any = budget.request(
         lambda timeout: client.chat.completions.create(
             model=model,
@@ -150,8 +203,9 @@ def complete_chat(
         ):
             attempt.cost = cost
     choice = response.choices[0]
+    text = choice.message.content or ""
     return Completion(
-        text=choice.message.content or "",
+        text=_restore_citations(text, references) if references else text,
         finish_reason=choice.finish_reason,
         completion_tokens=completion_tokens,
         reasoning_tokens=reasoning_tokens,

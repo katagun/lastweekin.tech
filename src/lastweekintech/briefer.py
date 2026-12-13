@@ -80,8 +80,8 @@ SYSTEM_PROMPT = (
     "\n"
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
-    '- "what_happened": copy 1-3 full evidence_id strings from this candidate, including the '
-    "entire suffix after the dash. Do not use sentence numbers. Choose self-contained statements "
+    '- "what_happened": copy 1-3 evidence_id strings from this candidate exactly. '
+    "Choose self-contained statements "
     "ending in periods, at least 40 characters combined. Include the update ID for a "
     "follow-up. Avoid headings, newsletters, commentary, and repeated facts.\n"
     '- "summary": write one concise sentence per chosen ID in the same order. Preserve '

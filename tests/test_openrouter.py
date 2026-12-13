@@ -64,7 +64,7 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
     pick = {
         "n": 1,
         "theme": "Companies",
-        "what_happened": [ref],
+        "what_happened": ["S1"],
         "headline": "Northstar buys chip designer Meridian",
         "summary": ["Northstar paid 40 million dollars to acquire chip designer Meridian."],
         "why_it_matters": None,
@@ -83,6 +83,7 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
     metrics = RunMetrics()
     metrics.record_model_budget("briefer", briefer)
     result = briefer.brief([candidate], 1, 1, 0, [])
+    assert result.picks[0].what_happened_evidence == (ref,)
     assert result.picks[0].reviewed_copy
     check_requests(
         create,
