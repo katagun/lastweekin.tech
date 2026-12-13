@@ -1,80 +1,87 @@
 #!/usr/bin/env bash
-# Manual fallback publisher, for when the scheduled GitHub Actions run cannot.
-#
-# Reproduces what .github/workflows/main.yml does on a Monday: run the
-# pipeline, then commit the regenerated data/ and public/ trees to main and
-# push. Without --push it stops after the pipeline run so the edition can be
-# reviewed first; nothing is committed or pushed.
-#
-# Usage:
-#   scripts/publish_fallback.sh           # run the pipeline, write data/ and public/, do not push
-#   scripts/publish_fallback.sh --push    # commit the regenerated output to main and push it
-#   scripts/publish_fallback.sh --dry-run # print the edition, write nothing (forwarded to the CLI)
+# Build a weekly edition for review, then run with --push to publish that build.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
-
+root=$(pwd)
+manifest=data/.publication/manual-week
 push=false
-cli_args=()
-for arg in "$@"; do
-  case "$arg" in
+dry_run=false
+custom_output=false
+week=""
+args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
     --push) push=true ;;
-    *) cli_args+=("$arg") ;;
+    --week|-w)
+      week=${2:?expected an edition date}
+      shift
+      ;;
+    --week=*|-w=*) week=${1#*=} ;;
+    -w?*) week=${1#-w} ;;
+    --dry-run) dry_run=true; args+=("$1") ;;
+    --data-dir|--data-dir=*|-d|-d?*|--site-dir|--site-dir=*|-s|-s?*)
+      custom_output=true
+      args+=("$1")
+      ;;
+    *) args+=("$1") ;;
   esac
+  shift
 done
 
-# The published site is built from main; publishing from anywhere else would
-# fork the archive.
-branch=$(git rev-parse --abbrev-ref HEAD)
-if [ "$branch" != "main" ]; then
-  echo "Refusing to run: on branch '$branch', not main." >&2
-  exit 1
+if [[ "$push" == true ]]; then
+  if [[ ${#args[@]} -ne 0 || ! -f "$manifest" ]]; then
+    echo "Run the default-output build first, then use --push with the reviewed week." >&2
+    exit 2
+  fi
+  read -r reviewed < "$manifest"
+  if [[ -n "$week" && "$week" != "$reviewed" ]]; then
+    echo "The reviewed build is for $reviewed." >&2
+    exit 2
+  fi
+  week=$reviewed
+fi
+week=${week:-$(date -u +%Y-%m-%d)}
+
+if [[ "$dry_run" != true && "$custom_output" != true ]]; then
+  if [[ $(git branch --show-current) != main ]]; then
+    echo "Default-output publication requires the main branch." >&2
+    exit 1
+  fi
 fi
 
-git fetch origin main --quiet
-if [ -n "$(git rev-list HEAD..origin/main)" ]; then
-  echo "Refusing to run: main is behind origin/main. Pull first." >&2
-  exit 1
-fi
-
-if [ -n "$(git status --porcelain)" ]; then
-  echo "Refusing to run: the working tree is not clean." >&2
-  exit 1
-fi
-
-week=$(date -u +%Y-%m-%d)
-if git cat-file -e "origin/main:data/archive/$week.json" 2>/dev/null; then
-  echo "An edition for $week is already published on origin/main; nothing to do."
+if [[ "$push" == true ]]; then
+  uv run --locked python -c '
+import sys
+from pathlib import Path
+from lastweekintech.publication import Publication, canonical_date
+week = canonical_date(sys.argv[1])
+if not Publication(Path("data"), Path("public"), "week", week).complete():
+    raise SystemExit("The reviewed publication is incomplete.")
+' "$week"
+  bash "$root/scripts/push_publication.sh" weekly "$week"
+  rm -f -- "$manifest"
   exit 0
 fi
 
-# Secrets: the environment wins; .env fills the gaps for a local run.
-if [ -z "${OPENROUTER_API_KEY:-}" ] && [ -f .env ]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
-if [ -z "${OPENROUTER_API_KEY:-}" ]; then
-  echo "OPENROUTER_API_KEY is not set (and no .env provides it)." >&2
-  exit 1
-fi
-
-uv sync --quiet
-uv run lastweekintech run "${cli_args[@]}"
-
-if [ "$push" != true ]; then
-  echo
-  echo "Pipeline finished. Review data/latest.json and public/index.html,"
-  echo "then re-run with --push to commit and publish."
-  exit 0
+if [[ "$dry_run" != true && "$custom_output" != true ]]; then
+  git fetch --quiet origin main
+  if [[ $(git rev-parse HEAD) != "$(git rev-parse origin/main)" ]]; then
+    echo "Update local main to origin/main before building for publication." >&2
+    exit 1
+  fi
+  if [[ -n $(git status --porcelain -- data public ':(exclude)data/ai' ':(exclude)public/ai') ]]; then
+    echo "Finish reviewing or publishing the current generated changes first." >&2
+    exit 1
+  fi
 fi
 
-git add -- data public
-if git diff --staged --quiet; then
-  echo "No changes to commit."
-  exit 0
+uv_args=(--locked)
+if [[ -f .env ]]; then uv_args+=(--env-file .env); fi
+uv run "${uv_args[@]}" lastweekintech run --week "$week" ${args[@]+"${args[@]}"}
+
+if [[ "$dry_run" != true && "$custom_output" != true ]]; then
+  mkdir -p -- "$(dirname "$manifest")"
+  printf '%s\n' "$week" > "$manifest"
+  printf 'Review data/archive/%s.json and public/archive/%s.html, then rerun with --push.\n' "$week" "$week"
 fi
-git commit -m "docs: Update weekly digest for $week (manual fallback)"
-git push origin main
-echo "Published the $week edition to main."

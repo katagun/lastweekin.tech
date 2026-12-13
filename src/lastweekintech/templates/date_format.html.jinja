@@ -1,0 +1,12 @@
+{% macro pretty_date(value, with_year=true) -%}
+  {%- set months = {
+    '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
+    '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
+  } -%}
+  {%- set value = value | string -%}
+  {%- if value | length == 10 and months.get(value[5:7]) -%}
+    {{- months[value[5:7]] }} {{ value[8:10] | int }}{{ ', ' ~ value[:4] if with_year else '' -}}
+  {%- else -%}
+    {{- value -}}
+  {%- endif -%}
+{%- endmacro %}

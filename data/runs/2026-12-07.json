@@ -1,0 +1,130 @@
+{
+  "week": "2026-12-07",
+  "started_at": "2026-12-07T08:15:30.759816+00:00",
+  "attempt_id": "824321b3603f4881a83555298156f45f",
+  "product": "weekly",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.966
+      }
+    ],
+    "editor": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "rejected",
+        "elapsed_seconds": 85.455
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.249
+      }
+    ],
+    "summarizer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.416
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.441
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.922
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.569
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.369
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.88
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.121
+      }
+    ]
+  },
+  "articles_from_feeds": 324,
+  "articles_from_hn": 200,
+  "articles_before_dedupe": 524,
+  "articles_after_dedupe": 522,
+  "source_verification_rejected": {},
+  "source_publishers": {},
+  "source_review": [],
+  "stories": 510,
+  "multi_source_stories": 7,
+  "max_sources": 3,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 0,
+  "consensus_matched": 0,
+  "candidate_stories": 40,
+  "candidate_articles": 49,
+  "extraction_succeeded": 44,
+  "extraction_failed": 5,
+  "categories": {
+    "AI": 15,
+    "Hardware": 3,
+    "General Tech": 10,
+    "Policy": 6,
+    "Open Source": 3,
+    "Security": 3
+  },
+  "ai_before_promotion": 2,
+  "ai_promoted": 2,
+  "ai_published": 4,
+  "selection_adjustments": [
+    "source_cap_relaxed"
+  ],
+  "editor_used": true,
+  "editor_model": "anthropic/claude-haiku-4.5",
+  "editor_overridden": 3,
+  "editor_completion_tokens": 846,
+  "editor_reasoning_tokens": 0,
+  "editor_max_tokens": 8000,
+  "summaries": 7,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.463,
+    "dedupe": 0.014,
+    "cluster": 1.423,
+    "score": 0.001,
+    "consensus": 1.966,
+    "exclude_repeats": 0.04,
+    "extract": 3.512,
+    "categorize": 0.035,
+    "select": 91.713,
+    "summarize": 13.718,
+    "validate": 0.009
+  }
+}

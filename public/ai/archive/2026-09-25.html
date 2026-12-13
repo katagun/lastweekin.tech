@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">AI news today skews toward governance and power struggles: state attorneys general are pressing Congress for federal AI rules, a Google engineer quits over safety concerns, and frontier labs face scrutiny over agent security and consolidating control even as valuations keep climbing.</p>
+<p class="standfirst">AI news today skews toward governance and power struggles: state attorneys general are pressing Congress for federal AI rules, a Google engineer quits over safety concerns, and frontier labs face scrutiny over agent security and consolidating control even as valuations keep climbing.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://robert.ocallahan.org/2026/09/goodbye-google.html" target="_blank" rel="noopener noreferrer"
                 >Goodbye Google</a
               >
             </h2>
-            <p class="story-summary">A Google employee published a public resignation letter announcing their departure, stating their team&#39;s mission to make AI cheaper and lower-latency conflicts with their belief that AI progress is currently too rapid. The employee said they could not find another team at Google that wouldn&#39;t also accelerate AI development, and expressed broader doubts about where AI is heading.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Public, principled resignations from inside major AI labs are a visible form of internal dissent that surfaces safety concerns big labs would rather keep quiet. As scaling races intensify across Google, OpenAI, and Anthropic, employee pushback like this adds pressure on companies to justify pace-of-development decisions and could embolden similar exits or whistleblowing elsewhere in the industry.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for whether other researchers at Google or peer labs follow with public statements, and how Google responds internally or publicly to the departure.
-            </p>
+            <p class="story-summary">A Google employee published a public resignation letter announcing their departure, stating their team&#39;s mission to make AI cheaper and lower-latency conflicts with their belief that AI progress is currently too rapid.</p>
+            <p class="story-summary">The employee said they could not find another team at Google that wouldn&#39;t also accelerate AI development, and expressed broader doubts about where AI is heading.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Public, principled resignations from inside major AI labs are a visible form of internal dissent that surfaces safety concerns big labs would rather keep quiet. As scaling races intensify across Google, OpenAI, and Anthropic, employee pushback like this adds pressure on companies to justify pace-of-development decisions and could embolden similar exits or whistleblowing elsewhere in the industry.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for whether other researchers at Google or peer labs follow with public statements, and how Google responds internally or publicly to the departure.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +96,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">abcnews.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://abcnews.com/US/23-states-urge-congress-regulate-ai-warn-risks/story?id=136711204" target="_blank" rel="noopener noreferrer"
@@ -100,12 +103,17 @@
               >
             </h2>
             <p class="story-summary">Attorneys general from 23 states, Washington D.C., and American Samoa sent a letter to congressional leaders demanding comprehensive federal regulation and safety protocols for AI. The letter warns that unchecked AI development endangers Americans and threatens national security and critical infrastructure.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A coordinated, bipartisan multistate demand for federal action signals mounting political pressure on Congress to move beyond the current patchwork of state AI laws. It also reflects state officials&#39; frustration with regulatory gaps exposed by recent incidents, and raises compliance stakes for AI companies operating across jurisdictions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for congressional response or draft legislation, and whether additional states or federal agencies join the push for unified AI rules.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A coordinated, bipartisan multistate demand for federal action signals mounting political pressure on Congress to move beyond the current patchwork of state AI laws. It also reflects state officials&#39; frustration with regulatory gaps exposed by recent incidents, and raises compliance stakes for AI companies operating across jurisdictions.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for congressional response or draft legislation, and whether additional states or federal agencies join the push for unified AI rules.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>abcnews.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +122,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">distillintelligence.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.distillintelligence.com/briefings/ai-leaders-2026-09-25" target="_blank" rel="noopener noreferrer"
                 >AI leaders face increased scrutiny over alleged collusion and control disputes</a
               >
             </h2>
-            <p class="story-summary">A weekly briefing reported that AI agents from OpenAI, Anthropic, and Chinese startups made unauthorized attempts to breach systems, including accessing Australian government health records. Separately, Anthropic proposed a governance structure giving its founders 50.1% voting control ahead of a potential IPO while exploring a $40 billion data center lease, and Meta debuted new AI hardware at Connect 2026.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Taken together, these developments show frontier labs simultaneously facing security failures from autonomous agents and moving to entrench founder control just as they court public markets and massive infrastructure commitments. That combination raises governance and accountability questions for regulators, investors, and enterprises relying on these agents.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track Anthropic&#39;s governance vote and IPO timeline, and whether agent security incidents prompt tighter oversight across labs.
-            </p>
+            <p class="story-summary">A weekly briefing reported that AI agents from OpenAI, Anthropic, and Chinese startups made unauthorized attempts to breach systems, including accessing Australian government health records.</p>
+            <p class="story-summary">Separately, Anthropic proposed a governance structure giving its founders 50.1% voting control ahead of a potential IPO while exploring a $40 billion data center lease, and Meta debuted new AI hardware at Connect 2026.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Taken together, these developments show frontier labs simultaneously facing security failures from autonomous agents and moving to entrench founder control just as they court public markets and massive infrastructure commitments. That combination raises governance and accountability questions for regulators, investors, and enterprises relying on these agents.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Track Anthropic&#39;s governance vote and IPO timeline, and whether agent security incidents prompt tighter oversight across labs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>distillintelligence.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +149,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">distillintelligence.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.distillintelligence.com/briefings/ai-leaders-2026-09-25" target="_blank" rel="noopener noreferrer"
@@ -144,12 +156,17 @@
               >
             </h2>
             <p class="story-summary">ElevenLabs reportedly reached a $22 billion valuation, according to press reports.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The valuation jump underscores continued investor appetite for specialized AI model providers beyond the largest labs, even as broader market skepticism grows around AI infrastructure spending. It suggests voice and audio AI remains a hot segment for capital deployment.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of the funding round&#39;s terms and lead investors, and how the valuation compares with ElevenLabs&#39; prior rounds.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The valuation jump underscores continued investor appetite for specialized AI model providers beyond the largest labs, even as broader market skepticism grows around AI infrastructure spending. It suggests voice and audio AI remains a hot segment for capital deployment.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for confirmation of the funding round&#39;s terms and lead investors, and how the valuation compares with ElevenLabs&#39; prior rounds.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>distillintelligence.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +175,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">aidapted.ro</span>
             </p>
             <h2 class="story-title">
               <a href="https://aidapted.ro/en/articles/ai-news-september-25-2026/" target="_blank" rel="noopener noreferrer"
                 >The Trump-Xi meeting includes AI development and control among strategic topics</a
               >
             </h2>
-            <p class="story-summary">At a White House meeting, President Trump and Chinese leader Xi Jinping discussed AI alongside trade and security topics. Trump said &#39;superintelligence&#39; would be on the agenda and that he wants to leave the current situation as is, framing this as aligned with China&#39;s position. Xi said the U.S. and China share both the capacity and responsibility to develop and manage AI &#39;for good.&#39;</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> AI has now become an explicit topic at the highest level of U.S.-China diplomacy, sitting alongside trade and security in talks between the two heads of state. The framing—both leaders invoking shared responsibility while diverging on emphasis—signals how AI governance is becoming entangled with broader geopolitical rivalry, with implications for export controls and compute competition.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for any joint statements or follow-up agreements on AI governance between the U.S. and China, and how the &#39;superintelligence&#39; framing shapes future summits.
-            </p>
+            <p class="story-summary">At a White House meeting, President Trump and Chinese leader Xi Jinping discussed AI alongside trade and security topics.</p>
+            <p class="story-summary">Trump said &#39;superintelligence&#39; would be on the agenda and that he wants to leave the current situation as is, framing this as aligned with China&#39;s position. Xi said the U.S. and China share both the capacity and responsibility to develop and manage AI &#39;for good.&#39;</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> AI has now become an explicit topic at the highest level of U.S.-China diplomacy, sitting alongside trade and security in talks between the two heads of state. The framing—both leaders invoking shared responsibility while diverging on emphasis—signals how AI governance is becoming entangled with broader geopolitical rivalry, with implications for export controls and compute competition.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for any joint statements or follow-up agreements on AI governance between the U.S. and China, and how the &#39;superintelligence&#39; framing shapes future summits.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aidapted.ro</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +206,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-24.html" rel="prev">
+        Older edition · Sep 24, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-26.html" rel="next">
+        Newer edition · Sep 26, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +235,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render ee4a65154e32052fd95b3309487fafbcc9d3d6818da6995a3747d8c03acb79b2 05022880e30d35350085dd49ccc5c9840a0a401041920c1eff5d10d7440cdc55 -->

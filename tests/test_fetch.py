@@ -8,6 +8,7 @@ from conftest import NOW, make_article
 
 from lastweekintech import pipeline
 from lastweekintech.config import Feed
+from lastweekintech.download import Download
 
 
 class FakeEntry(dict):
@@ -51,6 +52,30 @@ class TestFetchArticles:
     def test_keeps_entries_that_have_no_publication_date(self, config):
         parse = feed_with(FakeEntry(title="Undated", link="https://example.com/u"))
         assert len(pipeline.fetch_articles(config, now=NOW, parse=parse)) == 1
+
+    def test_isolates_bad_links_and_timestamps_and_skips_future_entries(self, config):
+        parse = feed_with(
+            FakeEntry(title="Bad timestamp", link="https://example.com/bad", published_parsed=(1,)),
+            entry(title="Invalid link", link="https://[example.com"),
+            entry(title="Future entry", age_hours=-1),
+            entry(title="Current entry"),
+        )
+        assert [a.title for a in pipeline.fetch_articles(config, now=NOW, parse=parse)] == [
+            "Current entry"
+        ]
+
+    def test_default_parser_uses_the_final_feed_url_for_relative_links(self, monkeypatch, config):
+        body = b"""<rss version='2.0'><channel><title>Example</title>
+        <item><title>Fresh story</title><link>story</link></item></channel></rss>"""
+        monkeypatch.setattr(
+            pipeline,
+            "fetch_public",
+            lambda *args, **kwargs: Download(
+                "https://example.com/news/feed.xml", body, "application/rss+xml"
+            ),
+        )
+        [article] = pipeline.fetch_articles(config, now=NOW)
+        assert article.url == "https://example.com/news/story"
 
     def test_skips_entries_without_a_link(self, config):
         parse = feed_with(FakeEntry(title="No link", published_parsed=NOW.utctimetuple()))
@@ -139,35 +164,28 @@ class TestExtractArticleText:
 class TestDownloadArticleText:
     """The default downloader, with the HTTP call stubbed out."""
 
-    class FakeResponse:
-        def __init__(self, content=b"", status=200):
-            self.content = content
-            self.status = status
-
-        def raise_for_status(self):
-            if self.status >= 400:
-                raise OSError(f"HTTP {self.status}")
-
     def capture(self, monkeypatch, response):
         calls = {}
 
         def fake_get(url, **kwargs):
             calls["url"] = url
             calls.update(kwargs)
-            return response
+            if isinstance(response, Exception):
+                raise response
+            return Download(url=url, body=response)
 
-        monkeypatch.setattr(pipeline.requests, "get", fake_get)
+        monkeypatch.setattr(pipeline, "fetch_public", fake_get)
         return calls
 
     def test_sends_a_browser_user_agent_and_a_timeout(self, monkeypatch):
         """A default agent gets the weekly batch 403'd, and no timeout hangs it."""
-        calls = self.capture(monkeypatch, self.FakeResponse())
+        calls = self.capture(monkeypatch, b"")
         pipeline._download_article_text("https://example.com/a")
-        assert "Mozilla/5.0" in calls["headers"]["User-Agent"]
+        assert "Mozilla/5.0" in calls["user_agent"]
         assert calls["timeout"] == pipeline.REQUEST_TIMEOUT
 
     def test_raises_on_an_error_response_so_the_caller_records_a_failure(self, monkeypatch):
-        self.capture(monkeypatch, self.FakeResponse(status=403))
+        self.capture(monkeypatch, OSError("HTTP 403"))
         with pytest.raises(OSError):
             pipeline._download_article_text("https://example.com/a")
 
@@ -177,7 +195,7 @@ class TestDownloadArticleText:
             for i in range(20)
         )
         html = f"<html><body><article>{paragraphs}</article></body></html>".encode()
-        self.capture(monkeypatch, self.FakeResponse(content=html))
+        self.capture(monkeypatch, html)
         assert "council voted" in pipeline._download_article_text("https://example.com/a")
 
 

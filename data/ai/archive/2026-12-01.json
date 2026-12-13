@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T13:20:25.012695+00:00",
+  "intro": "Today's AI news centers on policy and safety positioning from major labs, with Anthropic and OpenAI both proposing frameworks to slow frontier development, while infrastructure investments and open-source model releases continue to accelerate.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Anthropic Delays Its Next AI Model As Amodei Calls For Laws To Slow the Frontier",
+      "source": "Slashdot",
+      "sources": [
+        "Slashdot"
+      ],
+      "source_count": 1,
+      "url": "https://slashdot.org/story/26/11/30/1617220/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier?utm_source=rss1.0mainlinkanon&utm_medium=feed",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 4.125,
+      "what_happened": "Anthropic CEO Dario Amodei announced the company has delayed pre-training of its next model by at least six weeks (from November to January) to improve security of model weights and alignment quality. Amodei also published an essay advocating for legislative pacing of frontier AI development, proposing that laws should slow the frontier rather than regulate it after the fact.",
+      "why_it_matters": "This represents a major lab voluntarily constraining its own competitive timeline for safety reasons—a significant signal in an industry racing toward capability milestones. Amodei's legislative proposal for proactive pacing (rather than reactive regulation) could reshape how governments approach AI governance and sets a precedent for whether frontier labs will self-regulate or push for binding external constraints.",
+      "watch_next": "Monitor whether OpenAI, Google, and other frontier labs adopt similar delays or legislative positions, and track whether any governments begin drafting pacing-focused legislation based on Anthropic's framework.",
+      "summary": "Anthropic CEO Dario Amodei announced the company has delayed pre-training of its next model by at least six weeks (from November to January) to improve security of model weights and alignment quality. Amodei also published an essay advocating for legislative pacing of frontier AI development, proposing that laws should slow the frontier rather than regulate it after the fact."
+    },
+    {
+      "rank": 2,
+      "title": "OpenAI proposes shared limits for superintelligence",
+      "source": "daimonia.ai",
+      "sources": [
+        "daimonia.ai"
+      ],
+      "source_count": 1,
+      "url": "https://www.daimonia.ai/ai-news/2026-12-01/",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 4,
+      "what_happened": "OpenAI has proposed a framework for 'shared limits for superintelligence,' advocating for staged capability thresholds and proof of safeguards before advancing to higher capability tiers, using perplexity as a shared measurement yardstick across labs.",
+      "why_it_matters": "OpenAI's proposal for industry-wide capability limits and standardized safety gates represents a coordinated governance approach that could establish norms for responsible scaling. If adopted, this framework could create binding commitments across competing labs and provide governments with concrete technical benchmarks for oversight—moving beyond abstract safety principles to measurable deployment gates.",
+      "watch_next": "Watch for responses from other frontier labs (Anthropic, Google, Meta) on whether they endorse shared capability limits, and whether any regulatory bodies begin incorporating perplexity-based thresholds into formal AI governance frameworks.",
+      "summary": "OpenAI has proposed a framework for 'shared limits for superintelligence,' advocating for staged capability thresholds and proof of safeguards before advancing to higher capability tiers, using perplexity as a shared measurement yardstick across labs."
+    },
+    {
+      "rank": 3,
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://cirg.org/statements/1/",
+      "theme": "Security & Safety",
+      "hn_points": 718,
+      "score": 5.399,
+      "what_happened": "Cryptographic researchers have assessed Anthropic's findings on lattice-based post-quantum cryptography, confirming that Anthropic has discovered new mathematical strategies that may help tackle the lattice problems underpinning ML-DSA and ML-KEM algorithms. The research is purely theoretical and does not currently impact deployed cryptosystems.",
+      "why_it_matters": "This assessment validates that Anthropic's cryptanalytic work represents genuine theoretical progress on post-quantum cryptography security—a critical infrastructure concern as quantum computing advances. While the attack remains impractical today, it signals that frontier AI labs are now producing novel results in pure mathematics with direct implications for national security and long-term cryptographic resilience. The responsible disclosure approach also sets a precedent for how labs should handle sensitive security research.",
+      "watch_next": "Monitor whether other labs reproduce or extend Anthropic's lattice results, and track NIST's response regarding whether ML-DSA and ML-KEM standards require adjustment or replacement timelines.",
+      "summary": "Cryptographic researchers have assessed Anthropic's findings on lattice-based post-quantum cryptography, confirming that Anthropic has discovered new mathematical strategies that may help tackle the lattice problems underpinning ML-DSA and ML-KEM algorithms. The research is purely theoretical and does not currently impact deployed cryptosystems."
+    },
+    {
+      "rank": 4,
+      "title": "StepFun releases Step 5, a 600-billion-parameter sparse mixture-of-experts model",
+      "source": "aidr.today",
+      "sources": [
+        "aidr.today"
+      ],
+      "source_count": 1,
+      "url": "https://aidr.today/?DR",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 4,
+      "what_happened": "StepFun has released Step 5, a 600-billion-parameter sparse mixture-of-experts model, expanding the landscape of open-weight frontier-scale models available to the community.",
+      "why_it_matters": "A 600B-parameter sparse MoE model from a Chinese lab represents continued capability scaling in the open-source ecosystem and demonstrates that frontier-scale model releases are no longer exclusive to US-based labs. This expands access to large-scale models globally and may accelerate downstream applications and fine-tuning efforts, while also raising questions about compute concentration and geopolitical AI development patterns.",
+      "watch_next": "Track performance benchmarks for Step 5 relative to other frontier models, and monitor whether this release triggers similar open-weight releases from other labs or regulatory responses regarding model export.",
+      "summary": "StepFun has released Step 5, a 600-billion-parameter sparse mixture-of-experts model, expanding the landscape of open-weight frontier-scale models available to the community."
+    },
+    {
+      "rank": 5,
+      "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://blog.cloudflare.com/open-clairic/",
+      "theme": "Open Source",
+      "hn_points": 211,
+      "score": 4.092,
+      "what_happened": "Cloudflare has released updated open-weight versions of Clairic and introduced Clairic-flash, a lighter variant, as part of its new Workers AI Superintelligence team. The updated Clairic improves extraction from complex documents including images and PDFs, with better handling of tables, lists, and dates.",
+      "why_it_matters": "Cloudflare's shift to open-weight model releases signals that infrastructure companies are now competing on frontier AI capabilities and choosing to release weights publicly rather than gate them behind APIs. This democratizes access to document extraction and structured data models, and positions Cloudflare as a direct competitor to OpenAI and Anthropic in the model distribution space.",
+      "watch_next": "Monitor whether other infrastructure providers (AWS, Azure, Hetzner) follow with open-weight model releases, and track adoption metrics for Clairic-flash as a lightweight alternative to larger extraction models.",
+      "summary": "Cloudflare has released updated open-weight versions of Clairic and introduced Clairic-flash, a lighter variant, as part of its new Workers AI Superintelligence team. The updated Clairic improves extraction from complex documents including images and PDFs, with better handling of tables, lists, and dates."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+            <div class="story-footer">
+              {% if story.citations %}
+              <p class="story-source-links">
+                {% for url, label in story.citations.items() %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer"
+                  aria-label="{{ label }} · {{ 'Read the source' if url == story.summary_source_url else 'Analysis source' }} for {{ story.title }}"
+                  >{{ label }}</a>
+                {% endfor %}
+              </p>
+              {% elif story.source %}
+              <span>{{ story.source }}</span>
+              {% endif %}
+              {% if story.outlets | length > 1 %}
+              <details class="story-coverage">
+                <summary>View {{ 'both' if story.outlets | length == 2 else 'all ' ~ story.outlets | length }} sources</summary>
+                <ul aria-label="Covered by {{ story.outlets | length }} outlets">
+                  {% for name, url in story.outlets.items() %}
+                  <li>
+                    {% if url %}
+                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
+                    {% else %}
+                    {{ name }}
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+                </ul>
+              </details>
+              {% endif %}
+              {% if signals %}
+              <span class="story-why">{{ signals | join(' · ') }}</span>
+              {% endif %}
+            </div>

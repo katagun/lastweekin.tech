@@ -86,6 +86,11 @@ target/
 !.env.example
 .python-version
 
+# Local publication staging and recovery
+.publication/
+.lwit-site-*/
+*.publish-tmp
+
 # Spyder project settings
 .spyderproject
 .spyproject

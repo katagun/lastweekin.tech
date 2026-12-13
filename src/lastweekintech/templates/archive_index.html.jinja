@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% from "date_format.html.jinja" import pretty_date %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{ section }} archive — LastWeekIn.Tech</title>
+    {% if site_url %}
+    <link rel="canonical" href="{{ site_url }}/archive/index.html" />
+    {% endif %}
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="alternate" type="application/atom+xml" title="{{ section }}" href="../feed.xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#editions">Skip to the editions</a>
+    <header class="site-header">
+      <h1 class="site-title">{{ section }} archive</h1>
+      <p class="archive-note"><a href="../index.html">Read the latest edition</a></p>
+    </header>
+    <main id="editions" class="archive">
+      {% for year, editions in years.items() %}
+      <details class="archive-year"{{ ' open' if loop.first else '' }}>
+        <summary>
+          <span>{{ year }}</span>
+          <span class="archive-count">
+            {{ editions | length }} edition{{ '' if editions | length == 1 else 's' }}
+          </span>
+        </summary>
+        <ul>
+          {% for label in editions %}
+          <li><a href="{{ label }}.html">{{ pretty_date(label, with_year=false) }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+    </main>
+  </body>
+</html>

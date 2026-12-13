@@ -1,6 +1,6 @@
 """Tests for the Hacker News importance signal."""
 
-from datetime import UTC
+from datetime import UTC, timedelta
 
 from conftest import NOW, make_article
 
@@ -82,6 +82,17 @@ class TestFetchHnArticles:
             raise OSError("network down")
 
         assert hn.fetch_hn_articles(config, now=NOW, fetch=fetch) == []
+
+    def test_keeps_a_valid_hit_among_malformed_and_out_of_window_hits(self, config):
+        hits = [
+            hit(points="unknown"),
+            None,
+            hit(title="Future", created=NOW + timedelta(minutes=1)),
+            hit(title="Stale", created=NOW - timedelta(days=10)),
+            hit(title="Active"),
+        ]
+        result = hn.fetch_hn_articles(config, now=NOW, fetch=lambda *_: {"hits": hits})
+        assert [article.title for article in result] == ["Active"]
 
 
 class TestMergeHnPoints:

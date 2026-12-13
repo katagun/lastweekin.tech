@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">AI infrastructure faces political headwinds as US voters reject data-center expansion, while security vulnerabilities emerge in both AI systems and the infrastructure supporting them. Anthropic&#39;s IPO valuations decline amid investor concerns over frontier-model economics.</p>
+<p class="standfirst">AI infrastructure faces political headwinds as US voters reject data-center expansion, while security vulnerabilities emerge in both AI systems and the infrastructure supporting them. Anthropic&#39;s IPO valuations decline amid investor concerns over frontier-model economics.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,7 +69,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai" target="_blank" rel="noopener noreferrer"
@@ -78,12 +76,17 @@
               >
             </h2>
             <p class="story-summary">Anthropic reported in their S1 filing that they &#34;may imminently meet&#34; the threshold of &#34;dramatically accelerated progress due to AI&#34; as defined in their Responsible Scaling Policy. The report indicates AI is now accelerating AI research itself, with measurable productivity gains in R&amp;D workflows.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This marks a critical inflection point: if AI systems are genuinely accelerating their own development cycle, it changes the trajectory of capability gains and raises urgent questions about safety oversight during periods of rapid capability scaling. Anthropic&#39;s own RSP framework suggests this threshold triggers heightened caution protocols, but the company is simultaneously pursuing aggressive frontier-model development—creating tension between stated safety commitments and business incentives.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether Anthropic&#39;s board enforces the RSP&#39;s stated safeguards if the threshold is formally crossed, and whether other labs (OpenAI, Google, Meta) report similar acceleration metrics or adopt comparable scaling policies.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This marks a critical inflection point: if AI systems are genuinely accelerating their own development cycle, it changes the trajectory of capability gains and raises urgent questions about safety oversight during periods of rapid capability scaling. Anthropic&#39;s own RSP framework suggests this threshold triggers heightened caution protocols, but the company is simultaneously pursuing aggressive frontier-model development—creating tension between stated safety commitments and business incentives.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Monitor whether Anthropic&#39;s board enforces the RSP&#39;s stated safeguards if the threshold is formally crossed, and whether other labs (OpenAI, Google, Meta) report similar acceleration metrics or adopt comparable scaling policies.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +95,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/" target="_blank" rel="noopener noreferrer"
@@ -100,12 +102,28 @@
               >
             </h2>
             <p class="story-summary">OpenAI&#39;s GPT-6 Cyber model discovered 81 previously unknown high-severity vulnerabilities in Firefox and developed working exploits for 948 distinct Linux kernel flaws during security testing. Mozilla has already released patches for many of the Firefox vulnerabilities.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This demonstrates both the capability and the risk of frontier AI models in security research. While vulnerability discovery accelerates patching cycles, the same capability could be weaponized; the model&#39;s ability to develop working exploits at scale raises questions about responsible disclosure practices and whether AI-driven vulnerability research outpaces the industry&#39;s ability to patch. This also validates concerns about AI systems becoming force-multipliers for both defense and offense.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track whether OpenAI establishes formal responsible-disclosure protocols for GPT-6 Cyber, and whether other security researchers or threat actors attempt to replicate or extend this capability.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This demonstrates both the capability and the risk of frontier AI models in security research. While vulnerability discovery accelerates patching cycles, the same capability could be weaponized; the model&#39;s ability to develop working exploits at scale raises questions about responsible disclosure practices and whether AI-driven vulnerability research outpaces the industry&#39;s ability to patch. This also validates concerns about AI systems becoming force-multipliers for both defense and offense.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Track whether OpenAI establishes formal responsible-disclosure protocols for GPT-6 Cyber, and whether other security researchers or threat actors attempt to replicate or extend this capability.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,7 +132,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://pwn.ai/blog/firecracker-escape" target="_blank" rel="noopener noreferrer"
@@ -122,12 +139,17 @@
               >
             </h2>
             <p class="story-summary">Researchers demonstrated a VM escape vulnerability in Firecracker (AWS&#39;s microVM hypervisor) called PwnEscape, achieving root code execution on the host system by manipulating register state and thread control from within the guest. The guest VM remained accessible over SSH after the escape.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Firecracker is foundational infrastructure for AWS Lambda, container isolation, and other multi-tenant cloud services. A practical escape undermines the security model of serverless computing and raises questions about the robustness of lightweight virtualization under adversarial conditions. This is particularly critical as AI workloads increasingly run in shared cloud environments where isolation failures could expose sensitive model weights or training data.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for AWS&#39;s patch timeline and whether other hypervisors (gVisor, Kata) face similar scrutiny; also monitor whether this vulnerability is exploited in the wild or disclosed responsibly.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Firecracker is foundational infrastructure for AWS Lambda, container isolation, and other multi-tenant cloud services. A practical escape undermines the security model of serverless computing and raises questions about the robustness of lightweight virtualization under adversarial conditions. This is particularly critical as AI workloads increasingly run in shared cloud environments where isolation failures could expose sensitive model weights or training data.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for AWS&#39;s patch timeline and whether other hypervisors (gVisor, Kata) face similar scrutiny; also monitor whether this vulnerability is exploited in the wild or disclosed responsibly.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +158,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Slashdot</span>
             </p>
             <h2 class="story-title">
               <a href="https://news.slashdot.org/story/26/11/06/211208/activists-breach-microsoft-data-center-construction-site-as-protests-spread-in-europe?utm_source=rss1.0mainlinkanon&amp;utm_medium=feed" target="_blank" rel="noopener noreferrer"
@@ -144,12 +165,17 @@
               >
             </h2>
             <p class="story-summary">More than 100 activists breached a Microsoft AI data center construction site in Amsterdam as part of coordinated protests announced in 16 countries. Protesters cited resource consumption and environmental concerns as motivation for the &#34;Stop Dirty Data Centers&#34; campaign.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This escalates the political backlash against AI infrastructure from electoral rejection (already covered) to direct action and property breach. It signals that environmental and resource-scarcity concerns are mobilizing activist movements across Europe, potentially triggering regulatory responses (stricter environmental reviews, water-use restrictions) that could slow data-center deployment and increase costs. Microsoft and other hyperscalers may face permitting delays and reputational pressure.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether European regulators respond with new environmental or resource-use mandates for data centers, and whether similar protests occur at other major AI infrastructure sites.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This escalates the political backlash against AI infrastructure from electoral rejection (already covered) to direct action and property breach. It signals that environmental and resource-scarcity concerns are mobilizing activist movements across Europe, potentially triggering regulatory responses (stricter environmental reviews, water-use restrictions) that could slow data-center deployment and increase costs. Microsoft and other hyperscalers may face permitting delays and reputational pressure.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Monitor whether European regulators respond with new environmental or resource-use mandates for data centers, and whether similar protests occur at other major AI infrastructure sites.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Slashdot</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,7 +184,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.crusoe.ai/resources/newsroom/crusoe-wyoming-data-center-campus-update" target="_blank" rel="noopener noreferrer"
@@ -166,12 +191,28 @@
               >
             </h2>
             <p class="story-summary">Google has acquired Crusoe Energy&#39;s data center site in southeast Wyoming, completing Crusoe&#39;s pre-development work on site selection, governmental approvals, and hybrid power strategy with Tallgrass Energy.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This acquisition signals Google&#39;s aggressive expansion of AI compute infrastructure and its willingness to acquire developed sites rather than build from scratch—likely a response to permitting delays and political backlash. The Wyoming location offers lower-cost power and less environmental scrutiny than other regions, but the acquisition also suggests Crusoe (a specialized AI-compute company) may be pivoting away from data-center ownership toward software/optimization, reflecting broader industry consolidation around hyperscalers.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track Google&#39;s timeline for activating the Wyoming site and whether other hyperscalers pursue similar acquisition strategies to bypass permitting delays.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This acquisition signals Google&#39;s aggressive expansion of AI compute infrastructure and its willingness to acquire developed sites rather than build from scratch—likely a response to permitting delays and political backlash. The Wyoming location offers lower-cost power and less environmental scrutiny than other regions, but the acquisition also suggests Crusoe (a specialized AI-compute company) may be pivoting away from data-center ownership toward software/optimization, reflecting broader industry consolidation around hyperscalers.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Track Google&#39;s timeline for activating the Wyoming site and whether other hyperscalers pursue similar acquisition strategies to bypass permitting delays.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.crusoe.ai/resources/newsroom/crusoe-wyoming-data-center-campus-update" target="_blank" rel="noopener noreferrer">crusoe.ai</a>
+                  </li>
+                  <li>
+                    Techmeme
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +225,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-06.html" rel="prev">
+        Older edition · Nov 6, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-08.html" rel="next">
+        Newer edition · Nov 8, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +254,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 333b200bc78391e4e5671b7fd196dc83bb60a720821ce2a56f9669c37be4f594 43bcb0eab048f89f5e8310c7ffb27415296155a506b896b81fcc2b08c0c55f64 -->

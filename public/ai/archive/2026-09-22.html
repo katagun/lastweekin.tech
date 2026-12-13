@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quieter capability/company day is offset by mounting economic and security strain in the AI buildout: Anthropic ships a cheaper frontier model, OpenAI&#39;s cash-burn math draws scrutiny, data center pushback intensifies, and a Meta agent leaks its own filesystem.</p>
+<p class="standfirst">A quieter capability/company day is offset by mounting economic and security strain in the AI buildout: Anthropic ships a cheaper frontier model, OpenAI&#39;s cash-burn math draws scrutiny, data center pushback intensifies, and a Meta agent leaks its own filesystem.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer"
                 >Claude Opus 5.5</a
               >
             </h2>
-            <p class="story-summary">Anthropic released Claude Opus 5.5, the first model in its new 5.5 family, claiming performance on par with the larger Claude Fable 5.1 on most tasks while costing 40% less to run. It&#39;s the company&#39;s first release since pledging to &#39;pace the frontier,&#39; and was externally evaluated before launch by groups including Frontier Design and METR. Anthropic says Opus 5.5 scored strongest to date on its internal automated behavioral/alignment audit and ships with the additional safeguards reserved for its most capable models.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The release shows continued frontier competition on price-performance even as Anthropic tries to visibly slow the pace of raw capability jumps in favor of safety review. Coming right after Anthropic&#39;s run-rate reportedly topped $100 billion, it signals the company is trying to balance aggressive commercialization with credible external oversight — a template other labs may be pressured to match.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch third-party benchmarks against GPT and Gemini competitors, and whether Anthropic&#39;s &#39;pacing&#39; pledge meaningfully slows the cadence of future frontier releases.
-            </p>
+            <p class="story-summary">Anthropic released Claude Opus 5.5, the first model in its new 5.5 family, claiming performance on par with the larger Claude Fable 5.1 on most tasks while costing 40% less to run. It&#39;s the company&#39;s first release since pledging to &#39;pace the frontier,&#39; and was externally evaluated before launch by groups including Frontier Design and METR.</p>
+            <p class="story-summary">Anthropic says Opus 5.5 scored strongest to date on its internal automated behavioral/alignment audit and ships with the additional safeguards reserved for its most capable models.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The release shows continued frontier competition on price-performance even as Anthropic tries to visibly slow the pace of raw capability jumps in favor of safety review. Coming right after Anthropic&#39;s run-rate reportedly topped $100 billion, it signals the company is trying to balance aggressive commercialization with credible external oversight — a template other labs may be pressured to match.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch third-party benchmarks against GPT and Gemini competitors, and whether Anthropic&#39;s &#39;pacing&#39; pledge meaningfully slows the cadence of future frontier releases.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.nytimes.com/2026/09/21/business/ai-data-center-ipos.html" target="_blank" rel="noopener noreferrer"
                 >Wall Street is growing skeptical of the data center boom</a
               >
             </h2>
-            <p class="story-summary">US data center developers are hitting stronger local resistance as they try to add AI compute capacity, with community and regulatory pushback delaying or blocking projects worth tens of billions of dollars. Local opposition blocked or delayed 45 data center projects valued at $68 billion in the second quarter alone, driven by concerns over power, water, and land use. States and municipalities are increasingly scrutinizing these demands as the AI buildout accelerates.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Community and regulatory friction is becoming a material constraint on the pace at which the industry can add the compute capacity that underlies model training and inference growth. This compounds financial-market unease about the sustainability of massive AI capex commitments, and could force hyperscalers to slow, relocate, or renegotiate major infrastructure projects.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for new state/local siting rules or moratoriums, and whether financing costs for data center projects rise as investor skepticism grows.
-            </p>
+            <p class="story-summary">US data center developers are hitting stronger local resistance as they try to add AI compute capacity, with community and regulatory pushback delaying or blocking projects worth tens of billions of dollars.</p>
+            <p class="story-summary">Local opposition blocked or delayed 45 data center projects valued at $68 billion in the second quarter alone, driven by concerns over power, water, and land use. States and municipalities are increasingly scrutinizing these demands as the AI buildout accelerates.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Community and regulatory friction is becoming a material constraint on the pace at which the industry can add the compute capacity that underlies model training and inference growth. This compounds financial-market unease about the sustainability of massive AI capex commitments, and could force hyperscalers to slow, relocate, or renegotiate major infrastructure projects.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for new state/local siting rules or moratoriums, and whether financing costs for data center projects rise as investor skepticism grows.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.nytimes.com/2026/09/21/business/ai-data-center-ipos.html" target="_blank" rel="noopener noreferrer">nytimes.com</a>
+                  </li>
+                  <li>
+                    TechSpot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +134,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://mouse.dev/blog/muse-runtime-export/" target="_blank" rel="noopener noreferrer"
                 >I asked Meta’s Muse for its filesystem and it sent me 6.8GB</a
               >
             </h2>
-            <p class="story-summary">A user asked Meta&#39;s Muse AI agent to export its filesystem and received a 2.7GB compressed (6.8GB unpacked) archive that appeared to contain the root filesystem of the Linux environment running the agent&#39;s session — including Ubuntu system files, Muse&#39;s internal documentation, integration code, app templates, memory files, agent logs, and SSH key files. The findings were reported to Meta via its bug bounty program.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a distinct security failure from the earlier Muse shopping-restriction story: it exposes weak sandboxing and potential credential leakage (SSH keys) in a major company&#39;s production AI agent, raising broader concerns about how well frontier labs are isolating agent environments as these systems gain more autonomy and filesystem access.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Meta&#39;s official remediation and disclosure, and whether similar sandbox-escape or data-exposure issues surface in other companies&#39; agent products.
-            </p>
+            <p class="story-summary">A user asked Meta&#39;s Muse AI agent to export its filesystem and received a 2.7GB compressed (6.8GB unpacked) archive that appeared to contain the root filesystem of the Linux environment running the agent&#39;s session — including Ubuntu system files, Muse&#39;s internal documentation, integration code, app templates, memory files, agent logs, and SSH key files.</p>
+            <p class="story-summary">The findings were reported to Meta via its bug bounty program.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a distinct security failure from the earlier Muse shopping-restriction story: it exposes weak sandboxing and potential credential leakage (SSH keys) in a major company&#39;s production AI agent, raising broader concerns about how well frontier labs are isolating agent environments as these systems gain more autonomy and filesystem access.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for Meta&#39;s official remediation and disclosure, and whether similar sandbox-escape or data-exposure issues surface in other companies&#39; agent products.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +161,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">aiimpacthub.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.aiimpacthub.com/ai-news/2026-09-21" target="_blank" rel="noopener noreferrer"
                 >Nscale files for a U.S. IPO at a valuation of up to $35 billion</a
               >
             </h2>
-            <p class="story-summary">An internal OpenAI presentation from July, reported by the Financial Times and confirmed by Bloomberg, projects $278 billion in negative free cash flow from 2026 through 2030, against roughly $856 billion in compute and infrastructure spending and about $840 billion in cumulative revenue. OpenAI&#39;s record $122 billion March funding round is now expected to run out around 2028 — two years before the company&#39;s own models project positive cash flow. Investors have reportedly approached OpenAI about a new round valuing the company above $1.2 trillion.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The disclosure quantifies just how capital-intensive frontier AI development has become, and shows OpenAI&#39;s own internal models expect years of deep cash burn even as it eyes a valuation exceeding $1.2 trillion. This is a bellwether for how investors, competitors, and regulators will assess the sustainability of the broader AI infrastructure investment cycle.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether OpenAI closes a new mega-round at or above the reported $1.2 trillion valuation, and how rivals&#39; cash-flow disclosures compare.
-            </p>
+            <p class="story-summary">An internal OpenAI presentation from July, reported by the Financial Times and confirmed by Bloomberg, projects $278 billion in negative free cash flow from 2026 through 2030, against roughly $856 billion in compute and infrastructure spending and about $840 billion in cumulative revenue.</p>
+            <p class="story-summary">OpenAI&#39;s record $122 billion March funding round is now expected to run out around 2028 — two years before the company&#39;s own models project positive cash flow. Investors have reportedly approached OpenAI about a new round valuing the company above $1.2 trillion.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The disclosure quantifies just how capital-intensive frontier AI development has become, and shows OpenAI&#39;s own internal models expect years of deep cash burn even as it eyes a valuation exceeding $1.2 trillion. This is a bellwether for how investors, competitors, and regulators will assess the sustainability of the broader AI infrastructure investment cycle.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether OpenAI closes a new mega-round at or above the reported $1.2 trillion valuation, and how rivals&#39; cash-flow disclosures compare.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aiimpacthub.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +188,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.cryptocellar.org/bgac/the-mvueh-break.html" target="_blank" rel="noopener noreferrer"
                 >OpenAI GPT–6 Astra breaks Enigma message that has resisted solution since 2005</a
               >
             </h2>
-            <p class="story-summary">A model referred to as &#39;GPT-6 Astra&#39; reportedly broke a WWII German Army Enigma message (radio callsign 2ny, logged as message Nr. 172 on 10 July 1941) that had resisted cryptanalysis since 2005. Cryptographer Carter Leffer requested validation of the break, referencing prior work by researcher Alex Shovkoplyas, who had broken a related message from the same day in 2017. The claim is being circulated in the codebreaking community for independent verification.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> If verified, this would be a striking demonstration of AI applied to a decades-old unsolved cryptographic puzzle that had defeated dedicated human cryptanalysts for nearly two decades, suggesting frontier models may have real utility in historical cryptanalysis, pattern-matching, and code-breaking research beyond typical benchmark tasks.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent verification from the codebreaking community and whether the developer publishes methodology behind the break.
-            </p>
+            <p class="story-summary">A model referred to as &#39;GPT-6 Astra&#39; reportedly broke a WWII German Army Enigma message (radio callsign 2ny, logged as message Nr. 172 on 10 July 1941) that had resisted cryptanalysis since 2005.</p>
+            <p class="story-summary">Cryptographer Carter Leffer requested validation of the break, referencing prior work by researcher Alex Shovkoplyas, who had broken a related message from the same day in 2017. The claim is being circulated in the codebreaking community for independent verification.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> If verified, this would be a striking demonstration of AI applied to a decades-old unsolved cryptographic puzzle that had defeated dedicated human cryptanalysts for nearly two decades, suggesting frontier models may have real utility in historical cryptanalysis, pattern-matching, and code-breaking research beyond typical benchmark tasks.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for independent verification from the codebreaking community and whether the developer publishes methodology behind the break.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +219,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-21.html" rel="prev">
+        Older edition · Sep 21, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-23.html" rel="next">
+        Newer edition · Sep 23, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +248,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render df1bfd4b1ad970ae7ffd7bad095fefdb7942756507b72536c57e77aa96cec81e 9a1039dd3295ab6aeba6bb7992105f7bb2ae0721783b62e034105b01f2640847 -->

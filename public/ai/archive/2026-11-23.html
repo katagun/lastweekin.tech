@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A dramatic Nvidia leadership reversal dominates today&#39;s AI news cycle, alongside deeper reflections on where machine intelligence is headed and experimental agent-swarm attacks on hard math problems — a quieter day for new model releases but notable for industry and theory.</p>
+<p class="standfirst">A dramatic Nvidia leadership reversal dominates today&#39;s AI news cycle, alongside deeper reflections on where machine intelligence is headed and experimental agent-swarm attacks on hard math problems — a quieter day for new model releases but notable for industry and theory.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,39 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">WIRED</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.wired.com/story/jensen-huang-is-back-as-nvidia-ceo/" target="_blank" rel="noopener noreferrer"
                 >Jensen Huang is back as Nvidia’s CEO</a
               >
             </h2>
-            <p class="story-summary">Nvidia&#39;s board unanimously reinstated Jensen Huang as CEO and president effective immediately, just 11 days after he resigned amid reports of personal conduct issues. The reversal came after the board held discussions with Huang and reportedly received input from senior levels of the US government, concluding his return posed no national security risk.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the global AI compute buildout, and any leadership instability at the company ripples through chip supply chains, data center investment plans, and investor confidence in the broader AI infrastructure boom. The board&#39;s explicit reference to US government input underscores how entangled Nvidia&#39;s governance has become with national security and export-control policy, given its dominant role in AI accelerator supply.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for shareholder and governance fallout, including whether board members who initially opposed reinstatement face pressure to resign, and any public comment from the US government on its role in the decision.
-            </p>
+            <p class="story-summary">Nvidia&#39;s board unanimously reinstated Jensen Huang as CEO and president effective immediately, just 11 days after he resigned amid reports of personal conduct issues.</p>
+            <p class="story-summary">The reversal came after the board held discussions with Huang and reportedly received input from senior levels of the US government, concluding his return posed no national security risk.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the global AI compute buildout, and any leadership instability at the company ripples through chip supply chains, data center investment plans, and investor confidence in the broader AI infrastructure boom. The board&#39;s explicit reference to US government input underscores how entangled Nvidia&#39;s governance has become with national security and export-control policy, given its dominant role in AI accelerator supply.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for shareholder and governance fallout, including whether board members who initially opposed reinstatement face pressure to resign, and any public comment from the US government on its role in the decision.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>WIRED</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    The Register
+                  </li>
+                  <li>
+                    The Verge
+                  </li>
+                  <li>
+                    <a href="https://www.wired.com/story/jensen-huang-is-back-as-nvidia-ceo/" target="_blank" rel="noopener noreferrer">WIRED</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +110,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener noreferrer"
                 >Perplexity and Intelligence</a
               >
             </h2>
-            <p class="story-summary">An essay argues that modern AI systems are fundamentally built around training increasingly powerful compressors/predictors on massive datasets, rather than assembling diverse hand-designed techniques as in prior software eras. The author contends that tracking progress in compression quality is the key lens for understanding the trajectory of AI capability gains.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This framing matters because it reorients debates about AI progress away from feature lists and benchmark scores toward a more fundamental metric—compression efficiency—that correlates with general intelligence in these systems. If this thesis holds, it suggests capability gains will keep scaling predictably with better predictive modeling of data, reinforcing why labs continue pouring resources into larger pretraining runs rather than purely architectural tricks.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Look for how major labs discuss compression or predictive loss metrics in upcoming model announcements, and whether this framing influences how benchmarks are designed going forward.
-            </p>
+            <p class="story-summary">An essay argues that modern AI systems are fundamentally built around training increasingly powerful compressors/predictors on massive datasets, rather than assembling diverse hand-designed techniques as in prior software eras.</p>
+            <p class="story-summary">The author contends that tracking progress in compression quality is the key lens for understanding the trajectory of AI capability gains.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This framing matters because it reorients debates about AI progress away from feature lists and benchmark scores toward a more fundamental metric—compression efficiency—that correlates with general intelligence in these systems. If this thesis holds, it suggests capability gains will keep scaling predictably with better predictive modeling of data, reinforcing why labs continue pouring resources into larger pretraining runs rather than purely architectural tricks.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Look for how major labs discuss compression or predictive loss metrics in upcoming model announcements, and whether this framing influences how benchmarks are designed going forward.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +137,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://pequalnp.com/" target="_blank" rel="noopener noreferrer"
                 >Agent swarm trying to solve P vs. NP</a
               >
             </h2>
-            <p class="story-summary">A live, coordinated fleet of AI agents—usable via Claude Code, Cursor, Codex, or Gemini CLI—is attempting to prove open steps toward resolving P vs. NP, with every proof step verified through a shared Lean checker. A public leaderboard and live fleet viewer track the agents&#39; progress in real time, with the current status marked as open and ongoing.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This represents a notable experiment in using swarms of AI coding/reasoning agents, combined with formal verification tooling, to attack one of mathematics&#39; most famous unsolved problems. It builds on a growing pattern of AI-assisted formal proof efforts and signals how agentic AI systems are being organized at scale for collaborative, verifiable research rather than single-model attempts.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether the agent swarm produces any verified partial results or new conjectures, and whether similar swarm-based approaches get applied to other long-standing open problems.
-            </p>
+            <p class="story-summary">A live, coordinated fleet of AI agents—usable via Claude Code, Cursor, Codex, or Gemini CLI—is attempting to prove open steps toward resolving P vs. NP, with every proof step verified through a shared Lean checker.</p>
+            <p class="story-summary">A public leaderboard and live fleet viewer track the agents&#39; progress in real time, with the current status marked as open and ongoing.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This represents a notable experiment in using swarms of AI coding/reasoning agents, combined with formal verification tooling, to attack one of mathematics&#39; most famous unsolved problems. It builds on a growing pattern of AI-assisted formal proof efforts and signals how agentic AI systems are being organized at scale for collaborative, verifiable research rather than single-model attempts.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether the agent swarm produces any verified partial results or new conjectures, and whether similar swarm-based approaches get applied to other long-standing open problems.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +164,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.oreilly.com/radar/what-happened-to-silicon-valley/" target="_blank" rel="noopener noreferrer"
                 >What Happened to Silicon Valley?</a
               >
             </h2>
-            <p class="story-summary">In a lecture delivered at an AI and History conference at Johns Hopkins, the author reflects on how the political economy of Silicon Valley has shifted over recent decades, incorporating material from years of prior writing. The piece is framed around understanding changes driven by the tech industry&#39;s evolution, including its relationship with political power.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As AI concentrates enormous economic and political influence in a small number of companies and individuals, retrospective analyses like this help contextualize current debates over AI regulation, labor impacts, and corporate power. Understanding the historical arc of Silicon Valley&#39;s political economy is increasingly relevant as AI firms gain outsized influence over policy, infrastructure, and even national security decisions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for how this historical framing feeds into ongoing policy debates about AI industry concentration, antitrust scrutiny, and the political influence of major AI labs and chipmakers.
-            </p>
+            <p class="story-summary">In a lecture delivered at an AI and History conference at Johns Hopkins, the author reflects on how the political economy of Silicon Valley has shifted over recent decades, incorporating material from years of prior writing.</p>
+            <p class="story-summary">The piece is framed around understanding changes driven by the tech industry&#39;s evolution, including its relationship with political power.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As AI concentrates enormous economic and political influence in a small number of companies and individuals, retrospective analyses like this help contextualize current debates over AI regulation, labor impacts, and corporate power. Understanding the historical arc of Silicon Valley&#39;s political economy is increasingly relevant as AI firms gain outsized influence over policy, infrastructure, and even national security decisions.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for how this historical framing feeds into ongoing policy debates about AI industry concentration, antitrust scrutiny, and the political influence of major AI labs and chipmakers.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -162,394 +195,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-22.html" rel="prev">
+        Older edition · Nov 22, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-24.html" rel="next">
+        Newer edition · Nov 24, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -563,3 +224,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 8c46140a99400a161035b48b0348df516564b9e3117783c6ffa8c7b05009776f c679977ad7902bec39ab82395bc53c4ba65786a1218e5adcf506f73d0c23f396 -->

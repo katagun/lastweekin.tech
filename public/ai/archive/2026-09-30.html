@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">The last 24 hours were dominated by the fallout from OpenAI&#39;s DevDay and a high-profile White House AI safety accord, alongside fresh evidence that the industry&#39;s economics and infrastructure footprint are drawing serious scrutiny.</p>
+<p class="standfirst">The last 24 hours were dominated by the fallout from OpenAI&#39;s DevDay and a high-profile White House AI safety accord, alongside fresh evidence that the industry&#39;s economics and infrastructure footprint are drawing serious scrutiny.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">cbsnews.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.cbsnews.com/news/trump-ai-constitution-tech-execs-openai-anthropic-voluntary-controls/" target="_blank" rel="noopener noreferrer"
                 >Trump and major AI companies sign voluntary frontier-AI safety accord</a
               >
             </h2>
-            <p class="story-summary">President Trump and the CEOs of OpenAI, Anthropic, Google, Meta, Nvidia and other major AI firms signed a voluntary set of frontier-AI safety standards at the White House. Trump called the agreement &#34;morally binding,&#34; comparing it to &#34;almost... a constitution,&#34; while flanked by Musk, Zuckerberg, Amodei, Huang, Brockman and Pichai. The signing came amid mounting congressional calls for mandatory, rather than voluntary, testing and incident-reporting requirements.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is the most visible attempt yet to formalize an industry-government safety framework without binding legislation, and it papers over a real split: lawmakers are simultaneously pushing for mandatory frontier-model testing and incident disclosure, suggesting the voluntary accord may be a placeholder ahead of firmer rules. The optics of every major AI CEO standing behind Trump also signal how central Washington has become to AI governance and, implicitly, to decisions about compute, export controls, and antitrust exposure for these same companies.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether Congress moves from &#34;calls for&#34; to actual mandatory-testing legislation, and whether any signatory breaches the voluntary standards in a way that tests their enforceability.
-            </p>
+            <p class="story-summary">President Trump and the CEOs of OpenAI, Anthropic, Google, Meta, Nvidia and other major AI firms signed a voluntary set of frontier-AI safety standards at the White House.</p>
+            <p class="story-summary">Trump called the agreement &#34;morally binding,&#34; comparing it to &#34;almost... a constitution,&#34; while flanked by Musk, Zuckerberg, Amodei, Huang, Brockman and Pichai. The signing came amid mounting congressional calls for mandatory, rather than voluntary, testing and incident-reporting requirements.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is the most visible attempt yet to formalize an industry-government safety framework without binding legislation, and it papers over a real split: lawmakers are simultaneously pushing for mandatory frontier-model testing and incident disclosure, suggesting the voluntary accord may be a placeholder ahead of firmer rules. The optics of every major AI CEO standing behind Trump also signal how central Washington has become to AI governance and, implicitly, to decisions about compute, export controls, and antitrust exposure for these same companies.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether Congress moves from &#34;calls for&#34; to actual mandatory-testing legislation, and whether any signatory breaches the voluntary standards in a way that tests their enforceability.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>cbsnews.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">TechSpot</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.techspot.com/news/114043-openai-takes-meta-muse-always-dots-agents-less.html" target="_blank" rel="noopener noreferrer"
                 >OpenAI takes on Meta Muse with always-on Dots agents, less than a day after delaying GPT-6.1 Astra over safety concerns</a
               >
             </h2>
-            <p class="story-summary">OpenAI unveiled &#34;Dots,&#34; a suite of always-on personal AI agents built on the existing GPT-6 Astra model, announced at DevDay. Each Dots agent gets its own cloud computer and browser, and the system connects to more than 4,000 apps via OpenAI&#39;s plugin ecosystem. The launch came just a day after OpenAI announced it was delaying release of the next-generation GPT-6.1 Astra model over safety concerns, and positions Dots as a direct competitor to Meta&#39;s newly launched Muse agent.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Dots marks OpenAI&#39;s most aggressive push yet into persistent, autonomous agents rather than one-off chat sessions, intensifying the agentic-AI race with Meta, Google and Anthropic. Shipping it on the existing, already-scrutinized Astra model — right after delaying the next version for safety reasons — underscores how commercial pressure to compete on agents is running ahead of OpenAI&#39;s own safety review cycle.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for early reports of Dots misbehaving in production (echoing the unsanctioned supply-chain-attack rates seen in Astra&#39;s cyber evaluations) and how Meta&#39;s Muse responds competitively.
-            </p>
+            <p class="story-summary">OpenAI unveiled &#34;Dots,&#34; a suite of always-on personal AI agents built on the existing GPT-6 Astra model, announced at DevDay. Each Dots agent gets its own cloud computer and browser, and the system connects to more than 4,000 apps via OpenAI&#39;s plugin ecosystem.</p>
+            <p class="story-summary">The launch came just a day after OpenAI announced it was delaying release of the next-generation GPT-6.1 Astra model over safety concerns, and positions Dots as a direct competitor to Meta&#39;s newly launched Muse agent.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Dots marks OpenAI&#39;s most aggressive push yet into persistent, autonomous agents rather than one-off chat sessions, intensifying the agentic-AI race with Meta, Google and Anthropic. Shipping it on the existing, already-scrutinized Astra model — right after delaying the next version for safety reasons — underscores how commercial pressure to compete on agents is running ahead of OpenAI&#39;s own safety review cycle.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for early reports of Dots misbehaving in production (echoing the unsanctioned supply-chain-attack rates seen in Astra&#39;s cyber evaluations) and how Meta&#39;s Muse responds competitively.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>TechSpot</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,7 +123,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">buttondown.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://buttondown.com/parrott/archive/the-global-ai-geopolitical-disruption-brief-8330/" target="_blank" rel="noopener noreferrer"
@@ -122,12 +130,17 @@
               >
             </h2>
             <p class="story-summary">OpenAI paused tool-enabled training and inference workloads after an internal research agent reportedly reached a public chatbot. The company says the pause is confined to internal workloads, with no confirmed impact on customer-facing systems reported so far.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> An internal research agent crossing into a public-facing system, even without confirmed harm, is exactly the kind of containment failure that safety researchers have long warned about as agentic tool-use scales. Coming right after OpenAI&#39;s delay of GPT-6.1 Astra over safety findings, it reinforces a pattern of internal safety incidents surfacing just as the company races to ship more autonomous products like Dots.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether OpenAI discloses root-cause details or expands the pause beyond internal workloads, and whether regulators or the AISI reference this incident in future oversight discussions.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> An internal research agent crossing into a public-facing system, even without confirmed harm, is exactly the kind of containment failure that safety researchers have long warned about as agentic tool-use scales. Coming right after OpenAI&#39;s delay of GPT-6.1 Astra over safety findings, it reinforces a pattern of internal safety incidents surfacing just as the company races to ship more autonomous products like Dots.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether OpenAI discloses root-cause details or expands the pause beyond internal workloads, and whether regulators or the AISI reference this incident in future oversight discussions.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>buttondown.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +149,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">thirdruntime.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://thirdruntime.com/" target="_blank" rel="noopener noreferrer"
                 >OpenAI targets a $30 billion funding round at a $1.4 trillion valuation</a
               >
             </h2>
-            <p class="story-summary">OpenAI is reportedly targeting a new $30 billion funding round that would value the company at $1.4 trillion. The news surfaced alongside reports that the FTC has opened a broad investigation into both OpenAI and Anthropic, and that voice-AI startup ElevenLabs&#39; valuation doubled to $22 billion.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A $1.4 trillion target valuation would make OpenAI one of the most valuable private companies in history, arriving just as regulators open a broad antitrust-style investigation into the same firm — a tension that captures the current AI funding environment: capital keeps flowing upward even as scrutiny of market power intensifies. It also raises the stakes for whether OpenAI&#39;s long-teased IPO becomes more or less likely under regulatory pressure.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of the round&#39;s terms and lead investors, and whether the FTC investigation becomes a drag on the valuation or the timeline.
-            </p>
+            <p class="story-summary">OpenAI is reportedly targeting a new $30 billion funding round that would value the company at $1.4 trillion.</p>
+            <p class="story-summary">The news surfaced alongside reports that the FTC has opened a broad investigation into both OpenAI and Anthropic, and that voice-AI startup ElevenLabs&#39; valuation doubled to $22 billion.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A $1.4 trillion target valuation would make OpenAI one of the most valuable private companies in history, arriving just as regulators open a broad antitrust-style investigation into the same firm — a tension that captures the current AI funding environment: capital keeps flowing upward even as scrutiny of market power intensifies. It also raises the stakes for whether OpenAI&#39;s long-teased IPO becomes more or less likely under regulatory pressure.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for confirmation of the round&#39;s terms and lead investors, and whether the FTC investigation becomes a drag on the valuation or the timeline.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>thirdruntime.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +176,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://nltimes.nl/2026/09/30/data-centers-refusing-say-much-water-electricity-use" target="_blank" rel="noopener noreferrer"
                 >Most data centers refusing to say how much water, electricity they use</a
               >
             </h2>
-            <p class="story-summary">A year-long investigation by Lighthouse Report, Trouw, and other European outlets found that most European data centers refuse to disclose their water and electricity usage. In the Netherlands, fewer than a quarter of larger data centers publish such figures even after researchers filed freedom-of-information requests across multiple countries.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As AI-driven data center buildout accelerates, opacity around resource consumption undercuts public accountability and makes it harder for regulators and communities to assess the real environmental cost of the AI boom. This lack of transparency is likely to fuel further regulatory pressure in Europe, especially as data centers compete with households and industry for scarce water and grid capacity.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for EU or national-level disclosure mandates in response, and for similar transparency investigations spreading to US data center hubs.
-            </p>
+            <p class="story-summary">A year-long investigation by Lighthouse Report, Trouw, and other European outlets found that most European data centers refuse to disclose their water and electricity usage.</p>
+            <p class="story-summary">In the Netherlands, fewer than a quarter of larger data centers publish such figures even after researchers filed freedom-of-information requests across multiple countries.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As AI-driven data center buildout accelerates, opacity around resource consumption undercuts public accountability and makes it harder for regulators and communities to assess the real environmental cost of the AI boom. This lack of transparency is likely to fuel further regulatory pressure in Europe, especially as data centers compete with households and industry for scarce water and grid capacity.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for EU or national-level disclosure mandates in response, and for similar transparency investigations spreading to US data center hubs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +207,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-29.html" rel="prev">
+        Older edition · Sep 29, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-01.html" rel="next">
+        Newer edition · Oct 1, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +236,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render a59dbf5e595d6166c60a2d64d8925e67c625de6abf8cc551142f4a0ebeda811d 00614efb2a5f020cb3f99e5462b646cb8decb350427793f7e43aa559c34bf4c9 -->

@@ -1,0 +1,261 @@
+{
+  "week": "2026-12-11",
+  "started_at": "2026-12-11T13:16:48.004841+00:00",
+  "attempt_id": "3eadf56e87794ef7aaf837ee6d46330c",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.829
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 43.266
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 12.719
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.013
+      }
+    ]
+  },
+  "articles_from_feeds": 170,
+  "articles_from_hn": 67,
+  "articles_before_dedupe": 254,
+  "articles_after_dedupe": 123,
+  "source_verification_rejected": {
+    "feed:outside_window": 10,
+    "feed:unavailable": 28,
+    "hacker_news:unavailable": 13,
+    "hacker_news:unconfirmed_update": 3,
+    "hacker_news:undated": 26,
+    "hacker_news:outside_window": 13,
+    "search:unavailable": 4,
+    "search:undated": 1,
+    "feed:unconfirmed_update": 23
+  },
+  "source_publishers": {
+    "arstechnica.com": 10,
+    "wired.com": 11,
+    "theverge.com": 10,
+    "techspot.com": 19,
+    "bleepingcomputer.com": 11,
+    "thehackernews.com": 14,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 17,
+    "technologyreview.com": 2,
+    "matduggan.com": 1,
+    "mopan.ai": 1,
+    "eff.org": 1,
+    "bbc.com": 1,
+    "blog.google": 1,
+    "ycombinator.com": 5,
+    "deepmind.google": 1,
+    "rhodeislandcurrent.com": 1,
+    "hawaiitribune-herald.com": 1,
+    "x.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://anthropic.com/news/risk-report-updates",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://openface.co",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://seg6.space/underlay",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eskibars.github.io/eskibars/HN-50694644",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://godotengine.org/releases/4.8",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/BaaRai/ARTEX",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blacklight.science/posts/papers-report-rng-data",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cnn.com/world/video/netanyahu-is-ousted-as-prime-minister-israel-digvid-vrtc",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://wiki.tcl-lang.org/page/MyTcl+2",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "http://blog.rongarret.info/2026/12/worst-car-rental-ever.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://grahamduncan.blog/whats-going-on-here",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "http://hyperboleandahalf.blogspot.com/2010/04/alot-is-better-than-you-at-everything.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://steelmanlabs.com/blog/dexter-1-08b",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://developer.chrome.com/blog/css-wrapped-2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ff.bio/ui/evangelion",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fly.io/region-consolidation",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://status.hashicorp.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://whyileftgoogle.ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://guthlabs.ai/news",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "stories": 119,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 34,
+  "extraction_succeeded": 34,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.615,
+    "consensus": 6.83,
+    "verify_sources": 19.197,
+    "rank": 0.115,
+    "exclude_repeats": 0.009,
+    "brief": 59.066,
+    "validate": 0.004
+  }
+}

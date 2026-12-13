@@ -408,12 +408,83 @@ _AI_PATTERN = _CATEGORY_PATTERNS[AI_CATEGORY]
 _SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]?(?=\s|$)")  # noqa: RUF001 - curly quotes intended
 
 
+# The word immediately before a candidate boundary.
+_WORD_BEFORE = re.compile(r"([A-Za-z][A-Za-z0-9]*)$")
+
+# Abbreviations whose trailing period is not a sentence end. Single letters
+# ("U.S.", "A.I.", initials) are handled separately.
+_ABBREVIATIONS = {
+    "al", "approx", "apr", "aug", "capt", "co", "corp", "dec", "dept", "dr", "eng", "est", "etc",
+    "feb", "fig", "gen", "gov", "inc", "jan", "jr", "jul", "jun", "lt", "ltd", "mar", "mr", "mrs",
+    "ms", "no", "nov", "oct", "prof", "rep", "rev", "sen", "sept", "sep", "sr", "st", "univ", "vs",
+}  # fmt: skip
+
+
+def sentence_ends(text: str) -> list[int]:
+    """Return the offsets just past each real sentence boundary in ``text``."""
+    ends = []
+    for match in _SENTENCE_END.finditer(text):
+        before = _WORD_BEFORE.search(text[: match.start()])
+        if before:
+            word = before.group(1)
+            # "Inc." and single letters ("U.S.", initials) keep their period.
+            if word.lower() in _ABBREVIATIONS or len(word) == 1:
+                continue
+        rest = text[match.end() :].lstrip()
+        # Prose does not start a sentence in lower case; an abbreviation the
+        # list above misses usually does.
+        if rest and rest[0].islower():
+            continue
+        ends.append(match.end())
+    return ends
+
+
+def summary_paragraphs(text: str, *, daily: bool = False) -> list[str]:
+    """Respect the editor's break or divide a dense legacy summary between sentences."""
+    text = text.strip()
+    if not text:
+        return []
+    paragraphs = re.split(r"\n\s*\n", text)
+    if len(paragraphs) > 1 or len(text.split()) < (45 if daily else 60):
+        return paragraphs
+    breaks = [end for end in sentence_ends(text) if end < len(text)]
+    if not breaks:
+        return [text]
+    middle = min(breaks, key=lambda end: abs(2 * end - len(text)))
+    return [text[:middle], text[middle:].lstrip()]
+
+
+def article_url(value: object) -> str:
+    """Return an absolute HTTP(S) link that is safe to put in an href."""
+    if not isinstance(value, str):
+        return ""
+    url = value.strip()
+    if any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in url) or "\\" in url:
+        return ""
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+        port = parts.port
+    except ValueError:
+        return ""
+    if (
+        parts.scheme not in {"https", "http"}
+        or not host
+        or "%" in host
+        or parts.username is not None
+        or port == 0
+    ):
+        return ""
+    return url
+
+
 def normalize_url(url: str) -> str:
     """Return a canonical form of ``url`` for identity comparisons."""
+    url = article_url(url)
     if not url:
         return ""
 
-    parts = urlsplit(url.strip())
+    parts = urlsplit(url)
     host = parts.netloc.lower().removeprefix("www.")
     path = parts.path.rstrip("/")
     query = urlencode([
@@ -470,3 +541,27 @@ def trim_to_sentence(text: str) -> str:
 
     trimmed = stripped[: matches[-1].end()].strip()
     return trimmed or stripped
+
+
+_ROUNDUP_TITLE = re.compile(
+    r"^(?:(?:daily|weekly|today['\u2019]s|this week['\u2019]s)\s+)?"
+    r"(?:(?:ai|tech|technology|artificial intelligence)\s+)?"
+    r"(?:(?:daily|weekly)\s+)?(?:news(?:\s+today)?|(?:news\s+)?"
+    r"(?:round[- ]?up|digest|newsletter|briefing|recap))"
+    r"(?:$|\s*[,|:#—\u2013-]|\s+(?:for\s+)?(?:\d|monday|tuesday|wednesday|thursday|friday|"
+    r"saturday|sunday))",
+    re.IGNORECASE,
+)
+
+
+def roundup_title(title: str) -> bool:
+    """Recognize edition headings without rejecting a report about a newsletter."""
+    return bool(_ROUNDUP_TITLE.match(" ".join(title.split())))
+
+
+def display_headline(title: str, publisher: str) -> str:
+    """Strip a trailing publisher credit only when it matches the outlet."""
+    headline, _, credit = title.rpartition(" | ")
+    if headline and credit.casefold() in {publisher.casefold(), publisher.casefold().split(".")[0]}:
+        title = headline
+    return title.rstrip(" ,")

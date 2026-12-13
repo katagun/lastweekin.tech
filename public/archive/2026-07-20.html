@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../ai/"
-          ><span class="section-divider">/</span> AI Daily</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../" aria-current="location">Weekly Digest</a>
+  <a class="section-link" href="../ai/">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 7 stories that mattered</span>
         <span class="dateline-item"
@@ -73,7 +72,6 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/tech-policy/2026/07/apple-google-must-stop-profiting-off-ai-nudify-apps-san-francisco-ag-says/" target="_blank" rel="noopener noreferrer"
@@ -81,6 +79,9 @@
               >
             </h2>
             <p class="story-summary">San Francisco Attorney General David Chiu has sent cease‑and‑desist letters to Apple and Google demanding the removal of 13 “nudification” apps that can turn ordinary photos into non‑consensual deepfake porn, citing California laws prohibiting such services. The apps</p>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+            </div>
           </div>
         </li>
         <li
@@ -93,14 +94,17 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/security/hollowbyte-ddos-flaw-bloats-openssl-server-memory-with-11-byte-payload/" target="_blank" rel="noopener noreferrer"
                 >HollowByte DDoS flaw bloats OpenSSL server memory with 11-byte payload</a
               >
             </h2>
-            <p class="story-summary">A recently discovered “HollowByte” flaw lets attackers trigger a denial‑of‑service on vulnerable OpenSSL servers with an 11‑byte payload that tricks the library into pre‑allocating large buffers based on a forged message length header—without waiting for the hanyar. By repeatedly opening TLS connections with random, exaggerated size claims, a malicious actor can exhaust server memory, fragment the heap, and leave the process</p>
+            <p class="story-summary">A recently discovered “HollowByte” flaw lets attackers trigger a denial‑of‑service on vulnerable OpenSSL servers with an 11‑byte payload that tricks the library into pre‑allocating large buffers based on a forged message length header—without waiting for the hanyar.</p>
+            <p class="story-summary">By repeatedly opening TLS connections with random, exaggerated size claims, a malicious actor can exhaust server memory, fragment the heap, and leave the process</p>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+            </div>
           </div>
         </li>
         <li
@@ -113,13 +117,15 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">The Verge</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theverge.com/ai-artificial-intelligence/967781/chinese-ai-models-open-source-moonshot-kimi-k3-alibaba-qwen" target="_blank" rel="noopener noreferrer"
                 >China delivers a one-two punch to America’s AI dominance</a
               >
             </h2>
+            <div class="story-footer">
+              <span>The Verge</span>
+            </div>
           </div>
         </li>
         <li
@@ -132,7 +138,6 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Slashdot</span>
             </p>
             <h2 class="story-title">
               <a href="https://yro.slashdot.org/story/26/07/20/0611253/new-free-speech-concern-when-ai-chatbots-wont-criticize-leaders-from-repressive-regimes?utm_source=rss1.0mainlinkanon&amp;utm_medium=feed" target="_blank" rel="noopener noreferrer"
@@ -140,6 +145,9 @@
               >
             </h2>
             <p class="story-summary">Parkinson’s Law, articulated by Cyril Northcote Parkinson in a 1955 *Economist* essay, observes that “work expands to fill the time available.” He argues that when deadlines are set generously, tasks—whether trivial or substantial—tend to stretch and consume all allotted time, often leading to inefficiency and wasted resources. Parkinson attributes this phenomenon to bureaucratic inertia,</p>
+            <div class="story-footer">
+              <span>Slashdot</span>
+            </div>
           </div>
         </li>
         <li
@@ -152,7 +160,6 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Slashdot</span>
             </p>
             <h2 class="story-title">
               <a href="https://it.slashdot.org/story/26/07/20/0212244/as-ai-transforms-silicon-valley-some-tech-workers-face-evaporating-financial-security?utm_source=rss1.0mainlinkanon&amp;utm_medium=feed" target="_blank" rel="noopener noreferrer"
@@ -160,6 +167,9 @@
               >
             </h2>
             <p class="story-summary">Cyril Northcote Parkinson’s 1955 piece in *The Economist* introduces what is now known as</p>
+            <div class="story-footer">
+              <span>Slashdot</span>
+            </div>
           </div>
         </li>
         <li
@@ -172,14 +182,17 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/space/2026/07/indias-first-privately-developed-rocket-reaches-orbit-on-dramatic-debut-launch/" target="_blank" rel="noopener noreferrer"
                 >India&#39;s first privately-developed rocket reaches orbit on dramatic debut launch</a
               >
             </h2>
-            <p class="story-summary">Indian space officials hailed the successful debut of Skyroot Aerospace’s Vikram‑1, India’s first fully commercial satellite launcher, after it reached a 280‑mile (450 km) orbit at a 60° inclination. Launched from Sriharikota Island at 1:35 a.m. EDT, Vikram‑1—standing 22 m tall and capable of lofting up to 770 lb (350 kg) payloads—fueled three solid‑stage boosters followed by a liquid‑fuel fourth</p>
+            <p class="story-summary">Indian space officials hailed the successful debut of Skyroot Aerospace’s Vikram‑1, India’s first fully commercial satellite launcher, after it reached a 280‑mile (450 km) orbit at a 60° inclination.</p>
+            <p class="story-summary">Launched from Sriharikota Island at 1:35 a.m. EDT, Vikram‑1—standing 22 m tall and capable of lofting up to 770 lb (350 kg) payloads—fueled three solid‑stage boosters followed by a liquid‑fuel fourth</p>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+            </div>
           </div>
         </li>
         <li
@@ -192,13 +205,15 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/science/2026/07/as-mosquito-ranges-expand-better-monitoring-is-key-to-preventing-disease/" target="_blank" rel="noopener noreferrer"
                 >As mosquito ranges expand, better monitoring is key to preventing disease</a
               >
             </h2>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -211,319 +226,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past editions</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >46 editions</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-14.html"
-                >Sep 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-07.html"
-                >Sep 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-31.html"
-                >Aug 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-17.html"
-                >Aug 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-10.html"
-                >Aug 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-03.html"
-                >Aug 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-27.html"
-                >Jul 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-13.html"
-                >Jul 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-06.html"
-                >Jul 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-29.html"
-                >Jun 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-22.html"
-                >Jun 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-15.html"
-                >Jun 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-08.html"
-                >Jun 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-01.html"
-                >Jun 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-25.html"
-                >May 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-18.html"
-                >May 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-11.html"
-                >May 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-04.html"
-                >May 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-27.html"
-                >Apr 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-20.html"
-                >Apr 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-13.html"
-                >Apr 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-06.html"
-                >Apr 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-30.html"
-                >Mar 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-23.html"
-                >Mar 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-16.html"
-                >Mar 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-09.html"
-                >Mar 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-02.html"
-                >Mar 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-23.html"
-                >Feb 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-16.html"
-                >Feb 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-09.html"
-                >Feb 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-02.html"
-                >Feb 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-26.html"
-                >Jan 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-19.html"
-                >Jan 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-12.html"
-                >Jan 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-05.html"
-                >Jan 5</a
-              >
-            </li>
-          </ul>
-        </details>
-        <details class="archive-year">
-          <summary>
-            <span class="archive-year-label">2025</span>
-            <span class="archive-count"
-              >12 editions</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2025-12-29.html"
-                >Dec 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-22.html"
-                >Dec 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-15.html"
-                >Dec 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-08.html"
-                >Dec 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-07-13.html" rel="prev">
+        Older edition · Jul 13, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-07-27.html" rel="next">
+        Newer edition · Jul 27, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -535,3 +253,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render c14c850328d74110a7e4c6a2700c0e8d3241d05deaf432c3dae67a645a928c34 c5cef0b3bfebf483143f0f5526e4b52374413607ccaf8538fee28ac0cc813599 -->

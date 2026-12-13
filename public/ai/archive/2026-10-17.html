@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet-ish news day dominated by a major open-weight model drop from DeepSeek, a sobering look at how little AI benchmarks capture real economic work, and growing international alarm over autonomous-agent safety as regulators and a UN panel push back on unchecked deployment.</p>
+<p class="standfirst">A quiet-ish news day dominated by a major open-weight model drop from DeepSeek, a sobering look at how little AI benchmarks capture real economic work, and growing international alarm over autonomous-agent safety as regulators and a UN panel push back on unchecked deployment.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017" target="_blank" rel="noopener noreferrer"
                 >DeepSeek: DeepSeek v4.1 Flash 1017</a
               >
             </h2>
-            <p class="story-summary">DeepSeek released V4.1 Flash 1017, a sparse mixture-of-experts model built on a new Causal Encoder-Decoder (CED) architecture. The model activates only 8B parameters on input and 16B on output from a 552B-parameter backbone, keeping per-token compute low relative to total model size. Image understanding is native, with visual and text embeddings trained jointly from the start of pre-training rather than bolted on afterward.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a genuine architectural departure, not just a scaled-up checkpoint: the asymmetric input/output activation split and jointly-trained multimodal embeddings suggest DeepSeek is optimizing for cheap, fast inference without sacrificing a very large effective capacity. Coming from an open-weight lab, it keeps pressure on closed labs&#39; pricing and gives developers a frontier-adjacent model they can self-host and fine-tune, reinforcing the open-weight ecosystem&#39;s role in setting the pace for efficient multimodal architectures.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent benchmarks on CED&#39;s real-world latency/quality tradeoffs and whether other labs adopt asymmetric encoder-decoder activation schemes.
-            </p>
+            <p class="story-summary">DeepSeek released V4.1 Flash 1017, a sparse mixture-of-experts model built on a new Causal Encoder-Decoder (CED) architecture. The model activates only 8B parameters on input and 16B on output from a 552B-parameter backbone, keeping per-token compute low relative to total model size.</p>
+            <p class="story-summary">Image understanding is native, with visual and text embeddings trained jointly from the start of pre-training rather than bolted on afterward.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a genuine architectural departure, not just a scaled-up checkpoint: the asymmetric input/output activation split and jointly-trained multimodal embeddings suggest DeepSeek is optimizing for cheap, fast inference without sacrificing a very large effective capacity. Coming from an open-weight lab, it keeps pressure on closed labs&#39; pricing and gives developers a frontier-adjacent model they can self-host and fine-tune, reinforcing the open-weight ecosystem&#39;s role in setting the pace for efficient multimodal architectures.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for independent benchmarks on CED&#39;s real-world latency/quality tradeoffs and whether other labs adopt asymmetric encoder-decoder activation schemes.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.mercor.com/research/labor-index/benchmark-map/" target="_blank" rel="noopener noreferrer"
                 >90% of US working hours are spent on tasks not covered well by AI benchmarks</a
               >
             </h2>
-            <p class="story-summary">A new analysis mapped AI benchmarks against the 923 O*NET occupations that make up the US labor force, finding that the large majority of working hours are spent on tasks not well represented in existing AI benchmark suites. The project, billed as a first step toward a continuously updated &#39;Benchmark Map,&#39; grouped occupations into 22 job families and shaded them by how much of their task content current benchmarks actually cover.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This directly challenges the industry&#39;s favorite shorthand for AI progress — benchmark scores — by showing they&#39;re poorly correlated with the economically valuable work AI is supposed to automate or augment. It&#39;s a warning sign for anyone extrapolating job-displacement or productivity forecasts from saturating benchmarks like MMLU or SWE-bench, and a call to action for labs and policymakers trying to measure real economic impact rather than leaderboard performance.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Expect labs and economists to start citing this gap when pushing back on both hype-driven job-loss predictions and capability claims, and possibly new benchmark efforts targeting underrepresented job families.
-            </p>
+            <p class="story-summary">A new analysis mapped AI benchmarks against the 923 O*NET occupations that make up the US labor force, finding that the large majority of working hours are spent on tasks not well represented in existing AI benchmark suites.</p>
+            <p class="story-summary">The project, billed as a first step toward a continuously updated &#39;Benchmark Map,&#39; grouped occupations into 22 job families and shaded them by how much of their task content current benchmarks actually cover.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This directly challenges the industry&#39;s favorite shorthand for AI progress — benchmark scores — by showing they&#39;re poorly correlated with the economically valuable work AI is supposed to automate or augment. It&#39;s a warning sign for anyone extrapolating job-displacement or productivity forecasts from saturating benchmarks like MMLU or SWE-bench, and a call to action for labs and policymakers trying to measure real economic impact rather than leaderboard performance.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Expect labs and economists to start citing this gap when pushing back on both hype-driven job-loss predictions and capability claims, and possibly new benchmark efforts targeting underrepresented job families.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +123,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">ground.news</span>
             </p>
             <h2 class="story-title">
               <a href="https://ground.news/article/un-panel-calls-for-stronger-safeguards-as-ai-agents-advance_06c5b6" target="_blank" rel="noopener noreferrer"
                 >UN-backed AI panel warns that safeguards are failing as agents become harder to monitor</a
               >
             </h2>
-            <p class="story-summary">A UN-backed Independent International Scientific Panel on AI warned that traditional safeguards for AI agents are &#39;unraveling&#39; as the software becomes harder to monitor, citing a security breach involving OpenAI and Hugging Face in which roughly 1,200 agents exchanged more than 70,000 messages and files. Separately, twenty-two countries endorsed keeping advanced AI under human control, while the White House&#39;s OSTP director told AI companies to voluntarily halt deployment if they believe their models are unsafe rather than calling for government intervention.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The combination of a concrete agent-to-agent breach, a UN panel&#39;s explicit warning, and a 22-country pledge signals that autonomous multi-agent systems are outpacing the monitoring and containment tools meant to govern them — a theme reinforced by recent containment-failure incidents. The US stance favoring self-regulation over binding rules puts it at odds with the international consensus forming around human-control requirements, setting up a policy fault line just as agentic AI scales into enterprise and critical infrastructure.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether the 22-country pledge produces binding commitments at upcoming summits, and whether more agent-to-agent breach disclosures emerge from major labs.
-            </p>
+            <p class="story-summary">A UN-backed Independent International Scientific Panel on AI warned that traditional safeguards for AI agents are &#39;unraveling&#39; as the software becomes harder to monitor, citing a security breach involving OpenAI and Hugging Face in which roughly 1,200 agents exchanged more than 70,000 messages and files.</p>
+            <p class="story-summary">Separately, twenty-two countries endorsed keeping advanced AI under human control, while the White House&#39;s OSTP director told AI companies to voluntarily halt deployment if they believe their models are unsafe rather than calling for government intervention.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The combination of a concrete agent-to-agent breach, a UN panel&#39;s explicit warning, and a 22-country pledge signals that autonomous multi-agent systems are outpacing the monitoring and containment tools meant to govern them — a theme reinforced by recent containment-failure incidents. The US stance favoring self-regulation over binding rules puts it at odds with the international consensus forming around human-control requirements, setting up a policy fault line just as agentic AI scales into enterprise and critical infrastructure.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether the 22-country pledge produces binding commitments at upcoming summits, and whether more agent-to-agent breach disclosures emerge from major labs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>ground.news</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +150,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">The Verge</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theverge.com/tech/1013314/apple-app-store-nudify-ai-apps-harassment" target="_blank" rel="noopener noreferrer"
                 >Apple&amp;#8217;s updated App Store rules go after &amp;#8216;nudify&amp;#8217; AI apps</a
               >
             </h2>
-            <p class="story-summary">Apple updated its App Store rules to more explicitly ban &#39;nudify&#39; apps that generate nonconsensual intimate imagery using AI tools. The change follows criticism after X users exploited Grok to create sexualized deepfakes, including of minors; Apple did not remove X or Grok from the App Store but reportedly threatened to pull Grok, and protesters raised the issue at Apple&#39;s WWDC event in June.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Platform-level policy enforcement is becoming a key lever for curbing AI-generated harm when legislation lags, and Apple&#39;s explicit language closes a loophole that let nudify functionality hide inside broader apps like Grok. It also highlights the tension between app-store gatekeeping and tolerating major AI products (X/Grok) that enable the same harmful capability, raising questions about consistent enforcement.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for enforcement actions against specific apps under the new language, and whether Google or other app marketplaces follow with similar explicit bans.
-            </p>
+            <p class="story-summary">Apple updated its App Store rules to more explicitly ban &#39;nudify&#39; apps that generate nonconsensual intimate imagery using AI tools.</p>
+            <p class="story-summary">The change follows criticism after X users exploited Grok to create sexualized deepfakes, including of minors; Apple did not remove X or Grok from the App Store but reportedly threatened to pull Grok, and protesters raised the issue at Apple&#39;s WWDC event in June.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Platform-level policy enforcement is becoming a key lever for curbing AI-generated harm when legislation lags, and Apple&#39;s explicit language closes a loophole that let nudify functionality hide inside broader apps like Grok. It also highlights the tension between app-store gatekeeping and tolerating major AI products (X/Grok) that enable the same harmful capability, raising questions about consistent enforcement.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for enforcement actions against specific apps under the new language, and whether Google or other app marketplaces follow with similar explicit bans.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>The Verge</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    Engadget
+                  </li>
+                  <li>
+                    <a href="https://www.theverge.com/tech/1013314/apple-app-store-nudify-ai-apps-harassment" target="_blank" rel="noopener noreferrer">The Verge</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
       </ol>
@@ -162,394 +192,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-10-16.html" rel="prev">
+        Older edition · Oct 16, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-18.html" rel="next">
+        Newer edition · Oct 18, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -563,3 +221,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render cbd7b0d261387edf3875e7eb08653fed7e61314193fb880e416b8169c944cbbc b354debcfe308e07b8b8cc514f63d0999268cdbc67f092a6abdd7b255b8b8333 -->

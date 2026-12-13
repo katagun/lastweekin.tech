@@ -14,11 +14,11 @@ feeds:
   - name: "The Register"
     url: "https://www.theregister.com/headlines.atom"
   - name: "TechCrunch"
-    url: "http://feeds.feedburner.com/TechCrunch/"
+    url: "https://feeds.feedburner.com/TechCrunch/"
   - name: "The Verge"
     url: "https://www.theverge.com/rss/index.xml"
   - name: "Slashdot"
-    url: "http://rss.slashdot.org/Slashdot/slashdot"
+    url: "https://rss.slashdot.org/Slashdot/slashdot"
   - name: "Techmeme"
     url: "https://www.techmeme.com/feed.xml"
     # Techmeme reports on coverage rather than producing it: its presence in a
@@ -58,9 +58,13 @@ hn:
 # ranking. One call a week justifies the strongest model in the chain.
 editor:
   enabled: true
-  model_name: "anthropic/claude-sonnet-5"
+  review_model: "openai/gpt-5.6-luna"
+  model_name: "anthropic/claude-sonnet-5.5"
+  repair_models:
+    - "anthropic/claude-haiku-5.5"
+    - "anthropic/claude-sonnet-5.5"
   fallback_models:
-    - "anthropic/claude-haiku-4.5"
+    - "anthropic/claude-haiku-5.5"
     - "google/gemini-3.7-flash"
   # Generous on purpose: reasoning models spend part of the budget thinking,
   # and a budget sized for the JSON alone truncated the first live verdict.
@@ -84,9 +88,8 @@ site_url: "https://lastweekin.tech"
 # How many days back to look.
 window_days: 7
 
-# Relative importance of each ranking signal. Every component is normalised to
-# 0..1 before its weight applies, so these numbers compare directly: breadth of
-# coverage is the strongest signal, recency only breaks ties.
+# Hacker News and recency are normalized to 0..1 before weighing. Each extra
+# distinct outlet adds the full src weight.
 weights:
   hn: 5
   src: 3
@@ -122,7 +125,7 @@ digest:
 # provider's outage cannot empty an edition, with a free model last so a
 # billing lapse still ships something.
 summarizer:
-  model_name: "anthropic/claude-haiku-4.5"
+  model_name: "anthropic/claude-haiku-5.5"
   fallback_models:
     - "google/gemini-3.7-flash"
     - "openai/gpt-5-mini"
@@ -145,6 +148,7 @@ summarizer:
 # selects the 4-5 stories and writes the analysis for each.
 ai_daily:
   enabled: true
+  follow_ups_enabled: false
   window_days: 1
   candidate_pool: 30
   story_count: 5
@@ -161,22 +165,17 @@ ai_daily:
     hn: 5
     src: 3
     rec: 1
-    # A 14-feed, 24-hour pool only recalls what those feeds happened to
-    # publish in that window; on a day the best AI stories are niche items
-    # no mainstream outlet picked up yet, the pool can end up entirely
-    # Hacker-News-sourced. Reuses the same shared perplexity: settings the
-    # weekly digest's consensus check uses, with its own AI-scoped prompt.
-    # Set above a moderately-trending fresh HN story (~2.7 at these weights)
-    # but below a capped-out one (~6): a consensus-only pick — flat-scored,
-    # with no HN points or breadth of its own — needs enough weight to
-    # survive the candidate_pool cut and actually be picked, without letting
-    # it auto-outrank every organically-sourced story. 2 never won a slot on
-    # its first live run even after surviving extraction.
+    # Search links can add verified articles. The consensus bonus requires
+    # dated coverage of the same story from two distinct publishers.
     consensus: 4
   briefing:
-    model_name: "anthropic/claude-sonnet-5"
+    model_name: "anthropic/claude-sonnet-5.5"
+    review_model: "openai/gpt-5.6-luna"
+    repair_models:
+      - "anthropic/claude-haiku-5.5"
+      - "google/gemini-3.7-flash"
     fallback_models:
-      - "anthropic/claude-haiku-4.5"
+      - "anthropic/claude-haiku-5.5"
       - "google/gemini-3.7-flash"
     # Five stories' worth of analysis (three substantial text fields each) in
     # one JSON reply needs real headroom — a live run truncated at 6000

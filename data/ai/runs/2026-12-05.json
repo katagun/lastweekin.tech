@@ -1,0 +1,261 @@
+{
+  "week": "2026-12-05",
+  "started_at": "2026-12-05T13:12:12.646514+00:00",
+  "attempt_id": "43237b1235c34440871bc000c4da99b8",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 7.553
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 61.806
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 17.287
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 4.673
+      }
+    ]
+  },
+  "articles_from_feeds": 115,
+  "articles_from_hn": 66,
+  "articles_before_dedupe": 199,
+  "articles_after_dedupe": 85,
+  "source_verification_rejected": {
+    "feed:outside_window": 24,
+    "feed:unavailable": 15,
+    "hacker_news:undated": 30,
+    "hacker_news:unavailable": 17,
+    "hacker_news:unconfirmed_update": 3,
+    "hacker_news:outside_window": 5,
+    "search:no_article_body": 1,
+    "search:undated": 4,
+    "search:unavailable": 1,
+    "feed:unconfirmed_update": 3
+  },
+  "source_publishers": {
+    "arstechnica.com": 13,
+    "wired.com": 8,
+    "theverge.com": 9,
+    "techspot.com": 8,
+    "bleepingcomputer.com": 5,
+    "thehackernews.com": 6,
+    "androidpolice.com": 10,
+    "extremetech.com": 6,
+    "engadget.com": 8,
+    "tornikeo.com": 1,
+    "consumerrights.wiki": 1,
+    "x.com": 3,
+    "oilprice.com": 1,
+    "futurism.com": 1,
+    "thunderbird.net": 1,
+    "ieee.org": 1,
+    "harmonique.one": 1,
+    "bsky.app": 1,
+    "yahoo.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.cr.yp.to/20220805-nsa.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://microsoft.github.io/FreeHand",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://bspicesim.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nordlenord.github.io/my-shared-notes",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://triplebit.org/blog/pqc-2026-caddy",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tinybrowser.ericc.ch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://andonlabs.com/evals/mmm-bench",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://echo.ls/dots-cwc",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://offlaneai.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://amiga-news.de/en/news/AN-2026-12-00023-EN.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://forcechains.jkool.dev",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://rust.facepunch.com/news/skin-deep",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://ritmps.github.io/chumps",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blesswrong.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://psycnet.apa.org/fulltext/2026-76741-001.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tapesplit.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://propublica.org/article/illegal-dumping-adobe-mountain-three-sisters-california-enforcement",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fasterik.net/blog/where-does-the-fourier-transform-come-from",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://hnjobs.mathieularose.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cleanyour.tv",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tarides.com/blog/2026-11-26-wax",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "stories": 85,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 1,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.641,
+    "consensus": 7.553,
+    "verify_sources": 11.247,
+    "rank": 0.058,
+    "exclude_repeats": 0.007,
+    "brief": 83.836,
+    "validate": 0.005
+  }
+}

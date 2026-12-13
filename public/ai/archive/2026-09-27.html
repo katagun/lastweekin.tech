@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet product day was dominated by legal, geopolitical and infrastructure moves: unsealed court filings escalate AI copyright liability, AI labs went before the UN Security Council on existential risk, and Google tested AI chips in orbit, while competitive pressure reshapes both OpenAI&#39;s and Anthropic&#39;s roadmaps.</p>
+<p class="standfirst">A quiet product day was dominated by legal, geopolitical and infrastructure moves: unsealed court filings escalate AI copyright liability, AI labs went before the UN Security Council on existential risk, and Google tested AI chips in orbit, while competitive pressure reshapes both OpenAI&#39;s and Anthropic&#39;s roadmaps.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://authorsguild.org/news/ag-v-openai-top-execs-knew-mass-book-piracy-was-illegal/" target="_blank" rel="noopener noreferrer"
                 >Unsealed Briefs in Authors’ Case v. Microsoft/OpenAI</a
               >
             </h2>
-            <p class="story-summary">Newly unsealed briefs in Authors Guild v. OpenAI/Microsoft reveal internal communications showing executives and employees allegedly knew they were training on copyrighted books sourced from a &#39;sketchy Russian website&#39; and understood their products would cause job losses. The filings add to a growing evidentiary record in the ongoing authors&#39; copyright suit against both companies.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is among the most consequential AI copyright cases in the US, and internal admissions of knowingly using pirated training data could weaken the industry&#39;s fair-use defenses across dozens of similar suits. A finding against OpenAI/Microsoft could force retraining, licensing renegotiations, or damages that reshape how all major labs source training data going forward.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for OpenAI and Microsoft&#39;s formal response to the unsealed evidence and whether the judge allows the &#39;knowledge of illegality&#39; claims to proceed toward trial or summary judgment.
-            </p>
+            <p class="story-summary">Newly unsealed briefs in Authors Guild v. OpenAI/Microsoft reveal internal communications showing executives and employees allegedly knew they were training on copyrighted books sourced from a &#39;sketchy Russian website&#39; and understood their products would cause job losses.</p>
+            <p class="story-summary">The filings add to a growing evidentiary record in the ongoing authors&#39; copyright suit against both companies.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is among the most consequential AI copyright cases in the US, and internal admissions of knowingly using pirated training data could weaken the industry&#39;s fair-use defenses across dozens of similar suits. A finding against OpenAI/Microsoft could force retraining, licensing renegotiations, or damages that reshape how all major labs source training data going forward.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for OpenAI and Microsoft&#39;s formal response to the unsealed evidence and whether the judge allows the &#39;knowledge of illegality&#39; claims to proceed toward trial or summary judgment.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +96,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">enterpriseai.economictimes.indiatimes.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://enterpriseai.economictimes.indiatimes.com/newsletter/daily_newsletter?for_date=2026-09-26&amp;activity_id=304" target="_blank" rel="noopener noreferrer"
@@ -100,12 +103,17 @@
               >
             </h2>
             <p class="story-summary">Google will send prototype satellites carrying its TPU hardware aboard SpaceX&#39;s Transporter-18 mission as part of its &#39;Suncatcher&#39; program, testing radiation tolerance, thermal performance, and high-bandwidth laser links for potential orbital AI compute infrastructure.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As terrestrial power and land constraints increasingly bottleneck AI data center expansion, space-based compute is moving from theoretical to tested reality among hyperscalers. Success here could open a new front in the AI infrastructure race, with solar power and thermal dissipation advantages that ground-based facilities can&#39;t match.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for mission telemetry results on radiation-hardened TPU performance and whether Google or rivals like Microsoft and Amazon announce follow-on orbital compute programs.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As terrestrial power and land constraints increasingly bottleneck AI data center expansion, space-based compute is moving from theoretical to tested reality among hyperscalers. Success here could open a new front in the AI infrastructure race, with solar power and thermal dissipation advantages that ground-based facilities can&#39;t match.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for mission telemetry results on radiation-hardened TPU performance and whether Google or rivals like Microsoft and Amazon announce follow-on orbital compute programs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>enterpriseai.economictimes.indiatimes.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +122,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">tbsnews.net</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.tbsnews.net/world/ai-leaders-warn-un-security-risks-systems-grow-more-powerful-1552216" target="_blank" rel="noopener noreferrer"
                 >AI leaders warn the United Nations about security risks from increasingly powerful systems</a
               >
             </h2>
-            <p class="story-summary">Executives from OpenAI, Anthropic and Hugging Face briefed the UN Security Council on AI risks, with Anthropic CEO Dario Amodei warning that poorly managed AI could dangerously &#39;aggregate power.&#39; The session, prompted by UN Secretary-General Guterres&#39;s warnings about AI slipping beyond human control, comes as the US and China maintain sharply different oversight approaches.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This marks AI safety concerns reaching the UN&#39;s highest security body, an unusual venue underscoring how mainstream existential-risk framing has become even as the Trump administration publicly favors minimal regulation. The divergence between US, Chinese and international-body approaches will shape whether any binding global AI governance framework emerges.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for any formal Security Council statement or resolution on AI risk, and how the Trump administration responds to pressure for international coordination it has resisted domestically.
-            </p>
+            <p class="story-summary">Executives from OpenAI, Anthropic and Hugging Face briefed the UN Security Council on AI risks, with Anthropic CEO Dario Amodei warning that poorly managed AI could dangerously &#39;aggregate power.&#39;</p>
+            <p class="story-summary">The session, prompted by UN Secretary-General Guterres&#39;s warnings about AI slipping beyond human control, comes as the US and China maintain sharply different oversight approaches.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This marks AI safety concerns reaching the UN&#39;s highest security body, an unusual venue underscoring how mainstream existential-risk framing has become even as the Trump administration publicly favors minimal regulation. The divergence between US, Chinese and international-body approaches will shape whether any binding global AI governance framework emerges.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for any formal Security Council statement or resolution on AI risk, and how the Trump administration responds to pressure for international coordination it has resisted domestically.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>tbsnews.net</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +149,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">tbsnews.net</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.tbsnews.net/tech/anthropic-considers-releasing-new-ai-model-ahead-ipo-sources-say-1547746" target="_blank" rel="noopener noreferrer"
                 >Anthropic considers releasing a new model ahead of a potential IPO</a
               >
             </h2>
-            <p class="story-summary">Anthropic is reportedly considering releasing a new AI model to counter momentum from OpenAI&#39;s GPT-6 Astra ahead of an expected IPO, according to three sources. Enterprise expense platform Ramp data shows Astra now capturing about 13% of tracked enterprise AI spending versus roughly 8% for Anthropic&#39;s Claude Fable.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The move highlights tension between Amodei&#39;s public calls for an industry-wide slowdown and Anthropic&#39;s commercial need to defend market share ahead of a public listing. The Ramp figures offer a rare quantified snapshot of enterprise AI competition, showing OpenAI extending its lead in paid usage.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of a new Anthropic model launch and details on IPO timing or filing as the company balances safety messaging against competitive necessity.
-            </p>
+            <p class="story-summary">Anthropic is reportedly considering releasing a new AI model to counter momentum from OpenAI&#39;s GPT-6 Astra ahead of an expected IPO, according to three sources.</p>
+            <p class="story-summary">Enterprise expense platform Ramp data shows Astra now capturing about 13% of tracked enterprise AI spending versus roughly 8% for Anthropic&#39;s Claude Fable.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The move highlights tension between Amodei&#39;s public calls for an industry-wide slowdown and Anthropic&#39;s commercial need to defend market share ahead of a public listing. The Ramp figures offer a rare quantified snapshot of enterprise AI competition, showing OpenAI extending its lead in paid usage.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for confirmation of a new Anthropic model launch and details on IPO timing or filing as the company balances safety messaging against competitive necessity.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>tbsnews.net</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,7 +176,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">aidailypost.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://aidailypost.com/archives/2026/09" target="_blank" rel="noopener noreferrer"
@@ -166,12 +183,17 @@
               >
             </h2>
             <p class="story-summary">OpenAI is reportedly directing 80-90% of its research resources toward GPT-7 and future model development rather than incremental updates to current systems.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This signals a strategic bet on a major capability leap rather than continued iterative releases, at a moment when competitors like Anthropic and Chinese labs are aggressively pricing and shipping. The resource allocation suggests OpenAI expects the next real competitive differentiation to come from a generational jump rather than incremental tuning.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for any leaked benchmarks, timeline signals, or hiring patterns hinting at GPT-7&#39;s expected capabilities and release window.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This signals a strategic bet on a major capability leap rather than continued iterative releases, at a moment when competitors like Anthropic and Chinese labs are aggressively pricing and shipping. The resource allocation suggests OpenAI expects the next real competitive differentiation to come from a generational jump rather than incremental tuning.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for any leaked benchmarks, timeline signals, or hiring patterns hinting at GPT-7&#39;s expected capabilities and release window.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aidailypost.com</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +206,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-26.html" rel="prev">
+        Older edition · Sep 26, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-28.html" rel="next">
+        Newer edition · Sep 28, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +235,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 2a74184e92122bfbe9c8c646a360a10a9c56c87656e3c9732749f8129edf9bda a4692d99c67740dd6bf34274a31204026a6323c8c4a8e7af3fa475d0110841d6 -->

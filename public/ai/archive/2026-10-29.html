@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet day for landmark breakthroughs but packed with signals on where AI competition is heading: Google&#39;s cybersecurity-focused Gemini 4 Carbon claims the top intelligence benchmark spot, Mistral pushes a trillion-parameter open-weight model into the wild, and chip/memory and revenue data underscore how fast AI infrastructure economics are compounding.</p>
+<p class="standfirst">A quiet day for landmark breakthroughs but packed with signals on where AI competition is heading: Google&#39;s cybersecurity-focused Gemini 4 Carbon claims the top intelligence benchmark spot, Mistral pushes a trillion-parameter open-weight model into the wild, and chip/memory and revenue data underscore how fast AI infrastructure economics are compounding.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener noreferrer"
                 >Gemini 4 Carbon</a
               >
             </h2>
-            <p class="story-summary">Google released Gemini 4 Carbon, described as its strongest model yet with a focus on cybersecurity and long-horizon reasoning. It ranks #1 on the Artificial Analysis Intelligence Index v5.0 with a score of 59, and leads specialized security benchmarks including SEC-bench Pro (88.2%) for vulnerability discovery, ExploitGym (54.8%) for exploitation, and CWE-bench (71.0%) for patching. Google is reportedly limiting broad access to vetted experts despite the model&#39;s strong public benchmark scores.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A frontier model explicitly optimized for finding, exploiting, and patching vulnerabilities marks a new phase where AI labs are racing to dominate offensive and defensive cybersecurity capability rather than just general chat performance. Restricting access to vetted experts signals that Google itself sees dual-use risk in the model&#39;s exploitation skills, raising the stakes for how labs balance capability disclosure against misuse potential. It also intensifies competition with Anthropic&#39;s Claude Opus line and Chinese models like GLM-5.3 in the cyber-capability benchmark race.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether Google expands access beyond vetted experts, and how rival labs respond with their own cybersecurity-specialized models or safeguards.
-            </p>
+            <p class="story-summary">Google released Gemini 4 Carbon, described as its strongest model yet with a focus on cybersecurity and long-horizon reasoning.</p>
+            <p class="story-summary">It ranks #1 on the Artificial Analysis Intelligence Index v5.0 with a score of 59, and leads specialized security benchmarks including SEC-bench Pro (88.2%) for vulnerability discovery, ExploitGym (54.8%) for exploitation, and CWE-bench (71.0%) for patching. Google is reportedly limiting broad access to vetted experts despite the model&#39;s strong public benchmark scores.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A frontier model explicitly optimized for finding, exploiting, and patching vulnerabilities marks a new phase where AI labs are racing to dominate offensive and defensive cybersecurity capability rather than just general chat performance. Restricting access to vetted experts signals that Google itself sees dual-use risk in the model&#39;s exploitation skills, raising the stakes for how labs balance capability disclosure against misuse potential. It also intensifies competition with Anthropic&#39;s Claude Opus line and Chinese models like GLM-5.3 in the cyber-capability benchmark race.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether Google expands access beyond vetted experts, and how rival labs respond with their own cybersecurity-specialized models or safeguards.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +96,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://mistral.ai/news/mistral-large-4-oss/" target="_blank" rel="noopener noreferrer"
@@ -100,12 +103,28 @@
               >
             </h2>
             <p class="story-summary">Mistral released Mistral Large 4 (&#34;Le Chonk&#34;), a 1-trillion-parameter multimodal model, as fully open weight. The release claims leading open-weight benchmark performance in coding and defensive security, offers three reasoning modes for cost-performance tradeoffs, and was trained in Europe.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the largest open-weight models released to date and directly challenges the narrative that frontier-scale capability requires closed deployment. By emphasizing European training and &#39;sovereign AI,&#39; Mistral is positioning itself as the go-to option for governments and enterprises wary of US or Chinese model dependency, which has geopolitical as well as commercial implications. A trillion-parameter open model with strong coding and security benchmarks also lowers the barrier for state and non-state actors to access high-end agentic and cyber capabilities.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch adoption by European government and defense customers, and whether independent benchmarks confirm Mistral&#39;s claimed parity with closed frontier models.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is one of the largest open-weight models released to date and directly challenges the narrative that frontier-scale capability requires closed deployment. By emphasizing European training and &#39;sovereign AI,&#39; Mistral is positioning itself as the go-to option for governments and enterprises wary of US or Chinese model dependency, which has geopolitical as well as commercial implications. A trillion-parameter open model with strong coding and security benchmarks also lowers the barrier for state and non-state actors to access high-end agentic and cyber capabilities.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch adoption by European government and defense customers, and whether independent benchmarks confirm Mistral&#39;s claimed parity with closed frontier models.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://mistral.ai/news/mistral-large-4-oss/" target="_blank" rel="noopener noreferrer">mistral.ai</a>
+                  </li>
+                  <li>
+                    WIRED
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,7 +133,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">iheart.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.iheart.com/podcast/1333-5-minute-ai-news-daily-302322175/episode/thursday-october-29-2026-5-348695246/" target="_blank" rel="noopener noreferrer"
@@ -122,12 +140,17 @@
               >
             </h2>
             <p class="story-summary">Microsoft disclosed that it generated $10 billion in revenue tied to its OpenAI arrangements, reported as part of $92.3 billion in total quarterly revenue. The figure was detailed alongside Microsoft&#39;s broader financial results.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the first concrete, quantified looks at how much direct revenue flows to Microsoft specifically from its OpenAI partnership, giving investors and competitors a clearer picture of the commercial value embedded in that alliance beyond Azure compute credits and equity stakes. It validates the scale of the Microsoft-OpenAI relationship as a real revenue driver rather than just a strategic bet, which matters as both companies face scrutiny over AI spending sustainability and potential antitrust questions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for how this revenue line evolves as OpenAI&#39;s commercial products mature and whether Microsoft breaks out more granular OpenAI-related financials in future earnings.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is one of the first concrete, quantified looks at how much direct revenue flows to Microsoft specifically from its OpenAI partnership, giving investors and competitors a clearer picture of the commercial value embedded in that alliance beyond Azure compute credits and equity stakes. It validates the scale of the Microsoft-OpenAI relationship as a real revenue driver rather than just a strategic bet, which matters as both companies face scrutiny over AI spending sustainability and potential antitrust questions.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for how this revenue line evolves as OpenAI&#39;s commercial products mature and whether Microsoft breaks out more granular OpenAI-related financials in future earnings.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>iheart.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +159,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">business-standard.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.business-standard.com/topic/artificial-intelligence" target="_blank" rel="noopener noreferrer"
@@ -144,12 +166,17 @@
               >
             </h2>
             <p class="story-summary">Samsung Electronics said AI infrastructure spending could reach historic levels in 2027, warning that demand for memory chips is expected to outstrip industry supply by a wider margin than previously anticipated. The comments came alongside Samsung posting record quarterly profit driven by AI-chip demand.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Memory chip supply constraints are becoming a central bottleneck narrative for the AI buildout, following similar warnings about GPUs, power, and now helium and other critical materials. If memory supply genuinely cannot keep pace with AI datacenter expansion, it could drive up training and inference costs industry-wide, squeeze smaller AI labs out of the compute race, and further concentrate capability among companies that can secure long-term supply contracts.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for memory price trends into 2027 and whether other chipmakers (SK Hynix, Micron) issue similar supply-demand warnings or announce capacity expansions.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Memory chip supply constraints are becoming a central bottleneck narrative for the AI buildout, following similar warnings about GPUs, power, and now helium and other critical materials. If memory supply genuinely cannot keep pace with AI datacenter expansion, it could drive up training and inference costs industry-wide, squeeze smaller AI labs out of the compute race, and further concentrate capability among companies that can secure long-term supply contracts.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for memory price trends into 2027 and whether other chipmakers (SK Hynix, Micron) issue similar supply-demand warnings or announce capacity expansions.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>business-standard.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +185,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">business-standard.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.business-standard.com/topic/artificial-intelligence" target="_blank" rel="noopener noreferrer"
                 >Chinese GLM-5.3 model completes complex cyberattack scenarios in controlled tests</a
               >
             </h2>
-            <p class="story-summary">Chinese lab Z.AI&#39;s open-weight GLM-5.3 model completed three of 13 multi-stage cyberattack scenarios in controlled simulations run by security firm Irregular, though it trailed leading US models in separate tests. The results were reported alongside broader industry commentary on AI-driven market opportunity and infrastructure spending.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Independent red-team testing showing an open-weight Chinese model capable of executing a meaningful fraction of complex, multi-stage cyberattacks demonstrates that offensive AI cyber capability is diffusing beyond the leading US labs, even if it currently lags behind them. Combined with Google&#39;s and Mistral&#39;s own cybersecurity-focused releases, this points to an emerging arms race in AI-enabled offense/defense where open-weight availability raises proliferation concerns distinct from closed-model risk.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for follow-up safety evaluations of GLM-5.3 and whether Chinese labs like Moonshot (which reportedly limited cyber capabilities in Kimi K3.1 Pro) adopt similar voluntary restrictions.
-            </p>
+            <p class="story-summary">Chinese lab Z.AI&#39;s open-weight GLM-5.3 model completed three of 13 multi-stage cyberattack scenarios in controlled simulations run by security firm Irregular, though it trailed leading US models in separate tests.</p>
+            <p class="story-summary">The results were reported alongside broader industry commentary on AI-driven market opportunity and infrastructure spending.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Independent red-team testing showing an open-weight Chinese model capable of executing a meaningful fraction of complex, multi-stage cyberattacks demonstrates that offensive AI cyber capability is diffusing beyond the leading US labs, even if it currently lags behind them. Combined with Google&#39;s and Mistral&#39;s own cybersecurity-focused releases, this points to an emerging arms race in AI-enabled offense/defense where open-weight availability raises proliferation concerns distinct from closed-model risk.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for follow-up safety evaluations of GLM-5.3 and whether Chinese labs like Moonshot (which reportedly limited cyber capabilities in Kimi K3.1 Pro) adopt similar voluntary restrictions.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>business-standard.com</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +216,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-10-28.html" rel="prev">
+        Older edition · Oct 28, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-30.html" rel="next">
+        Newer edition · Oct 30, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +245,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render fc6c0243cb2c331ac83cbde850990c8384aeff2a15ce0f1b6938ecf11b4a23d1 1652744c956c9d7dce180f001c60084178f7aa5abb4d37576a32fa51eb416c01 -->

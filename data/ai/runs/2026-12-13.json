@@ -1,0 +1,255 @@
+{
+  "week": "2026-12-13",
+  "started_at": "2026-12-13T13:14:02.553993+00:00",
+  "attempt_id": "6834a98a9353490da498856300534e68",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.519
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 24.077
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 17.605
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-4.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 4.348
+      }
+    ]
+  },
+  "articles_from_feeds": 80,
+  "articles_from_hn": 71,
+  "articles_before_dedupe": 166,
+  "articles_after_dedupe": 59,
+  "source_verification_rejected": {
+    "feed:outside_window": 1,
+    "feed:unavailable": 27,
+    "hacker_news:undated": 38,
+    "hacker_news:outside_window": 16,
+    "hacker_news:unavailable": 9,
+    "hacker_news:unconfirmed_update": 1,
+    "search:undated": 3,
+    "search:unavailable": 3,
+    "feed:unconfirmed_update": 1
+  },
+  "source_publishers": {
+    "arstechnica.com": 1,
+    "wired.com": 5,
+    "theverge.com": 7,
+    "techspot.com": 4,
+    "bleepingcomputer.com": 3,
+    "thehackernews.com": 1,
+    "androidpolice.com": 10,
+    "engadget.com": 20,
+    "ycombinator.com": 3,
+    "ajaychavda.com": 1,
+    "unmitigatedrisk.com": 1,
+    "tomshardware.com": 1,
+    "ravilution.ai": 1,
+    "toolsift.ai": 1
+  },
+  "source_review": [
+    {
+      "url": "https://kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://adriankrebs.ch/blog/white-christmas",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://global.oup.com/academic/content/series/o/oxford-handbooks-ohbk",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://safe-c-project.github.io",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://oridomi.dmotz.net",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://claude.ai/artifact/LFheRdvYsk5K48BocLPCSb",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.16710",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openbf42.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://math.mit.edu/~drew/erh",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://science.caseyhandmer.com/alzheimers",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://100toolkit.com/blog/uvb-76",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://claude.com/pricing",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pet-the-cat.pages.dev",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://dennis.text-incubation.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://veeragoni.github.io/hackernews-powertools",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openwall.com/lists/oss-security/2026/12/12/5",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cribbinsb.github.io/nanocodec",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wherewelive.bogachev.fr",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aitoolsrecap.com/ai-news-today",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://urgent.news/t/ai/2026-12",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ai.voloshin.net",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/rokartur/rscode",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://theverge.com/reviews/694948/best-switch-2-glass-screen-protector-glossy-matte",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/jthwho/bmds",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "stories": 59,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.132,
+    "consensus": 6.519,
+    "verify_sources": 14.614,
+    "rank": 0.034,
+    "exclude_repeats": 0.005,
+    "brief": 46.095,
+    "validate": 0.004
+  }
+}

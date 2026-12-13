@@ -1,41 +1,65 @@
 name: Weekly Tech Digest
+run-name: ${{ inputs.preview && 'Weekly Tech Digest preview' || 'Weekly Tech Digest' }}
 
 on:
   schedule:
     - cron: "0 8 * * 1" # Runs every Monday at 8:00 AM UTC
   workflow_dispatch: # Allows manual triggering
     inputs:
-      skip_gate:
-        description: "Publish even if the digest fails validation"
+      edition_date:
+        description: "Edition date in UTC (YYYY-MM-DD, defaults to today)"
+        type: string
+        required: false
+      preview:
+        description: "Render a downloadable HTML and RSS preview without publishing"
         type: boolean
         default: false
+      skip_gate:
+        description: "Allow story-count and missing-summary exceptions"
+        type: boolean
+        default: false
+      force:
+        description: "Rebuild an already-published week"
+        type: boolean
+        default: false
+      draft_source:
+        description: "Recover a validated draft from RUN_ID/ATTEMPT"
+        type: string
+      draft_sha256:
+        description: "SHA-256 of the reviewed draft"
+        type: string
 
-# Permissions are granted per job instead of workflow-wide: the digest job
-# writes commits, the notifier writes issues, and neither can do the other's job.
+# Generation, publication, and issue notifications use separate permissions.
 permissions: {}
 
 concurrency:
-  group: weekly-digest
+  group: ${{ inputs.preview && 'weekly-digest-preview' || 'weekly-digest' }}
   cancel-in-progress: false
 
 jobs:
-  build-digest:
+  generate:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (inputs.preview || (inputs.draft_source == '' && inputs.draft_sha256 == ''))
     runs-on: ubuntu-latest
-    # The run downloads article bodies for the candidate pool and calls a model
-    # per story; anything beyond this is stuck, not slow.
     timeout-minutes: 45
-
     permissions:
-      contents: write
-
+      contents: read
     outputs:
-      # Carries the tail of the pipeline log to notify-failure, which runs in a
-      # separate job and so cannot read the workspace.
-      failure_reason: ${{ steps.pipeline.outputs.failure_reason }}
-
+      edition: ${{ steps.prepare.outputs.edition }}
+      artifact: ${{ steps.prepare.outputs.artifact }}
+      sha256: ${{ steps.prepare.outputs.sha256 }}
     steps:
+      - name: Reject conflicting preview and recovery inputs
+        if: inputs.preview && (inputs.draft_source != '' || inputs.draft_sha256 != '')
+        run: |
+          echo "Preview generates a fresh draft. Clear the recovery inputs." >&2
+          exit 2
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -43,61 +67,81 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
-      - name: Run pipeline
-        id: pipeline
+      - name: Generate and validate edition
+        id: prepare
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          SKIP_GATE_FLAG: ${{ inputs.skip_gate && '--skip-gate' || '' }}
-        # The publish gate fails the job rather than committing a broken digest,
-        # which leaves last week's edition live on the site. Its message goes to
-        # stderr, so the log tail is captured here and handed to notify-failure.
-        run: |
-          # The log lives outside the workspace so it can never be committed.
-          log="$RUNNER_TEMP/pipeline.log"
-          set +e
-          uv run lastweekintech run $SKIP_GATE_FLAG 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          set -e
-          if [ "$status" -ne 0 ]; then
-            # A random delimiter: log lines come from feeds we do not control and
-            # must not be able to close the heredoc and forge further outputs.
-            delimiter="LWIT_LOG_$(openssl rand -hex 16)"
-            {
-              printf 'failure_reason<<%s\n' "$delimiter"
-              tail -n 30 "$log" | sed 's/\x1b\[[0-9;]*m//g'
-              printf '\n%s\n' "$delimiter"
-            } >> "$GITHUB_OUTPUT"
-          fi
-          exit "$status"
+          EDITION_DATE: ${{ inputs.edition_date }}
+          FORCE: ${{ inputs.force || inputs.preview }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SKIP_GATE: ${{ inputs.skip_gate }}
+          LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
+        run: bash scripts/prepare_publication.sh weekly
 
-      - name: Commit and push changes
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          # Stage only generated output. The site lives in public/ because the
-          # Pages deploy uploads that directory verbatim; the repository root
-          # holds source that must not be fetchable from the published site.
-          generated=(data public)
-          present=()
-          for path in "${generated[@]}"; do
-            if [ -e "$path" ]; then present+=("$path"); fi
-          done
-          git add -- "${present[@]}"
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "docs: Update weekly digest for $(date -u +'%Y-%m-%d')"
-          git push
+      - name: Upload validated draft
+        if: steps.prepare.outputs.artifact != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.prepare.outputs.artifact }}
+          path: ${{ runner.temp }}/validated-edition.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Render Weekly preview
+        if: inputs.preview
+        env:
+          DRAFT_SHA256: ${{ steps.prepare.outputs.sha256 }}
+          EDITION_DATE: ${{ steps.prepare.outputs.edition }}
+          SKIP_GATE: ${{ inputs.skip_gate }}
+        run: bash scripts/render_weekly_preview.sh
+
+      - name: Upload Weekly preview
+        if: inputs.preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-preview-${{ steps.prepare.outputs.edition }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/weekly-preview/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Save structured generation record
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publication-attempt
+          path: ${{ runner.temp }}/publication-attempt.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+
+  publish:
+    needs: generate
+    if: >-
+      !cancelled() && !inputs.preview && github.ref == 'refs/heads/main' &&
+      ((needs.generate.result == 'success' && needs.generate.outputs.artifact != '') ||
+       (needs.generate.result == 'skipped' && (inputs.draft_source != '' || inputs.draft_sha256 != '')))
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/publish-edition.yml
+    with:
+      product: weekly
+      workflow-path: .github/workflows/main.yml
+      edition: ${{ needs.generate.outputs.edition || inputs.edition_date }}
+      source: ${{ inputs.draft_source }}
+      artifact: ${{ needs.generate.outputs.artifact }}
+      sha256: ${{ inputs.draft_sha256 || needs.generate.outputs.sha256 }}
+      force: ${{ inputs.force || false }}
+      skip-gate: ${{ inputs.skip_gate || false }}
 
   notify-failure:
     # A failed scheduled run is an email nobody reads. Turn it into an issue.
-    needs: build-digest
-    if: failure()
+    needs: [generate, publish]
+    if: failure() && !inputs.preview
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -108,32 +152,19 @@ jobs:
       - name: Open or update the digest failure issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          FAILURE_REASON: ${{ needs.build-digest.outputs.failure_reason }}
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         with:
           script: |
             const LABEL = 'digest-failure';
             const { owner, repo } = context.repo;
             const runUrl = process.env.RUN_URL;
-            const reason = (process.env.FAILURE_REASON || '').trim();
             const today = new Date().toISOString().slice(0, 10);
 
-            const details = reason
-              ? ['```', reason.slice(0, 5000), '```'].join('\n')
-              : '_No pipeline output was captured — the job failed before or after the pipeline step._';
-
             const body = [
-              `The weekly digest run failed on ${today}, so nothing was published.`,
-              'The site still serves the previous edition.',
+              `The weekly digest workflow failed on ${today}.`,
               '',
               `**Run:** ${runUrl}`,
-              `**Trigger:** \`${context.eventName}\``,
-              '',
-              '<details><summary>Last lines of the pipeline log</summary>',
-              '',
-              details,
-              '',
-              '</details>',
+              'See the job steps and the publication-attempt artifact when available.',
             ].join('\n');
 
             // De-duplicate on the label rather than the title: a recurring

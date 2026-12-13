@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">AI policy coordination and safety governance dominate today&#39;s cycle, alongside enterprise integration deals and Apple&#39;s push toward provenance-verified photography.</p>
+<p class="standfirst">AI policy coordination and safety governance dominate today&#39;s cycle, alongside enterprise integration deals and Apple&#39;s push toward provenance-verified photography.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,7 +69,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">buttondown.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://buttondown.com/Praviveek/archive/ai-tech-digest-september-16-2026/" target="_blank" rel="noopener noreferrer"
@@ -78,12 +76,17 @@
               >
             </h2>
             <p class="story-summary">Anthropic, OpenAI, and Google are reportedly coordinating on shared AI safety standards even as geopolitical priorities shift around them. The move comes amid broader industry debate over pacing frontier AI development and managing existential risk narratives.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Voluntary cross-lab coordination on safety standards is rare among fierce commercial rivals, and signals that leading labs see reputational and regulatory risk in appearing to race unchecked. If these standards translate into concrete evaluation or deployment commitments, they could become de facto industry norms before formal regulation catches up — but they could also be used to argue against binding government rules.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for whether these labs publish joint technical benchmarks or simply issue another vague joint statement, and how regulators in the EU and US respond.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Voluntary cross-lab coordination on safety standards is rare among fierce commercial rivals, and signals that leading labs see reputational and regulatory risk in appearing to race unchecked. If these standards translate into concrete evaluation or deployment commitments, they could become de facto industry norms before formal regulation catches up — but they could also be used to argue against binding government rules.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for whether these labs publish joint technical benchmarks or simply issue another vague joint statement, and how regulators in the EU and US respond.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>buttondown.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +95,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">buttondown.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://buttondown.com/Praviveek/archive/ai-tech-digest-september-16-2026/" target="_blank" rel="noopener noreferrer"
@@ -100,12 +102,17 @@
               >
             </h2>
             <p class="story-summary">A new startup called AIUC, founded by an early Anthropic hire and a former METR COO, raised $40 million to build technical solutions for controlling rogue AI agents. The company aims to develop tooling that reins in autonomous agent behavior before it causes harm.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As AI agents get deployed with real permissions across enterprise systems, the gap between agent capability and reliable control mechanisms is becoming a commercial and safety liability. Funding from credible safety-research alumni suggests investors see agent governance as a distinct, monetizable category rather than a feature bolted onto existing AI products.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Look for AIUC&#39;s first product releases or partnerships with major agent platforms, and whether other safety-focused spinouts follow this funding pattern.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As AI agents get deployed with real permissions across enterprise systems, the gap between agent capability and reliable control mechanisms is becoming a commercial and safety liability. Funding from credible safety-research alumni suggests investors see agent governance as a distinct, monetizable category rather than a feature bolted onto existing AI products.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Look for AIUC&#39;s first product releases or partnerships with major agent platforms, and whether other safety-focused spinouts follow this funding pattern.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>buttondown.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +121,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">techtimes.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.techtimes.com/articles/326606/20260904/ai-privacy-rules-beyond-gdpr-council-europe-draft-covers-55-nations.htm" target="_blank" rel="noopener noreferrer"
                 >Council of Europe moves forward on landmark AI privacy and LLM guidelines covering 55 nations</a
               >
             </h2>
-            <p class="story-summary">The Council of Europe published a formal draft agenda advancing landmark privacy guidelines for AI chatbots and large language models under Convention 108, a treaty predating the internet that binds 55 nations beyond just the EU. The guidelines will address chatbot conversation retention, AI agent data-access scoping, and training-data extraction risks.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Because Convention 108 covers dozens of non-EU countries, this could create a much broader regulatory floor for AI privacy than the EU AI Act alone, affecting companies operating well outside Brussels&#39; direct jurisdiction. The specific focus on training-data extraction attacks acknowledges a known technical vulnerability in LLMs that has mostly been treated as a research curiosity rather than a compliance issue.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Track the Bureau&#39;s Consultative Committee review and whether member states begin drafting national implementing rules referencing these LLM-specific privacy standards.
-            </p>
+            <p class="story-summary">The Council of Europe published a formal draft agenda advancing landmark privacy guidelines for AI chatbots and large language models under Convention 108, a treaty predating the internet that binds 55 nations beyond just the EU.</p>
+            <p class="story-summary">The guidelines will address chatbot conversation retention, AI agent data-access scoping, and training-data extraction risks.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Because Convention 108 covers dozens of non-EU countries, this could create a much broader regulatory floor for AI privacy than the EU AI Act alone, affecting companies operating well outside Brussels&#39; direct jurisdiction. The specific focus on training-data extraction attacks acknowledges a known technical vulnerability in LLMs that has mostly been treated as a research curiosity rather than a compliance issue.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Track the Bureau&#39;s Consultative Committee review and whether member states begin drafting national implementing rules referencing these LLM-specific privacy standards.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>techtimes.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +148,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">aitoolsrecap.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://aitoolsrecap.com/daily-ai-news.aspx" target="_blank" rel="noopener noreferrer"
@@ -144,12 +155,17 @@
               >
             </h2>
             <p class="story-summary">Salesforce&#39;s Nvidia-backed enterprise reasoning stack entered open beta inside Claude, available on all paid plans, bringing 37 prebuilt sales skills covering accounts, opportunities, and pipeline data. GitLab, Siemens, and Legora are already running the integration across roughly 7,000 sellers.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This marks a deepening of the Anthropic-Salesforce-Nvidia alliance to embed vertical enterprise AI directly into a general-purpose chat assistant, a strategy that could accelerate Claude&#39;s penetration into CRM-heavy sales workflows. It also raises unresolved questions about resource allocation — specifically whether this enterprise feature draws from the same capacity pool as consumer Claude usage, which reportedly saw allowances cut recently.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Anthropic or Salesforce to clarify compute/capacity allocation for this integration, and whether other CRM or enterprise software vendors strike similar embedded-agent deals with foundation model providers.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This marks a deepening of the Anthropic-Salesforce-Nvidia alliance to embed vertical enterprise AI directly into a general-purpose chat assistant, a strategy that could accelerate Claude&#39;s penetration into CRM-heavy sales workflows. It also raises unresolved questions about resource allocation — specifically whether this enterprise feature draws from the same capacity pool as consumer Claude usage, which reportedly saw allowances cut recently.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for Anthropic or Salesforce to clarify compute/capacity allocation for this integration, and whether other CRM or enterprise software vendors strike similar embedded-agent deals with foundation model providers.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aitoolsrecap.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,7 +174,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://security.apple.com/blog/apple-reference-image/" target="_blank" rel="noopener noreferrer"
@@ -166,12 +181,17 @@
               >
             </h2>
             <p class="story-summary">Apple has introduced &#39;Reference Image,&#39; a new cryptographic approach to verified photography designed to distinguish real photographs from AI-generated or heavily altered images. The system responds to the growing difficulty of visually detecting synthetic images now that photorealistic AI generation tools are widely accessible.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As generative AI erases visual tells like malformed hands or garbled text, provenance-based verification — proving an image&#39;s chain of custody rather than analyzing its pixels — becomes the more durable defense against AI-driven misinformation. Apple&#39;s scale means this could become a de facto standard that other platforms and camera makers are pressured to adopt or interoperate with.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for adoption by news organizations, social platforms, or competing device makers, and whether standards bodies push for cross-platform provenance verification.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As generative AI erases visual tells like malformed hands or garbled text, provenance-based verification — proving an image&#39;s chain of custody rather than analyzing its pixels — becomes the more durable defense against AI-driven misinformation. Apple&#39;s scale means this could become a de facto standard that other platforms and camera makers are pressured to adopt or interoperate with.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for adoption by news organizations, social platforms, or competing device makers, and whether standards bodies push for cross-platform provenance verification.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +204,17 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-17.html" rel="next">
+        Newer edition · Sep 17, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +228,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render c9b1af7e4c13caeb4fe02c2e9f5174598458d81579c1c1343efea7d4defb4d65 1347874c6e75c51f5098f0aa6312a5bf069a2549586c5e1a947d7f035098b40a -->

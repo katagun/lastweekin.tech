@@ -79,6 +79,20 @@ def run(config, **overrides):
 
 
 class TestBuildDigest:
+    def test_one_undated_entry_does_not_stop_a_dated_entry(self, config):
+        parse = feeds_for({
+            "ars": [
+                entry("SpaceX slips its next Starship flight", "https://ars.example/current"),
+                FakeEntry(title="Nintendo opens a museum", link="https://ars.example/undated"),
+            ]
+        })
+        stories, _ = run(small_config(config, story_count=2, min_ai=0), parse=parse)
+        assert [s.articles[0].url for s in stories] == [
+            "https://ars.example/current",
+            "https://ars.example/undated",
+        ]
+        assert stories[1].score == 0
+
     def test_produces_the_requested_number_of_stories(self, config):
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
         stories, _ = run(small_config(config), parse=parse)
@@ -313,6 +327,19 @@ class TestRunMetrics:
         ]
         metrics, _, _ = self.collect(small_config(config), parse=parse, editions=published)
         assert metrics.repeats_dropped == 1
+
+    def test_records_a_repeat_restored_to_fill_the_edition(self, config):
+        parse = feeds_for({"ars": unique_entries(3), "wired": []})
+        published = [
+            {
+                "week": (NOW - timedelta(days=7)).date().isoformat(),
+                "stories": [{"title": "Previously covered", "url": "https://ars.example/0"}],
+            }
+        ]
+        metrics, stories, _ = self.collect(small_config(config), parse=parse, editions=published)
+        assert len(stories) == 3
+        assert metrics.repeats_restored == 1
+        assert metrics.repeats_dropped == 0
 
     def test_times_every_stage(self, config):
         parse = feeds_for({"ars": unique_entries(3), "wired": []})

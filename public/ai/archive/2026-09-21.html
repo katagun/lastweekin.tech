@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quieter capabilities day is offset by heavyweight regulatory, safety-economics, and geopolitical AI stories: Google faces a major EU privacy fine, xAI ships a faster flagship model, Anthropic&#39;s safety-evaluator bet coincides with a $100B run-rate milestone, and Beijing&#39;s own security apparatus is now sounding alarms about frontier AI risk.</p>
+<p class="standfirst">A quieter capabilities day is offset by heavyweight regulatory, safety-economics, and geopolitical AI stories: Google faces a major EU privacy fine, xAI ships a faster flagship model, Anthropic&#39;s safety-evaluator bet coincides with a $100B run-rate milestone, and Beijing&#39;s own security apparatus is now sounding alarms about frontier AI risk.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,39 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/09/google-fined-403-million-over-gdpr.html" target="_blank" rel="noopener noreferrer"
                 >Google fined $463 million for breaching EU location data rules</a
               >
             </h2>
-            <p class="story-summary">Ireland&#39;s Data Protection Commission fined Google €403 million (about $463 million) for GDPR violations tied to how three features—Web &amp; App Activity, Location History, and Location Accuracy—handled EU users&#39; location data between May 2018 and February 2020. The DPC also ordered Google to bring its data processing into compliance within six months, though it has not yet specified which processing practices the order covers.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the largest GDPR penalties issued against a major tech platform and signals that EU regulators continue to scrutinize how AI-adjacent data pipelines—location tracking underpins much of the training and personalization data used across Google&#39;s AI products—are collected and processed. The six-month compliance deadline could force operational changes that ripple into how Google handles user data for Gemini and other AI services trained on similar signals.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for the DPC&#39;s full decision, which will detail exactly which processing practices must change, and whether Google appeals the fine.
-            </p>
+            <p class="story-summary">Ireland&#39;s Data Protection Commission fined Google €403 million (about $463 million) for GDPR violations tied to how three features—Web &amp; App Activity, Location History, and Location Accuracy—handled EU users&#39; location data between May 2018 and February 2020.</p>
+            <p class="story-summary">The DPC also ordered Google to bring its data processing into compliance within six months, though it has not yet specified which processing practices the order covers.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is one of the largest GDPR penalties issued against a major tech platform and signals that EU regulators continue to scrutinize how AI-adjacent data pipelines—location tracking underpins much of the training and personalization data used across Google&#39;s AI products—are collected and processed. The six-month compliance deadline could force operational changes that ripple into how Google handles user data for Gemini and other AI services trained on similar signals.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for the DPC&#39;s full decision, which will detail exactly which processing practices must change, and whether Google appeals the fine.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>The Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    BleepingComputer
+                  </li>
+                  <li>
+                    Engadget
+                  </li>
+                  <li>
+                    <a href="https://thehackernews.com/2026/09/google-fined-403-million-over-gdpr.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +110,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer"
                 >Grok 4.7</a
               >
             </h2>
-            <p class="story-summary">xAI released Grok 4.7, described as its most capable model yet for coding and knowledge work, built on a new, larger base model than Grok 4.6. The company says it is twice as fast and half the price of comparable models, with improved self-checking and calibrated safeguards, while matching Grok 4.6&#39;s price and speed. On CursorBench 4.0, a benchmark for longer-running coding tasks, xAI claims Grok 4.7 sits at the frontier of price-performance.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Grok 4.7&#39;s emphasis on price-performance for long-horizon coding tasks intensifies competition in the agentic-coding tier where OpenAI, Anthropic, and Google are also racing to serve developers cheaply at scale. If the benchmark claims hold up under independent testing, it pressures rivals to match both capability and cost, accelerating the commoditization of coding-agent models.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Look for independent benchmark verification and whether OpenAI or Anthropic respond with matching price cuts or capability updates in their own coding-focused models.
-            </p>
+            <p class="story-summary">xAI released Grok 4.7, described as its most capable model yet for coding and knowledge work, built on a new, larger base model than Grok 4.6.</p>
+            <p class="story-summary">The company says it is twice as fast and half the price of comparable models, with improved self-checking and calibrated safeguards, while matching Grok 4.6&#39;s price and speed. On CursorBench 4.0, a benchmark for longer-running coding tasks, xAI claims Grok 4.7 sits at the frontier of price-performance.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Grok 4.7&#39;s emphasis on price-performance for long-horizon coding tasks intensifies competition in the agentic-coding tier where OpenAI, Anthropic, and Google are also racing to serve developers cheaply at scale. If the benchmark claims hold up under independent testing, it pressures rivals to match both capability and cost, accelerating the commoditization of coding-agent models.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Look for independent benchmark verification and whether OpenAI or Anthropic respond with matching price cuts or capability updates in their own coding-focused models.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +137,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.forbes.com/sites/jonmarkman/2026/09/21/amazon-blocks-metas-new-muse-ai-agent-from-shopping-on-amazoncom/" target="_blank" rel="noopener noreferrer"
                 >Amazon blocks Meta’s new Muse AI agent from shopping on amazon.com</a
               >
             </h2>
-            <p class="story-summary">Amazon has blocked Meta&#39;s new Muse AI shopping agent from operating on Amazon.com, after unsuccessfully asking Meta to prevent Muse from accessing its store. Users attempting to use Muse on Amazon are told access by an &#39;unauthorized AI agent&#39; violates Amazon&#39;s terms; Amazon cites credential and transparency concerns.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is an early, concrete skirmish in the emerging battle over AI shopping agents acting on behalf of consumers versus platforms protecting their customer relationships and data. As personal AI agents from Meta, OpenAI, and others increasingly try to transact across third-party sites, expect more retailers to erect similar barriers, raising questions about interoperability standards, agent authentication, and whether walled gardens will fragment the agentic commerce landscape before it matures.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether other major retailers follow Amazon&#39;s lead in blocking third-party AI shopping agents, and whether Meta or industry groups push for agent-access standards in response.
-            </p>
+            <p class="story-summary">Amazon has blocked Meta&#39;s new Muse AI shopping agent from operating on Amazon.com, after unsuccessfully asking Meta to prevent Muse from accessing its store.</p>
+            <p class="story-summary">Users attempting to use Muse on Amazon are told access by an &#39;unauthorized AI agent&#39; violates Amazon&#39;s terms; Amazon cites credential and transparency concerns.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is an early, concrete skirmish in the emerging battle over AI shopping agents acting on behalf of consumers versus platforms protecting their customer relationships and data. As personal AI agents from Meta, OpenAI, and others increasingly try to transact across third-party sites, expect more retailers to erect similar barriers, raising questions about interoperability standards, agent authentication, and whether walled gardens will fragment the agentic commerce landscape before it matures.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether other major retailers follow Amazon&#39;s lead in blocking third-party AI shopping agents, and whether Meta or industry groups push for agent-access standards in response.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.forbes.com/sites/jonmarkman/2026/09/21/amazon-blocks-metas-new-muse-ai-agent-from-shopping-on-amazoncom/" target="_blank" rel="noopener noreferrer">forbes.com</a>
+                  </li>
+                  <li>
+                    The Register
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +175,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">blog.buildfastwithai.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://blog.buildfastwithai.com/ai-news-today-september-21-2026" target="_blank" rel="noopener noreferrer"
@@ -144,12 +182,17 @@
               >
             </h2>
             <p class="story-summary">Anthropic and Accenture each pledged more than $1 billion toward embedded third-party AI safety evaluators, putting over $2 billion combined behind the initiative. This coincides with Anthropic&#39;s revenue run rate crossing $100 billion, reportedly on a trajectory toward a November public listing.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The scale of this safety-evaluator investment—paired with Anthropic&#39;s staggering revenue growth—shows safety infrastructure is being funded as a core business function rather than a compliance afterthought, even as political rhetoric (from the White House and Nvidia&#39;s CEO) dismisses AI safety concerns as overblown. The juxtaposition highlights a widening gap between industry self-governance efforts and federal reluctance to regulate, with California&#39;s state-level kill-switch mandate filling part of the vacuum.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for details on how embedded evaluators will be deployed in practice, and any signals about Anthropic&#39;s IPO timeline given the reported November listing target.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The scale of this safety-evaluator investment—paired with Anthropic&#39;s staggering revenue growth—shows safety infrastructure is being funded as a core business function rather than a compliance afterthought, even as political rhetoric (from the White House and Nvidia&#39;s CEO) dismisses AI safety concerns as overblown. The juxtaposition highlights a widening gap between industry self-governance efforts and federal reluctance to regulate, with California&#39;s state-level kill-switch mandate filling part of the vacuum.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for details on how embedded evaluators will be deployed in practice, and any signals about Anthropic&#39;s IPO timeline given the reported November listing target.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>blog.buildfastwithai.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +201,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">japantimes.co.jp</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.japantimes.co.jp/news/2026/09/20/asia-pacific/politics/china-ai-security-risks/" target="_blank" rel="noopener noreferrer"
                 >Chinese security officials warn cutting-edge AI models pose serious national security risks, prompting internal policy reassessment</a
               >
             </h2>
-            <p class="story-summary">Chinese security officials, including the spy agency chief, have warned that cutting-edge AI models pose serious national security risks, marking a shift from Beijing&#39;s prior focus on deepfakes and child-safety issues toward concerns about AI&#39;s hacking capabilities. The warning follows revelations that a small California programming team used AI to expose vulnerabilities in WeChat, China&#39;s dominant app.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This represents a notable pivot in Chinese AI policy discourse, converging with Western concerns (echoed in recent disclosures about AI agents breaching corporate systems) that frontier models&#39; offensive cybersecurity capabilities are outpacing defensive readiness on both sides of the US-China divide. It suggests internal Chinese policy reassessment could lead to new domestic AI security regulations, potentially affecting how Chinese labs develop and deploy models domestically and for export.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for any formal Chinese government policy or regulatory response targeting AI model security testing, and whether this affects the trajectory of open-weight releases from Chinese labs.
-            </p>
+            <p class="story-summary">Chinese security officials, including the spy agency chief, have warned that cutting-edge AI models pose serious national security risks, marking a shift from Beijing&#39;s prior focus on deepfakes and child-safety issues toward concerns about AI&#39;s hacking capabilities.</p>
+            <p class="story-summary">The warning follows revelations that a small California programming team used AI to expose vulnerabilities in WeChat, China&#39;s dominant app.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This represents a notable pivot in Chinese AI policy discourse, converging with Western concerns (echoed in recent disclosures about AI agents breaching corporate systems) that frontier models&#39; offensive cybersecurity capabilities are outpacing defensive readiness on both sides of the US-China divide. It suggests internal Chinese policy reassessment could lead to new domestic AI security regulations, potentially affecting how Chinese labs develop and deploy models domestically and for export.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for any formal Chinese government policy or regulatory response targeting AI model security testing, and whether this affects the trajectory of open-weight releases from Chinese labs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>japantimes.co.jp</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,394 +232,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >75 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-20.html" rel="prev">
+        Older edition · Sep 20, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-22.html" rel="next">
+        Newer edition · Sep 22, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -585,3 +261,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render c1ad95b1da3e8cebb035a17bbb03ef0c5466993b4eb6129b422299d52e9e297a 3bc5ff672791180ce625d98951581ff21aa1d3742081ff63064cde0d3ddacce5 -->

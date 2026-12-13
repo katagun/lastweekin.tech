@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from lastweekintech.text import article_url, summary_paragraphs
+
 ATOM_NS = "http://www.w3.org/2005/Atom"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -79,7 +81,7 @@ def write_feed(
     _text(root, "title", title)
     _text(root, "subtitle", subtitle)
     _text(root, "id", f"{base}/")
-    _text(root, "updated", _updated(ordered[0]) if ordered else _EPOCH)
+    _text(root, "updated", max((_updated(edition) for edition in ordered), default=_EPOCH))
     ET.SubElement(
         root, "link", {"rel": "self", "type": "application/atom+xml", "href": _feed_url(base)}
     )
@@ -93,13 +95,15 @@ def write_feed(
 
 
 def write_sitemap(editions: list[dict[str, Any]], output_dir: Path, site_url: str) -> Path:
-    """Write a sitemap covering the index page and every archived edition page."""
+    """Write a sitemap covering the homepage, archive index and every edition."""
     base = _site_base(site_url)
     ordered = _newest_first(editions)
 
     root = ET.Element("urlset", {"xmlns": SITEMAP_NS})
     # The index always shows the newest edition, so that is its last modification.
     _append_url(root, f"{base}/", _updated(ordered[0]) if ordered else None)
+    if ordered:
+        _append_url(root, f"{base}/archive/index.html", max(_updated(e) for e in ordered))
     for edition in ordered:
         _append_url(root, _page_url(base, edition), _updated(edition))
 
@@ -107,13 +111,14 @@ def write_sitemap(editions: list[dict[str, Any]], output_dir: Path, site_url: st
 
 
 def write_robots(output_dir: Path, site_url: str) -> Path:
-    """Write a robots.txt that welcomes crawlers and advertises the sitemap."""
+    """Write root robots.txt with the weekly and AI Daily sitemaps."""
     base = _site_base(site_url)
     body = "\n".join([
         "User-agent: *",
         "Allow: /",
         "",
         f"Sitemap: {base}/{SITEMAP_FILENAME}",
+        f"Sitemap: {base}/ai/{SITEMAP_FILENAME}",
         "",
     ])
     path = output_dir / ROBOTS_FILENAME
@@ -155,7 +160,12 @@ def _append_entry(
     ET.SubElement(entry, "link", {"rel": "alternate", "type": "text/html", "href": page})
     # type="html" means the value is an escaped HTML fragment, which is what a
     # text node gives us for free: the serializer escapes it on the way out.
-    _text(entry, "content", _stories_html(edition), attrib={"type": "html"})
+    _text(
+        entry,
+        "content",
+        _stories_html(edition, base if entry_kind == "ai-daily" else ""),
+        attrib={"type": "html"},
+    )
 
 
 def _append_url(root: ET.Element, loc: str, lastmod: str | None) -> None:
@@ -165,24 +175,154 @@ def _append_url(root: ET.Element, loc: str, lastmod: str | None) -> None:
         _text(url, "lastmod", lastmod)
 
 
-def _stories_html(edition: dict[str, Any]) -> str:
-    """Render the week's stories as an ordered list of escaped HTML."""
+def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
+    """Render an edition's stories as an ordered list of escaped HTML."""
     items = []
     for story in _ranked(edition):
         title = _esc(story.get("title")) or "Untitled"
-        url = _esc(story.get("url"))
+        url = _esc(article_url(story.get("url")))
         source = _esc(story.get("source"))
-        summary = _esc(story.get("summary"))
+        summary = story.get("summary") or ""
+        source_url = _esc(article_url(story.get("summary_source_url")))
 
         headline = f'<a href="{url}">{title}</a>' if url else title
         if source:
             headline += f" <em>&mdash; {source}</em>"
         body = f"<p>{headline}</p>"
+        follow_up = story.get("follow_up") if ai_daily_base else None
+        if isinstance(follow_up, dict):
+            previous = follow_up.get("previous_date")
+            changed = _esc(follow_up.get("what_changed"))
+            if (
+                changed
+                and isinstance(previous, str)
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", previous)
+            ):
+                href = _esc(f"{ai_daily_base}/archive/{previous}.html")
+                body += f"<p><strong>What changed</strong> {changed}</p>"
+                body += f'<p><a href="{href}">Previously covered on {previous}</a></p>'
+            else:
+                follow_up = None
         if summary:
-            body += f"<p>{summary}</p>"
+            paragraphs = summary_paragraphs(str(summary), daily=bool(ai_daily_base))
+            body += "".join(f"<p>{_esc(paragraph)}</p>" for paragraph in paragraphs)
+        if source_url and (summary or isinstance(follow_up, dict)):
+            body += f'<p><a href="{source_url}">Read the source</a></p>'
+        if ai_daily_base:
+            for field, label in (
+                ("why_it_matters", "Why it matters"),
+                ("watch_next", "What to watch"),
+            ):
+                if story.get(f"{field}_evidence") and (analysis := _esc(story.get(field))):
+                    body += f"<p><strong>{label}</strong> {analysis}</p>"
+        elif story.get("why_evidence") and (analysis := _esc(story.get("why"))):
+            body += f"<p><strong>Why it matters</strong> {analysis}</p>"
+            cited = evidence_urls(story["why_evidence"])
+            if cited and (analysis_url := _esc(cited[0])) not in {url, source_url}:
+                body += f'<p><a href="{analysis_url}">Read the analysis source</a></p>'
         items.append(f"<li>{body}</li>")
 
-    return "<ol>" + "".join(items) + "</ol>"
+    intro = ""
+    if edition.get("intro_evidence") and (text := _esc(edition.get("intro"))):
+        intro = f"<p>{text}</p>"
+        sources = intro_sources(edition)
+        if sources:
+            links = " · ".join(
+                f'<a href="{_esc(url)}">{_esc(label)}</a>' for url, label in sources.items()
+            )
+            intro += f"<p>{links}</p>"
+    return intro + "<ol>" + "".join(items) + "</ol>"
+
+
+def evidence_urls(references: object) -> list[str]:
+    if not isinstance(references, list):
+        return []
+    return list(
+        dict.fromkeys(
+            url
+            for reference in references
+            if isinstance(reference, dict) and (url := article_url(reference.get("url")))
+        )
+    )
+
+
+def _hostname(url: str) -> str:
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+# Daily uses domains for publisher limits. Keep those identifiers in the
+# archive, but use publication names where we know the masthead.
+_PUBLICATIONS = {
+    "bleepingcomputer.com": "BleepingComputer",
+    "engadget.com": "Engadget",
+    "extremetech.com": "ExtremeTech",
+    "livemint.com": "Mint",
+    "techcrunch.com": "TechCrunch",
+    "techspot.com": "TechSpot",
+    "thehackernews.com": "The Hacker News",
+    "theregister.com": "The Register",
+    "theverge.com": "The Verge",
+    "tomshardware.com": "Tom's Hardware",
+    "wired.com": "WIRED",
+}
+
+
+def _outlets(story: dict[str, Any]) -> dict[str, str]:
+    """Older archives have names but only the headline outlet's link."""
+    links = story.get("source_urls")
+    urls = dict(links) if isinstance(links, dict) else {}
+    verified = story.get("source_verification")
+    if isinstance(verified, list):
+        for report in verified:
+            if isinstance(report, dict) and isinstance(publisher := report.get("publisher"), str):
+                if url := article_url(report.get("url")):
+                    urls.setdefault(publisher, url)
+    outlets = {}
+    for name in story.get("sources", []):
+        url = article_url(story.get("url") if name == story.get("source") else urls.get(name))
+        # Hacker News links to the submitted article, not its discussion.
+        label = _hostname(url) if url and name == "Hacker News" else name
+        outlets[_PUBLICATIONS.get(label, label)] = url
+    return outlets
+
+
+def intro_sources(edition: dict[str, Any]) -> dict[str, str]:
+    labels = {
+        url: name for story in edition["stories"] for name, url in _outlets(story).items() if url
+    }
+    return {
+        url: labels.get(url) or _hostname(url)
+        for url in evidence_urls(edition.get("intro_evidence"))
+    }
+
+
+def _story_view(story: dict[str, Any]) -> dict[str, Any]:
+    reporting = article_url(story.get("summary_source_url"))
+    analysis = evidence_urls(story.get("why_evidence"))
+    outlets = _outlets(story)
+    labels = {url: name for name, url in outlets.items()}
+    return {
+        **story,
+        "url": article_url(story.get("url")),
+        "summary_source_url": reporting,
+        "outlets": outlets,
+        "citations": {
+            url: labels.get(url) or _hostname(url) for url in [reporting, *analysis] if url
+        },
+        "paragraphs": summary_paragraphs(
+            str(story.get("what_happened", story.get("summary")) or ""),
+            daily="what_happened" in story,
+        ),
+    }
+
+
+def with_safe_links(edition: dict[str, Any]) -> dict[str, Any]:
+    """Render historical story links through the same policy as new intake."""
+    return {
+        **edition,
+        "intro_sources": intro_sources(edition),
+        "stories": [_story_view(story) for story in edition["stories"]],
+    }
 
 
 def _ranked(edition: dict[str, Any]) -> list[dict[str, Any]]:
@@ -250,7 +390,8 @@ def _updated(edition: dict[str, Any]) -> str:
     ``+00:00``; both parse, and anything unusable falls back to the week itself so a
     malformed archive entry cannot break the whole feed.
     """
-    raw = str(edition.get("generated_at") or "")
+    # A corrected issue keeps the original curation cutoff for source dating.
+    raw = str(edition.get("revised_at") or edition.get("generated_at") or "")
     try:
         moment = datetime.fromisoformat(raw)
     except ValueError:

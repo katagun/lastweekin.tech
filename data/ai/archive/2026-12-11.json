@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T13:16:48.004072+00:00",
+  "intro": "Elizabeth Warren called for executives to face accountability for harm caused by AI models. GitHub disclosed that a breach exposed information supplied by enterprise customers.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Elizabeth Warren is sharpening her knives for AI industry",
+      "source": "theverge.com",
+      "sources": [
+        "theverge.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.988,
+      "what_happened": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI — even if it means threatening executives with prison. \"Companies and executives shouldn't be able to escape civil and criminal accountability for harms their AI models cause,\" Warren said in a speech at the Council on Foreign Relations on Wednesday.",
+      "why_it_matters": "The prospect of personal liability could make AI risk reviews a direct concern for executives signing off on releases.",
+      "watch_next": "Look for proposed legislation spelling out when an executive could be held responsible.",
+      "summary": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI — even if it means threatening executives with prison. \"Companies and executives shouldn't be able to escape civil and criminal accountability for harms their AI models cause,\" Warren said in a speech at the Council on Foreign Relations on Wednesday.",
+      "summary_source_url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "what_happened_evidence": [
+        "1-077f6d16fbef",
+        "3-0858674f81ba"
+      ],
+      "watch_next_evidence": [
+        "3-0858674f81ba"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-11T13:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+              "discovered_at": "2026-12-11T13:16:58.574062+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "3-0858674f81ba"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Veteran Google researcher resigns over autonomous weapons and \"crazy race\" to develop self-improving AI",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/114929-veteran-google-researcher-resigns-over-autonomous-weapons-crazy.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.958,
+      "what_happened": "Another AI researcher has quit his position at one of the industry's leading companies over fears that AI development is progressing too fast. Dr. Jeff Klingner's public post, titled \"Why I left Google,\" states that he left his position on the Google Translate team because the company broke its promise not to develop AI for autonomous weapons.",
+      "why_it_matters": "A public resignation may make other researchers more willing to challenge how their work is used.",
+      "watch_next": "Will the company explain how employees can raise objections to a deployment?",
+      "summary": "Another AI researcher has quit his position at one of the industry's leading companies over fears that AI development is progressing too fast. Dr. Jeff Klingner's public post, titled \"Why I left Google,\" states that he left his position on the Google Translate team because the company broke its promise not to develop AI for autonomous weapons.",
+      "summary_source_url": "https://www.techspot.com/news/114929-veteran-google-researcher-resigns-over-autonomous-weapons-crazy.html",
+      "what_happened_evidence": [
+        "1-5b2f49dc6caf",
+        "3-5bac5fa360d7"
+      ],
+      "why_it_matters_evidence": [
+        "2-5530549c2c39"
+      ],
+      "watch_next_evidence": [
+        "2-5530549c2c39"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/114929-veteran-google-researcher-resigns-over-autonomous-weapons-crazy.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-11T12:17:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114929-veteran-google-researcher-resigns-over-autonomous-weapons-crazy.html",
+              "discovered_at": "2026-12-11T13:16:58.574062+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.947,
+      "what_happened": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported.",
+      "why_it_matters": "The revised count gives customers a reason to revisit assessments based on the initial disclosure.",
+      "watch_next": "Will the final investigation change the list of customers that need to take action?",
+      "summary": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported.",
+      "summary_source_url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "what_happened_evidence": [
+        "1-29a08840ee51",
+        "2-30d8f1292218"
+      ],
+      "why_it_matters_evidence": [
+        "2-30d8f1292218"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-11T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+              "discovered_at": "2026-12-11T13:16:58.574062+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "watch_next_evidence": [
+        "2-30d8f1292218"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.974,
+      "what_happened": "But an AI agent testing the retail site challenged whether checkout would accept a different price supplied by the customer. The investigation was part of a 202-minute assessment by Pentera Apps, Pentera's agentic web app pentesting solution.",
+      "why_it_matters": "A checkout can look correct to a shopper while still accepting an invalid transaction, a gap that visual checks can miss.",
+      "watch_next": "Can independent reviewers reproduce the finding without relying on the vendor’s demonstration?",
+      "summary": "But an AI agent testing the retail site challenged whether checkout would accept a different price supplied by the customer. The investigation was part of a 202-minute assessment by Pentera Apps, Pentera's agentic web app pentesting solution.",
+      "summary_source_url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "what_happened_evidence": [
+        "3-df2158878759",
+        "5-0a4a9e07849f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-11T12:40:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+              "discovered_at": "2026-12-11T13:16:58.574062+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "why_it_matters_evidence": [
+        "3-df2158878759"
+      ],
+      "watch_next_evidence": [
+        "3-df2158878759"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Google Brings Gemini Minis to Workspace as Small AI Coworkers for Everyday Tasks",
+      "source": "extremetech.com",
+      "sources": [
+        "extremetech.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.extremetech.com/computing/google-brings-gemini-minis-to-workspace-as-small-ai-coworkers-for-everyday",
+      "theme": "Companies",
+      "hn_points": null,
+      "score": 0.947,
+      "what_happened": "Google just announced Gemini Minis, its own alternative to ChatGPT Dots and Meta Muse. The small, colorful, blob-like assistants work inside the Google Workspace environment along with a user's main Gemini agent.",
+      "why_it_matters": "Delegating small tasks inside familiar apps could make assistants useful to people who rarely open a separate chatbot.",
+      "watch_next": "Which delegated tasks still need a person to review the result?",
+      "summary": "Google just announced Gemini Minis, its own alternative to ChatGPT Dots and Meta Muse. The small, colorful, blob-like assistants work inside the Google Workspace environment along with a user's main Gemini agent.",
+      "summary_source_url": "https://www.extremetech.com/computing/google-brings-gemini-minis-to-workspace-as-small-ai-coworkers-for-everyday",
+      "what_happened_evidence": [
+        "1-6d2a0decb2e0",
+        "2-457d6d989952"
+      ],
+      "why_it_matters_evidence": [
+        "3-32c9452a1e22"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/computing/google-brings-gemini-minis-to-workspace-as-small-ai-coworkers-for-everyday",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-11T12:00:01+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/computing/google-brings-gemini-minis-to-workspace-as-small-ai-coworkers-for-everyday",
+              "discovered_at": "2026-12-11T13:16:58.574062+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "watch_next_evidence": [
+        "3-32c9452a1e22"
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "evidence_id": "3-0858674f81ba"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "evidence_id": "1-29a08840ee51"
+    }
+  ]
+}
