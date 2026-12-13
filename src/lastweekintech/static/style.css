@@ -164,10 +164,11 @@ body {
 .masthead-note {
   margin: 0 0 1rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--ink-muted);
 }
 
@@ -211,13 +212,20 @@ body {
 
 .section-link {
   color: var(--accent);
+  font-weight: 400;
+  text-decoration: none;
   text-underline-offset: 0.2em;
   white-space: nowrap;
 }
 
+.section-link:not([aria-current]):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
 .section-link[aria-current] {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
 }
 
 /* The classic double rule under a nameplate. */
@@ -230,9 +238,9 @@ body {
   border-top: 3px double var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -279,7 +287,7 @@ main {
 .story-list {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 3rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -288,7 +296,7 @@ main {
 .story-card {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 0 1.1rem;
   padding: 1.7rem 0;
   border-top: 1px solid var(--rule);
@@ -312,15 +320,21 @@ main {
 
 /* On screens with real margins, the numerals hang out into them and the
    story text comes back flush with the masthead and standfirst. */
-@media (min-width: 78rem) {
+@media (min-width: 50rem) {
   .story-card:not(.brief) {
-    grid-template-columns: 6.5rem 1fr;
-    margin-left: -7.6rem;
+    grid-template-columns: 0 minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .story-card:not(.brief) .story-rank {
+    justify-self: end;
+    margin-right: 1rem;
   }
 }
 
 .story-content {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .story-meta {
@@ -330,9 +344,9 @@ main {
   gap: 0.3rem 0.65rem;
   margin: 0 0 0.4rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -340,19 +354,23 @@ main {
   color: var(--cat-ink);
 }
 
-.story-category.category-ai {
+.story-category.category-ai,
+.story-category.category-capabilities {
   color: var(--cat-ai-ink);
 }
 
-.story-category.category-security {
+.story-category.category-security,
+.story-category.category-security-safety {
   color: var(--cat-security-ink);
 }
 
-.story-category.category-policy {
+.story-category.category-policy,
+.story-category.category-policy-regulation {
   color: var(--cat-policy-ink);
 }
 
-.story-category.category-hardware {
+.story-category.category-hardware,
+.story-category.category-infrastructure-chips {
   color: var(--cat-hardware-ink);
 }
 
@@ -360,19 +378,9 @@ main {
   color: var(--cat-open-source-ink);
 }
 
-.story-category.category-business {
+.story-category.category-business,
+.story-category.category-industry-economics {
   color: var(--cat-business-ink);
-}
-
-.story-category + .story-source::before {
-  content: "·";
-  margin-right: 0.65rem;
-  color: var(--ink-muted);
-}
-
-.story-source {
-  font-weight: 500;
-  color: var(--ink-muted);
 }
 
 .story-title {
@@ -406,6 +414,10 @@ main {
   font-variant-numeric: oldstyle-nums;
 }
 
+.story-summary + .story-summary {
+  margin-top: 0.6em;
+}
+
 .story-summary-source {
   margin: 0.3rem 0 0;
   font-family: var(--sans);
@@ -417,6 +429,7 @@ main {
   text-underline-offset: 0.18em;
 }
 
+.story-footer,
 .story-source-links,
 .intro-sources {
   display: flex;
@@ -428,6 +441,7 @@ main {
   color: var(--ink-muted);
 }
 
+.story-footer a,
 .story-source-links a,
 .intro-sources a {
   color: var(--accent);
@@ -435,12 +449,39 @@ main {
 }
 
 .intro-sources {
-  margin: 0 auto 1.25rem;
+  margin: 0 auto;
   justify-content: center;
+  overflow-wrap: anywhere;
+}
+
+.story-footer {
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+.story-footer .story-source-links {
+  margin: 0;
+}
+
+.story-coverage summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.story-coverage summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.story-coverage ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  line-height: 1.9;
 }
 
 /* The editor's case for the story — the one element this site has that no
-   feed reader does, so it carries the page's signature: an oxblood rule and
+   feed reader does, so it carries the page's signature: a blue rule and
    the display face in roman. */
 .story-case {
   margin: 0.85rem 0 0;
@@ -459,30 +500,24 @@ main {
   display: block;
   margin: 0 0 0.2rem;
   font-family: var(--sans);
-  font-size: 0.6563rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.story-case > p {
-  margin: 0;
+/* Daily pairs the consequence with an observable next step. A lone note
+   keeps the full measure, as does the update at the top of a follow-up. */
+.briefing-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  column-gap: 1.5rem;
+  align-items: start;
 }
 
-.story-case > p + p {
-  margin-top: 0.7rem;
-}
-
-/* The selection evidence: why this story is on the page at all. */
-.story-why {
-  margin: 0.65rem 0 0;
-  font-family: var(--sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+.story-summary-source + .story-summary {
+  margin-top: 0.75rem;
 }
 
 /* ---- The lead story -------------------------------------------------
@@ -491,7 +526,6 @@ main {
    the lead. */
 
 .lead-story {
-  padding-top: 2rem;
   padding-bottom: 2.1rem;
   border-bottom: 1px solid var(--rule-strong);
   margin-bottom: 0.2rem;
@@ -517,7 +551,7 @@ main {
    run of a front page. */
 
 .brief {
-  grid-template-columns: 2.5rem 1fr;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
   gap: 0 0.8rem;
 }
 
@@ -587,10 +621,10 @@ footer a {
 .archive h2 {
   margin: 0 0 0.75rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--ink-muted);
 }
 
@@ -662,9 +696,9 @@ main.archive {
 /* ---- Colophon ------------------------------------------------------- */
 
 footer {
-  max-width: 44rem;
+  width: min(41.5rem, 100% - 2.5rem);
   margin: 3rem auto 0;
-  padding: 1.25rem 1.25rem 2.5rem;
+  padding: 1.25rem 0 2.5rem;
   border-top: 3px double var(--rule-strong);
   color: var(--ink-muted);
   font-family: var(--sans);
@@ -679,13 +713,56 @@ footer p {
 
 /* ---- Small screens -------------------------------------------------- */
 
+@media (max-width: 39.99rem) {
+  .story-card,
+  .brief {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 0.7rem;
+    padding: 1.25rem 0;
+  }
+
+  .story-content {
+    display: contents;
+  }
+
+  .story-content > :not(.story-meta) {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+  }
+
+  .story-meta {
+    margin: 0;
+  }
+
+  .story-rank,
+  .lead-story .story-rank,
+  .brief .story-rank {
+    font-size: 2rem;
+    line-height: 0.95;
+    font-weight: 250;
+  }
+
+  .story-title {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 28rem) {
+  .masthead-divider {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 30rem) {
   .site-header {
     padding-top: 1.6rem;
   }
 
   .site-title {
-    font-size: 2.15rem;
+    font-size: min(2.6rem, 10vw);
   }
 
   .standfirst {
@@ -696,21 +773,6 @@ footer p {
     flex-direction: column;
     gap: 0.15rem;
     align-items: center;
-  }
-
-  .story-card,
-  .brief {
-    grid-template-columns: 2.4rem 1fr;
-    gap: 0 0.7rem;
-    padding: 1.25rem 0;
-  }
-
-  .story-rank,
-  .lead-story .story-rank,
-  .brief .story-rank {
-    font-size: 2rem;
-    line-height: 0.95;
-    font-weight: 250;
   }
 
   .story-title,

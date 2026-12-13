@@ -419,8 +419,7 @@ def build_ai_edition(
             "what_happened": summary,
             "why_it_matters": why,
             "watch_next": watch,
-            # A flattened summary, for the syndication helpers shared with
-            # the weekly digest (_stories_html renders a single paragraph).
+            # The shared Atom renderer reads the factual account from summary.
             "summary": summary,
             "summary_source_url": url if brief.what_happened else "",
         }

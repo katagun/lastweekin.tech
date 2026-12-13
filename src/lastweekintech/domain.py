@@ -101,6 +101,7 @@ class Story:
     summary_evidence: SummaryEvidence | None = None
     follow_up: EarlierCoverage | None = None
     why_evidence: tuple[EvidenceReference, ...] = ()
+    reviewed_headline: str = ""
 
 
 @dataclass

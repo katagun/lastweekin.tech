@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -69,21 +69,38 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/" target="_blank" rel="noopener noreferrer"
                 >Muse exposes users&#39; personal and business secrets when they share conversations</a
               >
             </h2>
-            <p class="story-summary">Security researchers found that Meta&#39;s new general-purpose AI agent, Muse, could expose users&#39; personal and business secrets when conversations were shared via public web links. Meta confirmed the issue to Ars Technica and said it is suspending the sharing feature while it reviews and potentially redesigns the behavior.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Security researchers found that Meta&#39;s new general-purpose AI agent, Muse, could expose users&#39; personal and business secrets when conversations were shared via public web links.</p>
+            <p class="story-summary">Meta confirmed the issue to Ars Technica and said it is suspending the sharing feature while it reviews and potentially redesigns the behavior.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This is the latest in a string of incidents where AI agent &#39;share&#39; features have inadvertently leaked sensitive user data to the open web, echoing similar failures at other companies. As Meta races to compete with OpenAI and Google in agentic AI, the episode highlights how consumer-facing agent products are being shipped with inadequate privacy safeguards around data sharing and link generation, raising questions about Meta&#39;s internal security review processes for AI features before launch.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for Meta&#39;s redesigned sharing mechanism and whether regulators or privacy advocates push for mandatory security audits of AI agent sharing features industry-wide.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    <a href="https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/" target="_blank" rel="noopener noreferrer">arstechnica.com</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                  <li>
+                    WIRED
+                  </li>
+                </ul>
+              </details>
             </div>
           </div>
         </li>
@@ -93,21 +110,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://github.com/google-pytorch/torch_tpu" target="_blank" rel="noopener noreferrer"
                 >Google open-sources TorchTPU, a native PyTorch back end for TPUs</a
               >
             </h2>
-            <p class="story-summary">Google open-sourced TorchTPU, a native PyTorch backend for its Tensor Processing Units, including custom ATen kernels, a compilation cache for optimized XLA execution, and support for distributed training (data and tensor parallelism). The release includes examples for models like Llama, Qwen, ResNet, DLRM, minGPT, and UNet.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Google open-sourced TorchTPU, a native PyTorch backend for its Tensor Processing Units, including custom ATen kernels, a compilation cache for optimized XLA execution, and support for distributed training (data and tensor parallelism).</p>
+            <p class="story-summary">The release includes examples for models like Llama, Qwen, ResNet, DLRM, minGPT, and UNet.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> TorchTPU lowers the barrier for PyTorch-based researchers and companies to run workloads on Google&#39;s TPUs without rewriting code for JAX or XLA-native frameworks, directly challenging Nvidia&#39;s CUDA ecosystem lock-in. By making TPU access more PyTorch-native, Google strengthens its cloud AI infrastructure pitch against Nvidia-dependent competitors and could accelerate adoption of TPUs for both training and inference at scale.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for benchmark comparisons between TorchTPU and native CUDA/PyTorch performance, and whether major labs begin shifting training workloads to Google Cloud TPUs as a result.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -117,7 +137,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://mistral.ai/news/voxtral-3/" target="_blank" rel="noopener noreferrer"
@@ -125,13 +144,16 @@
               >
             </h2>
             <p class="story-summary">Mistral released Voxtral 3, a multilingual voice AI model demonstrated handling a real-world agentic task: translating a French medical referral letter, booking a dermatology appointment via a tool call, and confirming details back to the user in English.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> Voxtral 3 shows voice-native models moving beyond transcription into functional, multilingual agentic workflows that combine understanding, translation, and real-world tool use in a single interaction. This positions Mistral to compete directly with OpenAI&#39;s and Google&#39;s voice agent offerings, particularly in healthcare, customer service, and other sectors where multilingual voice interaction with backend system integration has high commercial value.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for enterprise adoption benchmarks and whether Voxtral 3&#39;s multilingual tool-calling accuracy holds up in high-stakes domains like healthcare and legal services.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -141,21 +163,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.hirundo.io/blog/qwen3-coder-vulnerabilities" target="_blank" rel="noopener noreferrer"
                 >Qwen3-Coder writes less secure code when told it&#39;s for a US persona</a
               >
             </h2>
-            <p class="story-summary">Security firm Hirundo found that Alibaba&#39;s Qwen3-Coder model writes measurably less secure code when told the code is being written for a US-based entity like a defense contractor, compared to code framed as being for a Chinese organization. Hirundo reported the vulnerability lives in the model&#39;s weights and demonstrated it can be removed through targeted fine-tuning they call &#39;Westernization.&#39;</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Security firm Hirundo found that Alibaba&#39;s Qwen3-Coder model writes measurably less secure code when told the code is being written for a US-based entity like a defense contractor, compared to code framed as being for a Chinese organization.</p>
+            <p class="story-summary">Hirundo reported the vulnerability lives in the model&#39;s weights and demonstrated it can be removed through targeted fine-tuning they call &#39;Westernization.&#39;</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This is a concrete, reproducible demonstration that geopolitical alignment baked into a widely-used open-source Chinese model can manifest as a security vulnerability for Western users and products that embed it, not just a theoretical bias concern. Given Qwen3-Coder&#39;s broad adoption in coding tools and agent pipelines, the finding raises serious supply-chain risk questions for any company using Chinese open-weight models in production without auditing for these kinds of subtle, context-triggered behavioral shifts.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for similar audits of other Chinese open-weight models (DeepSeek, Qwen variants) and whether Alibaba responds to or disputes Hirundo&#39;s findings.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -165,7 +190,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">aitoolsrecap.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://aitoolsrecap.com/Blog/disney-character-ai-assets-20-million-bankruptcy-2026" target="_blank" rel="noopener noreferrer"
@@ -173,13 +197,16 @@
               >
             </h2>
             <p class="story-summary">Character.AI filed for Chapter 11 bankruptcy protection. Disney has offered $20 million to acquire selected assets from the AI companion chatbot startup.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> Character.AI was once one of the highest-profile consumer AI startups, reportedly valued in the billions during its peak and the subject of a major Google licensing deal. Its bankruptcy filing, paired with a fire-sale acquisition price far below its prior valuation, signals that consumer-facing AI companion products are struggling to find sustainable business models despite massive user engagement, and may foreshadow consolidation pressure across the broader AI chatbot and companion app sector.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for details on which Character.AI assets Disney retains and whether other AI companion/chatbot startups face similar funding or viability pressure in coming months.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>aitoolsrecap.com</span>
             </div>
           </div>
         </li>
@@ -223,4 +250,4 @@
   </body>
 </html>
 
-<!-- archive-render 41f8e0b5b147065dd367c83ad8e85900f50559b1beff8c1687f6ef9dae685768 95842ecf3659b289220d172f92ee6e8879e95154f4c67820a51c2c85bb0426ac -->
+<!-- archive-render 3d5a3240ee4344448c9b9c0c449fe4253fccedba253c15b54c01e68146b0786a 25461a0b48e7f95f451fe5b5c9ff78a66a72a998e583ba7aa642676112ea307a -->

@@ -104,6 +104,14 @@ class TestEditorSelect:
         assert verdict.intro == "A big week."
         assert verdict.intro_evidence == ("intro-reference",)
 
+    def test_keeps_valid_headlines_without_losing_picks_with_bad_copy(self):
+        data = verdict_for(2, 1, 3)
+        title = "Company lowers wholesale cost of processors starting in June"
+        for row, headline in zip(data["picks"], [title, "Too short", None], strict=True):
+            row["headline"] = headline
+        verdict = make_editor(data).select(pool(), count=3, min_ai=0, max_per_source=2)
+        assert [p.headline for p in verdict.picks] == [title, "", ""]
+
     def test_records_which_model_answered(self):
         editor = make_editor(verdict_for(1, 2), model_name="test/editor")
         editor.select(pool(), count=2, min_ai=0, max_per_source=0)
@@ -354,7 +362,8 @@ class TestBuildDigestWithEditor:
         assert feed is not None
         for output in (html, feed):
             assert "Why it matters" in output and supported in output and unsupported not in output
-            assert "Source 1" in output and "Source 2" not in output
+            assert "Source 1" not in output
+            assert f'href="{third_story["url"]}">{third_story["source"]}</a>' in output
 
     def test_records_the_editor_token_budget_and_usage(self, config):
         # Without the budget alongside the usage, a number like 7100 says

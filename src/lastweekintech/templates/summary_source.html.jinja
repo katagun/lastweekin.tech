@@ -1,17 +1,32 @@
-{% set reporting_url = story.summary_source_url %}
-{% set analysis_url = story.why_source_urls | first | default('') %}
-{% if reporting_url or analysis_url %}
-<p class="story-source-links">
-  <span>Source{% if analysis_url and reporting_url and analysis_url != reporting_url %}s{% endif %}</span>
-  {% if reporting_url %}
-  {% set reporting_label = story.source if story.source and reporting_url == story.url else 'Reporting' %}
-  <a href="{{ reporting_url }}" target="_blank" rel="noopener noreferrer"
-    aria-label="{{ reporting_label }} · Read the source for {{ story.title }}"
-    >{{ reporting_label }}</a>
-  {% endif %}
-  {% if analysis_url and analysis_url != reporting_url %}
-  <a href="{{ analysis_url }}" target="_blank" rel="noopener noreferrer"
-    aria-label="Analysis source for {{ story.title }}">Analysis</a>
-  {% endif %}
-</p>
-{% endif %}
+            <div class="story-footer">
+              {% if story.citations %}
+              <p class="story-source-links">
+                {% for url, label in story.citations.items() %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer"
+                  aria-label="{{ label }} · {{ 'Read the source' if url == story.summary_source_url else 'Analysis source' }} for {{ story.title }}"
+                  >{{ label }}</a>
+                {% endfor %}
+              </p>
+              {% elif story.source %}
+              <span>{{ story.source }}</span>
+              {% endif %}
+              {% if story.outlets | length > 1 %}
+              <details class="story-coverage">
+                <summary>View {{ 'both' if story.outlets | length == 2 else 'all ' ~ story.outlets | length }} sources</summary>
+                <ul aria-label="Covered by {{ story.outlets | length }} outlets">
+                  {% for name, url in story.outlets.items() %}
+                  <li>
+                    {% if url %}
+                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
+                    {% else %}
+                    {{ name }}
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+                </ul>
+              </details>
+              {% endif %}
+              {% if signals %}
+              <span class="story-why">{{ signals | join(' · ') }}</span>
+              {% endif %}
+            </div>

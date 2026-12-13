@@ -49,7 +49,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="{{ root }}index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -87,7 +87,6 @@
               {% if theme %}
               <span class="story-category category-{{ theme_slug }}">{{ theme }}</span>
               {% endif %}
-              <span class="story-source">{{ story.source }}</span>
             </p>
             <h2 class="story-title">
               {% if story.url %}
@@ -108,18 +107,18 @@
               >
             </p>
             {% endif %}
-            {% if story.what_happened %}
-            <p class="story-summary">{{ story.what_happened }}</p>
-            {% endif %}
+            {% for paragraph in story.paragraphs %}
+            <p class="story-summary">{{ paragraph }}</p>
+            {% endfor %}
             {% if story.why_it_matters or story.watch_next %}
-            <div class="story-case">
+            <div class="briefing-notes">
               {% if story.why_it_matters %}
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> {{ story.why_it_matters }}
               </p>
               {% endif %}
               {% if story.watch_next %}
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> {{ story.watch_next }}
               </p>
               {% endif %}

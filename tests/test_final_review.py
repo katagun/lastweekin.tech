@@ -6,6 +6,7 @@ from unittest.mock import Mock
 import pytest
 from conftest import make_article, make_story
 
+from lastweekintech import pipeline
 from lastweekintech.briefer import Briefer, brief_citations
 from lastweekintech.config import get_config
 from lastweekintech.domain import Digest, SummaryEvidence
@@ -113,3 +114,22 @@ def test_weekly_review_uses_actual_summary_source_and_clears_rejected_notes(stor
     assert not story.why and not story.why_evidence
     assert not digest.intro and not digest.intro_evidence
     assert [a.stage for a in editor.budget.attempts] == ["weekly_repair", "weekly_final_review"]
+
+
+@pytest.mark.parametrize("approved", [["headline-1", "summary-1"], ["summary-1"], ["headline-1"]])
+def test_weekly_headline_needs_approval_for_both_title_and_summary(story, approved):
+    headline = "Company lowers wholesale cost of processors starting in June"
+    story.summary = f"{FACT} {CONTEXT}"
+    story.summary_evidence = SummaryEvidence(story.articles[0].url, story.summary, "model")
+    complete = Mock(return_value=Completion(json.dumps({"approved": approved})))
+    editor = Editor(get_config().editor, complete=complete)
+    editor.review(Digest([story]), {id(story): headline})
+    fields = json.loads(complete.call_args.args[1][-1]["content"])["fields"]
+    assert {row["id"]: row["evidence"] for row in fields}["headline-1"] == [f"{FACT} {CONTEXT}"]
+    [published] = pipeline.build_edition([story], "2026-08-10")["stories"]
+    if len(approved) == 2:
+        assert published["title"] == headline
+        assert published["source_title"] == story.title
+    else:
+        assert published["title"] == story.title
+        assert "source_title" not in published

@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -69,21 +69,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://unemploymentlabs.com/checkpoint-forensics" target="_blank" rel="noopener noreferrer"
                 >Chinese frontier AI models carry the fingerprint of export-controlled GPUs</a
               >
             </h2>
-            <p class="story-summary">A forensic analysis of publicly released AI models from DeepSeek, Moonshot AI, MiniMax and Ant Group found numerical patterns matching Nvidia&#39;s export-controlled Blackwell GPUs in six models released since April 2026. Earlier models from the same companies instead matched Nvidia&#39;s older, non-restricted Hopper generation chips.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">A forensic analysis of publicly released AI models from DeepSeek, Moonshot AI, MiniMax and Ant Group found numerical patterns matching Nvidia&#39;s export-controlled Blackwell GPUs in six models released since April 2026.</p>
+            <p class="story-summary">Earlier models from the same companies instead matched Nvidia&#39;s older, non-restricted Hopper generation chips.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This is hard technical evidence that Chinese AI labs have circumvented US export controls to access Nvidia&#39;s most advanced hardware, undermining the premise that chip restrictions can meaningfully slow China&#39;s frontier AI progress. It raises urgent questions about smuggling networks, reseller compliance, and whether current enforcement mechanisms are fundamentally inadequate given how quickly restricted hardware is finding its way into training runs.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Expect US Commerce Department and congressional scrutiny of the smuggling pathways these models imply, alongside pressure on Nvidia to explain how Blackwell chips reached these companies despite controls.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -93,7 +96,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer" target="_blank" rel="noopener noreferrer"
@@ -101,13 +103,16 @@
               >
             </h2>
             <p class="story-summary">A new open-source release introduced Edge0-145B and Edge0-120B, described as the world&#39;s first open-source on-device AI models at 145 billion parameters, along with a unified inference framework and deployment tools. The models target coding, reasoning, and agentic tasks previously requiring cloud-hosted frontier models.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> On-device models at this scale challenge the long-standing tradeoff between local hardware constraints and frontier-level capability, potentially shifting workloads away from cloud APIs and their associated fees and data-handling requirements. If performance claims hold up under independent benchmarking, this could meaningfully accelerate enterprise and consumer adoption of fully local AI agents that don&#39;t depend on provider infrastructure.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for independent benchmarks comparing Edge0-145B against cloud frontier models like GPT and Claude on coding and agentic tasks, and for hardware vendors&#39; responses around memory and bandwidth requirements needed to run it.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -117,7 +122,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">abcnews.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://abcnews.com/Technology/wireStory/advocacy-groups-sue-ai-giants-freeze-new-models-138081070" target="_blank" rel="noopener noreferrer"
@@ -125,13 +129,16 @@
               >
             </h2>
             <p class="story-summary">A coalition of online safety and consumer advocacy groups filed a lawsuit in San Francisco Superior Court against five leading AI companies seeking to halt further frontier-model development. The suit alleges the companies cannot prevent their own systems from causing &#34;catastrophic&#34; harm.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This marks an escalation from advocacy and regulatory pressure to direct litigation attempting to legally freeze AI development, a strategy that—if it gains traction—could set precedent for courts intervening in technology deployment timelines. Even if unsuccessful, the suit adds to mounting legal and political pressure on major AI labs following a midterm election cycle that intensified scrutiny of the industry&#39;s pace.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch which five companies are named as defendants and how they respond, plus whether any court grants even a temporary injunction that could set a legal precedent for AI development moratoriums.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>abcnews.com</span>
             </div>
           </div>
         </li>
@@ -141,7 +148,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">aiweekly.co</span>
             </p>
             <h2 class="story-title">
               <a href="https://aiweekly.co/ai-news-today/edition/2026-11-13" target="_blank" rel="noopener noreferrer"
@@ -149,13 +155,16 @@
               >
             </h2>
             <p class="story-summary">Anthropic has agreed to lease a 910-megawatt data center campus from Riot Platforms in Texas under a 15-year deal. The agreement secures long-term dedicated power and compute capacity for Anthropic&#39;s AI infrastructure needs.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> Long-duration, large-scale power leases like this reflect how AI labs are increasingly locking in energy and compute capacity years in advance, treating power availability as a strategic bottleneck on par with chip supply. It signals Anthropic&#39;s confidence in sustained demand growth and underscores how AI infrastructure buildouts are reshaping real estate, power grid, and crypto-mining-adjacent industries as former bitcoin infrastructure gets repurposed for AI.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Track whether other AI labs pursue similar direct leases with crypto-mining or energy infrastructure firms, and how this affects regional power grid capacity and pricing in Texas.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>aiweekly.co</span>
             </div>
           </div>
         </li>
@@ -165,7 +174,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">rss.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://rss.com/podcasts/aidea-daily/3314570/" target="_blank" rel="noopener noreferrer"
@@ -173,13 +181,16 @@
               >
             </h2>
             <p class="story-summary">TSMC is reportedly planning to invest roughly $1 billion in both Anthropic and OpenAI. The move would deepen financial ties between the world&#39;s dominant chip foundry and two of the leading frontier AI labs.</p>
-            <div class="story-case">
-              <p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> A chipmaker investing directly in AI labs represents a notable vertical integration move, aligning TSMC&#39;s manufacturing roadmap and capacity planning more closely with the demand signals from its biggest eventual customers. It also reflects how capital is flowing in multiple directions across the AI supply chain—from labs to cloud providers to chipmakers—blurring traditional customer-supplier boundaries and raising questions about concentration risk if TSMC&#39;s fortunes become increasingly tied to a handful of AI labs&#39; success.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for confirmation of deal terms and whether other foundries or chip designers follow with similar strategic investments in frontier AI labs.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>rss.com</span>
             </div>
           </div>
         </li>
@@ -223,4 +234,4 @@
   </body>
 </html>
 
-<!-- archive-render a3571f189957739d762dbd9760ba75d5979183c1e80f1dd16ce421021f075d6e 2dcdbe34b55bb59d60a3964bd9381e73548addfc36fc32ae612bfca1cb654499 -->
+<!-- archive-render 18c258c38701e244293273ffcc5339c4e52d1c6b0565db0f3d2089e54b8f89bb dcd44079d0f8be5aab0e5aee2600f08ee5e267d3892a348d2ad45d0482524afe -->

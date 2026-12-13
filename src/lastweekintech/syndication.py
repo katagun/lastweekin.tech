@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from lastweekintech.text import article_url
+from lastweekintech.text import article_url, summary_paragraphs
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -182,7 +182,7 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
         title = _esc(story.get("title")) or "Untitled"
         url = _esc(article_url(story.get("url")))
         source = _esc(story.get("source"))
-        summary = _esc(story.get("summary"))
+        summary = story.get("summary") or ""
         source_url = _esc(article_url(story.get("summary_source_url")))
 
         headline = f'<a href="{url}">{title}</a>' if url else title
@@ -204,7 +204,8 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
             else:
                 follow_up = None
         if summary:
-            body += f"<p>{summary}</p>"
+            paragraphs = summary_paragraphs(str(summary), daily=bool(ai_daily_base))
+            body += "".join(f"<p>{_esc(paragraph)}</p>" for paragraph in paragraphs)
         if source_url and (summary or isinstance(follow_up, dict)):
             body += f'<p><a href="{source_url}">Read the source</a></p>'
         if ai_daily_base:
@@ -224,11 +225,10 @@ def _stories_html(edition: dict[str, Any], ai_daily_base: str = "") -> str:
     intro = ""
     if edition.get("intro_evidence") and (text := _esc(edition.get("intro"))):
         intro = f"<p>{text}</p>"
-        sources = evidence_urls(edition["intro_evidence"])
+        sources = intro_sources(edition)
         if sources:
             links = " · ".join(
-                f'<a href="{_esc(url)}">Source {index}</a>'
-                for index, url in enumerate(sources, start=1)
+                f'<a href="{_esc(url)}">{_esc(label)}</a>' for url, label in sources.items()
             )
             intro += f"<p>{links}</p>"
     return intro + "<ol>" + "".join(items) + "</ol>"
@@ -246,20 +246,82 @@ def evidence_urls(references: object) -> list[str]:
     )
 
 
+def _hostname(url: str) -> str:
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+# Daily uses domains for publisher limits. Keep those identifiers in the
+# archive, but use publication names where we know the masthead.
+_PUBLICATIONS = {
+    "bleepingcomputer.com": "BleepingComputer",
+    "engadget.com": "Engadget",
+    "extremetech.com": "ExtremeTech",
+    "livemint.com": "Mint",
+    "techcrunch.com": "TechCrunch",
+    "techspot.com": "TechSpot",
+    "thehackernews.com": "The Hacker News",
+    "theregister.com": "The Register",
+    "theverge.com": "The Verge",
+    "tomshardware.com": "Tom's Hardware",
+    "wired.com": "WIRED",
+}
+
+
+def _outlets(story: dict[str, Any]) -> dict[str, str]:
+    """Older archives have names but only the headline outlet's link."""
+    links = story.get("source_urls")
+    urls = dict(links) if isinstance(links, dict) else {}
+    verified = story.get("source_verification")
+    if isinstance(verified, list):
+        for report in verified:
+            if isinstance(report, dict) and isinstance(publisher := report.get("publisher"), str):
+                if url := article_url(report.get("url")):
+                    urls.setdefault(publisher, url)
+    outlets = {}
+    for name in story.get("sources", []):
+        url = article_url(story.get("url") if name == story.get("source") else urls.get(name))
+        # Hacker News links to the submitted article, not its discussion.
+        label = _hostname(url) if url and name == "Hacker News" else name
+        outlets[_PUBLICATIONS.get(label, label)] = url
+    return outlets
+
+
+def intro_sources(edition: dict[str, Any]) -> dict[str, str]:
+    labels = {
+        url: name for story in edition["stories"] for name, url in _outlets(story).items() if url
+    }
+    return {
+        url: labels.get(url) or _hostname(url)
+        for url in evidence_urls(edition.get("intro_evidence"))
+    }
+
+
+def _story_view(story: dict[str, Any]) -> dict[str, Any]:
+    reporting = article_url(story.get("summary_source_url"))
+    analysis = evidence_urls(story.get("why_evidence"))
+    outlets = _outlets(story)
+    labels = {url: name for name, url in outlets.items()}
+    return {
+        **story,
+        "url": article_url(story.get("url")),
+        "summary_source_url": reporting,
+        "outlets": outlets,
+        "citations": {
+            url: labels.get(url) or _hostname(url) for url in [reporting, *analysis] if url
+        },
+        "paragraphs": summary_paragraphs(
+            str(story.get("what_happened", story.get("summary")) or ""),
+            daily="what_happened" in story,
+        ),
+    }
+
+
 def with_safe_links(edition: dict[str, Any]) -> dict[str, Any]:
     """Render historical story links through the same policy as new intake."""
     return {
         **edition,
-        "intro_source_urls": evidence_urls(edition.get("intro_evidence")),
-        "stories": [
-            {
-                **story,
-                "url": article_url(story.get("url")),
-                "summary_source_url": article_url(story.get("summary_source_url")),
-                "why_source_urls": evidence_urls(story.get("why_evidence")),
-            }
-            for story in edition["stories"]
-        ],
+        "intro_sources": intro_sources(edition),
+        "stories": [_story_view(story) for story in edition["stories"]],
     }
 
 

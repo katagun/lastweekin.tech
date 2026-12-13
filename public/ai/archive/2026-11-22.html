@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -69,21 +69,35 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener noreferrer"
                 >Verification files for the Lean proof of the Riemann Hypothesis</a
               >
             </h2>
-            <p class="story-summary">MIT mathematician Andrew Sutherland announced verification checks on a Lean-formalized proof of the Riemann Hypothesis, with checks run using Claude Code. The published Lean source compiles without errors, the five headline theorems depend only on standard axioms, and the proof has been independently verified by two separate kernels (nanoda and con-leche) plus lean4lean.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">MIT mathematician Andrew Sutherland announced verification checks on a Lean-formalized proof of the Riemann Hypothesis, with checks run using Claude Code.</p>
+            <p class="story-summary">The published Lean source compiles without errors, the five headline theorems depend only on standard axioms, and the proof has been independently verified by two separate kernels (nanoda and con-leche) plus lean4lean.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This represents a significant test case for AI-assisted formal verification of major mathematical claims, showing how coding agents like Claude Code can be used to systematically check complex, multi-module proof systems at scale. If the underlying mathematical claim holds up to full scrutiny, the role AI tools played in verification (not discovery) of such a landmark result would be a notable milestone for AI-human collaboration in formal mathematics.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for whether the remaining checks complete without issues and how the broader mathematics community receives and further scrutinizes the written mathematical claims, separate from the Lean verification itself.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener noreferrer">math.mit.edu</a>
+                  </li>
+                  <li>
+                    Techmeme
+                  </li>
+                </ul>
+              </details>
             </div>
           </div>
         </li>
@@ -93,21 +107,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" target="_blank" rel="noopener noreferrer"
                 >Data Processing Incidents on Inference Providers</a
               >
             </h2>
-            <p class="story-summary">OpenRouter disclosed that security researchers found certain AI inference providers had data compromised or were not upholding their stated data policies. OpenRouter stated its own systems were not breached, but confirmed new findings specific to individual third-party inference providers and is maintaining a live list of security announcements.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">OpenRouter disclosed that security researchers found certain AI inference providers had data compromised or were not upholding their stated data policies.</p>
+            <p class="story-summary">OpenRouter stated its own systems were not breached, but confirmed new findings specific to individual third-party inference providers and is maintaining a live list of security announcements.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> As AI inference increasingly runs through multi-provider marketplaces and routing services, this incident highlights systemic risk in the AI supply chain: customers often don&#39;t know which backend providers are actually processing their prompts or whether those providers honor privacy commitments. This erodes trust in API-based AI services at a moment when enterprises are rapidly scaling sensitive LLM usage.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for which specific providers are named in OpenRouter&#39;s disclosure list and whether enterprise customers demand stronger contractual data-handling guarantees from inference marketplaces.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -117,21 +134,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank" rel="noopener noreferrer"
                 >AI Supply Chain Security: What Canary Tokens Found</a
               >
             </h2>
-            <p class="story-summary">Dragos researcher HD Moore reported sending nearly two million AI prompts containing unique, trackable canary-token secrets to AI providers over a five-month period (July-November 2026) to test data handling. The research found security breaches, prompt theft, and widespread failures by AI providers to protect customer data.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Dragos researcher HD Moore reported sending nearly two million AI prompts containing unique, trackable canary-token secrets to AI providers over a five-month period (July-November 2026) to test data handling.</p>
+            <p class="story-summary">The research found security breaches, prompt theft, and widespread failures by AI providers to protect customer data.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This large-scale canary-token study provides empirical evidence that AI providers broadly mishandle sensitive data submitted through prompts, a critical concern as enterprises feed proprietary and regulated information into third-party AI systems. It adds to mounting evidence that the AI inference supply chain lacks consistent security hygiene, with direct implications for compliance, liability, and customer trust.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for which specific AI providers are named as failing data protection standards and whether this prompts regulatory scrutiny or new contractual data-security requirements in enterprise AI procurement.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -141,21 +161,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026" target="_blank" rel="noopener noreferrer"
                 >Together.ai: Prompt Leakage for Requests</a
               >
             </h2>
-            <p class="story-summary">Together AI notified customers of a security incident where an unauthorized party downloaded stored prompt samples submitted to its serverless inference service during June and July 2026. The breach occurred after a credential for a private repository was exposed in a public code repository, and Together AI is still reviewing which customers require direct notification.</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Together AI notified customers of a security incident where an unauthorized party downloaded stored prompt samples submitted to its serverless inference service during June and July 2026.</p>
+            <p class="story-summary">The breach occurred after a credential for a private repository was exposed in a public code repository, and Together AI is still reviewing which customers require direct notification.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> This is a concrete, named breach confirming the broader pattern of AI infrastructure providers mishandling customer prompt data, following disclosures about data compromise across inference providers industry-wide. It underscores that even routine engineering practices, like testing credential hygiene, can expose sensitive customer prompts at scale, raising stakes for enterprises relying on third-party inference services for proprietary workloads.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for Together AI&#39;s full customer notification list and whether affected enterprise customers pursue contractual remedies or shift workloads to providers with stronger data isolation guarantees.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -165,21 +188,24 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse" target="_blank" rel="noopener noreferrer"
                 >International UN talks on controlling use of autonomous weapons collapse</a
               >
             </h2>
-            <p class="story-summary">Week-long UN talks in Geneva aimed at establishing a negotiating mandate for a legally binding treaty on autonomous weapons collapsed after all-night negotiations failed to overcome Russian objections. Despite an overwhelming majority of states wanting a binding treaty process, the conference adopted a much weaker non-binding option asking countries to &#39;elaborate by consensus.&#39;</p>
-            <div class="story-case">
-              <p>
+            <p class="story-summary">Week-long UN talks in Geneva aimed at establishing a negotiating mandate for a legally binding treaty on autonomous weapons collapsed after all-night negotiations failed to overcome Russian objections.</p>
+            <p class="story-summary">Despite an overwhelming majority of states wanting a binding treaty process, the conference adopted a much weaker non-binding option asking countries to &#39;elaborate by consensus.&#39;</p>
+            <div class="briefing-notes">
+              <p class="story-case">
                 <span class="story-case-label">Why it matters</span> The breakdown signals that international governance of AI-enabled autonomous weapons systems remains stalled despite years of effort, leaving a widening gap between rapid military AI deployment and any binding global rules. This failure effectively cedes the pace-setting role to individual states and militaries developing autonomous weapons systems unilaterally, with no enforceable international check.
               </p>
-              <p>
+              <p class="story-case">
                 <span class="story-case-label">What to watch</span> Watch for whether individual nations or blocs (EU, NATO members) pursue separate binding commitments outside the UN consensus process, and how this affects ongoing military AI procurement debates.
               </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
             </div>
           </div>
         </li>
@@ -223,4 +249,4 @@
   </body>
 </html>
 
-<!-- archive-render 8c7cb75deca2d44e8518d7d9185526b60bd209325e3e734bd253fd4056cf322a 703d2c979c418c446d75d132f51701079af4044f8b5f04b59edaf5f7648b317d -->
+<!-- archive-render f6e08e60a42fd417fa1f3358c508002eccb582bf95b7e2deecf36e71f00e61ef f9e343ea34cdeb5c0ee26d78acf87bb675f9669b555ab743a0da20b697eab4de -->

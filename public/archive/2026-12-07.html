@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -60,10 +60,11 @@
     </header>
 
     <main>
-<p class="standfirst">Two AI labs independently found weaknesses in the mathematics behind internet security. The labs say the findings leave post-quantum standards intact, an important distinction for organizations deciding where to invest in upgrades.</p>
+<p class="standfirst">AI labs found weaknesses in internet cryptography. Chinese open-weight models gained on proprietary rivals. Game studios can now use the same neural rendering code on AMD, Intel and Nvidia chips.</p>
 <p class="intro-sources">
-  <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">Source 1</a>
-  <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Source 2</a>
+  <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">The Hacker News</a>
+  <a href="https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471">The Register</a>
+  <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html">TechSpot</a>
 </p>
 
       <ol class="story-list" id="stories">
@@ -77,26 +78,38 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer"
-                >OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing</a
+                >OpenAI and Anthropic Find Weaknesses in Internet Cryptography</a
               >
             </h2>
-            <p class="story-summary">OpenAI and Anthropic separately discovered cryptographic weaknesses in mathematics underlying internet security systems during tests of unreleased AI models, which prompted the U.S. National Security Agency to issue a migration warning on Wednesday urging organizations to accelerate adoption of quantum-resistant cryptography standards. Both companies are moving their systems to post-quantum cryptography by mid-2027, years ahead of schedule, while withholding details about their discoveries and implementing safeguards to prevent their models from enabling new attacks on widely used cryptography. The weaknesses pose no immediate threat to the public and do not affect NIST&#39;s post-quantum standards, according to statements from OpenAI, Anthropic, the NSA, and the Office of the National Cyber Director. Major technology companies including Google, Microsoft, Amazon, and Apple have signed an industry pledge supporting faster adoption of the new standards, with Google Chrome, Mozilla, Cloudflare, and Let&#39;s Encrypt all accelerating their transitions to quantum-resistant cryptography.</p>
+            <p class="story-summary">While testing unreleased AI models, OpenAI and Anthropic independently found weaknesses in the mathematics behind internet security. The US National Security Agency urged organizations to speed up their switch to quantum-resistant cryptography.</p>
+            <p class="story-summary">The labs say the findings pose no immediate threat to the public and leave NIST’s post-quantum standards intact. Both companies aim to move their critical systems to those standards by mid-2027.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Independent discoveries by two labs give security teams a reason to revisit migration plans even before the research becomes public.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer"
-    aria-label="The Hacker News · Read the source for OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing"
-    >The Hacker News</a>
-</p>
-            <p class="story-why" title="BleepingComputer, The Hacker News, The Verge">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 3 outlets
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Hacker News · Read the source for OpenAI and Anthropic Find Weaknesses in Internet Cryptography"
+                  >The Hacker News</a>
+              </p>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                  <li>
+                    <a href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography" target="_blank" rel="noopener noreferrer">The Verge</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -109,26 +122,36 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener noreferrer"
-                >How far behind are open-weight models?</a
+                >Chinese Open-Weight AI Models Narrow the Gap With US Rivals</a
               >
             </h2>
-            <p class="story-summary">Chinese open-weight AI models have narrowed their performance gap with proprietary US models to approximately six months, according to recent analysis by Epoch AI, with Moonshot AI&#39;s Kimi K3.1 Pro matching Anthropic&#39;s Claude Fable 5.1 just 93 days after release. US open-weight models like Amazon Ergo and Meta&#39;s Llama have fallen further behind their proprietary counterparts, with gaps ranging from 71 days to over a year, though security researchers at Novee found that Western open-weight models have recently improved in AI security benchmarking and now perform comparably to Chinese mid-tier alternatives. The narrowing gap may be partly attributed to anti-distillation measures implemented by Anthropic and OpenAI in 2026 to prevent model copying, while Chinese companies continue aggressive release cycles, particularly in December and January.</p>
+            <p class="story-summary">Chinese open-weight models now trail leading proprietary US models by about six months, according to Epoch AI. In one comparison, Moonshot AI’s Kimi K3.1 Pro matched Claude Fable 5.1 just 93 days after Anthropic released it.</p>
+            <p class="story-summary">US open-weight models have lost ground. The lag for models such as Amazon’s Ergo and Meta’s Llama ranged from 71 days to more than a year.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A shorter wait for comparable open models could give buyers more leverage when negotiating long contracts for proprietary systems.
+              <span class="story-case-label">Why it matters</span> A shorter wait for comparable open models could give buyers more leverage when negotiating long contracts for proprietary AI systems.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471" target="_blank" rel="noopener noreferrer"
-    aria-label="Reporting · Read the source for How far behind are open-weight models?"
-    >Reporting</a>
-</p>
-            <p class="story-why" title="Hacker News, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>824 points on Hacker News · Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Register · Read the source for Chinese Open-Weight AI Models Narrow the Gap With US Rivals"
+                  >The Register</a>
+              </p>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener noreferrer">sebastianraschka.com</a>
+                  </li>
+                  <li>
+                    <a href="https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471" target="_blank" rel="noopener noreferrer">The Register</a>
+                  </li>
+                </ul>
+              </details>
+              <span class="story-why">824 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -141,26 +164,35 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer"
-                >Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a
+                >JetBrains Patches Critical Flaw in Self-Hosted TeamCity Build Servers</a
               >
             </h2>
-            <p class="story-summary">JetBrains disclosed a critical authentication bypass vulnerability (CVE-2026-136858, CVSS 9.1) affecting all on-premises versions of TeamCity that allows unauthenticated attackers to impersonate authorized build agents and intercept builds, access secrets, and tamper with artifacts. The flaw has been patched in versions 2026.1.7, 2026.2.3, and 2026.3, with a security plugin available for earlier versions, while TeamCity Cloud users are unaffected. Security researcher watchTowr reported observing active exploitation attempts that require guessing build agent IDs, which start at &#34;1&#34; and increment sequentially, making the attack relatively straightforward. JetBrains recommends customers update immediately or apply mitigations such as restricting access to the /app/agents endpoint through reverse proxy configuration.</p>
+            <p class="story-summary">JetBrains disclosed a critical flaw in TeamCity that could let an attacker impersonate a trusted build agent, read secrets and alter software before release. Security researchers at watchTowr reported seeing attempts to exploit it.</p>
+            <p class="story-summary">For self-hosted installations, JetBrains released fixes in TeamCity 2026.1.7, 2026.2.3 and 2026.3, along with a security plugin for earlier versions. The flaw does not affect TeamCity Cloud users.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A compromised build service can undermine confidence in every release it produces, making this a concern for software customers as well as developers.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer"
-    aria-label="The Hacker News · Read the source for Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication"
-    >The Hacker News</a>
-</p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Hacker News · Read the source for JetBrains Patches Critical Flaw in Self-Hosted TeamCity Build Servers"
+                  >The Hacker News</a>
+              </p>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    BleepingComputer
+                  </li>
+                  <li>
+                    <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -173,26 +205,25 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer"
-                >MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a
+                >MiniMax Unveils M4 With a Million-Token Context Window</a
               >
             </h2>
-            <p class="story-summary">MiniMax has released MiniMax-M4, an open-weight multimodal Mixture-of-Experts model with 2.74 trillion total parameters and a 1 million-token context window designed for high compute efficiency. The model incorporates hardware-aware optimizations including MiniMax Sparse Attention 2 and MFlashKV to enable KV cache offloading to SSDs, and uses multi-teacher on-policy distillation to consolidate capabilities from specialized models trained across multiple clusters. According to MiniMax&#39;s technical report, M4 demonstrates competitive performance on long-horizon coding and agentic tasks while achieving higher throughput and lower latency than smaller open-weight models on certain accelerators like the Ascend 950DT.</p>
+            <p class="story-summary">MiniMax introduced M4, a multimodal model with 2.74 trillion parameters that can process up to a million tokens at a time. Its design lets the model move cached data onto solid-state drives.</p>
+            <p class="story-summary">MiniMax says M4 performed competitively on extended coding tasks. On some hardware, including the Ascend 950DT, the company reports that M4 processed more tokens per second than smaller open-weight models.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Teams considering the model for local use still need access to the weights before they can reproduce the reported results.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer"
-    aria-label="Hacker News · Read the source for MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model"
-    >Hacker News</a>
-</p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>567 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer"
+                  aria-label="github.com · Read the source for MiniMax Unveils M4 With a Million-Token Context Window"
+                  >github.com</a>
+              </p>
+              <span class="story-why">567 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -205,26 +236,25 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer"
-                >Joint statement from Anthropic and OpenAI on recent advances in cryptography</a
+                >OpenAI and Anthropic Move Up Their Post-Quantum Encryption Deadlines</a
               >
             </h2>
-            <p class="story-summary">OpenAI and Anthropic researchers separately discovered weaknesses in internet cryptography while testing unreleased models, which the companies promptly reported to the US government and that were referenced in the government&#39;s December 2 announcement. The weaknesses exist in underlying mathematics and do not affect NIST&#39;s post-quantum standards or pose an immediate threat to the public. Both companies are accelerating their migration to post-quantum cryptography, moving their critical systems to complete the transition by the first half of 2027, and have restricted access to their findings while increasing safeguards around their most capable models to prevent misuse.</p>
+            <p class="story-summary">In a joint statement, OpenAI and Anthropic said they plan to switch their critical systems to post-quantum cryptography by the first half of 2027. The labs reported their findings to the US government ahead of its December 2 announcement.</p>
+            <p class="story-summary">Both companies have limited access to the research. They also said they tightened safeguards on their most capable models to prevent misuse.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The distinction matters for procurement. Organizations already moving to post-quantum standards have a reason to stay the course.
+              <span class="story-case-label">Why it matters</span> Organizations buying encryption software could use the labs’ new deadlines to ask vendors when their products will support post-quantum standards.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener noreferrer"
-    aria-label="Reporting · Read the source for Joint statement from Anthropic and OpenAI on recent advances in cryptography"
-    >Reporting</a>
-</p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>1228 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener noreferrer"
+                  aria-label="openai.com · Read the source for OpenAI and Anthropic Move Up Their Post-Quantum Encryption Deadlines"
+                  >openai.com</a>
+              </p>
+              <span class="story-why">1228 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -237,26 +267,35 @@
               <span class="story-category category-hardware"
                 >Hardware</span
               >
-              <span class="story-source">TechSpot</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer"
-                >AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology</a
+                >AMD Develops Neural Rendering as Microsoft Introduces Cross-Vendor Support</a
               >
             </h2>
-            <p class="story-summary">AMD is advancing its neural rendering capabilities to compete with Nvidia&#39;s DLSS 5, with executive Jack Huynh confirming the company&#39;s ongoing work in this area while simultaneously announcing Shader Model 6.10, a new cross-vendor framework released by Microsoft. Shader Model 6.10 introduces Linear Algebra features that enable developers to implement neural rendering, machine learning, and image processing using a common codebase across AMD Radeon RX 9000, Intel Battlemage, and Nvidia RTX cards, eliminating the need for separate implementations for each vendor. AMD&#39;s neural rendering efforts are expected to include neural radiance caching technology as part of FSR Redstone, which aims to improve ray-tracing performance by leveraging machine learning hardware. Huynh also indicated that AMD plans to extend FSR support to GPUs from upcoming and previous generations, though the company has not yet brought the technology to devices like the Steam Deck.</p>
+            <p class="story-summary">AMD executive Jack Huynh confirmed that the company is developing neural rendering technology to compete with Nvidia’s DLSS 5. Microsoft’s new Shader Model 6.10 gives developers a common way to write that code.</p>
+            <p class="story-summary">Its linear algebra features work across AMD Radeon RX 9000, Intel Battlemage and Nvidia RTX graphics cards. Developers can also use the same tools for machine learning and image processing.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A common way to implement neural rendering could spare game studios the cost of maintaining separate graphics code for each vendor.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer"
-    aria-label="TechSpot · Read the source for AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology"
-    >TechSpot</a>
-</p>
-            <p class="story-why" title="ExtremeTech, TechSpot">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer"
+                  aria-label="TechSpot · Read the source for AMD Develops Neural Rendering as Microsoft Introduces Cross-Vendor Support"
+                  >TechSpot</a>
+              </p>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    ExtremeTech
+                  </li>
+                  <li>
+                    <a href="https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html" target="_blank" rel="noopener noreferrer">TechSpot</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -269,26 +308,35 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">The Register</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer"
-                >Amazon&#39;s mega-order from Blue Origin: 120 New Glenn launches</a
+                >Amazon Orders 120 More New Glenn Launches From Blue Origin</a
               >
             </h2>
-            <p class="story-summary">Amazon has ordered 120 additional New Glenn launches from Blue Origin to deploy its Leo Gen 2 satellite constellation, with launches scheduled to begin in 2029, consisting of 50 launches on the New Glenn 7x2 variant and 70 on the 9x4 variant. The deal includes dedicated launch infrastructure at Cape Canaveral, Florida, and will expand Amazon&#39;s constellation to more than 7,000 satellites with larger, more powerful spacecraft. Blue Origin&#39;s New Glenn rocket has experienced significant setbacks, including a May ground test explosion caused by a main oxygen valve issue on a BE-4 engine, pushing its return to flight to no earlier than January 2027. Amazon has deployed only about 400 satellites across 15 missions so far and is turning to multiple launch providers including SpaceX, ULA, and Ariane to build out its satellite internet service.</p>
+            <p class="story-summary">Amazon booked 120 additional New Glenn launches to put its second generation of Leo internet satellites into orbit. The flights are scheduled to begin in 2029, with dedicated launch facilities at Cape Canaveral.</p>
+            <p class="story-summary">Amazon plans to expand its network to more than 7,000 satellites. It has deployed about 400 so far and is also working with SpaceX, ULA and Ariane.</p>
             <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The timing makes launch availability a constraint on how quickly Amazon can expand its next generation of satellite services.
+              <span class="story-case-label">Why it matters</span> The gap between today’s fleet and Amazon’s target makes access to reliable launches a key constraint on its satellite internet service.
             </p>
-<p class="story-source-links">
-  <span>Source</span>
-  <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer"
-    aria-label="The Register · Read the source for Amazon&#39;s mega-order from Blue Origin: 120 New Glenn launches"
-    >The Register</a>
-</p>
-            <p class="story-why" title="ExtremeTech, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <p class="story-source-links">
+                <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Register · Read the source for Amazon Orders 120 More New Glenn Launches From Blue Origin"
+                  >The Register</a>
+              </p>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    ExtremeTech
+                  </li>
+                  <li>
+                    <a href="https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320" target="_blank" rel="noopener noreferrer">The Register</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
       </ol>
@@ -324,4 +372,4 @@
   </body>
 </html>
 
-<!-- archive-render a76d51025d48661f4f7a8acacaf399de945291d1994660d81e19e7a3dd73133b 96b503555a5bfa4c322bed9faf5380626f71704a1d0845ebbcf4b593eb09b47b -->
+<!-- archive-render 62a491c80429d868256def2402db056d102ee37259245da03d3a92e293f383f7 ed8ca78892e79b70c578bc4d263636b1bb948d3a7fdb32a02df90e12382bb181 -->

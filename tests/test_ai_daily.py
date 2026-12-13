@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 from conftest import NOW, make_article
+from lxml import html as lxml_html
 from test_build_digest import entry, feeds_for
 from test_fetch import FakeEntry
 
@@ -1199,6 +1200,7 @@ class TestGenerateAiSite:
         assert "What to watch for next" in page
         assert '<nav class="section-navigation" aria-label="Editions">' in page
         assert 'href="../">Weekly Digest</a>' in page
+        assert page.count('class="story-summary"') == 1
         assert 'class="story-source-links"' in page
         assert "Read the source" in page
         assert page.count(f'href="{edition["stories"][0]["url"]}"') == 2
@@ -1207,6 +1209,52 @@ class TestGenerateAiSite:
         fragment = feed.findtext("{*}entry/{*}content")
         assert f'<a href="{edition["stories"][0]["url"]}">Read the source</a>' in fragment
         assert "A paragraph on why this matters" not in fragment
+
+    def test_quick_brief_keeps_notes_together_and_uses_verified_coverage(self, tmp_path):
+        edition = ai_edition(theme="Policy & Regulation")
+        story = edition["stories"][0]
+        other = "https://www.wired.com/story/example"
+        story.update(
+            sources=[story["source"], "wired.com", "missing.example"],
+            source_count=3,
+            source_verification=[
+                {"publisher": "wired.com", "url": other},
+                {"publisher": "missing.example", "url": "javascript:alert(1)"},
+                {"publisher": "wired.com", "url": "https://wired.com/other"},
+            ],
+        )
+        generate(tmp_path, [edition])
+        for path in ("index.html", "archive/2026-09-15.html"):
+            page = lxml_html.parse(tmp_path / "ai" / path)
+            assert page.xpath('normalize-space(//p[@class="story-meta"])') == (
+                "Number 1. Policy & Regulation"
+            )
+            assert page.xpath('//div[@class="briefing-notes"]//span/text()') == [
+                "Why it matters",
+                "What to watch",
+            ]
+            assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["Ars Technica"]
+            assert page.xpath("//details//a/@href") == [story["url"], other]
+            assert page.xpath("//details//a/text()") == ["Ars Technica", "WIRED"]
+            assert "missing.example" in page.xpath("string(//details)")
+            assert page.xpath("string(//summary)") == "View all 3 sources"
+
+    def test_daily_preserves_short_accounts_and_breaks_up_longer_copy(self, tmp_path):
+        edition = ai_edition()
+        story = edition["stories"][0]
+        first = "The company released a new model for developers in the US today. " * 2
+        second = (
+            "The latest version adds more tools for editing documents and reviewing files. " * 2
+        )
+        story.update(summary=first + second, what_happened=first + second, why_it_matters="")
+        generate(tmp_path, [edition])
+        page = lxml_html.parse(tmp_path / "ai/index.html")
+        assert page.xpath('//p[@class="story-summary"]/text()') == [first.strip(), second.strip()]
+        assert page.xpath('//div[@class="briefing-notes"]//span/text()') == ["What to watch"]
+        feed = ET.parse(tmp_path / "ai/feed.xml")  # noqa: S314 - generated fixture
+        assert f"<p>{first.strip()}</p><p>{second.strip()}</p>" in feed.findtext(
+            "{*}entry/{*}content"
+        )
 
     def test_writes_a_page_per_archived_edition(self, tmp_path):
         generate(tmp_path, [ai_edition(date="2026-09-15"), ai_edition(date="2026-09-14")])
