@@ -96,3 +96,15 @@ def test_weekly_preview_cannot_enter_the_git_writer_issue_notifier_or_pages_depl
     assert render["env"]["DRAFT_SHA256"] == "${{ steps.prepare.outputs.sha256 }}"
     assert "secrets." not in json.dumps(render)
     assert upload["with"]["path"] == "${{ runner.temp }}/weekly-preview/"
+
+
+def test_paid_benchmark_is_opt_in_and_read_only():
+    workflow = yaml.safe_load((WORKFLOWS / "model-check.yml").read_text())
+    option = workflow[True]["workflow_dispatch"]["inputs"]["benchmark"]
+    assert option["type"] == "boolean" and option["default"] is False
+    job = workflow["jobs"]["benchmark"]
+    assert job["if"] == "github.event_name == 'workflow_dispatch' && inputs.benchmark"
+    assert job["permissions"] == {"contents": "read"}
+    assert job["steps"][0]["with"]["persist-credentials"] is False
+    assert json.dumps(workflow).count("secrets.OPENROUTER_API_KEY") == 1
+    assert "evals.model_benchmark" in job["steps"][-1]["run"]

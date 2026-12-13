@@ -47,6 +47,8 @@ class TestFromYaml:
             ("window_days: 'seven'", "window_days"),
             ("ai_daily: {enabled: 'false'}", "ai_daily.enabled"),
             ("perplexity: {api_key: 42}", "perplexity.api_key"),
+            ("editor: {repair_model: ' '}", "editor.repair_model"),
+            ("ai_daily: {briefing: {review_model: ''}}", "ai_daily.briefing.review_model"),
         ],
     )
     def test_rejects_values_that_would_break_a_later_stage(self, tmp_path, body, field):

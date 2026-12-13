@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import requests
 
 from lastweekintech.config import Config, get_config
+from lastweekintech.evidence import MAX_EDITORIAL_ATTEMPTS
 from lastweekintech.summarizer import HUGGINGFACE_BASE_URL, OPENROUTER_BASE_URL
 
 CATALOGUE_URLS = {
@@ -64,7 +65,9 @@ def configured_chains(config: Config) -> dict[str, list[tuple[str, str]]]:
             ]
             if settings.repair_model:
                 models = dict.fromkeys([settings.repair_model, *settings.fallback_models])
-                chains[f"{name} repair"] = [("OpenRouter", model) for model in list(models)[:2]]
+                chains[f"{name} repair"] = [
+                    ("OpenRouter", model) for model in list(models)[:MAX_EDITORIAL_ATTEMPTS]
+                ]
     if config.ai_daily.enabled and config.ai_daily.briefing.review_model:
         chains["AI Daily review"] = [("OpenRouter", config.ai_daily.briefing.review_model)]
     return chains

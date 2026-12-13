@@ -51,3 +51,15 @@ def test_reports_a_confirmed_broken_chain(config, monkeypatch, capsys, check_mod
     monkeypatch.setattr(check_models, "available_model_ids", lambda _: {"other/model"})
     assert check_models.check(config) == 3
     assert "Weekly summarizer has no runnable model" in capsys.readouterr().out
+
+
+def test_production_review_and_repairs_are_checked(check_models):
+    from lastweekintech.config import get_config
+
+    chains = check_models.configured_chains(get_config())
+    assert chains["AI Daily review"] == [("OpenRouter", "openai/gpt-5.6-luna")]
+    for stage in ("Weekly editor repair", "AI Daily briefer repair"):
+        assert chains[stage] == [
+            ("OpenRouter", "anthropic/claude-haiku-5.5"),
+            ("OpenRouter", "google/gemini-3.7-flash"),
+        ]

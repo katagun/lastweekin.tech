@@ -200,8 +200,8 @@ A later modification alone cannot refresh an old note.
 
 AI Daily asks for sentence IDs and resolves them against the selected
 article before checking the factual account and any reserve picks. It screens
-proposed headlines and rewrites against the selected sentences, then asks the
-briefing model to review them in a separate call within the same time budget.
+proposed headlines and rewrites against the selected sentences, then asks
+the configured reviewer to check them within the same time budget.
 A failed or missing review leaves the verified source account in place.
 Follow-ups keep the cited update text. The archive records `source_title`
 when the displayed headline changes, so repeat detection can use both titles.
@@ -237,6 +237,33 @@ disables the feature rather than passing a placeholder as a credential.
 
 Unknown keys are rejected at load time, so a typo fails the run instead of
 being silently ignored.
+
+### Editorial models and costs
+
+Claude Sonnet 5.5 selects stories for both editions and writes AI Daily.
+GPT-5.6 Luna independently reviews AI Daily rewrites. Claude Haiku 5.5
+summarizes Weekly stories and fills missing editorial notes in both editions.
+Selection can fall back to Haiku and then Gemini 3.7 Flash. Repairs can
+fall back to Gemini. The separate Perplexity search stage is unchanged.
+
+Set `editor.repair_model`, `ai_daily.briefing.repair_model` and
+`ai_daily.briefing.review_model` to override the selection models for
+these tasks. OpenRouter editorial responses use strict JSON schemas.
+Weekly summaries use plain prose. Local citation and quality checks
+still apply to both formats.
+
+Each entry in the run record's `model_attempts` includes the stage, model,
+outcome and any prompt, completion and reasoning token counts reported by
+the provider. OpenRouter's `cost` is in credits. A missing value means
+the charge is unknown, including when a request times out. Count rejected
+responses when adding up spend.
+
+For a paid, read-only comparison with Sonnet 5 and Haiku 4.5, run
+`uv run --locked python -m evals.model_benchmark` with `OPENROUTER_API_KEY`
+or enable **benchmark** when manually dispatching **Model availability**.
+Both runs use the same schemas and archived inputs with fallbacks disabled.
+This checks a small sample of previously published stories and a deliberate
+role reversal. It cannot measure selection recall or predict full edition costs.
 
 ## Deployment
 
