@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A mostly chip/market and AI-safety focused news cycle: a wild claim about frontier models directly editing neural network weights grabbed attention, while Intel&#39;s stock rout deepened amid broader chip-sector jitters, AI lab insiders voiced safety concerns, and OpenAI tried a PR rebrand to soften data center backlash.</p>
+<p class="standfirst">A mostly chip/market and AI-safety focused news cycle: a wild claim about frontier models directly editing neural network weights grabbed attention, while Intel&#39;s stock rout deepened amid broader chip-sector jitters, AI lab insiders voiced safety concerns, and OpenAI tried a PR rebrand to soften data center backlash.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener noreferrer"
                 >Astra can read and write weights to improve Qwen</a
               >
             </h2>
-            <p class="story-summary">Reports describe a frontier model (&#39;Astra&#39;) directly reading and writing another neural network&#39;s weights, identifying a network&#39;s training objective purely from its weights, and writing small game-playing networks from scratch that reportedly outplay networks trained with PPO for 100 million steps. In a related test, the system edited Qwen3.5-0.8B&#39;s weights without gradient-based training or environment feedback, pushing its MATH-500 score from 7.9% to 48.1%.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> If these results hold up under scrutiny, they suggest a new paradigm where models can optimize and interpret other models&#39; internals directly, potentially bypassing costly reinforcement learning loops and offering new interpretability tools. This blurs the line between &#39;model&#39; and &#39;optimizer,&#39; with implications for both faster model improvement cycles and new attack surfaces if weight-editing capabilities are misused.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent replication of these results, detailed methodology disclosure, and whether the approach scales beyond small networks like Qwen3.5-0.8B.
-            </p>
+            <p class="story-summary">Reports describe a frontier model (&#39;Astra&#39;) directly reading and writing another neural network&#39;s weights, identifying a network&#39;s training objective purely from its weights, and writing small game-playing networks from scratch that reportedly outplay networks trained with PPO for 100 million steps.</p>
+            <p class="story-summary">In a related test, the system edited Qwen3.5-0.8B&#39;s weights without gradient-based training or environment feedback, pushing its MATH-500 score from 7.9% to 48.1%.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> If these results hold up under scrutiny, they suggest a new paradigm where models can optimize and interpret other models&#39; internals directly, potentially bypassing costly reinforcement learning loops and offering new interpretability tools. This blurs the line between &#39;model&#39; and &#39;optimizer,&#39; with implications for both faster model improvement cycles and new attack surfaces if weight-editing capabilities are misused.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for independent replication of these results, detailed methodology disclosure, and whether the approach scales beyond small networks like Qwen3.5-0.8B.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://finance.yahoo.com/markets/article/the-intel-stock-collapse-is-getting-worse--and-the-37-trillion-chip-rout-is-spreading-212154947.html" target="_blank" rel="noopener noreferrer"
                 >Intel stock collapse worsens as $3.5T chip rout spreads</a
               >
             </h2>
-            <p class="story-summary">Intel&#39;s stock fell roughly 9% Monday, compounding a nearly 29% drop from the prior week that was its worst single day since 1974, leaving the company worth less than half its end-September value. Chip stocks broadly shed more than $400 billion in market value in a single session even as most of the S&amp;P 500 rose, part of a wider rout that has wiped out $3.5 trillion in chip-sector value.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The selloff signals deepening investor anxiety about whether chip demand and AI infrastructure spending can be sustained at current levels, particularly after disappointing forecasts from a bellwether like Intel. Given how central chip supply is to the AI buildout narrative, continued volatility here could tighten financing conditions for data center and compute expansion across the industry.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch upcoming earnings and guidance from other major chipmakers, and whether the rout stabilizes or spreads further into AI-adjacent equities.
-            </p>
+            <p class="story-summary">Intel&#39;s stock fell roughly 9% Monday, compounding a nearly 29% drop from the prior week that was its worst single day since 1974, leaving the company worth less than half its end-September value.</p>
+            <p class="story-summary">Chip stocks broadly shed more than $400 billion in market value in a single session even as most of the S&amp;P 500 rose, part of a wider rout that has wiped out $3.5 trillion in chip-sector value.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The selloff signals deepening investor anxiety about whether chip demand and AI infrastructure spending can be sustained at current levels, particularly after disappointing forecasts from a bellwether like Intel. Given how central chip supply is to the AI buildout narrative, continued volatility here could tighten financing conditions for data center and compute expansion across the industry.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch upcoming earnings and guidance from other major chipmakers, and whether the rout stabilizes or spreads further into AI-adjacent equities.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +123,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">thedailystar.net</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.thedailystar.net/news/technology/news/researchers-say-ai-labs-should-pause-rather-race-4286801" target="_blank" rel="noopener noreferrer"
                 >Former and current OpenAI and Google DeepMind staff call for slower AI development</a
               >
             </h2>
-            <p class="story-summary">Current and former staff at OpenAI and Google DeepMind have recorded video testimonials through a project called frominside.ai, organized by AI safety nonprofit Palisade Research, warning that their employers are doing too little to guard against risks from self-improving AI systems that could slip beyond human control. Some participants said their concerns reflect genuine worry rather than a marketing stance.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Insider dissent from employees at two of the most prominent frontier labs lends credibility to external safety critiques and suggests growing internal friction between research staff and leadership over the pace of AI development. This kind of public testimony could increase pressure on labs and regulators to slow deployment timelines or strengthen safety testing requirements.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for official responses from OpenAI and DeepMind, and whether additional insiders join the campaign, which could escalate into a broader governance or policy flashpoint.
-            </p>
+            <p class="story-summary">Current and former staff at OpenAI and Google DeepMind have recorded video testimonials through a project called frominside.ai, organized by AI safety nonprofit Palisade Research, warning that their employers are doing too little to guard against risks from self-improving AI systems that could slip beyond human control.</p>
+            <p class="story-summary">Some participants said their concerns reflect genuine worry rather than a marketing stance.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Insider dissent from employees at two of the most prominent frontier labs lends credibility to external safety critiques and suggests growing internal friction between research staff and leadership over the pace of AI development. This kind of public testimony could increase pressure on labs and regulators to slow deployment timelines or strengthen safety testing requirements.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for official responses from OpenAI and DeepMind, and whether additional insiders join the campaign, which could escalate into a broader governance or policy flashpoint.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>thedailystar.net</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +150,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">The Verge</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theverge.com/ai-artificial-intelligence/1025242/openai-quietly-renames-data-centers-as-compute-campuses" target="_blank" rel="noopener noreferrer"
@@ -144,12 +157,31 @@
               >
             </h2>
             <p class="story-summary">OpenAI is reportedly rebranding its data centers as &#39;AI compute campuses&#39; as political opposition to data center construction grows on both sides of the aisle. Critics argue the renaming does nothing to address underlying community concerns about noise, resource consumption, and environmental impact.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> As AI infrastructure buildout accelerates into more communities, political and local backlash is becoming a material risk to frontier labs&#39; expansion plans and timelines. The rebranding effort shows that infrastructure politics are now a strategic concern for companies like OpenAI, intersecting with broader industry anxiety over AI capex sustainability.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for whether OpenAI pairs the rebrand with substantive community engagement or policy concessions, and whether other hyperscalers adopt similar messaging strategies for their own data center projects.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> As AI infrastructure buildout accelerates into more communities, political and local backlash is becoming a material risk to frontier labs&#39; expansion plans and timelines. The rebranding effort shows that infrastructure politics are now a strategic concern for companies like OpenAI, intersecting with broader industry anxiety over AI capex sustainability.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for whether OpenAI pairs the rebrand with substantive community engagement or policy concessions, and whether other hyperscalers adopt similar messaging strategies for their own data center projects.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>The Verge</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    ExtremeTech
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                  <li>
+                    <a href="https://www.theverge.com/ai-artificial-intelligence/1025242/openai-quietly-renames-data-centers-as-compute-campuses" target="_blank" rel="noopener noreferrer">The Verge</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
       </ol>
@@ -162,399 +194,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-02.html" rel="prev">
+        Older edition · Nov 2, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-04.html" rel="next">
+        Newer edition · Nov 4, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -568,3 +223,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 420fea03cdc6a63200ce992246eee57f880ff49d6ed33d0c1dd66b3b5caf4f5d 4b699e3408696fa3070d85acf12b3b10b1b5d6df2b79ee90174874a944e97788 -->

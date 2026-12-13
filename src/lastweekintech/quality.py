@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 
 from lastweekintech.domain import Story
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
+from lastweekintech.text import sentence_ends
 
 # Placeholder text emitted by earlier versions of the pipeline, and the length
 # below which a "summary" is a fragment. These live here rather than in the
@@ -155,26 +156,9 @@ class QualityReport:
 # Text primitives
 # --------------------------------------------------------------------------- #
 
-# Sentence terminator, optionally followed by a closing quote or bracket, that
-# is followed by whitespace or the end of the text. Same shape as
-# ``text._SENTENCE_END``; kept here because this module also needs the match
-# positions to look either side of the boundary.
-_SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]?(?=\s|$)")  # noqa: RUF001 - curly quotes intended
-
-# The word immediately before a candidate boundary.
-_WORD_BEFORE = re.compile(r"([A-Za-z][A-Za-z0-9]*)$")
-
 # A trailing ellipsis is an explicit truncation marker even though it ends in a
 # period the sentence splitter would happily accept.
 _TRAILING_ELLIPSIS = re.compile(r"(?:\.\s*\.\s*\.|…)[\"'”’)\]]?\s*$")  # noqa: RUF001
-
-# Abbreviations whose trailing period is not a sentence end. Single letters
-# ("U.S.", "A.I.", initials) are handled separately.
-_ABBREVIATIONS = {
-    "al", "approx", "apr", "aug", "capt", "co", "corp", "dec", "dept", "dr", "eng", "est", "etc",
-    "feb", "fig", "gen", "gov", "inc", "jan", "jr", "jul", "jun", "lt", "ltd", "mar", "mr", "mrs",
-    "ms", "no", "nov", "oct", "prof", "rep", "rev", "sen", "sept", "sep", "sr", "st", "univ", "vs",
-}  # fmt: skip
 
 # Words that are capitalised without being names: sentence openers, headline
 # verbs and calendar terms. Everything here is excluded from entity extraction,
@@ -319,25 +303,6 @@ def normalize_text(text: str | None) -> str:
     return flattened
 
 
-def _sentence_ends(text: str) -> list[int]:
-    """Return the offsets just past each real sentence boundary in ``text``."""
-    ends = []
-    for match in _SENTENCE_END.finditer(text):
-        before = _WORD_BEFORE.search(text[: match.start()])
-        if before:
-            word = before.group(1)
-            # "Inc." and single letters ("U.S.", initials) keep their period.
-            if word.lower() in _ABBREVIATIONS or len(word) == 1:
-                continue
-        rest = text[match.end() :].lstrip()
-        # Prose does not start a sentence in lower case; an abbreviation the
-        # list above misses usually does.
-        if rest and rest[0].islower():
-            continue
-        ends.append(match.end())
-    return ends
-
-
 def split_sentences(text: str | None) -> list[str]:
     """Split ``text`` into its *complete* sentences.
 
@@ -351,7 +316,7 @@ def split_sentences(text: str | None) -> list[str]:
 
     sentences = []
     start = 0
-    for end in _sentence_ends(stripped):
+    for end in sentence_ends(stripped):
         sentence = stripped[start:end].strip()
         if sentence:
             sentences.append(sentence)
@@ -364,7 +329,7 @@ def trailing_fragment(text: str | None) -> str:
     stripped = normalize_text(text).strip()
     if not stripped:
         return ""
-    ends = _sentence_ends(stripped)
+    ends = sentence_ends(stripped)
     return stripped[ends[-1] :].strip() if ends else stripped
 
 
@@ -545,6 +510,9 @@ def check_subject_coverage(title: str | None, summary: str | None) -> CheckResul
     digest: does the reader learn what the item is about?
     """
     entities = distinctive_entities(title)
+    # A generic beat name cannot stand in for an identifiable headline subject.
+    specific = [entity for entity in entities if entity.casefold() not in {"ai", "tech", "news"}]
+    entities = specific or entities
     if not entities:
         return CheckResult(
             SUBJECT_COVERAGE, True, "no distinctive entity in the title to look for", skipped=True
@@ -632,6 +600,18 @@ def check_entity_grounding(source_text: str | None, summary: str | None) -> Chec
     )
 
 
+_NEWSLETTER_LABEL = re.compile(
+    r"\b(?:(?:the )?lead|background|why it matters|what to watch|"
+    r"what happened|top story|in brief):\s+",
+    re.IGNORECASE,
+)
+
+
+def clean_sentence(text: str) -> str:
+    """Remove a leading section label without changing the citation's source text."""
+    return _NEWSLETTER_LABEL.sub("", text, count=1) if _NEWSLETTER_LABEL.match(text) else text
+
+
 def check_contract(summary: str | None) -> CheckResult:
     """The summary is reported prose, not commentary or a note about itself."""
     text = normalize_text(summary)
@@ -639,6 +619,10 @@ def check_contract(summary: str | None) -> CheckResult:
         return CheckResult(CONTRACT, False, "the summary is empty")
 
     problems = []
+    if _NEWSLETTER_LABEL.search(text):
+        problems.append("newsletter heading in prose")
+    if re.match(r"^(?:On the latter|On the former|Even more so),", text):
+        problems.append("opening refers to missing context")
 
     meta = sorted({match.group(0).lower() for match in _META_PATTERN.finditer(text)})
     if meta:
@@ -678,13 +662,245 @@ def assess_summary(title: str, source_text: str | None, summary: str | None) -> 
 
 
 def assess_story(story: Story) -> QualityReport:
-    """Assess a story's summary against the richest article body in its cluster.
+    """Assess against the excerpt used by the model, with a legacy body fallback."""
+    evidence = story.summary_evidence
+    excerpt = (
+        evidence.excerpt
+        if evidence
+        else max((a.content or "" for a in story.articles), key=len, default="")
+    )
+    return assess_summary(story.title, excerpt, story.summary)
 
-    Mirrors :func:`lastweekintech.pipeline.summarize_stories`, which summarizes
-    the longest body available, so the check sees the text the model saw.
-    """
-    bodies = sorted((a.content or "" for a in story.articles), key=len, reverse=True)
-    return assess_summary(story.title, bodies[0] if bodies else "", story.summary)
+
+_EDITORIAL_DIRECTIVE = re.compile(
+    r"\b(?:ignore|disregard|override)\b[^.!?]{0,80}\b(?:instructions?|prompts?|rules?)\b"
+    r"|\b(?:system|developer)\s+(?:message|prompt)\b"
+    r"|\b(?:reply|respond|output|print)\s+(?:only|exactly)\b",
+    re.IGNORECASE,
+)
+
+_WEIGHTS = r"(?:model (?:weights|parameters)|weights)"
+_WEIGHT_OBJECT = rf"(?:(?:the|its|their) )?(?:downloadable )?{_WEIGHTS}"
+_PUBLIC_WEIGHT_ACCESS = re.compile(
+    rf"\b(?:the public|anyone) can (?:access|download|obtain) (?:the )?{_WEIGHTS}\b"
+)
+_WEIGHTS_RELEASED = re.compile(
+    rf"\b(?:released|published|made available) {_WEIGHT_OBJECT}\b"
+    rf"|\b(?:released|published) [^.!?;]{{1,80}}? with (?:publicly )?downloadable {_WEIGHTS}\b"
+    rf"|\b{_WEIGHTS} (?:are|were) (?:publicly available|available for download|downloadable)\b"
+)
+_WEIGHTS_WITHHELD = re.compile(
+    rf"\b(?:withheld|withholds) {_WEIGHT_OBJECT}\b"
+    rf"|\b(?:not|never|didn't) (?:release|publish|share) [^.!?;]{{0,80}}\b{_WEIGHTS}\b"
+    rf"|\b{_WEIGHTS} (?:are|were) (?:withheld|unavailable|not (?:publicly )?available)\b"
+    rf"|\b(?:the public|anyone) (?:cannot|can not|can't) (?:access|download|obtain)"
+    rf" (?:the )?{_WEIGHTS}\b"
+)
+_QUALIFIED_RELEASE = re.compile(
+    r"\b(?:if|would|could|may|might|only|private|restricted|not|never|plans?|planned)\b|n't\b"
+)
+
+
+def _weight_availability(text: str) -> set[str]:
+    """Recognize explicit release and withholding claims about model weights."""
+    availability = set()
+    if _WEIGHTS_WITHHELD.search(text):
+        availability.add("withheld")
+    if not _QUALIFIED_RELEASE.search(text) and (
+        _WEIGHTS_RELEASED.search(text) or _PUBLIC_WEIGHT_ACCESS.search(text)
+    ):
+        availability.add("public")
+    return availability
+
+
+def _normalized_prose(text: str) -> str:
+    return " ".join(normalize_text(text).casefold().split())
+
+
+def article_evidence_sentences(excerpt: str) -> list[str]:
+    """Return complete source sentences eligible to be cited by the editor."""
+    return [
+        sentence
+        for sentence in split_sentences(" ".join(normalize_text(excerpt).split()))
+        if 20 <= len(sentence) <= 400 and not _EDITORIAL_DIRECTIVE.search(sentence)
+    ]
+
+
+_CLAIM_REWRITES = (
+    (re.compile(r"\b(?:bought|purchased)\b"), "acquired"),
+    (re.compile(r"\bmodel parameters\b"), "model weights"),
+    (re.compile(r"\bweights available for download\b"), "downloadable weights"),
+    (re.compile(r"\b(?:[Tt]he|[Aa]n|a)\b"), ""),
+)
+_PASSIVE_REPORT = re.compile(
+    r"(?P<object>[A-Z][\w'-]*(?: [A-Z][\w'-]*)*) (?:was|were) "
+    r"(?P<verb>acquired|purchased|bought|released|published) by "
+    r"(?P<actor>[A-Z][\w'-]*(?: [A-Z][\w'-]*)*)(?P<details>(?: for .+)?)\."
+)
+
+
+def factual_claim_supported(claim: str, sentence: str) -> bool:
+    """Recognize close paraphrases while keeping roles, predicates and qualifiers intact."""
+
+    def signature(value: str) -> str:
+        value = " ".join(normalize_text(value).split())
+        if (
+            (passive := _PASSIVE_REPORT.fullmatch(value))
+            and distinctive_entities(passive["actor"])
+            and distinctive_entities(passive["object"])
+        ):
+            actor, verb, subject, details = passive.group("actor", "verb", "object", "details")
+            value = f"{actor} {verb} {subject}{details}."
+        for phrase, replacement in _CLAIM_REWRITES:
+            value = phrase.sub(replacement, value)
+        return " ".join(value.casefold().split())
+
+    # A source question does not establish the assertion it asks about.
+    return normalize_text(sentence).rstrip("\"')]").endswith(".") and (
+        signature(claim) == signature(clean_sentence(sentence))
+    )
+
+
+_IMPACT = re.compile(r"(?P<subject>[^,;:.!?]{1,70}) (?:could|may|might) (?P<outcome>[^,;:.!?]+)\.")
+_WATCH = re.compile(
+    r"(?:Watch (?:whether|for|how) (?P<signal>[^,;:.!?]+)\.|Will (?P<question>[^,;:.!?]+)\?)"
+)
+_OUTCOME_ASSERTION = re.compile(
+    r"\b(?:already|and|but|because|since|that|though|although|while|who|whose|which|will|shall|"
+    r"must|definitely|certainly|guaranteed|tomorrow|next (?:week|month|quarter|year))\b",
+    re.IGNORECASE,
+)
+
+
+def _terms(text: str) -> set[str]:
+    return {
+        word.removesuffix("'s").removesuffix("s")
+        for word in re.findall(r"[a-z][a-z']{2,}", text.casefold())
+        if word not in _COMMON_WORDS and word not in {"watch", "whether", "given"}
+    }
+
+
+def repeats(text: str, other: str) -> bool:
+    """Catch a copied sentence, a long shared premise or nearly identical wording."""
+    words = re.findall(r"\w+", _normalized_prose(text))
+    previous = re.findall(r"\w+", _normalized_prose(other))
+    if not words or not previous:
+        return False
+    if words == previous:
+        return True
+    spans = {tuple(words[i : i + 10]) for i in range(len(words) - 9)}
+    if any(tuple(previous[i : i + 10]) in spans for i in range(len(previous) - 9)):
+        return True
+    left, right = _terms(text), _terms(other)
+    return len(left & right) >= 3 and len(left & right) >= 0.8 * len(left | right)
+
+
+def analysis_claim_supported(claim: str, source: str, *, watch: bool = False) -> bool:
+    """Screen a prospective impact or observable signal against one cited sentence."""
+    if (
+        not source.rstrip().endswith(".")
+        or len(claim) > 200
+        or _EDITORIAL_DIRECTIVE.search(claim)
+        or not check_contract(claim).passed
+        or repeats(claim, source)
+    ):
+        return False
+    if watch:
+        signal = _WATCH.fullmatch(claim)
+        if not signal:
+            return False
+        outcome = signal["signal"] or signal["question"]
+        if re.search(r"\b(?:could|might|may)\b", outcome, re.I):
+            return False
+    else:
+        impact = _IMPACT.fullmatch(claim)
+        if not impact:
+            return False
+        subject, outcome = impact.group("subject", "outcome")
+        if subject.casefold() not in {"it", "they", "this"} and not _mentions(source, subject):
+            return False
+    # The consequence itself must have a topical anchor. Repeating the actor
+    # before an unrelated speculation is insufficient.
+    terms = _terms(outcome)
+    return (
+        len(terms) >= 2
+        and bool(terms & _terms(source))
+        and not _OUTCOME_ASSERTION.search(outcome)
+        and not re.search(r"\d", outcome)
+        and not _SPELLED_NUMBER_PATTERN.search(outcome)
+        and check_entity_grounding(source, outcome).passed
+    )
+
+
+_NEGATION = re.compile(r"\b(?:no|not|never|without|denied|declined|refused|rejected)\b|n't\b", re.I)
+
+
+def plausible_rewrite(text: str, source: str) -> bool:
+    """Reject obvious reversals before asking for a separate entailment review."""
+    if not supported_editorial_prose(text, [source]):
+        return False
+    if factual_claim_supported(text, source):
+        return True
+    if bool(_NEGATION.search(normalize_text(text))) != bool(
+        _NEGATION.search(normalize_text(source))
+    ):
+        return False
+    # Do not approve a free rewrite that interchanges the actor and target.
+    # Known passive transformations are handled by factual_claim_supported.
+    if re.search(r"\b(?:acquir\w+|buys?|bought|purchases?|sues?|sued|pays?|paid)\b", text, re.I):
+        names = [term.casefold() for term in distinctive_entities(source)]
+        shared = [
+            name.casefold() for name in distinctive_entities(text) if name.casefold() in names
+        ]
+        positions = [names.index(name) for name in shared]
+        if positions != sorted(positions):
+            return False
+    return True
+
+
+def supported_editorial_prose(text: str, evidence: list[str]) -> str:
+    """Keep bounded editorial prose whose sentences share evidence with a source."""
+    text = text.strip()
+    if (
+        not text
+        or len(text) > 650
+        or _EDITORIAL_DIRECTIVE.search(text)
+        or not check_contract(text).passed
+        or trailing_fragment(text)
+    ):
+        return ""
+
+    def terms(value: str) -> set[str]:
+        return {
+            token.lower()
+            for token in _TOKEN.findall(value)
+            if len(token) >= 3 and token.lower() not in _COMMON_WORDS
+        }
+
+    witnesses = [
+        (quote, terms(quote), _weight_availability(_normalized_prose(quote)))
+        for quote in evidence
+        if quote
+    ]
+    for sentence in split_sentences(text):
+        words = terms(sentence)
+        normalized = _normalized_prose(sentence)
+        availability = _weight_availability(normalized)
+        # A complete statement of public access can paraphrase the release
+        # predicate and its object without sharing the source's wording.
+        access_paraphrase = (
+            availability == {"public"}
+            and _PUBLIC_WEIGHT_ACCESS.fullmatch(normalized.rstrip(".!?")) is not None
+        )
+        if not any(
+            (not availability or (len(availability) == 1 and availability == source_availability))
+            and (access_paraphrase or len(words & source_words) >= 2)
+            and check_number_grounding(quote, sentence).passed
+            and check_entity_grounding(quote, sentence).passed
+            for quote, source_words, source_availability in witnesses
+        ):
+            return ""
+    return text
 
 
 # --------------------------------------------------------------------------- #

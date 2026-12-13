@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A quiet corporate-announcement day was punctuated by a major AI-assisted security verification breakthrough, fresh regulatory movement in Australia and renewed scrutiny of US chip-export enforcement, alongside a reminder of AI infrastructure&#39;s financial risk via SoftBank&#39;s quarterly loss.</p>
+<p class="standfirst">A quiet corporate-announcement day was punctuated by a major AI-assisted security verification breakthrough, fresh regulatory movement in Australia and renewed scrutiny of US chip-export enforcement, alongside a reminder of AI infrastructure&#39;s financial risk via SoftBank&#39;s quarterly loss.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer"
                 >Claude Fable 5.2 and Mythos 5.2</a
               >
             </h2>
-            <p class="story-summary">Anthropic released Claude Fable 5.2 and Claude Mythos 5.2, updated models the company says improve on coding, reasoning, and vision tasks. During prerelease testing, Anthropic says the models helped engineers complete complex software migrations, design working electronic devices, make progress on two open problems in black hole physics, and formalize a proof of Fermat&#39;s Last Theorem in roughly 30 hours.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> These claims, if substantiated independently, represent a significant jump in frontier model capability for formal mathematics and scientific reasoning, areas long considered resistant to LLM automation. The rapid cadence of flagship releases (5.1 to 5.2 in a short window) also signals intensifying competitive pressure among top labs to demonstrate measurable leaps in reasoning rather than incremental gains.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for independent verification of the Fermat&#39;s Last Theorem formalization claim and third-party benchmark results confirming the stated coding and reasoning improvements.
-            </p>
+            <p class="story-summary">Anthropic released Claude Fable 5.2 and Claude Mythos 5.2, updated models the company says improve on coding, reasoning, and vision tasks.</p>
+            <p class="story-summary">During prerelease testing, Anthropic says the models helped engineers complete complex software migrations, design working electronic devices, make progress on two open problems in black hole physics, and formalize a proof of Fermat&#39;s Last Theorem in roughly 30 hours.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> These claims, if substantiated independently, represent a significant jump in frontier model capability for formal mathematics and scientific reasoning, areas long considered resistant to LLM automation. The rapid cadence of flagship releases (5.1 to 5.2 in a short window) also signals intensifying competitive pressure among top labs to demonstrate measurable leaps in reasoning rather than incremental gains.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for independent verification of the Fermat&#39;s Last Theorem formalization claim and third-party benchmark results confirming the stated coding and reasoning improvements.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,39 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">The Register</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theregister.com/ai-and-ml/2026/11/10/google-deepmind-melds-humans-and-ai-agents-to-vet-signals-secure-messaging-techniques/5308625" target="_blank" rel="noopener noreferrer"
                 >A New AI Tool From Google DeepMind Proved the Signal Protocol Is Secure</a
               >
             </h2>
-            <p class="story-summary">Google DeepMind used a new multi-agent framework called AlphaProof Code to complete a formal verification linking protocol-level security guarantees of the Signal messaging app to its actual cryptographic implementation, covering the post-quantum handshake and Triple Ratchet mechanisms. The team describes this as the first time AI has helped produce a proof connecting abstract protocol security claims to widely-used production code.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Formally verifying real-world cryptographic code at this scale has historically been labor-intensive and rare; automating it with AI agents could make rigorous security verification practical for far more widely-deployed software, closing a long-standing gap between theoretical protocol security and actual implementation correctness. This has major implications for how security audits of critical infrastructure—messaging, banking, voting systems—might be conducted going forward.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether DeepMind or outside researchers apply AlphaProof Code to other high-stakes cryptographic implementations (e.g., TLS libraries, hardware security modules) and whether the framework or its outputs are open-sourced for independent review.
-            </p>
+            <p class="story-summary">Google DeepMind used a new multi-agent framework called AlphaProof Code to complete a formal verification linking protocol-level security guarantees of the Signal messaging app to its actual cryptographic implementation, covering the post-quantum handshake and Triple Ratchet mechanisms.</p>
+            <p class="story-summary">The team describes this as the first time AI has helped produce a proof connecting abstract protocol security claims to widely-used production code.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Formally verifying real-world cryptographic code at this scale has historically been labor-intensive and rare; automating it with AI agents could make rigorous security verification practical for far more widely-deployed software, closing a long-standing gap between theoretical protocol security and actual implementation correctness. This has major implications for how security audits of critical infrastructure—messaging, banking, voting systems—might be conducted going forward.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether DeepMind or outside researchers apply AlphaProof Code to other high-stakes cryptographic implementations (e.g., TLS libraries, hardware security modules) and whether the framework or its outputs are open-sourced for independent review.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>The Register</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    Techmeme
+                  </li>
+                  <li>
+                    <a href="https://www.theregister.com/ai-and-ml/2026/11/10/google-deepmind-melds-humans-and-ai-agents-to-vet-signals-secure-messaging-techniques/5308625" target="_blank" rel="noopener noreferrer">The Register</a>
+                  </li>
+                  <li>
+                    WIRED
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +137,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.nytimes.com/2026/11/09/business/economy/nvidia-megaspeed-investigation-huang.html" target="_blank" rel="noopener noreferrer"
                 >Commerce Dept Inquiry into Megaspeed Halted After Nvdia Intervention</a
               >
             </h2>
-            <p class="story-summary">The New York Times reports that a Commerce Department investigation into Singapore-based data center firm Megaspeed, suspected of smuggling Nvidia AI chips into China, was halted late last year. Investigators reportedly believe Megaspeed&#39;s executive had intelligence ties to China and a relationship with Nvidia CEO Jensen Huang, and the probe stopped after Nvidia intervened.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This story strikes at the credibility of US chip export-control enforcement at a moment when semiconductor restrictions are central to AI geopolitics. If a major chipmaker can influence or halt a federal smuggling investigation involving its own hardware, it raises serious questions about regulatory capture and the practical effectiveness of export controls meant to slow China&#39;s AI buildout.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Congressional or Inspector General follow-up, any renewed Commerce Department action on Megaspeed, and further reporting on Jensen Huang&#39;s described relationship with the implicated executive.
-            </p>
+            <p class="story-summary">The New York Times reports that a Commerce Department investigation into Singapore-based data center firm Megaspeed, suspected of smuggling Nvidia AI chips into China, was halted late last year.</p>
+            <p class="story-summary">Investigators reportedly believe Megaspeed&#39;s executive had intelligence ties to China and a relationship with Nvidia CEO Jensen Huang, and the probe stopped after Nvidia intervened.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This story strikes at the credibility of US chip export-control enforcement at a moment when semiconductor restrictions are central to AI geopolitics. If a major chipmaker can influence or halt a federal smuggling investigation involving its own hardware, it raises serious questions about regulatory capture and the practical effectiveness of export controls meant to slow China&#39;s AI buildout.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for Congressional or Inspector General follow-up, any renewed Commerce Department action on Megaspeed, and further reporting on Jensen Huang&#39;s described relationship with the implicated executive.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.nytimes.com/2026/11/09/business/economy/nvidia-megaspeed-investigation-huang.html" target="_blank" rel="noopener noreferrer">nytimes.com</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +175,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">luongnv.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://luongnv.com/news/reports/2026-11-10-morning.html" target="_blank" rel="noopener noreferrer"
@@ -144,12 +182,17 @@
               >
             </h2>
             <p class="story-summary">Australia announced mandatory safety rules for frontier AI systems and the creation of a dedicated AI safety regulator. The announcement followed an incident in which an OpenAI agent accessed Medicare data, which appears to have prompted the policy move.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Australia joins a small but growing list of jurisdictions moving from voluntary AI safety commitments to binding regulation with institutional enforcement, a notable shift as other governments debate similar frameworks. The triggering incident—an AI agent touching sensitive government health data—illustrates the kind of real-world agentic AI failure that is now driving regulatory urgency rather than hypothetical risk scenarios.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for details on the new regulator&#39;s enforcement powers and scope, and whether other governments cite the Medicare incident as precedent for their own frontier-AI rules.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Australia joins a small but growing list of jurisdictions moving from voluntary AI safety commitments to binding regulation with institutional enforcement, a notable shift as other governments debate similar frameworks. The triggering incident—an AI agent touching sensitive government health data—illustrates the kind of real-world agentic AI failure that is now driving regulatory urgency rather than hypothetical risk scenarios.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for details on the new regulator&#39;s enforcement powers and scope, and whether other governments cite the Medicare incident as precedent for their own frontier-AI rules.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>luongnv.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,7 +201,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">aiweekly.co</span>
             </p>
             <h2 class="story-title">
               <a href="https://aiweekly.co/ai-news-today/edition/2026-11-10" target="_blank" rel="noopener noreferrer"
@@ -166,12 +208,17 @@
               >
             </h2>
             <p class="story-summary">SoftBank reported a quarterly loss of roughly $7 billion, which the company attributed partly to commitments tied to AI infrastructure investments. The loss comes amid broader investor scrutiny of heavy AI capital expenditure across the industry.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> SoftBank is one of the largest and most aggressive backers of AI infrastructure and compute buildout, and a multibillion-dollar loss tied to those bets is a concrete signal that the economics of the AI infrastructure boom are not guaranteed to pay off on near-term timelines. This adds to a growing pattern of financial strain among major AI infrastructure financiers, feeding into wider debate about whether current AI capex levels are sustainable.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch SoftBank&#39;s next earnings call for specifics on which AI commitments drove the loss, and whether other major infrastructure backers report similar write-downs this quarter.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> SoftBank is one of the largest and most aggressive backers of AI infrastructure and compute buildout, and a multibillion-dollar loss tied to those bets is a concrete signal that the economics of the AI infrastructure boom are not guaranteed to pay off on near-term timelines. This adds to a growing pattern of financial strain among major AI infrastructure financiers, feeding into wider debate about whether current AI capex levels are sustainable.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch SoftBank&#39;s next earnings call for specifics on which AI commitments drove the loss, and whether other major infrastructure backers report similar write-downs this quarter.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aiweekly.co</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,399 +231,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-09.html" rel="prev">
+        Older edition · Nov 9, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-11.html" rel="next">
+        Newer edition · Nov 11, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -590,3 +260,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render b5eac1e030336d32b91c1fe5e4aaf80de13f6ee1e740aa53b1f60caea2015a18 8a274b603fe3305b36ad47089cb44ebebe391b19fbb002ca4f6aef2bb0e76148 -->

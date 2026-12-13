@@ -7,18 +7,7 @@
 #}
 {% set site = (site_url | default('', true) | string).rstrip('/') %}
 {% set page_path = '' if is_latest else 'archive/' ~ edition.week ~ '.html' %}
-{% macro pretty_date(week, with_year=true) -%}
-  {%- set months = {
-    '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
-    '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
-  } -%}
-  {%- set week = week | string -%}
-  {%- if week | length == 10 and months.get(week[5:7]) -%}
-    {{- months[week[5:7]] }} {{ week[8:10] | int }}{{ ', ' ~ week[:4] if with_year else '' -}}
-  {%- else -%}
-    {{- week -}}
-  {%- endif -%}
-{%- endmacro %}
+{% from "date_format.html.jinja" import pretty_date %}
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -59,17 +48,15 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="{{ root }}index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="{{ root }}ai/"
-          ><span class="section-divider">/</span> AI Daily</a
-        >
-      </p>
+      {% with weekly_href = root or './', daily_href = root ~ 'ai/', current_section = 'weekly' %}
+      {% include "edition_sections.html.jinja" %}
+      {% endwith %}
       <div class="dateline" role="presentation">
         <span class="dateline-item">The {{ edition.stories | length }} stories that mattered</span>
         <span class="dateline-item"
@@ -85,22 +72,16 @@
     </header>
 
     <main>
-      {% if edition.intro %}
-      <p class="standfirst">{{ edition.intro }}</p>
-      {% endif %}
+      {% include "edition_intro.html.jinja" %}
 
       <ol class="story-list" id="stories">
         {% for story in edition.stories %}
         {% set category = story.category | default('', true) | string %}
-        {% set outlets = story.source_count | default(0, true) %}
         {% set signals = [] %}
         {% if story.hn_points %}
         {% set _ = signals.append(
           story.hn_points ~ ' point' ~ ('' if story.hn_points == 1 else 's') ~ ' on Hacker News'
         ) %}
-        {% endif %}
-        {% if outlets > 1 %}
-        {% set _ = signals.append('Covered by ' ~ outlets ~ ' outlets') %}
         {% endif %}
         {% if story.consensus %}
         {% set _ = signals.append('Led the wider press') %}
@@ -117,7 +98,6 @@
                 >{{ category }}</span
               >
               {% endif %}
-              <span class="story-source">{{ story.source }}</span>
             </p>
             <h2 class="story-title">
               {% if story.url %}
@@ -128,19 +108,15 @@
               {{ story.title }}
               {% endif %}
             </h2>
-            {% if story.summary %}
-            <p class="story-summary">{{ story.summary }}</p>
-            {% endif %}
+            {% for paragraph in story.paragraphs | default([story.summary] if story.summary else []) %}
+            <p class="story-summary">{{ paragraph }}</p>
+            {% endfor %}
             {% if story.why %}
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> {{ story.why }}
             </p>
             {% endif %}
-            {% if signals %}
-            <p class="story-why" {% if story.sources %}title="{{ story.sources | join(', ') }}"{% endif %}>
-              <span class="visually-hidden">Why it made the cut: </span>{{ signals | join(' · ') }}
-            </p>
-            {% endif %}
+            {% include "summary_source.html.jinja" %}
           </div>
         </li>
         {% endfor %}
@@ -154,42 +130,7 @@
         </p>
       </section>
 
-      {% if past_editions %}
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past editions</h2>
-        {% set years = [] %}
-        {% for past in past_editions %}
-        {% if (past.week | string)[:4] not in years %}
-        {% set _ = years.append((past.week | string)[:4]) %}
-        {% endif %}
-        {% endfor %}
-        {% for year in years %}
-        {% set in_year = [] %}
-        {% for past in past_editions %}
-        {% if (past.week | string)[:4] == year %}
-        {% set _ = in_year.append(past) %}
-        {% endif %}
-        {% endfor %}
-        <details class="archive-year"{{ ' open' if loop.first else '' }}>
-          <summary>
-            <span class="archive-year-label">{{ year }}</span>
-            <span class="archive-count"
-              >{{ in_year | length }} edition{{ '' if in_year | length == 1 else 's' }}</span
-            >
-          </summary>
-          <ul>
-            {% for past in in_year %}
-            <li>
-              <a href="{{ root }}archive/{{ past.week }}.html"
-                >{{ pretty_date(past.week, with_year=false) }}</a
-              >
-            </li>
-            {% endfor %}
-          </ul>
-        </details>
-        {% endfor %}
-      </nav>
-      {% endif %}
+      {% include "edition_navigation.html.jinja" %}
     </main>
 
     <footer>

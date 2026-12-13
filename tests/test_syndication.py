@@ -41,6 +41,13 @@ def parse(path):
 
 
 class TestWriteFeed:
+    def test_feed_timestamp_moves_forward_after_rebuilding_an_older_entry(self, tmp_path):
+        newer = edition("2026-08-10", "2026-08-10T08:00:00Z")
+        rebuilt = edition("2026-08-03", "2026-08-11T08:00:00Z")
+        root = parse(syndication.write_feed([newer, rebuilt], tmp_path, SITE))
+        assert root.findtext(f"{ATOM}updated") == "2026-08-11T08:00:00Z"
+        assert root.find(f"{ATOM}entry").findtext(f"{ATOM}title") == "Week ending 2026-08-10"
+
     def test_writes_a_well_formed_atom_feed(self, tmp_path):
         path = syndication.write_feed([edition()], tmp_path, SITE)
         assert path == tmp_path / "feed.xml"
@@ -93,6 +100,15 @@ class TestWriteFeed:
         editions = [edition(week=f"2026-0{m}-01") for m in range(1, 8)]
         root = parse(syndication.write_feed(editions, tmp_path, SITE, limit=3))
         assert len(root.findall(f"{ATOM}entry")) == 3
+
+    def test_correction_updates_the_feed_without_changing_the_entry_id(self, tmp_path):
+        original = edition()
+        first = parse(syndication.write_feed([original], tmp_path, SITE))
+        corrected = original | {"revised_at": "2026-08-10T12:00:00Z"}
+        feed = parse(syndication.write_feed([corrected], tmp_path, SITE))
+        assert feed.findtext(f"{ATOM}entry/{ATOM}id") == first.findtext(f"{ATOM}entry/{ATOM}id")
+        assert feed.findtext(f"{ATOM}entry/{ATOM}updated") == corrected["revised_at"]
+        assert feed.findtext(f"{ATOM}updated") == corrected["revised_at"]
 
     def test_feed_updated_tracks_the_newest_edition(self, tmp_path):
         editions = [
@@ -247,6 +263,7 @@ class TestWriteSitemap:
         locs = [u.findtext(f"{SITEMAP}loc") for u in root.findall(f"{SITEMAP}url")]
         assert locs == [
             f"{SITE}/",
+            f"{SITE}/archive/index.html",
             f"{SITE}/archive/2026-08-10.html",
             f"{SITE}/archive/2026-07-27.html",
         ]
@@ -270,13 +287,14 @@ class TestWriteSitemap:
 
 
 class TestWriteRobots:
-    def test_allows_crawling_and_points_at_the_sitemap(self, tmp_path):
+    def test_allows_crawling_and_points_at_both_sitemaps(self, tmp_path):
         path = syndication.write_robots(tmp_path, f"{SITE}/")
         assert path == tmp_path / "robots.txt"
         text = path.read_text(encoding="utf-8")
         assert "User-agent: *" in text
         assert "Allow: /" in text
         assert f"Sitemap: {SITE}/sitemap.xml" in text
+        assert f"Sitemap: {SITE}/ai/sitemap.xml" in text
         assert "Disallow: /" not in text
 
 

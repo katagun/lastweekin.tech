@@ -8,10 +8,20 @@ on:
     - cron: "7 13 * * *" # Every day, just past 1:00 PM UTC — clear of the Monday 08:00 UTC weekly run.
   workflow_dispatch: # Allows manual triggering
     inputs:
+      edition_date:
+        description: "Edition date in UTC (YYYY-MM-DD, defaults to today)"
+        type: string
+        required: false
       force:
         description: "Rebuild and overwrite an already-published day"
         type: boolean
         default: false
+      draft_source:
+        description: "Recover a validated draft from RUN_ID/ATTEMPT"
+        type: string
+      draft_sha256:
+        description: "SHA-256 of the reviewed draft"
+        type: string
 
 # Independent of the weekly digest's own concurrency group: the two never need to
 # block each other, and their schedules never coincide.
@@ -22,19 +32,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-brief:
+  generate:
+    if: github.ref == 'refs/heads/main' && inputs.draft_source == '' && inputs.draft_sha256 == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     permissions:
-      contents: write
-
+      contents: read
     outputs:
-      failure_reason: ${{ steps.pipeline.outputs.failure_reason }}
-
+      edition: ${{ steps.prepare.outputs.edition }}
+      artifact: ${{ steps.prepare.outputs.artifact }}
+      sha256: ${{ steps.prepare.outputs.sha256 }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -44,47 +56,57 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      - name: Run pipeline
-        id: pipeline
+      - name: Generate and validate edition
+        id: prepare
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          FORCE_FLAG: ${{ inputs.force && '--force' || '' }}
-        run: |
-          log="$RUNNER_TEMP/ai-daily.log"
-          set +e
-          uv run --locked lastweekintech ai-daily $FORCE_FLAG 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          set -e
-          if [ "$status" -ne 0 ]; then
-            delimiter="LWIT_AI_DAILY_$(openssl rand -hex 16)"
-            {
-              printf 'failure_reason<<%s\n' "$delimiter"
-              tail -n 30 "$log" | sed 's/\x1b\[[0-9;]*m//g'
-              printf '\n%s\n' "$delimiter"
-            } >> "$GITHUB_OUTPUT"
-          fi
-          exit "$status"
+          EDITION_DATE: ${{ inputs.edition_date }}
+          FORCE: ${{ inputs.force }}
+          LWIT_ATTEMPT_RECORD: ${{ runner.temp }}/publication-attempt.json
+        run: bash scripts/prepare_publication.sh ai_daily
 
-      - name: Commit and push changes
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          generated=(data public)
-          present=()
-          for path in "${generated[@]}"; do
-            if [ -e "$path" ]; then present+=("$path"); fi
-          done
-          git add -- "${present[@]}"
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "docs: AI Daily briefing for $(date -u +'%Y-%m-%d')"
-          git push
+      - name: Upload validated draft
+        if: steps.prepare.outputs.artifact != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.prepare.outputs.artifact }}
+          path: ${{ runner.temp }}/validated-edition.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Save structured generation record
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publication-attempt
+          path: ${{ runner.temp }}/publication-attempt.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+
+  publish:
+    needs: generate
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      ((needs.generate.result == 'success' && needs.generate.outputs.artifact != '') ||
+       (needs.generate.result == 'skipped' && (inputs.draft_source != '' || inputs.draft_sha256 != '')))
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/publish-edition.yml
+    with:
+      product: ai_daily
+      workflow-path: .github/workflows/ai-daily.yml
+      edition: ${{ needs.generate.outputs.edition || inputs.edition_date }}
+      source: ${{ inputs.draft_source }}
+      artifact: ${{ needs.generate.outputs.artifact }}
+      sha256: ${{ inputs.draft_sha256 || needs.generate.outputs.sha256 }}
+      force: ${{ inputs.force || false }}
 
   notify-failure:
-    needs: build-brief
+    needs: [generate, publish]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -96,32 +118,19 @@ jobs:
       - name: Open or update the AI Daily failure issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          FAILURE_REASON: ${{ needs.build-brief.outputs.failure_reason }}
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         with:
           script: |
             const LABEL = 'ai-daily-failure';
             const { owner, repo } = context.repo;
             const runUrl = process.env.RUN_URL;
-            const reason = (process.env.FAILURE_REASON || '').trim();
             const today = new Date().toISOString().slice(0, 10);
 
-            const details = reason
-              ? ['```', reason.slice(0, 5000), '```'].join('\n')
-              : '_No pipeline output was captured — the job failed before or after the pipeline step._';
-
             const body = [
-              `The AI Daily briefing run failed on ${today}, so nothing was published.`,
-              'The site still serves the previous briefing.',
+              `The AI Daily briefing workflow failed on ${today}.`,
               '',
               `**Run:** ${runUrl}`,
-              `**Trigger:** \`${context.eventName}\``,
-              '',
-              '<details><summary>Last lines of the pipeline log</summary>',
-              '',
-              details,
-              '',
-              '</details>',
+              'See the job steps and the publication-attempt artifact when available.',
             ].join('\n');
 
             const openIssues = await github.paginate(github.rest.issues.listForRepo, {

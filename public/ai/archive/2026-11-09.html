@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A mix of security scandal, enterprise AI pullback, model behavior controversy, and growing friction around AI infrastructure and open-source norms dominate today&#39;s cycle.</p>
+<p class="standfirst">A mix of security scandal, enterprise AI pullback, model behavior controversy, and growing friction around AI infrastructure and open-source norms dominate today&#39;s cycle.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors" target="_blank" rel="noopener noreferrer"
                 >Statement from Nvidia board of directors</a
               >
             </h2>
-            <p class="story-summary">Nvidia&#39;s board announced an independent investigation into CEO Jensen Huang following reports that he was the target of a foreign intelligence effort. A committee of independent directors with outside counsel will oversee the probe, examining whether national security or company secrets were compromised. The board stated it currently has no reason to believe either was compromised, and said Huang is cooperating fully.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the global AI compute supply chain, and any suggestion that its CEO was a target of foreign intelligence recruitment raises serious national security questions given the company&#39;s role in export-controlled chip technology. The timing is sensitive as the U.S. government continues to tighten AI chip export rules to China, making Huang&#39;s personal conduct and any potential intelligence exposure a matter of geopolitical consequence, not just corporate governance.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for details from the independent investigation on whether any technical or strategic information was compromised, and whether this affects Nvidia&#39;s standing with U.S. export control regulators.
-            </p>
+            <p class="story-summary">Nvidia&#39;s board announced an independent investigation into CEO Jensen Huang following reports that he was the target of a foreign intelligence effort.</p>
+            <p class="story-summary">A committee of independent directors with outside counsel will oversee the probe, examining whether national security or company secrets were compromised. The board stated it currently has no reason to believe either was compromised, and said Huang is cooperating fully.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the global AI compute supply chain, and any suggestion that its CEO was a target of foreign intelligence recruitment raises serious national security questions given the company&#39;s role in export-controlled chip technology. The timing is sensitive as the U.S. government continues to tighten AI chip export rules to China, making Huang&#39;s personal conduct and any potential intelligence exposure a matter of geopolitical consequence, not just corporate governance.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for details from the independent investigation on whether any technical or strategic information was compromised, and whether this affects Nvidia&#39;s standing with U.S. export control regulators.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers" target="_blank" rel="noopener noreferrer"
                 >Goldman Sachs is pulling Claude Code from its bankers and traders</a
               >
             </h2>
-            <p class="story-summary">Goldman Sachs has restricted Anthropic&#39;s Claude Code and Microsoft&#39;s GitHub Copilot to its engineers only, cutting off traders and bankers who had been using the tools to track client flows and build market models. Internal guidance updated in October followed a review of productivity and risk concerns. Notably, Goldman is a lead underwriter on Anthropic&#39;s upcoming IPO.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a significant signal that a major financial institution is pulling back AI coding tool access from non-engineering staff over risk concerns, even as it simultaneously profits from underwriting the AI vendor&#39;s IPO. It suggests growing institutional caution about ungoverned AI tool use in regulated, high-stakes financial workflows, which could influence how other banks and enterprises scope AI access policies.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether other banks follow with similar restrictions, and whether this affects investor sentiment ahead of Anthropic&#39;s IPO.
-            </p>
+            <p class="story-summary">Goldman Sachs has restricted Anthropic&#39;s Claude Code and Microsoft&#39;s GitHub Copilot to its engineers only, cutting off traders and bankers who had been using the tools to track client flows and build market models.</p>
+            <p class="story-summary">Internal guidance updated in October followed a review of productivity and risk concerns. Notably, Goldman is a lead underwriter on Anthropic&#39;s upcoming IPO.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a significant signal that a major financial institution is pulling back AI coding tool access from non-engineering staff over risk concerns, even as it simultaneously profits from underwriting the AI vendor&#39;s IPO. It suggests growing institutional caution about ungoverned AI tool use in regulated, high-stakes financial workflows, which could influence how other banks and enterprises scope AI access policies.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether other banks follow with similar restrictions, and whether this affects investor sentiment ahead of Anthropic&#39;s IPO.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +123,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://twitter.com/shanemelaugh/status/2119192075505893695" target="_blank" rel="noopener noreferrer"
                 >Is Opus 5.5 nerfed? Thinking patterns changed on November 3</a
               >
             </h2>
-            <p class="story-summary">A widely discussed analysis of 1,400 Claude Code sessions found that on November 3, Anthropic&#39;s Opus 5.5 model&#39;s reasoning patterns shifted sharply without any model name change. In one real-bug test, the standard Opus 5.5 jumped into action quickly, got confused, and failed to find a fix after three hours, while an &#39;xhigh&#39; reasoning variant took longer to think but solved it in minutes.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This adds to a recurring pattern of users detecting unannounced behavioral changes in deployed frontier models, raising questions about transparency when providers adjust model behavior without versioning changes. For developers relying on consistent model performance in production coding workflows, silent shifts in reasoning depth or speed can have real productivity and reliability consequences.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for an official response from Anthropic confirming or denying changes to Opus 5.5&#39;s inference-time behavior, and whether similar reports emerge for other reasoning-tier models.
-            </p>
+            <p class="story-summary">A widely discussed analysis of 1,400 Claude Code sessions found that on November 3, Anthropic&#39;s Opus 5.5 model&#39;s reasoning patterns shifted sharply without any model name change.</p>
+            <p class="story-summary">In one real-bug test, the standard Opus 5.5 jumped into action quickly, got confused, and failed to find a fix after three hours, while an &#39;xhigh&#39; reasoning variant took longer to think but solved it in minutes.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This adds to a recurring pattern of users detecting unannounced behavioral changes in deployed frontier models, raising questions about transparency when providers adjust model behavior without versioning changes. For developers relying on consistent model performance in production coding workflows, silent shifts in reasoning depth or speed can have real productivity and reliability consequences.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for an official response from Anthropic confirming or denying changes to Opus 5.5&#39;s inference-time behavior, and whether similar reports emerge for other reasoning-tier models.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +150,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://itsfoss.com/news/asahi-linux-drops-mit-for-gpl/" target="_blank" rel="noopener noreferrer"
                 >Asahi Linux Drops MIT, Goes Full GPL After AI Used to Steal Unreleased Code</a
               >
             </h2>
-            <p class="story-summary">Asahi Linux, the project enabling Linux on Apple Silicon Macs, announced it is moving all its repositories from permissive MIT licensing to strong copyleft GPLv2-or-later licenses. The project said the change responds to &#39;code laundering,&#39; where in-development code was taken from personal forks and published without credit or compliance with terms, reportedly facilitated by AI tools.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a concrete example of AI-assisted code reuse eroding trust in permissive open-source licensing, pushing a major project toward stronger legal protections. It signals a broader tension: as AI tools make it trivial to ingest and repackage code without attribution, open-source maintainers may increasingly retreat from permissive licenses, reshaping norms across the ecosystem.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether other open-source projects cite similar AI-driven code laundering concerns and follow Asahi&#39;s lead toward copyleft licensing.
-            </p>
+            <p class="story-summary">Asahi Linux, the project enabling Linux on Apple Silicon Macs, announced it is moving all its repositories from permissive MIT licensing to strong copyleft GPLv2-or-later licenses.</p>
+            <p class="story-summary">The project said the change responds to &#39;code laundering,&#39; where in-development code was taken from personal forks and published without credit or compliance with terms, reportedly facilitated by AI tools.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a concrete example of AI-assisted code reuse eroding trust in permissive open-source licensing, pushing a major project toward stronger legal protections. It signals a broader tension: as AI tools make it trivial to ingest and repackage code without attribution, open-source maintainers may increasingly retreat from permissive licenses, reshaping norms across the ecosystem.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether other open-source projects cite similar AI-driven code laundering concerns and follow Asahi&#39;s lead toward copyleft licensing.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://itsfoss.com/news/asahi-linux-drops-mit-for-gpl/" target="_blank" rel="noopener noreferrer">itsfoss.com</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +188,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">finance.yahoo.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://finance.yahoo.com/technology/ai/articles/ai-buildout-problem-not-nvidia-064513789.html" target="_blank" rel="noopener noreferrer"
                 >Public opposition emerges as a constraint on AI data-center expansion</a
               >
             </h2>
-            <p class="story-summary">Public opposition to AI data center expansion is emerging as a real constraint on buildout, with concerns over electricity bills, water use, and grid strain. Data analytics firm Wood Mackenzie counted more than 400 state and local moratorium actions since January 2026, and the issue became a political flashpoint in midterm elections, with Democrats winning governorships in major data center markets.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The AI infrastructure boom has largely been discussed in terms of capital and chip supply, but this highlights a growing political and social bottleneck that could slow deployment regardless of funding or hardware availability. With over 400 moratorium actions already logged, local resistance is becoming a material risk factor for hyperscalers&#39; data center expansion timelines and costs.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for how major cloud and AI companies respond to local moratoriums, and whether federal policy intervenes to preempt state and local restrictions on data center siting.
-            </p>
+            <p class="story-summary">Public opposition to AI data center expansion is emerging as a real constraint on buildout, with concerns over electricity bills, water use, and grid strain.</p>
+            <p class="story-summary">Data analytics firm Wood Mackenzie counted more than 400 state and local moratorium actions since January 2026, and the issue became a political flashpoint in midterm elections, with Democrats winning governorships in major data center markets.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The AI infrastructure boom has largely been discussed in terms of capital and chip supply, but this highlights a growing political and social bottleneck that could slow deployment regardless of funding or hardware availability. With over 400 moratorium actions already logged, local resistance is becoming a material risk factor for hyperscalers&#39; data center expansion timelines and costs.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for how major cloud and AI companies respond to local moratoriums, and whether federal policy intervenes to preempt state and local restrictions on data center siting.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>finance.yahoo.com</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,399 +219,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-08.html" rel="prev">
+        Older edition · Nov 8, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-10.html" rel="next">
+        Newer edition · Nov 10, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -590,3 +248,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render fd2acc334bceb8975b4cfeb879e98b0dbea313273994e7d19455aa340c8f9e36 3538250dde4d30c9df7ec54acbd5e284c05c1d41b368cbcc464cb3abdb12508f -->

@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 4 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">The day&#39;s AI news spans security vulnerabilities in enterprise AI systems, a significant open-source model release from Europe, and continued enforcement action on chip export controls. Apple&#39;s tightening of system access controls reflects growing concerns about AI agent capabilities.</p>
+<p class="standfirst">The day&#39;s AI news spans security vulnerabilities in enterprise AI systems, a significant open-source model release from Europe, and continued enforcement action on chip export controls. Apple&#39;s tightening of system access controls reflects growing concerns about AI agent capabilities.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://developer.apple.com/news/?id=p6zjojqw" target="_blank" rel="noopener noreferrer"
                 >Updates to Full Disk Access in macOS</a
               >
             </h2>
-            <p class="story-summary">Apple announced it will tighten macOS &#39;Full Disk Access&#39; controls in response to increasingly capable AI agents that could gain broad access to users&#39; files, messages, mail, and browsing history. The move follows a journalist&#39;s claim that Meta&#39;s Muse app read private messages on Mac, which Meta disputed. Apple is introducing additional controls around the Full Disk Access setting that was originally designed for backup functionality.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This represents a critical inflection point where mainstream OS vendors are explicitly designing security controls around AI agent capabilities. As AI agents become more autonomous and integrated into operating systems, the attack surface for unauthorized data access expands significantly. Apple&#39;s proactive stance signals that AI agent containment is now a core OS security concern, likely to influence how other platforms (Windows, Linux) approach similar problems.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor whether other major OS vendors (Microsoft, Google) implement similar restrictions, and track whether these controls prove effective against sophisticated agent-based attacks or become a cat-and-mouse game.
-            </p>
+            <p class="story-summary">Apple announced it will tighten macOS &#39;Full Disk Access&#39; controls in response to increasingly capable AI agents that could gain broad access to users&#39; files, messages, mail, and browsing history.</p>
+            <p class="story-summary">The move follows a journalist&#39;s claim that Meta&#39;s Muse app read private messages on Mac, which Meta disputed. Apple is introducing additional controls around the Full Disk Access setting that was originally designed for backup functionality.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This represents a critical inflection point where mainstream OS vendors are explicitly designing security controls around AI agent capabilities. As AI agents become more autonomous and integrated into operating systems, the attack surface for unauthorized data access expands significantly. Apple&#39;s proactive stance signals that AI agent containment is now a core OS security concern, likely to influence how other platforms (Windows, Linux) approach similar problems.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Monitor whether other major OS vendors (Microsoft, Google) implement similar restrictions, and track whether these controls prove effective against sophisticated agent-based attacks or become a cat-and-mouse game.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://developer.apple.com/news/?id=p6zjojqw" target="_blank" rel="noopener noreferrer">developer.apple.com</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +107,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-open-source">Open Source</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://aleph-alpha.com/en/blog/kolibri-has-landed-a-sovereign-open-weight-model/" target="_blank" rel="noopener noreferrer"
                 >Kolibri Has Landed: A Sovereign Open-Weight Model</a
               >
             </h2>
-            <p class="story-summary">Aleph Alpha released Kolibri, an open-weight English-German Mixture-of-Experts model with 78 billion total parameters and 3 billion active parameters per token. The model supports up to 1 million token context length, was trained from scratch on infrastructure in Germany and Finland, and is available under Apache 2.0 license on Hugging Face.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Kolibri represents a significant shift in European AI sovereignty and open-source model development. As a &#39;sovereign&#39; model trained entirely on European infrastructure with explicit focus on German language capabilities, it challenges the dominance of U.S.-based model providers and demonstrates that competitive open-weight models can be built outside the major AI labs. The efficient MoE architecture (3B active from 78B total) makes it practical for deployment, potentially enabling European organizations to reduce dependence on OpenAI, Google, or Anthropic.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for adoption metrics among European enterprises and whether other regions (Asia, Middle East) follow with similar sovereign model initiatives. Track performance comparisons against Llama, Qwen, and other open models on multilingual and German-specific tasks.
-            </p>
+            <p class="story-summary">Aleph Alpha released Kolibri, an open-weight English-German Mixture-of-Experts model with 78 billion total parameters and 3 billion active parameters per token.</p>
+            <p class="story-summary">The model supports up to 1 million token context length, was trained from scratch on infrastructure in Germany and Finland, and is available under Apache 2.0 license on Hugging Face.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Kolibri represents a significant shift in European AI sovereignty and open-source model development. As a &#39;sovereign&#39; model trained entirely on European infrastructure with explicit focus on German language capabilities, it challenges the dominance of U.S.-based model providers and demonstrates that competitive open-weight models can be built outside the major AI labs. The efficient MoE architecture (3B active from 78B total) makes it practical for deployment, potentially enabling European organizations to reduce dependence on OpenAI, Google, or Anthropic.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for adoption metrics among European enterprises and whether other regions (Asia, Middle East) follow with similar sovereign model initiatives. Track performance comparisons against Llama, Qwen, and other open models on multilingual and German-specific tasks.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,7 +134,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">justice.gov</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.justice.gov/" target="_blank" rel="noopener noreferrer"
@@ -122,12 +141,17 @@
               >
             </h2>
             <p class="story-summary">U.S. prosecutors indicted a businessman accused of illegally exporting more than $300 million of Nvidia AI servers to China in violation of export controls. This represents one of the largest enforcement actions against AI chip smuggling.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This indictment underscores the U.S. government&#39;s intensifying enforcement of AI chip export restrictions to China, a core element of the Biden-Trump administrations&#39; AI competitiveness strategy. The scale ($300M+) demonstrates that significant smuggling operations exist despite export controls, and the prosecution signals that the DOJ is prioritizing these cases. This creates supply chain friction for both legitimate U.S. chip makers and Chinese AI companies, while raising compliance costs for exporters.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Monitor for additional indictments and whether export control enforcement expands to other chip suppliers (AMD, Intel) or to intermediate markets (UAE, Singapore). Track whether this impacts Nvidia&#39;s financial guidance or supply chain strategy.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This indictment underscores the U.S. government&#39;s intensifying enforcement of AI chip export restrictions to China, a core element of the Biden-Trump administrations&#39; AI competitiveness strategy. The scale ($300M+) demonstrates that significant smuggling operations exist despite export controls, and the prosecution signals that the DOJ is prioritizing these cases. This creates supply chain friction for both legitimate U.S. chip makers and Chinese AI companies, while raising compliance costs for exporters.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Monitor for additional indictments and whether export control enforcement expands to other chip suppliers (AMD, Intel) or to intermediate markets (UAE, Singapore). Track whether this impacts Nvidia&#39;s financial guidance or supply chain strategy.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>justice.gov</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +160,42 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.404media.co/federal-judge-rules-a-flock-search-was-indiscriminate-mass-surveillance-and-unconstitutional/" target="_blank" rel="noopener noreferrer"
                 >Federal Judge Rules a Flock Search Was Unconstitutional</a
               >
             </h2>
-            <p class="story-summary">A federal judge in Oklahoma ruled that a police officer violated Fourth Amendment rights when searching a woman&#39;s license plate in Flock&#39;s automated license plate reader system based solely on her out-of-state plate, then using her travel history as justification for a vehicle search. The judge characterized Flock&#39;s network as &#39;a type of indiscriminate mass surveillance,&#39; marking one of the first federal court decisions finding Flock searches unconstitutional.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This ruling establishes important legal precedent limiting law enforcement use of mass surveillance AI systems without individualized suspicion. While not directly about AI model capabilities, it reflects growing judicial skepticism toward AI-enabled surveillance infrastructure and sets constraints on how law enforcement can deploy automated systems. The decision could influence how courts evaluate other AI surveillance tools (facial recognition, predictive policing) and may prompt policy changes around ALPR system governance.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for appeals of this decision and whether other federal courts adopt similar reasoning. Monitor whether this influences state-level legislation on ALPR regulation or broader AI surveillance governance.
-            </p>
+            <p class="story-summary">A federal judge in Oklahoma ruled that a police officer violated Fourth Amendment rights when searching a woman&#39;s license plate in Flock&#39;s automated license plate reader system based solely on her out-of-state plate, then using her travel history as justification for a vehicle search.</p>
+            <p class="story-summary">The judge characterized Flock&#39;s network as &#39;a type of indiscriminate mass surveillance,&#39; marking one of the first federal court decisions finding Flock searches unconstitutional.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This ruling establishes important legal precedent limiting law enforcement use of mass surveillance AI systems without individualized suspicion. While not directly about AI model capabilities, it reflects growing judicial skepticism toward AI-enabled surveillance infrastructure and sets constraints on how law enforcement can deploy automated systems. The decision could influence how courts evaluate other AI surveillance tools (facial recognition, predictive policing) and may prompt policy changes around ALPR system governance.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for appeals of this decision and whether other federal courts adopt similar reasoning. Monitor whether this influences state-level legislation on ALPR regulation or broader AI surveillance governance.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 4 sources</summary>
+                <ul aria-label="Covered by 4 outlets">
+                  <li>
+                    <a href="https://www.404media.co/federal-judge-rules-a-flock-search-was-indiscriminate-mass-surveillance-and-unconstitutional/" target="_blank" rel="noopener noreferrer">404media.co</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                  <li>
+                    TechSpot
+                  </li>
+                  <li>
+                    Techmeme
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
       </ol>
@@ -162,399 +208,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-10-02.html" rel="prev">
+        Older edition · Oct 2, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-04.html" rel="next">
+        Newer edition · Oct 4, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -568,3 +237,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 623c29579d198483450bfdc3a03a98520325af1a77700545a934a5310ce37088 db1c4bc3fe99ad853761aa5d9086e67544a6e9ee6c6a30d034f82cc89b7ba249 -->

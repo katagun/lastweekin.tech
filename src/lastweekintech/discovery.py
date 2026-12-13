@@ -22,14 +22,15 @@ import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
-from urllib.parse import urlsplit
+from datetime import UTC, datetime, timedelta
 
 import requests
 from thefuzz import fuzz
 
 from lastweekintech.config import Config
-from lastweekintech.domain import Article, Story
+from lastweekintech.domain import Story, as_utc
+from lastweekintech.metrics import RunMetrics
+from lastweekintech.model_budget import ModelBudget
 from lastweekintech.text import article_url, normalize_url
 
 PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions"
@@ -56,8 +57,8 @@ PROMPT_TEMPLATE = (
 # this is a corroboration signal on a smaller pool, not a separate budget.
 AI_DAILY_PROMPT_TEMPLATE = (
     "You are the AI news editor of a daily AI-only briefing. List the {count} "
-    "most important AI news developments published between {start} and "
-    "{end} (UTC). Prioritize events with significant implications for AI "
+    "most important AI news developments published between {start_at} and "
+    "{end_at} (UTC). Prioritize events with significant implications for AI "
     "capabilities, major companies, open-source models, regulation and "
     "policy, security and safety, infrastructure and chips, and industry "
     "economics. Avoid low-impact product announcements and stories that are "
@@ -93,6 +94,7 @@ def fetch_consensus(
     now: datetime | None = None,
     search: SearchFn | None = None,
     prompt_template: str = PROMPT_TEMPLATE,
+    metrics: RunMetrics | None = None,
 ) -> list[ConsensusStory]:
     """Ask the search model for the window's consensus top stories.
 
@@ -101,48 +103,57 @@ def fetch_consensus(
     improves an edition; its absence must not cost one.
 
     ``prompt_template`` defaults to the weekly digest's own brief; AI Daily
-    passes ``AI_DAILY_PROMPT_TEMPLATE`` instead. Both fill the same
-    ``{count}``/``{start}``/``{end}`` placeholders and both are read by
-    ``parse_consensus`` unmodified — only the editorial framing differs.
+    passes ``AI_DAILY_PROMPT_TEMPLATE`` with exact UTC timestamps instead.
     """
     settings = config.perplexity
     if not settings.enabled:
         return []
+    budget = ModelBudget(attempt_seconds=TIMEOUT, stage_seconds=TIMEOUT)
     if search is None:
         if not settings.api_key:
             logging.info("PERPLEXITY_API_KEY not set; skipping the consensus check.")
             return []
-        search = _searcher(settings.api_key)
+        search = _searcher(settings.api_key, budget)
+    if metrics is not None:
+        metrics.model_attempts["consensus"] = budget.attempts
 
-    now = now or datetime.now()
+    now = as_utc(now or datetime.now(UTC))
+    start = now - timedelta(days=config.window_days)
     prompt = prompt_template.format(
         count=settings.story_count,
-        start=(now - timedelta(days=config.window_days)).date().isoformat(),
+        start=start.date().isoformat(),
         end=now.date().isoformat(),
+        start_at=start.isoformat(timespec="seconds"),
+        end_at=now.isoformat(timespec="seconds"),
     )
 
     try:
-        answer = search(settings.model, prompt)
+        with budget.attempt("Perplexity", settings.model) as attempt:
+            answer = search(settings.model, prompt)
     except Exception as e:  # noqa: BLE001 - a lost signal must not end the run
-        logging.warning(f"Consensus search failed: {e}")
+        logging.warning(f"Consensus search failed: {type(e).__name__}")
         return []
 
     stories = parse_consensus(answer)[: settings.story_count]
+    if stories:
+        attempt.outcome = "accepted"
     logging.info(f"Consensus check returned {len(stories)} stories.")
     return stories
 
 
-def _searcher(api_key: str) -> SearchFn:
+def _searcher(api_key: str, budget: ModelBudget) -> SearchFn:
     def search(model: str, prompt: str) -> str:
-        response = requests.post(
-            PERPLEXITY_URL,
-            headers={"Authorization": f"Bearer {api_key}"},
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.1,
-            },
-            timeout=TIMEOUT,
+        response = budget.request(
+            lambda timeout: requests.post(
+                PERPLEXITY_URL,
+                headers={"Authorization": f"Bearer {api_key}"},
+                json={
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.1,
+                },
+                timeout=timeout,
+            )
         )
         response.raise_for_status()
         return str(response.json()["choices"][0]["message"]["content"] or "")
@@ -211,36 +222,6 @@ def apply_consensus_boost(
     matched = len(consensus) - len(missed)
     logging.info(f"Consensus corroborated {matched}/{len(consensus)} stories in the pool.")
     return missed
-
-
-def stories_from_missed(missed: list[ConsensusStory], weight: float) -> list[Story]:
-    """Turn consensus stories the feed pool never saw into real candidates.
-
-    A boost can only raise a story that already exists in the pool — most of
-    what a live search corroborates is genuinely absent otherwise, and a
-    boost applied to nothing does not make it publishable. Each missed entry
-    becomes its own single-article Story, scored at the same flat consensus
-    weight a corroborated match receives (it has no HN points or breadth
-    signal of its own yet to score on).
-
-    This is still not a shortcut past "no article, no publish": the caller's
-    normal extract_content step has to fetch a real body from the citation
-    URL before the briefer can pick it, and a missing or unextractable URL
-    yields no candidate at all here, same as any other extraction failure.
-    """
-    stories = []
-    used: set[str] = set()
-    for entry in missed:
-        url = next((u for u in entry.urls if (key := normalize_url(u)) and key not in used), None)
-        if not url:
-            continue
-        used.add(normalize_url(url))
-        source = (urlsplit(url).hostname or "the web").removeprefix("www.")
-        article = Article(title=entry.headline, url=url, source=source)
-        stories.append(
-            Story(title=entry.headline, articles=[article], score=weight, consensus=True)
-        )
-    return stories
 
 
 def _best_match(stories: list[Story], entry: ConsensusStory) -> Story | None:

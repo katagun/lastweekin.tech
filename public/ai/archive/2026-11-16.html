@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">A leadership crisis at Nvidia dominates the day alongside a cluster of chip-supply and AI-security stories, with notable moves on both US allies&#39; GPU stockpiles and open-weight model security.</p>
+<p class="standfirst">A leadership crisis at Nvidia dominates the day alongside a cluster of chip-supply and AI-security stories, with notable moves on both US allies&#39; GPU stockpiles and open-weight model security.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-companies">Companies</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.ft.com/content/45383d86-33c4-4d99-86e5-5e058d3567c1" target="_blank" rel="noopener noreferrer"
                 >Jensen Huang discusses comeback as Nvidia CEO with allies</a
               >
             </h2>
-            <p class="story-summary">Jensen Huang is reportedly discussing a return to Nvidia&#39;s CEO seat with confidants, according to the Financial Times, days after he resigned amid reports of affairs with a suspected Chinese spy and a subordinate. A group of allies is assembling a &#39;war room&#39; of Silicon Valley executives to lobby the board for his reinstatement and plans to seek support from the White House, even as an independent board-led probe into the conduct that triggered the crisis continues.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the AI compute stack, and instability at the top of a $4 trillion company with outsized influence over GPU supply, pricing, and export-control compliance creates uncertainty for every AI lab and cloud provider dependent on its chips. A contested reinstatement effort — complete with political lobbying — also signals how entangled Nvidia&#39;s leadership has become with national AI policy.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for the outcome of the board&#39;s independent investigation and whether major shareholders or the White House weigh in publicly on Huang&#39;s potential return.
-            </p>
+            <p class="story-summary">Jensen Huang is reportedly discussing a return to Nvidia&#39;s CEO seat with confidants, according to the Financial Times, days after he resigned amid reports of affairs with a suspected Chinese spy and a subordinate.</p>
+            <p class="story-summary">A group of allies is assembling a &#39;war room&#39; of Silicon Valley executives to lobby the board for his reinstatement and plans to seek support from the White House, even as an independent board-led probe into the conduct that triggered the crisis continues.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Nvidia sits at the center of the AI compute stack, and instability at the top of a $4 trillion company with outsized influence over GPU supply, pricing, and export-control compliance creates uncertainty for every AI lab and cloud provider dependent on its chips. A contested reinstatement effort — complete with political lobbying — also signals how entangled Nvidia&#39;s leadership has become with national AI policy.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for the outcome of the board&#39;s independent investigation and whether major shareholders or the White House weigh in publicly on Huang&#39;s potential return.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    Ars Technica
+                  </li>
+                  <li>
+                    <a href="https://www.ft.com/content/45383d86-33c4-4d99-86e5-5e058d3567c1" target="_blank" rel="noopener noreferrer">ft.com</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,7 +107,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">iheart.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://iheart.com/podcast/1333-5-minute-ai-news-daily-302322175/episode/sunday-november-15-2026-5-350054393/" target="_blank" rel="noopener noreferrer"
@@ -100,12 +114,17 @@
               >
             </h2>
             <p class="story-summary">Meituan released a 1.6-trillion-parameter model that was trained without using Nvidia GPUs, according to reporting that grouped it with other same-day AI developments including OpenAI&#39;s robotics team dissolution and Tesla&#39;s Cybercab pre-orders.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A Chinese tech giant successfully training a model at this scale without Nvidia hardware is a concrete data point in the broader story of Chinese firms adapting to US export controls by building capability on domestic or alternative silicon. If verified and reproducible, it weakens the assumption that export restrictions alone can durably cap Chinese frontier-model progress.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Look for benchmark comparisons against Nvidia-trained frontier models and details on which chips Meituan actually used.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A Chinese tech giant successfully training a model at this scale without Nvidia hardware is a concrete data point in the broader story of Chinese firms adapting to US export controls by building capability on domestic or alternative silicon. If verified and reproducible, it weakens the assumption that export restrictions alone can durably cap Chinese frontier-model progress.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Look for benchmark comparisons against Nvidia-trained frontier models and details on which chips Meituan actually used.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>iheart.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,7 +133,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">iheart.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://iheart.com/podcast/1333-5-minute-ai-news-daily-302322175/episode/sunday-november-15-2026-5-350054393/" target="_blank" rel="noopener noreferrer"
@@ -122,12 +140,17 @@
               >
             </h2>
             <p class="story-summary">Cohere reported an egress-security risk in Alibaba&#39;s open-weight Qwen model, flagging it alongside other same-day AI news including new model benchmark results and OpenAI&#39;s robotics team shutdown.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Open-weight models from major labs are increasingly embedded in enterprise and government pipelines, so a credible egress-security flaw identified by a rival AI company raises concrete risk-management questions for anyone deploying Qwen in production. It also highlights growing scrutiny of open-weight models&#39; security posture as they close the capability gap with closed frontier systems.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Alibaba&#39;s response and whether other researchers independently confirm or expand on the specific egress vulnerability Cohere identified.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Open-weight models from major labs are increasingly embedded in enterprise and government pipelines, so a credible egress-security flaw identified by a rival AI company raises concrete risk-management questions for anyone deploying Qwen in production. It also highlights growing scrutiny of open-weight models&#39; security posture as they close the capability gap with closed frontier systems.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for Alibaba&#39;s response and whether other researchers independently confirm or expand on the specific egress vulnerability Cohere identified.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>iheart.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,7 +159,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-infrastructure-chips">Infrastructure &amp; Chips</span>
-              <span class="story-source">aidaily.media</span>
             </p>
             <h2 class="story-title">
               <a href="https://aidaily.media/en/daily/2026-11-16/" target="_blank" rel="noopener noreferrer"
@@ -144,12 +166,17 @@
               >
             </h2>
             <p class="story-summary">South Korea confirmed delivery of 260,000 advanced GPUs, reported as part of a roundup of AI chip-supply and policy stories covering US export-control pressure on Commerce Secretary Howard Lutnick and congressional efforts to restrict China&#39;s access to advanced chips.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A delivery of this scale to South Korea underscores how allied nations are rapidly building out AI compute capacity even as Washington tightens controls on where advanced chips can go, reshaping the global map of who has access to frontier-scale training infrastructure. It also raises questions about diversion risk and whether allied stockpiles could indirectly ease pressure on restricted destinations.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for details on the chip vendor, end-use commitments, and whether Commerce Department export licensing terms attached any conditions to the shipment.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A delivery of this scale to South Korea underscores how allied nations are rapidly building out AI compute capacity even as Washington tightens controls on where advanced chips can go, reshaping the global map of who has access to frontier-scale training infrastructure. It also raises questions about diversion risk and whether allied stockpiles could indirectly ease pressure on restricted destinations.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for details on the chip vendor, end-use commitments, and whether Commerce Department export licensing terms attached any conditions to the shipment.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>aidaily.media</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,7 +185,6 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">luongnv.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://luongnv.com/news/reports/2026-11-15-morning.html" target="_blank" rel="noopener noreferrer"
@@ -166,12 +192,17 @@
               >
             </h2>
             <p class="story-summary">A Japan-led investigation identified roughly 1,000 servers believed to be infrastructure supporting AI-driven cyberattacks, reported alongside Epoch AI&#39;s findings on test agents and other security developments from the prior 48 hours.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A thousand-server footprint tied to AI-driven attacks suggests offensive AI tooling has moved from proof-of-concept to operational scale, with multinational coordination now required to track and dismantle it. This matters for every organization assessing AI-enabled threat actors as a near-term risk rather than a theoretical one.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for attribution details on who controls the server network and whether takedown or sanctions actions follow the Japan-led probe.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A thousand-server footprint tied to AI-driven attacks suggests offensive AI tooling has moved from proof-of-concept to operational scale, with multinational coordination now required to track and dismantle it. This matters for every organization assessing AI-enabled threat actors as a near-term risk rather than a theoretical one.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for attribution details on who controls the server network and whether takedown or sanctions actions follow the Japan-led probe.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>luongnv.com</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,399 +215,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-11-15.html" rel="prev">
+        Older edition · Nov 15, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-11-17.html" rel="next">
+        Newer edition · Nov 17, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -590,3 +244,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render b3ec4b63c0cc07c09116a0fcfd32e571e97ba998ff60f57859d1557285c1883b 0d11099b7041d4af8ad8aa3922749941fa2ff12ce9f5c64ce67bc0be3de63644 -->

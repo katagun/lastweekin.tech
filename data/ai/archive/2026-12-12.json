@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T13:14:26.379181+00:00",
+  "intro": "WhatsApp is putting scam detection on the phone itself. In Russia, a proposal backed by Vladimir Putin would put data centers underground in an Arctic mining town.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.872,
+      "what_happened": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday.",
+      "why_it_matters": "Without confirmation of what was taken, affected organizations may have trouble judging the scale of the incident.",
+      "watch_next": "Will investigators establish whether any sensitive information was actually exposed?",
+      "summary": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday.",
+      "summary_source_url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "what_happened_evidence": [
+        "1-0338c16918f4"
+      ],
+      "why_it_matters_evidence": [
+        "3-7f00129fb767"
+      ],
+      "watch_next_evidence": [
+        "3-7f00129fb767"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-12T10:10:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+              "discovered_at": "2026-12-12T13:14:37.608960+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+      "source": "wired.com",
+      "sources": [
+        "wired.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.886,
+      "what_happened": "WhatsApp has begun rolling out a \"scam alert\" feature that warns users when they receive a message from an unknown sender that has the hallmarks of a potential scam. The new tool, which uses a machine learning algorithm running locally on the device, analyzes conversations with the aim of flagging risks for recipients before they interact with the sender.",
+      "why_it_matters": "Processing messages on the phone could give users an early warning without sending the text elsewhere for analysis.",
+      "watch_next": "How often will legitimate first messages trigger a warning?",
+      "summary": "WhatsApp has begun rolling out a \"scam alert\" feature that warns users when they receive a message from an unknown sender that has the hallmarks of a potential scam. The new tool, which uses a machine learning algorithm running locally on the device, analyzes conversations with the aim of flagging risks for recipients before they interact with the sender.",
+      "summary_source_url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+      "what_happened_evidence": [
+        "1-6abd16a52895",
+        "2-5e3efc4edb01"
+      ],
+      "why_it_matters_evidence": [
+        "2-5e3efc4edb01"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-12T10:30:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+              "discovered_at": "2026-12-12T13:14:37.608960+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "watch_next_evidence": [
+        "2-5e3efc4edb01"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Putin wants to put AI data centers in abandoned Arctic coal mines, seeking US tech help",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+      "theme": "Infrastructure & Chips",
+      "hn_points": null,
+      "score": 0.975,
+      "what_happened": "Russian President Vladimir Putin supported plans to build underground data centers in the Arctic mining town of Vorkuta during his annual public Q&A broadcast on Thursday.",
+      "why_it_matters": "Reusing a mine could reduce demand for new sites, but the economics depend on the cost of bringing power and connectivity underground.",
+      "watch_next": "Look for a site survey or cost estimate before treating the proposal as a construction project.",
+      "summary": "Russian President Vladimir Putin supported plans to build underground data centers in the Arctic mining town of Vorkuta during his annual public Q&A broadcast on Thursday.",
+      "summary_source_url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+      "what_happened_evidence": [
+        "3-58ab9c9fbdb0"
+      ],
+      "why_it_matters_evidence": [
+        "2-6f93a39ebc62"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-12T12:39:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+              "discovered_at": "2026-12-12T13:14:37.608960+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ],
+      "watch_next_evidence": [
+        "2-6f93a39ebc62"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "source": "theverge.com",
+      "sources": [
+        "theverge.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.948,
+      "what_happened": "But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months.",
+      "why_it_matters": "The appeal of a fan film may depend as much on seeing how its makers solved a problem as on the finished scene.",
+      "watch_next": "Will creators show enough of their process for viewers to see the choices behind the result?",
+      "summary": "But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "what_happened_evidence": [
+        "3-b90f210cfd67"
+      ],
+      "why_it_matters_evidence": [
+        "4-3232c2421c57"
+      ],
+      "watch_next_evidence": [
+        "4-3232c2421c57"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-12T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+              "discovered_at": "2026-12-12T13:14:37.608960+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+      "evidence_id": "2-5e3efc4edb01"
+    },
+    {
+      "url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+      "evidence_id": "3-58ab9c9fbdb0"
+    }
+  ]
+}

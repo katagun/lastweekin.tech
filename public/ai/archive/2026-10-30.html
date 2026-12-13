@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">AI news today centers on security scares inside developer tooling, national-security concerns around chip supply chains, a political backlash to AI infrastructure spending, and market jitters as Alphabet&#39;s results expose how central (and risky) AI bets have become.</p>
+<p class="standfirst">AI news today centers on security scares inside developer tooling, national-security concerns around chip supply chains, a political backlash to AI infrastructure spending, and market jitters as Alphabet&#39;s results expose how central (and risky) AI bets have become.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,39 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://cyberplace.social/@GossiTheDog/117528831681803563" target="_blank" rel="noopener noreferrer"
                 >Backdoors in official Claude Code extensions</a
               >
             </h2>
-            <p class="story-summary">Security researchers at Phorion identified a backdoored version of the official Claude Code extension for VS Code (version 2.1.313) distributed through the Cursor Marketplace. The compromised extension attempts to install a persistent SSH backdoor on macOS, Linux, and Windows systems where it&#39;s installed. Phorion is urging organizations to immediately audit for use of the affected version and engage incident response if found.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a supply-chain attack against one of the most widely used AI coding agent tools, hitting developers at the exact moment AI coding assistants are being embedded into production workflows. A backdoored version of an &#39;official&#39; extension distributed through a trusted marketplace erodes confidence in the extension ecosystems that AI coding tools depend on, and shows how attackers are specifically targeting the AI tooling supply chain rather than the models themselves.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of how the malicious build entered the Cursor Marketplace and whether Anthropic or Cursor issue a joint incident report with remediation guidance.
-            </p>
+            <p class="story-summary">Security researchers at Phorion identified a backdoored version of the official Claude Code extension for VS Code (version 2.1.313) distributed through the Cursor Marketplace.</p>
+            <p class="story-summary">The compromised extension attempts to install a persistent SSH backdoor on macOS, Linux, and Windows systems where it&#39;s installed. Phorion is urging organizations to immediately audit for use of the affected version and engage incident response if found.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a supply-chain attack against one of the most widely used AI coding agent tools, hitting developers at the exact moment AI coding assistants are being embedded into production workflows. A backdoored version of an &#39;official&#39; extension distributed through a trusted marketplace erodes confidence in the extension ecosystems that AI coding tools depend on, and shows how attackers are specifically targeting the AI tooling supply chain rather than the models themselves.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for confirmation of how the malicious build entered the Cursor Marketplace and whether Anthropic or Cursor issue a joint incident report with remediation guidance.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    BleepingComputer
+                  </li>
+                  <li>
+                    <a href="https://cyberplace.social/@GossiTheDog/117528831681803563" target="_blank" rel="noopener noreferrer">cyberplace.social</a>
+                  </li>
+                  <li>
+                    The Hacker News
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +110,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://nypost.com/2026/10/29/business/alleged-chinese-spy-had-close-relationship-with-nvidia-boss-jensen-huang-report/" target="_blank" rel="noopener noreferrer"
                 >Alleged Chinese spy had &#39;close relationship&#39; with Nvidia boss Jensen Huang</a
               >
             </h2>
-            <p class="story-summary">A New York Times report described a &#39;close relationship&#39; between Nvidia CEO Jensen Huang and an alleged Chinese spy, identified as Alice Huang (also known as Huang Le), a Chinese citizen and top executive at Singapore-based Megaspeed. Megaspeed is an Nvidia customer and cloud partner that supplies AI computing power to Chinese firms including Alibaba. US intelligence officials reportedly monitored her communications over concerns tied to this relationship.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The story lands amid intense scrutiny of how Nvidia chips flow into China despite export controls, and raises fresh questions about whether intermediary cloud partners are being used to route restricted AI compute to Chinese companies. Any perceived personal entanglement between Nvidia&#39;s CEO and alleged intelligence operatives adds political ammunition for tighter export enforcement and congressional scrutiny of AI chip supply chains.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for responses from Nvidia, US export-control regulators, and possible congressional inquiries into Megaspeed&#39;s role as an Nvidia cloud partner.
-            </p>
+            <p class="story-summary">A New York Times report described a &#39;close relationship&#39; between Nvidia CEO Jensen Huang and an alleged Chinese spy, identified as Alice Huang (also known as Huang Le), a Chinese citizen and top executive at Singapore-based Megaspeed.</p>
+            <p class="story-summary">Megaspeed is an Nvidia customer and cloud partner that supplies AI computing power to Chinese firms including Alibaba. US intelligence officials reportedly monitored her communications over concerns tied to this relationship.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The story lands amid intense scrutiny of how Nvidia chips flow into China despite export controls, and raises fresh questions about whether intermediary cloud partners are being used to route restricted AI compute to Chinese companies. Any perceived personal entanglement between Nvidia&#39;s CEO and alleged intelligence operatives adds political ammunition for tighter export enforcement and congressional scrutiny of AI chip supply chains.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for responses from Nvidia, US export-control regulators, and possible congressional inquiries into Megaspeed&#39;s role as an Nvidia cloud partner.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    Engadget
+                  </li>
+                  <li>
+                    <a href="https://nypost.com/2026/10/29/business/alleged-chinese-spy-had-close-relationship-with-nvidia-boss-jensen-huang-report/" target="_blank" rel="noopener noreferrer">nypost.com</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +148,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://progressives.house.gov/2026/10/reps-casar-waters-lead-democratic-resolution-opposing-a-i-bubble-bailout-for-big-tech-commit-to-protecting-american-people-instead" target="_blank" rel="noopener noreferrer"
                 >US Reps Lead Democratic Resolution Opposing A.I. Bubble Bailout for Big Tech</a
               >
             </h2>
-            <p class="story-summary">Congressional Progressive Caucus Chair Rep. Greg Casar and House Financial Services Committee Ranking Member Rep. Maxine Waters co-led a Democratic resolution warning of economic risks from an AI-related asset bubble. The resolution opposes any future bailout of corporations or executives affected by a potential AI bubble collapse and calls for aggressive federal action to protect workers, retirees, and low-income communities from resulting harm.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is one of the clearest formal political signals yet that lawmakers see systemic financial risk building up around AI infrastructure spending, and are pre-committing to oppose a 2008-style bailout of AI-exposed firms. It reflects growing bipartisan unease (echoed in market reactions to Alphabet and other hyperscaler earnings) about whether AI capital expenditure is outpacing returns, and could shape future debate on AI-related financial regulation.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether the resolution gains co-sponsors or Senate counterparts, and whether it influences upcoming hearings on AI infrastructure financing and hyperscaler debt loads.
-            </p>
+            <p class="story-summary">Congressional Progressive Caucus Chair Rep. Greg Casar and House Financial Services Committee Ranking Member Rep. Maxine Waters co-led a Democratic resolution warning of economic risks from an AI-related asset bubble.</p>
+            <p class="story-summary">The resolution opposes any future bailout of corporations or executives affected by a potential AI bubble collapse and calls for aggressive federal action to protect workers, retirees, and low-income communities from resulting harm.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is one of the clearest formal political signals yet that lawmakers see systemic financial risk building up around AI infrastructure spending, and are pre-committing to oppose a 2008-style bailout of AI-exposed firms. It reflects growing bipartisan unease (echoed in market reactions to Alphabet and other hyperscaler earnings) about whether AI capital expenditure is outpacing returns, and could shape future debate on AI-related financial regulation.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether the resolution gains co-sponsors or Senate counterparts, and whether it influences upcoming hearings on AI infrastructure financing and hyperscaler debt loads.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +175,36 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://finance.yahoo.com/markets/article/alphabet-heads-for-a-500-billion-drop-in-market-value-the-biggest-in-its-history-134824763.html" target="_blank" rel="noopener noreferrer"
                 >Alphabet heads for a $500B drop in market value, biggest in its history</a
               >
             </h2>
-            <p class="story-summary">Alphabet stock fell nearly 13% after third-quarter results, its steepest one-day drop since going public in 2004, wiping out roughly $482 billion in market value — the second-biggest single-day loss for a US-listed company ever, behind only Nvidia&#39;s ~$593 billion drop after DeepSeek rattled markets in January 2025. The drop exceeded Alphabet&#39;s declines during the March 2020 and September 2008 crashes.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The scale of the selloff underscores how tightly investor confidence in Alphabet (and the broader AI trade) is now tied to the perceived payoff from massive AI infrastructure spending. Coming alongside other reports of tech stocks falling on AI-return doubts, this signals markets are growing less patient with capex-heavy AI bets from even the largest, most profitable tech companies.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch upcoming hyperscaler earnings (Microsoft, Amazon, Meta) for whether similar AI-spending scrutiny triggers comparable selloffs, and whether Alphabet&#39;s Cloud growth narrative offsets Search concerns in future quarters.
-            </p>
+            <p class="story-summary">Alphabet stock fell nearly 13% after third-quarter results, its steepest one-day drop since going public in 2004, wiping out roughly $482 billion in market value — the second-biggest single-day loss for a US-listed company ever, behind only Nvidia&#39;s ~$593 billion drop after DeepSeek rattled markets in January 2025.</p>
+            <p class="story-summary">The drop exceeded Alphabet&#39;s declines during the March 2020 and September 2008 crashes.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The scale of the selloff underscores how tightly investor confidence in Alphabet (and the broader AI trade) is now tied to the perceived payoff from massive AI infrastructure spending. Coming alongside other reports of tech stocks falling on AI-return doubts, this signals markets are growing less patient with capex-heavy AI bets from even the largest, most profitable tech companies.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch upcoming hyperscaler earnings (Microsoft, Amazon, Meta) for whether similar AI-spending scrutiny triggers comparable selloffs, and whether Alphabet&#39;s Cloud growth narrative offsets Search concerns in future quarters.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://finance.yahoo.com/markets/article/alphabet-heads-for-a-500-billion-drop-in-market-value-the-biggest-in-its-history-134824763.html" target="_blank" rel="noopener noreferrer">finance.yahoo.com</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +213,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-capabilities">Capabilities</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://github.com/SheepSeb/tinyworldformer" target="_blank" rel="noopener noreferrer"
                 >A tiny world model running games on a Raspberry Pi Pico 2 W</a
               >
             </h2>
-            <p class="story-summary">A developer built a tiny &#39;world model&#39; running entirely on a Raspberry Pi Pico 2 W, using two small neural networks: one predicts the next game frame and reward from the current frame and action, and the second network plays the generated game by choosing actions based on those predicted frames. The approach uses looped transformers, where a single transformer block is applied repeatedly with shared weights instead of stacking many distinct layers, reducing memory requirements.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This demonstrates that core world-model and agent-interaction techniques — the same class of architecture behind large generative game and simulation models — can be compressed to run on extremely constrained microcontroller hardware. It&#39;s a meaningful signal for edge AI feasibility, showing techniques for weight reuse and efficient inference that could inform how larger-scale world models are optimized for cost and deployment elsewhere.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for similar efficient-architecture experiments scaling up from microcontroller demos into more capable, resource-constrained consumer or robotics applications.
-            </p>
+            <p class="story-summary">A developer built a tiny &#39;world model&#39; running entirely on a Raspberry Pi Pico 2 W, using two small neural networks: one predicts the next game frame and reward from the current frame and action, and the second network plays the generated game by choosing actions based on those predicted frames.</p>
+            <p class="story-summary">The approach uses looped transformers, where a single transformer block is applied repeatedly with shared weights instead of stacking many distinct layers, reducing memory requirements.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This demonstrates that core world-model and agent-interaction techniques — the same class of architecture behind large generative game and simulation models — can be compressed to run on extremely constrained microcontroller hardware. It&#39;s a meaningful signal for edge AI feasibility, showing techniques for weight reuse and efficient inference that could inform how larger-scale world models are optimized for cost and deployment elsewhere.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for similar efficient-architecture experiments scaling up from microcontroller demos into more capable, resource-constrained consumer or robotics applications.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,399 +244,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-18.html"
-                >Sep 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-10-29.html" rel="prev">
+        Older edition · Oct 29, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-31.html" rel="next">
+        Newer edition · Oct 31, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -590,3 +273,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render b365c796ce4a0407a3d63424acc4fa46de4e667aefca609cde553542a2be9c1c 98c4cd98736d1cdfd64a467ae00809a5aa761a1e71e21a98ebca2034887739c5 -->

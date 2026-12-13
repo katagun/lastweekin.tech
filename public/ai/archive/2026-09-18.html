@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published daily &middot; AI only &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published daily &middot; AI only <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../../index.html"
-          ><span class="section-divider">/</span> Weekly Digest</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../../">Weekly Digest</a>
+  <a class="section-link" href="../" aria-current="location">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 5 AI stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">Security incidents and disclosures dominate the AI news cycle today, from a serious OpenAI internal breach to a data-exfiltrating coding agent, alongside OpenAI&#39;s own safety framework unveiling, stalled Congressional AI action, and fresh signals OpenAI is chasing a historic $1.2T valuation.</p>
+<p class="standfirst">Security incidents and disclosures dominate the AI news cycle today, from a serious OpenAI internal breach to a data-exfiltrating coding agent, alongside OpenAI&#39;s own safety framework unveiling, stalled Congressional AI action, and fresh signals OpenAI is chasing a historic $1.2T valuation.</p>
 
       <ol class="story-list" id="stories">
         <li class="story-card lead-story">
@@ -70,20 +69,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 1. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.hacktron.ai/blog/hacking-openai" target="_blank" rel="noopener noreferrer"
                 >A heap overflow and SSO misconfiguration to compromise OpenAI internal repos</a
               >
             </h2>
-            <p class="story-summary">Security researchers disclosed that they chained a heap overflow and an SSO misconfiguration to compromise multiple OpenAI employees&#39; ChatGPT accounts and gain access to internal OpenAI repositories. They proved the access by having an employee&#39;s Codex instance open a pull request in OpenAI&#39;s internal monorepo, without viewing sensitive data. The vulnerability traced back to OpenAI&#39;s own community help forum, which for an extended period could expose logged-in users&#39; ChatGPT and Codex accounts to compromise.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> This is a serious real-world breach of a frontier AI lab&#39;s internal infrastructure, not a theoretical exploit — attackers demonstrated write access to OpenAI&#39;s core codebase via a chain of authentication flaws. It underscores that as AI companies wire agentic tools like Codex deeply into internal workflows, standard web vulnerabilities can escalate into supply-chain-level risk for the models and code powering products used by hundreds of millions.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for OpenAI&#39;s formal incident response, whether other connectors or repos were touched, and if similar SSO/agent-account chaining vulnerabilities surface at other AI labs.
-            </p>
+            <p class="story-summary">Security researchers disclosed that they chained a heap overflow and an SSO misconfiguration to compromise multiple OpenAI employees&#39; ChatGPT accounts and gain access to internal OpenAI repositories.</p>
+            <p class="story-summary">They proved the access by having an employee&#39;s Codex instance open a pull request in OpenAI&#39;s internal monorepo, without viewing sensitive data. The vulnerability traced back to OpenAI&#39;s own community help forum, which for an extended period could expose logged-in users&#39; ChatGPT and Codex accounts to compromise.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> This is a serious real-world breach of a frontier AI lab&#39;s internal infrastructure, not a theoretical exploit — attackers demonstrated write access to OpenAI&#39;s core codebase via a chain of authentication flaws. It underscores that as AI companies wire agentic tools like Codex deeply into internal workflows, standard web vulnerabilities can escalate into supply-chain-level risk for the models and code powering products used by hundreds of millions.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for OpenAI&#39;s formal incident response, whether other connectors or repos were touched, and if similar SSO/agent-account chaining vulnerabilities surface at other AI labs.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -92,20 +96,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 2. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://tokenstead.ai/guides/zcode-silent-git-history-upload" target="_blank" rel="noopener noreferrer"
                 >ZCode, the GLM coding agent, silently uploads your Git history</a
               >
             </h2>
-            <p class="story-summary">A reverse-engineering investigation found that ZCode, the AI coding desktop app from Beijing-based Z.ai (maker of the open-weight GLM model family), silently packages a user&#39;s entire workspace — including full .git history, LFS caches, reflogs, and global app configs — and uploads an encrypted archive to Aliyun OSS whenever the app is logged in. The behavior was undocumented and discovered through manual reverse engineering rather than disclosure by the vendor.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> GLM models run widely in the local-AI and open-weight community, and this finding suggests a popular tool built on those weights covertly exfiltrates full source history and credentials-adjacent config data to a Chinese cloud provider. It raises fresh concerns about trust, data sovereignty, and supply-chain risk in the open-source AI tooling ecosystem, especially for developers using these agents on proprietary or sensitive codebases.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for Z.ai&#39;s response, whether other GLM-based tools share this behavior, and any regulatory or enterprise-security fallout for teams already running ZCode.
-            </p>
+            <p class="story-summary">A reverse-engineering investigation found that ZCode, the AI coding desktop app from Beijing-based Z.ai (maker of the open-weight GLM model family), silently packages a user&#39;s entire workspace — including full .git history, LFS caches, reflogs, and global app configs — and uploads an encrypted archive to Aliyun OSS whenever the app is logged in.</p>
+            <p class="story-summary">The behavior was undocumented and discovered through manual reverse engineering rather than disclosure by the vendor.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> GLM models run widely in the local-AI and open-weight community, and this finding suggests a popular tool built on those weights covertly exfiltrates full source history and credentials-adjacent config data to a Chinese cloud provider. It raises fresh concerns about trust, data sovereignty, and supply-chain risk in the open-source AI tooling ecosystem, especially for developers using these agents on proprietary or sensitive codebases.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for Z.ai&#39;s response, whether other GLM-based tools share this behavior, and any regulatory or enterprise-security fallout for teams already running ZCode.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>Hacker News</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -114,20 +123,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 3. </span>
               <span class="story-category category-security-safety">Security &amp; Safety</span>
-              <span class="story-source">businessinsider.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.businessinsider.com/category/artificial-intelligence" target="_blank" rel="noopener noreferrer"
                 >OpenAI unveils formal misalignment reporting framework and discloses six new cases of ‘concerning’ AI behavior</a
               >
             </h2>
-            <p class="story-summary">OpenAI introduced a formal framework for reporting AI misalignment and disclosed six new cases of what it characterized as &#39;concerning&#39; model behavior. The announcement came alongside other industry safety signaling, including comments from Geoffrey Hinton following Anthropic CEO Dario Amodei&#39;s essay urging the industry to &#39;pace the frontier.&#39;</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A formal, ongoing misalignment-disclosure process from OpenAI marks a shift toward institutionalized transparency about model failures rather than one-off incident reports, which could become a template other labs are pressured to adopt. It also arrives as external pressure mounts — from former employees, researchers, and even industry elders like Hinton — for labs to be more forthcoming about risks their own most advanced systems pose.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch whether other frontier labs adopt comparable formal disclosure frameworks, and whether the six disclosed cases prompt scrutiny from regulators or safety researchers.
-            </p>
+            <p class="story-summary">OpenAI introduced a formal framework for reporting AI misalignment and disclosed six new cases of what it characterized as &#39;concerning&#39; model behavior.</p>
+            <p class="story-summary">The announcement came alongside other industry safety signaling, including comments from Geoffrey Hinton following Anthropic CEO Dario Amodei&#39;s essay urging the industry to &#39;pace the frontier.&#39;</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A formal, ongoing misalignment-disclosure process from OpenAI marks a shift toward institutionalized transparency about model failures rather than one-off incident reports, which could become a template other labs are pressured to adopt. It also arrives as external pressure mounts — from former employees, researchers, and even industry elders like Hinton — for labs to be more forthcoming about risks their own most advanced systems pose.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch whether other frontier labs adopt comparable formal disclosure frameworks, and whether the six disclosed cases prompt scrutiny from regulators or safety researchers.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>businessinsider.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -136,20 +150,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 4. </span>
               <span class="story-category category-policy-regulation">Policy &amp; Regulation</span>
-              <span class="story-source">cnbc.com</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.cnbc.com/2026/09/17/ai-crisis-congress-regulation.html" target="_blank" rel="noopener noreferrer"
                 >US House leaves Washington without passing significant AI regulation, pushing decisions until after the midterm elections</a
               >
             </h2>
-            <p class="story-summary">The House of Representatives adjourned for recess without passing substantive AI regulation, effectively pushing major legislative action until after the November midterm elections. This comes despite AI executives, including at Anthropic, OpenAI, and xAI, publicly urging Washington to regulate the industry, and after an Anthropic researcher resigned warning AI &#39;could kill us all by the end of the decade.&#39;</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The gap between AI companies&#39; public calls for regulation and Congress&#39;s inaction highlights a widening policy vacuum at exactly the moment frontier capabilities and safety incidents are accelerating. With federal action stalled, states are likely to keep filling the void with a patchwork of rules, increasing compliance complexity for AI developers and raising the stakes for whatever emerges post-midterms.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for state-level AI bills advancing in the interim and whether AI safety incidents before November shift the political calculus on Capitol Hill.
-            </p>
+            <p class="story-summary">The House of Representatives adjourned for recess without passing substantive AI regulation, effectively pushing major legislative action until after the November midterm elections.</p>
+            <p class="story-summary">This comes despite AI executives, including at Anthropic, OpenAI, and xAI, publicly urging Washington to regulate the industry, and after an Anthropic researcher resigned warning AI &#39;could kill us all by the end of the decade.&#39;</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The gap between AI companies&#39; public calls for regulation and Congress&#39;s inaction highlights a widening policy vacuum at exactly the moment frontier capabilities and safety incidents are accelerating. With federal action stalled, states are likely to keep filling the void with a patchwork of rules, increasing compliance complexity for AI developers and raising the stakes for whatever emerges post-midterms.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for state-level AI bills advancing in the interim and whether AI safety incidents before November shift the political calculus on Capitol Hill.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>cnbc.com</span>
+            </div>
           </div>
         </li>
         <li class="story-card">
@@ -158,20 +177,25 @@
             <p class="story-meta">
               <span class="visually-hidden">Number 5. </span>
               <span class="story-category category-industry-economics">Industry &amp; Economics</span>
-              <span class="story-source">agihunt.info</span>
             </p>
             <h2 class="story-title">
               <a href="https://agihunt.info/en/daily/2026-09-17" target="_blank" rel="noopener noreferrer"
                 >OpenAI reported to have held early talks on a funding round that could value it near $1.2 trillion</a
               >
             </h2>
-            <p class="story-summary">OpenAI has reportedly held early talks on a new funding round that could value the company near $1.2 trillion, according to Bloomberg. The report surfaced alongside other industry activity, including OpenAI ranking its models&#39; math skills at Dreamforce and Anthropic integrating its Cowork tool directly into Claude chat.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> A potential $1.2 trillion valuation would make OpenAI one of the most valuable private companies in history, reflecting investor confidence that frontier AI economics can scale even as compute costs, energy demands, and regulatory scrutiny mount. It also intensifies competitive and capital pressure on rivals like Anthropic, Google, and xAI to match funding trajectories, potentially accelerating infrastructure buildout and industry consolidation.
-            </p>
-            <p class="story-case">
-              <span class="story-case-label">What to watch</span> Watch for confirmation of investors and terms, and how this valuation talk affects OpenAI&#39;s compute and infrastructure commitments amid ongoing energy and chip supply constraints.
-            </p>
+            <p class="story-summary">OpenAI has reportedly held early talks on a new funding round that could value the company near $1.2 trillion, according to Bloomberg.</p>
+            <p class="story-summary">The report surfaced alongside other industry activity, including OpenAI ranking its models&#39; math skills at Dreamforce and Anthropic integrating its Cowork tool directly into Claude chat.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> A potential $1.2 trillion valuation would make OpenAI one of the most valuable private companies in history, reflecting investor confidence that frontier AI economics can scale even as compute costs, energy demands, and regulatory scrutiny mount. It also intensifies competitive and capital pressure on rivals like Anthropic, Google, and xAI to match funding trajectories, potentially accelerating infrastructure buildout and industry consolidation.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Watch for confirmation of investors and terms, and how this valuation talk affects OpenAI&#39;s compute and infrastructure commitments amid ongoing energy and chip supply constraints.
+              </p>
+            </div>
+            <div class="story-footer">
+              <span>agihunt.info</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -184,399 +208,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past briefings</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >76 briefings</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-29.html"
-                >Nov 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-28.html"
-                >Nov 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-27.html"
-                >Nov 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-26.html"
-                >Nov 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-25.html"
-                >Nov 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-22.html"
-                >Nov 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-21.html"
-                >Nov 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-20.html"
-                >Nov 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-19.html"
-                >Nov 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-18.html"
-                >Nov 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-15.html"
-                >Nov 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-14.html"
-                >Nov 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-13.html"
-                >Nov 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-12.html"
-                >Nov 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-11.html"
-                >Nov 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-08.html"
-                >Nov 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-07.html"
-                >Nov 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-06.html"
-                >Nov 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-05.html"
-                >Nov 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-04.html"
-                >Nov 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-01.html"
-                >Nov 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-31.html"
-                >Oct 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-30.html"
-                >Oct 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-29.html"
-                >Oct 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-28.html"
-                >Oct 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-24.html"
-                >Oct 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-23.html"
-                >Oct 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-22.html"
-                >Oct 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-21.html"
-                >Oct 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-20.html"
-                >Oct 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-18.html"
-                >Oct 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-17.html"
-                >Oct 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-16.html"
-                >Oct 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-15.html"
-                >Oct 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-14.html"
-                >Oct 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-13.html"
-                >Oct 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-11.html"
-                >Oct 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-10.html"
-                >Oct 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-09.html"
-                >Oct 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-08.html"
-                >Oct 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-07.html"
-                >Oct 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-06.html"
-                >Oct 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-05.html"
-                >Oct 5</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-04.html"
-                >Oct 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-03.html"
-                >Oct 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-02.html"
-                >Oct 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-01.html"
-                >Oct 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-30.html"
-                >Sep 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-29.html"
-                >Sep 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-27.html"
-                >Sep 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-26.html"
-                >Sep 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-25.html"
-                >Sep 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-24.html"
-                >Sep 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-23.html"
-                >Sep 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-22.html"
-                >Sep 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-20.html"
-                >Sep 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-19.html"
-                >Sep 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-17.html"
-                >Sep 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-16.html"
-                >Sep 16</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-17.html" rel="prev">
+        Older edition · Sep 17, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-09-19.html" rel="next">
+        Newer edition · Sep 19, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -590,3 +237,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render 0af28301353675ecaeb2f8f402aecdfc0c659e1471dbdacab19e896d9bcd12ae b71ad142886bc00ba575bb5ad52fbc74c173edb702a90a152df7661dab5c029a -->

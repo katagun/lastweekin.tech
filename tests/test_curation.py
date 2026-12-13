@@ -202,6 +202,16 @@ class TestDropRecentlyPublished:
             keep_at_least=keep_at_least,
         )
 
+    def test_matches_the_original_title_after_a_headline_rewrite(self):
+        old_title = "Northstar buys Meridian to expand cloud computing services"
+        old = edition("2026-08-03", ("A deal for cloud capacity", "https://a.example/story"))
+        old["stories"][0]["source_title"] = old_title
+        fresh = make_story(title="Unrelated news")
+        repeated = make_story(
+            title=old_title, articles=[make_article(url="https://b.example/news")]
+        )
+        assert self.drop([fresh, repeated], [old]) == [fresh]
+
     def test_drops_a_story_already_published_at_the_same_url(self):
         stories = [
             make_story(title="Fresh news", articles=[make_article(url="https://a.example/new")]),
@@ -371,9 +381,27 @@ class TestSourceCap:
         by_source = {s.articles[0].source for s in selected}
         assert by_source == {"A", "B"}
         counts = [s.articles[0].source for s in selected]
-        # Both outlets are capped at 2; the three remaining slots backfill
-        # best-first from the deferred stories, which are all A's.
-        assert counts.count("B") == 2 and counts.count("A") == 5
+        # Four is the lowest feasible per-source cap for a full edition.
+        assert counts.count("B") == 3 and counts.count("A") == 4
+
+    def test_ai_floor_keeps_the_source_cap_when_an_alternate_pick_can_meet_both(self):
+        stories = [
+            story_from("A", "Lead AI", 10),
+            story_from("A", "General from A", 9),
+            story_from("B", "General from B", 8),
+            story_from("C", "General from C", 7),
+            story_from("A", "AI from A", 6),
+            story_from("D", "AI from D", 5),
+        ]
+        for i in (0, 4, 5):
+            stories[i].category = "AI"
+        selected = pipeline.select_top_stories(stories, count=4, min_ai=2, max_per_source=2)
+        assert [s.title for s in selected] == [
+            "Lead AI",
+            "General from A",
+            "General from B",
+            "AI from D",
+        ]
 
     def test_backfills_over_the_cap_rather_than_shorten_the_edition(self):
         stories = [story_from("A", f"a{i}", 100 - i) for i in range(7)]
@@ -414,6 +442,15 @@ class TestBodyPreference:
         selected = pipeline.select_top_stories(stories, count=7, min_ai=0)
         assert len(selected) == 4
         assert "paywalled" in {s.title for s in selected}
+
+    def test_cap_relaxes_before_using_an_unnecessary_bodyless_story(self):
+        pool = [story_from("A", name, 10) for name in ("one", "two")]
+        bodyless = story_from("B", "Paywalled", 12)
+        bodyless.articles[0].content = None
+        selected = pipeline.select_top_stories(
+            [bodyless, *pool], count=2, min_ai=0, max_per_source=1
+        )
+        assert selected == pool
 
 
 class TestAggregatorSources:

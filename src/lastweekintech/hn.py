@@ -55,9 +55,12 @@ def parse_hits(hits: object) -> list[Article]:
 
         url = item.get("url")
         object_id = item.get("objectID")
-        if not url and isinstance(object_id, str) and object_id.isascii() and object_id.isdigit():
-            url = HN_ITEM_URL.format(object_id)
-        url = article_url(url)
+        discussion_url = (
+            HN_ITEM_URL.format(object_id)
+            if isinstance(object_id, str) and object_id.isascii() and object_id.isdigit()
+            else ""
+        )
+        url = article_url(url or discussion_url)
         if not url:
             rejected["invalid link"] += 1
             continue
@@ -80,6 +83,7 @@ def parse_hits(hits: object) -> list[Article]:
                 source=HN_SOURCE,
                 published_at=published_at,
                 hn_points=points or 0,
+                hn_discussion_url=discussion_url,
             )
         )
     if rejected:

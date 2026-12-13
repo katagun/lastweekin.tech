@@ -1,0 +1,272 @@
+{
+  "week": "2026-12-03",
+  "started_at": "2026-12-03T13:19:40.447036+00:00",
+  "attempt_id": "0e7b61bf98f24f25bb75d057356380d2",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 7.577
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "accepted",
+        "elapsed_seconds": 45.024
+      }
+    ]
+  },
+  "articles_from_feeds": 171,
+  "articles_from_hn": 76,
+  "articles_before_dedupe": 263,
+  "articles_after_dedupe": 124,
+  "source_verification_rejected": {
+    "feed:outside_window": 35,
+    "feed:unavailable": 15,
+    "hacker_news:unavailable": 14,
+    "hacker_news:undated": 32,
+    "hacker_news:outside_window": 9,
+    "hacker_news:unconfirmed_update": 4,
+    "search:unavailable": 6,
+    "search:undated": 4,
+    "feed:unconfirmed_update": 14
+  },
+  "source_publishers": {
+    "arstechnica.com": 10,
+    "wired.com": 15,
+    "theverge.com": 10,
+    "techspot.com": 19,
+    "bleepingcomputer.com": 11,
+    "thehackernews.com": 9,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 17,
+    "technologyreview.com": 1,
+    "cloudflare.com": 1,
+    "maccus.fr": 1,
+    "editorialboard.com": 1,
+    "x.com": 3,
+    "discoveryloop.com": 1,
+    "unmitigatedrisk.com": 1,
+    "tomshardware.com": 1,
+    "ycombinator.com": 2,
+    "dwarkesh.com": 1,
+    "figma.com": 1,
+    "filippo.io": 1,
+    "thenextweb.com": 1,
+    "blog.google": 1,
+    "404media.co": 1
+  },
+  "source_review": [
+    {
+      "url": "https://data.yappman.com/shelf-price-index",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://patrick-breyer.de/wp-content/uploads/2026/12/wk16388.en26.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://scsp.ai/realizing-ai-promise-for-all-americans",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ai-killchain.airwars.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://devblogs.microsoft.com/oldnewthing/20261201-00",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://therightsmonster.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://guitarist.tools",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://scene.p10node.org/en",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openssh.org/pq.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jonchurch.com/npm-global-trend",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://8e9f.github.io/amber_eye",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://overthewire.org/wargames",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://engineering.moab.com/posts/subminute-ci",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pureengineering.com/projects/verilog-to-redstone-chip-compiler",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://apple.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://msn.com/en-us/news/other/ar-AA2ixkub",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://subq.ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anil.recoil.org/notes/ai-prepping",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://pryzmera.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "stories": 122,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "consensus_missed": [
+    "Tech companies and US agencies urge urgent migration to post-quantum encryption",
+    "Anthropic reports a theoretical AI method relevant to breaking encryption",
+    "Google DeepMind attributes a recent capability leap to AI self-improvement",
+    "Nvidia faces heightened scrutiny over China and national-security risks",
+    "Chinese technology giants shift planned AI spending toward domestic chipmakers",
+    "Google launches Gemini 4 Live and Gemini 4 Live Translate",
+    "Ai2 releases open MolmoWeb 2 visual web agents",
+    "OpenAI reverses its Grok Build cutoff after a SpaceX deal",
+    "OpenAI expands its Dots always-on agents to Plus users worldwide",
+    "US lawmakers debate federal preemption as states pursue AI regulation",
+    "Instagram moves to limit recommendations of unlabeled realistic AI-generated posts",
+    "Flock plans to cut 28% of its workforce amid backlash over AI surveillance",
+    "AI cyberattacks prompt renewed debate over who should bear the costs",
+    "Canva reportedly cuts some AI costs by 85% through hourly GPU rentals",
+    "World Economic Forum projects 89 million net new jobs by 2032"
+  ],
+  "candidate_stories": 30,
+  "candidate_articles": 32,
+  "extraction_succeeded": 32,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "summary_models": {},
+  "stage_seconds": {
+    "fetch": 3.413,
+    "consensus": 7.578,
+    "verify_sources": 18.025,
+    "rank": 0.117,
+    "exclude_repeats": 0.01,
+    "brief": 45.067,
+    "validate": 0.003,
+    "publish": 0.094
+  }
+}

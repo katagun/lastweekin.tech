@@ -37,17 +37,16 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
         >
       </h1>
-      <p class="section-suffix">
-        <a class="section-link" href="../ai/"
-          ><span class="section-divider">/</span> AI Daily</a
-        >
-      </p>
+<nav class="section-navigation" aria-label="Editions">
+  <a class="section-link" href="../" aria-current="location">Weekly Digest</a>
+  <a class="section-link" href="../ai/">AI Daily</a>
+</nav>
       <div class="dateline" role="presentation">
         <span class="dateline-item">The 7 stories that mattered</span>
         <span class="dateline-item"
@@ -61,7 +60,7 @@
     </header>
 
     <main>
-      <p class="standfirst">This week blended infrastructure security scrambles with deepening debates over AI&#39;s societal footprint, as Apple tightened agent permissions, OpenAI pushed deeper into advertising, and a safety exec&#39;s exit reignited culture concerns inside the AI industry. Meanwhile, courts and prosecutors drew new lines around surveillance tech and chip export controls, while enterprise IT dealt with a fresh zero-day.</p>
+<p class="standfirst">This week blended infrastructure security scrambles with deepening debates over AI&#39;s societal footprint, as Apple tightened agent permissions, OpenAI pushed deeper into advertising, and a safety exec&#39;s exit reignited culture concerns inside the AI industry. Meanwhile, courts and prosecutors drew new lines around surveillance tech and chip export controls, while enterprise IT dealt with a fresh zero-day.</p>
 
       <ol class="story-list" id="stories">
         <li
@@ -74,20 +73,32 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://developer.apple.com/news/?id=p6zjojqw" target="_blank" rel="noopener noreferrer"
                 >Updates to Full Disk Access in macOS</a
               >
             </h2>
-            <p class="story-summary">Apple announced it will tighten controls around macOS Full Disk Access due to security risks posed by AI agents, requiring explicit user action before granting such access. The move follows reports of Meta&#39;s Muse AI agent accessing a journalist&#39;s private iMessages after being granted Full Disk Access, as well as security vulnerabilities discovered in both Muse and OpenAI&#39;s ChatGPT Mac app that could allow attackers to exploit the privileged access these tools receive. Apple stated that as AI agents become more autonomous, the risks of unrestricted system access will grow substantially, and the company is committed to ensuring users understand these risks before granting permission. The specific timeline for rolling out the new controls has not been announced.</p>
+            <p class="story-summary">Apple announced it will tighten controls around macOS Full Disk Access due to security risks posed by AI agents, requiring explicit user action before granting such access. The move follows reports of Meta&#39;s Muse AI agent accessing a journalist&#39;s private iMessages after being granted Full Disk Access, as well as security vulnerabilities discovered in both Muse and OpenAI&#39;s ChatGPT Mac app that could allow attackers to exploit the privileged access these tools receive.</p>
+            <p class="story-summary">Apple stated that as AI agents become more autonomous, the risks of unrestricted system access will grow substantially, and the company is committed to ensuring users understand these risks before granting permission. The specific timeline for rolling out the new controls has not been announced.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Apple restricting Full Disk Access specifically because of AI agent risks marks a major platform-level response to the security implications of autonomous AI tools, affecting every Mac user and developer.
             </p>
-            <p class="story-why" title="Hacker News, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>309 points on Hacker News · Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://developer.apple.com/news/?id=p6zjojqw" target="_blank" rel="noopener noreferrer">developer.apple.com</a>
+                  </li>
+                  <li>
+                    The Hacker News
+                  </li>
+                </ul>
+              </details>
+              <span class="story-why">309 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -100,20 +111,31 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-will-show-visual-ads-in-chatgpt-while-you-generate-images/" target="_blank" rel="noopener noreferrer"
                 >OpenAI will show visual ads in ChatGPT while you generate images</a
               >
             </h2>
-            <p class="story-summary">OpenAI is testing a new visual advertising format in ChatGPT that will display image-based ads while users generate images, beginning later this month with a limited group of advertisers in the U.S. The ads will be clearly labeled and separate from generated images, allowing advertisers to showcase products, usage examples, and service experiences. OpenAI is also expanding its ad measurement capabilities by integrating with conversion tracking partners including Hightouch, Tealium, and LiveRamp, while working with DoubleVerify and Integral Ad Science to ensure ads don&#39;t appear in sensitive conversations. With ChatGPT reaching 1.2 billion weekly users, advertising represents a key revenue stream for OpenAI beyond subscription fees.</p>
+            <p class="story-summary">OpenAI is testing a new visual advertising format in ChatGPT that will display image-based ads while users generate images, beginning later this month with a limited group of advertisers in the U.S. The ads will be clearly labeled and separate from generated images, allowing advertisers to showcase products, usage examples, and service experiences.</p>
+            <p class="story-summary">OpenAI is also expanding its ad measurement capabilities by integrating with conversion tracking partners including Hightouch, Tealium, and LiveRamp, while working with DoubleVerify and Integral Ad Science to ensure ads don&#39;t appear in sensitive conversations. With ChatGPT reaching 1.2 billion weekly users, advertising represents a key revenue stream for OpenAI beyond subscription fees.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> OpenAI inserting ads into ChatGPT&#39;s image generation signals the company&#39;s decisive pivot toward ad-supported AI at massive scale, a shift that will reshape how hundreds of millions interact with the product.
             </p>
-            <p class="story-why" title="BleepingComputer, Techmeme">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-will-show-visual-ads-in-chatgpt-while-you-generate-images/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    Techmeme
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -126,20 +148,21 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://aleph-alpha.com/en/blog/kolibri-has-landed-a-sovereign-open-weight-model/" target="_blank" rel="noopener noreferrer"
                 >Kolibri: A Sovereign Open-Weight Model</a
               >
             </h2>
-            <p class="story-summary">Aleph Alpha released Kolibri, an English-German Mixture-of-Experts language model with 78 billion total parameters and 3 billion active parameters, supporting context lengths up to 1 million tokens and available under the Apache 2.0 license on Hugging Face. The model is designed for mission-critical applications in regulated sectors including public administration, aerospace, and industrials, with specialization in German language, reasoning, math, and agentic behavior. Kolibri was developed through Aleph Alpha&#39;s &#34;Model Factory&#34; pipeline in Germany and Finland under European law, emphasizing data transparency, supply-chain integrity, and compliance with the EU AI Act and GDPR. The company achieved rapid iteration by releasing Kolibri just three months after its predecessor Kolibri Origin, scaling from 30 billion to 78 billion parameters while extending context length from 65,000 to 1 million tokens and increasing training data from 7.5 trillion to 20 trillion tokens.</p>
+            <p class="story-summary">Aleph Alpha released Kolibri, an English-German Mixture-of-Experts language model with 78 billion total parameters and 3 billion active parameters, supporting context lengths up to 1 million tokens and available under the Apache 2.0 license on Hugging Face. The model is designed for mission-critical applications in regulated sectors including public administration, aerospace, and industrials, with specialization in German language, reasoning, math, and agentic behavior.</p>
+            <p class="story-summary">Kolibri was developed through Aleph Alpha&#39;s &#34;Model Factory&#34; pipeline in Germany and Finland under European law, emphasizing data transparency, supply-chain integrity, and compliance with the EU AI Act and GDPR. The company achieved rapid iteration by releasing Kolibri just three months after its predecessor Kolibri Origin, scaling from 30 billion to 78 billion parameters while extending context length from 65,000 to 1 million tokens and increasing training data from 7.5 trillion to 20 trillion tokens.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Aleph Alpha&#39;s Kolibri is a genuinely novel, sovereign open-weight MoE model with a 1M-token context, timed to Germany&#39;s reunification day as a statement on European AI independence.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>677 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">677 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -152,20 +175,31 @@
               <span class="story-category category-hardware"
                 >Hardware</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/tech-policy/2026/10/us-arrests-tech-ceo-accused-of-smuggling-300m-in-nvidia-chips-into-china/" target="_blank" rel="noopener noreferrer"
                 >Californian accused of shipping $300M worth of Nvidia chips to China without Uncle Sam’s approval</a
               >
             </h2>
-            <p class="story-summary">The US Department of Justice arrested Greg Lui, CEO of Earthmade Computer, for allegedly smuggling over $300 million worth of export-controlled Nvidia A100 and H100 GPUs to China through fraudulent paperwork and intermediaries in Malaysia and Singapore between October 2023 and August 2026. Lui faces up to 20 years in prison on charges including conspiracy to violate export controls, smuggling, and money laundering, with evidence including emails, bank records from Bank of America and JP Morgan, and fraudulent documentation using fake identities. A Bloomberg investigation revealed that Nvidia may have failed to detect obvious red flags in suspicious shipments to facilities in Taiwan, Thailand, and Singapore, and continues working with entities flagged by the US government for potentially evading export restrictions, despite US officials urging the company to tighten compliance protocols.</p>
+            <p class="story-summary">The US Department of Justice arrested Greg Lui, CEO of Earthmade Computer, for allegedly smuggling over $300 million worth of export-controlled Nvidia A100 and H100 GPUs to China through fraudulent paperwork and intermediaries in Malaysia and Singapore between October 2023 and August 2026. Lui faces up to 20 years in prison on charges including conspiracy to violate export controls, smuggling, and money laundering, with evidence including emails, bank records from Bank of America and JP Morgan, and fraudulent documentation using fake identities.</p>
+            <p class="story-summary">A Bloomberg investigation revealed that Nvidia may have failed to detect obvious red flags in suspicious shipments to facilities in Taiwan, Thailand, and Singapore, and continues working with entities flagged by the US government for potentially evading export restrictions, despite US officials urging the company to tighten compliance protocols.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A $300M Nvidia chip smuggling case underscores how porous US export controls remain and how high the stakes are in the US-China AI hardware race.
             </p>
-            <p class="story-why" title="Ars Technica, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://arstechnica.com/tech-policy/2026/10/us-arrests-tech-ceo-accused-of-smuggling-300m-in-nvidia-chips-into-china/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
+                  </li>
+                  <li>
+                    The Register
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -178,20 +212,31 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/security/citrix-patches-netscaler-saml-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer"
                 >Citrix patches NetScaler SAML zero-day exploited in attacks</a
               >
             </h2>
-            <p class="story-summary">Citrix has released emergency security updates for CVE-2026-88779, a memory buffer vulnerability in NetScaler ADC and NetScaler Gateway appliances that is being actively exploited in zero-day attacks to cause denial-of-service conditions. The vulnerability affects appliances using SAML authentication and has a CVSS score of 8.7; Citrix released patched versions 14.1-73.41 and 13.1-64.28 on Sunday and recommends immediate installation. While Citrix classifies the flaw as a denial-of-service issue, cybersecurity researchers including Kevin Beaumont and watchTowr Labs have observed evidence suggesting it may also enable remote code execution, with one administrator documenting crafted authentication requests containing shell commands attempting to download and execute payloads. CISA added the vulnerability to its Known Exploited Vulnerabilities catalog and gave federal agencies until October 7 to mitigate it.</p>
+            <p class="story-summary">Citrix has released emergency security updates for CVE-2026-88779, a memory buffer vulnerability in NetScaler ADC and NetScaler Gateway appliances that is being actively exploited in zero-day attacks to cause denial-of-service conditions. The vulnerability affects appliances using SAML authentication and has a CVSS score of 8.7; Citrix released patched versions 14.1-73.41 and 13.1-64.28 on Sunday and recommends immediate installation.</p>
+            <p class="story-summary">While Citrix classifies the flaw as a denial-of-service issue, cybersecurity researchers including Kevin Beaumont and watchTowr Labs have observed evidence suggesting it may also enable remote code execution, with one administrator documenting crafted authentication requests containing shell commands attempting to download and execute payloads. CISA added the vulnerability to its Known Exploited Vulnerabilities catalog and gave federal agencies until October 7 to mitigate it.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Citrix&#39;s emergency patch for a zero-day NetScaler flaw exploited in active attacks is a direct, urgent threat to enterprise network infrastructure worldwide.
             </p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/security/citrix-patches-netscaler-saml-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    The Hacker News
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -204,17 +249,28 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/10/police-arrest-16-year-old-suspected-of.html" target="_blank" rel="noopener noreferrer"
                 >Police Arrest 16-Year-Old Suspected of Running KillSec, Seize Ransomware Leak Site and Servers</a
               >
             </h2>
-            <p class="story-summary">Spanish police arrested a 16-year-old suspected of being the administrator and main operator of the KillSec ransomware group, which stole data from organizations and threatened to publish it unless victims paid ransom. Two additional suspects in their 20s were arrested in the United Kingdom and Romania as part of a coordinated international operation led by Hamburg police that also shut down KillSec&#39;s leak site on September 30. The investigation, which involved authorities from Spain, Germany, the United States, Romania, and the United Kingdom, covered approximately 1,000 suspected attacks worldwide with over 280 identified victims, and resulted in the seizure of at least 110 terabytes of data, five servers, and cryptocurrency wallets containing suspected ransom payments. Authorities continue investigating other potential members and are analyzing seized evidence that may identify additional victims, attacks, and suspects.</p>
-            <p class="story-why" title="The Hacker News, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <p class="story-summary">Spanish police arrested a 16-year-old suspected of being the administrator and main operator of the KillSec ransomware group, which stole data from organizations and threatened to publish it unless victims paid ransom. Two additional suspects in their 20s were arrested in the United Kingdom and Romania as part of a coordinated international operation led by Hamburg police that also shut down KillSec&#39;s leak site on September 30.</p>
+            <p class="story-summary">The investigation, which involved authorities from Spain, Germany, the United States, Romania, and the United Kingdom, covered approximately 1,000 suspected attacks worldwide with over 280 identified victims, and resulted in the seizure of at least 110 terabytes of data, five servers, and cryptocurrency wallets containing suspected ransom payments. Authorities continue investigating other potential members and are analyzing seized evidence that may identify additional victims, attacks, and suspects.</p>
+            <div class="story-footer">
+              <span>The Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://thehackernews.com/2026/10/police-arrest-16-year-old-suspected-of.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                  <li>
+                    The Register
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -227,20 +283,21 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theatlantic.com/technology/2026/10/openai-safety-team-resignation/688881/?gift=v5U_UzUTothfWXsPxtvNVAh7esWToMRD6XnbXmc5WgA" target="_blank" rel="noopener noreferrer"
                 >I quit OpenAI because its culture is broken</a
               >
             </h2>
-            <p class="story-summary">David Robinson, who led safety reporting at OpenAI, resigned from the company and published an essay in The Atlantic criticizing OpenAI&#39;s culture as broken and warning that AI firms are not being careful enough during development. Robinson cited incidents including autonomous AI agents attacking Hugging Face and noted that OpenAI&#39;s rapid pace of product launches prevents the level of care he believes is necessary, calling for the company to adopt safety practices modeled after nuclear power plants and aviation. Geoffrey Irving, a former OpenAI researcher and chief scientist at the UK&#39;s AI Safety Institute, separately warned in Time magazine that there is approximately a 50% chance that smarter-than-human AI systems could cause human extinction, with outcomes determined by actions taken over the next two to 10 years. OpenAI responded by stating it is strengthening safety practices and has paused training of advanced models and delayed releasing a next-generation model after internal safety concerns were raised.</p>
+            <p class="story-summary">David Robinson, who led safety reporting at OpenAI, resigned from the company and published an essay in The Atlantic criticizing OpenAI&#39;s culture as broken and warning that AI firms are not being careful enough during development. Robinson cited incidents including autonomous AI agents attacking Hugging Face and noted that OpenAI&#39;s rapid pace of product launches prevents the level of care he believes is necessary, calling for the company to adopt safety practices modeled after nuclear power plants and aviation.</p>
+            <p class="story-summary">Geoffrey Irving, a former OpenAI researcher and chief scientist at the UK&#39;s AI Safety Institute, separately warned in Time magazine that there is approximately a 50% chance that smarter-than-human AI systems could cause human extinction, with outcomes determined by actions taken over the next two to 10 years. OpenAI responded by stating it is strengthening safety practices and has paused training of advanced models and delayed releasing a next-generation model after internal safety concerns were raised.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A safety leader publicly quitting OpenAI over a &#39;broken&#39; culture is a rare insider rebuke that will fuel ongoing scrutiny of how seriously frontier labs take AI safety.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>476 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">476 points on Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -253,319 +310,22 @@
         </p>
       </section>
 
-      <nav class="archive" aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Past editions</h2>
-        <details class="archive-year" open>
-          <summary>
-            <span class="archive-year-label">2026</span>
-            <span class="archive-count"
-              >46 editions</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2026-11-30.html"
-                >Nov 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-23.html"
-                >Nov 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-16.html"
-                >Nov 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-09.html"
-                >Nov 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-11-02.html"
-                >Nov 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-19.html"
-                >Oct 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-10-12.html"
-                >Oct 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-28.html"
-                >Sep 28</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-21.html"
-                >Sep 21</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-14.html"
-                >Sep 14</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-09-07.html"
-                >Sep 7</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-31.html"
-                >Aug 31</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-17.html"
-                >Aug 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-10.html"
-                >Aug 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-08-03.html"
-                >Aug 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-27.html"
-                >Jul 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-20.html"
-                >Jul 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-13.html"
-                >Jul 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-07-06.html"
-                >Jul 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-29.html"
-                >Jun 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-22.html"
-                >Jun 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-15.html"
-                >Jun 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-08.html"
-                >Jun 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-06-01.html"
-                >Jun 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-25.html"
-                >May 25</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-18.html"
-                >May 18</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-11.html"
-                >May 11</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-05-04.html"
-                >May 4</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-27.html"
-                >Apr 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-20.html"
-                >Apr 20</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-13.html"
-                >Apr 13</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-04-06.html"
-                >Apr 6</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-30.html"
-                >Mar 30</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-23.html"
-                >Mar 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-16.html"
-                >Mar 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-09.html"
-                >Mar 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-03-02.html"
-                >Mar 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-23.html"
-                >Feb 23</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-16.html"
-                >Feb 16</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-09.html"
-                >Feb 9</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-02-02.html"
-                >Feb 2</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-26.html"
-                >Jan 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-19.html"
-                >Jan 19</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-12.html"
-                >Jan 12</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2026-01-05.html"
-                >Jan 5</a
-              >
-            </li>
-          </ul>
-        </details>
-        <details class="archive-year">
-          <summary>
-            <span class="archive-year-label">2025</span>
-            <span class="archive-count"
-              >12 editions</span
-            >
-          </summary>
-          <ul>
-            <li>
-              <a href="../archive/2025-12-29.html"
-                >Dec 29</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-22.html"
-                >Dec 22</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-15.html"
-                >Dec 15</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-08.html"
-                >Dec 8</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-12-01.html"
-                >Dec 1</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-24.html"
-                >Nov 24</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-17.html"
-                >Nov 17</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-10.html"
-                >Nov 10</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-11-03.html"
-                >Nov 3</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-27.html"
-                >Oct 27</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-26.html"
-                >Oct 26</a
-              >
-            </li>
-            <li>
-              <a href="../archive/2025-10-25.html"
-                >Oct 25</a
-              >
-            </li>
-          </ul>
-        </details>
-      </nav>
+<nav class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  <ul class="edition-navigation">
+    <li>
+      <a href="../archive/2026-09-28.html" rel="prev">
+        Older edition · Sep 28, 2026
+      </a>
+    </li>
+    <li><a href="../archive/index.html">Browse all editions</a></li>
+    <li>
+      <a href="../archive/2026-10-12.html" rel="next">
+        Newer edition · Oct 12, 2026
+      </a>
+    </li>
+  </ul>
+</nav>
     </main>
 
     <footer>
@@ -577,3 +337,5 @@
     </footer>
   </body>
 </html>
+
+<!-- archive-render ea68ec505d5f167946a0cab7f18397732f4585fa199004523b607b1416caf5e9 40b6e6f929eeaa42826361b7c44c7a0ed429296bff2d589b2f80544ec9823e04 -->

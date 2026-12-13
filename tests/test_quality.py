@@ -27,7 +27,10 @@ from lastweekintech.quality import (
     judge_available,
     judge_summary,
     parse_judge_response,
+    plausible_rewrite,
+    repeats,
     split_sentences,
+    supported_editorial_prose,
     trailing_fragment,
 )
 from lastweekintech.summarizer import Completion
@@ -57,6 +60,45 @@ GOOD_SUMMARY = (
     "The company reported $696.5 million in quarterly revenue, up 36% year over year, "
     "alongside a net loss of $205 million."
 )
+
+
+class TestEditorialProse:
+    evidence = (
+        "Amazon released Ergo with downloadable weights "
+        "and reported a DeepSWE score of 74.2 percent."
+    )
+
+    def test_rejects_a_reversal_of_the_reported_release(self):
+        claim = "Amazon withheld the downloadable weights for Ergo."
+        assert supported_editorial_prose(claim, [self.evidence]) == ""
+        assert supported_editorial_prose(claim, [claim]) == claim
+
+    def test_accepts_a_public_access_paraphrase(self):
+        claim = "The public can obtain the model parameters."
+        assert supported_editorial_prose(claim, [self.evidence]) == claim
+
+    def test_rejects_a_negated_public_access_claim_when_the_source_confirms_access(self):
+        claim = "The public cannot obtain the model parameters."
+        evidence = "The public can obtain the model parameters."
+        assert supported_editorial_prose(claim, [evidence]) == ""
+
+    @pytest.mark.parametrize(
+        "evidence",
+        [
+            "Amazon did not release Ergo with downloadable weights.",
+            "Amazon plans to release Ergo with downloadable weights.",
+            "Amazon released Ergo with downloadable weights for invited researchers only.",
+            "Amazon published a paper about the model weights.",
+            "The public cannot obtain the model parameters.",
+        ],
+    )
+    def test_public_access_requires_evidence_of_an_actual_public_release(self, evidence):
+        claim = "The public can obtain the model parameters."
+        assert supported_editorial_prose(claim, [evidence]) == ""
+
+    def test_release_evidence_does_not_support_extra_claims(self):
+        expanded = "The public can obtain the model parameters and inspect private training logs."
+        assert supported_editorial_prose(expanded, [self.evidence]) == ""
 
 
 class TestSplitSentences:
@@ -555,3 +597,21 @@ class TestMarkdownArtifacts:
         from lastweekintech.quality import check_contract
 
         assert check_contract("The repository trended at #1 on GitHub this week.").passed
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "Meridian acquired Northstar for 40 million dollars.",
+        "Northstar declined to acquire Meridian for 40 million dollars.",
+        "Northstar acquired Meridian for 41 million dollars.",
+    ],
+)
+def test_obvious_reversals_do_not_reach_copy_review(claim):
+    assert not plausible_rewrite(claim, "Northstar acquired Meridian for 40 million dollars.")
+
+
+def test_shared_words_alone_do_not_make_an_observable_signal_redundant():
+    impact = "This could increase demand for rented processors."
+    assert repeats("Will demand for rented processors increase?", impact)
+    assert not repeats("Will cloud providers raise their rental rates for processors?", impact)
