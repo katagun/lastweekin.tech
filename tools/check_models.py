@@ -68,6 +68,8 @@ def configured_chains(config: Config) -> dict[str, list[tuple[str, str]]]:
                 chains[f"{name} repair"] = [
                     ("OpenRouter", model) for model in list(models)[:MAX_EDITORIAL_ATTEMPTS]
                 ]
+    if config.editor.enabled and config.editor.review_model:
+        chains["Weekly review"] = [("OpenRouter", config.editor.review_model)]
     if config.ai_daily.enabled and config.ai_daily.briefing.review_model:
         chains["AI Daily review"] = [("OpenRouter", config.ai_daily.briefing.review_model)]
     return chains

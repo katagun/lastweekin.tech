@@ -69,6 +69,8 @@ _DAILY_PICK = _object(
     watch_next=_OPTIONAL_NOTE,
 )
 _SCHEMAS = {
+    "daily_final_review": _object(approved=_array(_STRING)),
+    "weekly_final_review": _object(approved=_array(_STRING)),
     "weekly_selection": _object(
         intro=_array(_NOTE), picks=_array(_object(n=_INTEGER, why=_array(_NOTE)))
     ),

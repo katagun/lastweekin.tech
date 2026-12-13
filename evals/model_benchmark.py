@@ -8,15 +8,15 @@ Archived selections can measure copy handling but cannot establish retrieval rec
 import json
 import logging
 import os
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from lastweekintech.briefer import Briefer, BriefPick, BriefVerdict
 from lastweekintech.config import AiBriefingSettings, get_config
-from lastweekintech.domain import Article, Digest, EditorialCopy, Story
+from lastweekintech.domain import Article, Digest, EditorialCopy, Story, SummaryEvidence
 from lastweekintech.editor import Editor
 from lastweekintech.model_budget import ModelAttempt
-from lastweekintech.quality import assess_summary, check_contract
+from lastweekintech.quality import assess_summary, check_contract, split_sentences
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.validation import BLOCKING_CHECKS
 
@@ -74,6 +74,71 @@ def _summarize(summarizer: Summarizer, story: Story) -> str:
     return summarizer.summarize(text, accept=accept)
 
 
+REPAIR_DATES = ("2026-11-23", "2026-11-30", "2026-12-07")
+REPAIR_MODELS = (OLD_EDITOR, "anthropic/claude-sonnet-5.5", "anthropic/claude-haiku-5.5")
+
+
+@dataclass
+class RepairScore:
+    offered: int = 0
+    local: int = 0
+    approved: int = 0
+    intros: int = 0
+    cost: float = 0
+    judge_cost: float = 0
+    seconds: float = 0
+
+
+def _repair_sample(date: str) -> Digest:
+    # Hold the summary fixed across arms and leave the remaining sentences for context.
+    digest = Digest(_stories(f"archive/{date}.json")[:3])
+    for story in digest.stories:
+        article = story.articles[0]
+        excerpt = article.content or ""
+        story.summary = split_sentences(excerpt)[0]
+        story.summary_evidence = SummaryEvidence(article.url, excerpt, "archive")
+    return digest
+
+
+def compare_repairs() -> bool:
+    """Compare deployed model controls without sharing drafts, fallbacks or budgets."""
+    settings = get_config().editor
+    scores = {model: RepairScore() for model in REPAIR_MODELS}
+    complete = True
+    for date in REPAIR_DATES:
+        for model, score in scores.items():
+            editor = Editor(replace(settings, repair_models=[model], fallback_models=[]))
+            digest = _repair_sample(date)
+            score.offered += len(digest.stories)
+            editor.repair(digest)
+            local = sum(bool(s.why) for s in digest.stories)
+            score.local += local
+            editor.review(digest)
+            kept = sum(bool(s.why) for s in digest.stories)
+            score.approved += kept
+            score.intros += int(bool(digest.intro))
+            attempts = editor.budget.attempts
+            complete &= [a.stage for a in attempts] == ["weekly_repair", "weekly_final_review"]
+            complete &= all(
+                a.cost is not None and a.outcome in ("accepted", "rejected") for a in attempts
+            )
+            complete &= any(a.fields_approved is not None for a in attempts)
+            for a in attempts:
+                if a.stage == "weekly_repair":
+                    score.cost += a.cost or 0
+                    score.seconds += a.elapsed_seconds
+                else:
+                    score.judge_cost += a.cost or 0
+            print(f"REPAIR {date} {model} local={local} approved={kept} intro={bool(digest.intro)}")
+    for model, score in scores.items():
+        print(
+            f"SCORE {model} approved={score.approved}/{score.offered} local={score.local} "
+            f"intros={score.intros} cost={score.cost:.6f} judge={score.judge_cost:.6f} "
+            f"seconds={score.seconds:.1f}"
+        )
+    return complete and any(s.approved for s in scores.values())
+
+
 def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
     config = get_config()
     name = "baseline" if baseline else "configured"
@@ -91,6 +156,7 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
         summary = replace(summary, model_name=OLD_SUMMARY)
     passed, attempts = _review_probe(daily)
     print(f"RESULT {name} role_check={passed}")
+    impacts = watches = reviewed = 0
     for date in ("2026-12-12", "2026-12-13"):
         briefer = Briefer(daily)
         rows = _stories(f"ai/archive/{date}.json")
@@ -98,6 +164,9 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
         picks = verdict.picks if verdict else []
         attempts.extend(briefer.budget.attempts)
         passed &= bool(picks)
+        impacts += sum(bool(p.why_it_matters) for p in picks)
+        watches += sum(bool(p.watch_next) for p in picks)
+        reviewed += sum(bool(p.reviewed_copy) for p in picks)
         print(
             f"RESULT {name} {date} picks={len(picks)} "
             f"reviewed={sum(bool(p.reviewed_copy) for p in picks)} "
@@ -114,7 +183,13 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
     summarizer = Summarizer(summary)
     for story in digest.stories:
         story.summary = _summarize(summarizer, story)
+        article = story.articles[0]
+        story.summary_evidence = SummaryEvidence(
+            article.url, article.content or "", summarizer.last_model or ""
+        )
     editor.repair(digest)
+    editor.review(digest)
+    passed &= any(s.why for s in digest.stories) and impacts > 0 and watches > 0 and reviewed > 0
     attempts.extend(editor.budget.attempts)
     attempts.extend(summarizer.budget.attempts)
     summaries = sum(bool(story.summary) for story in digest.stories)
@@ -130,6 +205,8 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
         )
     costs = [a.cost for a in attempts if a.cost is not None]
     print(f"RESULT {name} billed={len(costs)}/{len(attempts)} reported_cost={sum(costs):.6f}")
+    final = [a for a in attempts if a.stage.endswith("_final_review")]
+    passed &= len(final) == 3 and all(a.fields_approved is not None for a in final)
     return passed and summaries == 2 and len(costs) == len(attempts)
 
 
@@ -143,8 +220,10 @@ if __name__ == "__main__":
             "AI Daily copy review",
         ))
     )
+    if os.getenv("REPAIRS_ONLY") == "true":
+        raise SystemExit(0 if compare_repairs() else 1)
     configured_only = os.getenv("CONFIGURED_ONLY") == "true"
-    if not configured_only:
-        compare(baseline=True)
+    if not configured_only and not compare(baseline=True):
+        print("RESULT baseline did not pass all quality checks")
     if not compare(baseline=False, fallbacks=configured_only):
         raise SystemExit("Configured models failed the archived sample checks.")

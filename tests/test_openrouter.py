@@ -121,7 +121,7 @@ def test_weekly_editor_and_repair(candidate):
         [
             (SONNET, "weekly_selection", "medium"),
             (HAIKU, "weekly_repair", "none"),
-            ("anthropic/claude-sonnet-5", "weekly_repair", None),
+            (SONNET, "weekly_repair", "medium"),
         ],
     )
 

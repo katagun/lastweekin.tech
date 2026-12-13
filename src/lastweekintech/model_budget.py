@@ -29,6 +29,9 @@ class ModelAttempt:
     completion_tokens: int | None = None
     reasoning_tokens: int | None = None
     cost: float | None = None
+    fields_checked: int | None = None
+    fields_approved: int | None = None
+    fallback: bool = False
 
 
 class ModelBudget:
@@ -41,6 +44,10 @@ class ModelBudget:
 
     def reset(self) -> None:
         self.attempts.clear()
+        self.deadline = None
+
+    def start_next_stage(self) -> None:
+        """Start a new deadline while retaining earlier attempt metrics."""
         self.deadline = None
 
     @property

@@ -19,6 +19,10 @@ on:
         description: Compare editorial models on archived stories (uses OpenRouter credits)
         type: boolean
         default: false
+      repairs_only:
+        description: Compare Weekly repairs across Sonnet 5, Sonnet 5.5 and Haiku with Luna review
+        type: boolean
+        default: false
       configured_only:
         description: Test the configured chain including fallbacks and skip the baseline
         type: boolean
@@ -124,6 +128,7 @@ jobs:
       - run: uv sync --locked
       - name: Compare fixed archived editions without publishing
         env:
+          REPAIRS_ONLY: ${{ inputs.repairs_only }}
           CONFIGURED_ONLY: ${{ inputs.configured_only }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run --locked python -u -m evals.model_benchmark

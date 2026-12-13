@@ -57,9 +57,10 @@ def test_production_review_and_repairs_are_checked(check_models):
     from lastweekintech.config import get_config
 
     chains = check_models.configured_chains(get_config())
+    assert chains["Weekly review"] == chains["AI Daily review"]
     assert chains["AI Daily review"] == [("OpenRouter", "openai/gpt-5.6-luna")]
     for stage, backup in (
-        ("Weekly editor repair", "anthropic/claude-sonnet-5"),
+        ("Weekly editor repair", "anthropic/claude-sonnet-5.5"),
         ("AI Daily briefer repair", "google/gemini-3.7-flash"),
     ):
         assert chains[stage] == [
