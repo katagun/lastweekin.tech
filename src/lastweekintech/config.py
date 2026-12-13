@@ -74,7 +74,7 @@ class EditorSettings:
     temperature: float = 0.2
     # How many characters of each candidate's body the editor reads.
     excerpt_chars: int = 300
-    repair_model: str | None = None
+    repair_models: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -94,7 +94,7 @@ class AiBriefingSettings:
     temperature: float = 0.3
     # How many characters of each candidate's body the briefer reads.
     excerpt_chars: int = 600
-    repair_model: str | None = None
+    repair_models: list[str] = field(default_factory=list)
     review_model: str | None = None
 
 
@@ -304,13 +304,15 @@ class Config:
                 )
         if self.ai_daily.window_days < 1:
             problems.append("ai_daily.window_days must be at least 1")
-        for name, model in (
-            ("editor.repair_model", self.editor.repair_model),
-            ("ai_daily.briefing.repair_model", self.ai_daily.briefing.repair_model),
-            ("ai_daily.briefing.review_model", self.ai_daily.briefing.review_model),
+        for name, editorial in (
+            ("editor", self.editor),
+            ("ai_daily.briefing", self.ai_daily.briefing),
         ):
-            if model is not None and not model.strip():
-                problems.append(f"{name} must be nonempty")
+            if any(not model.strip() for model in editorial.repair_models):
+                problems.append(f"{name}.repair_models must contain nonempty names")
+        reviewer = self.ai_daily.briefing.review_model
+        if reviewer is not None and not reviewer.strip():
+            problems.append("ai_daily.briefing.review_model must be nonempty")
         for name, weights in (
             ("weights", self.weights),
             ("ai_daily.weights", self.ai_daily.weights),

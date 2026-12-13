@@ -58,8 +58,11 @@ def test_production_review_and_repairs_are_checked(check_models):
 
     chains = check_models.configured_chains(get_config())
     assert chains["AI Daily review"] == [("OpenRouter", "openai/gpt-5.6-luna")]
-    for stage in ("Weekly editor repair", "AI Daily briefer repair"):
+    for stage, backup in (
+        ("Weekly editor repair", "anthropic/claude-sonnet-5"),
+        ("AI Daily briefer repair", "google/gemini-3.7-flash"),
+    ):
         assert chains[stage] == [
             ("OpenRouter", "anthropic/claude-haiku-5.5"),
-            ("OpenRouter", "google/gemini-3.7-flash"),
+            ("OpenRouter", backup),
         ]

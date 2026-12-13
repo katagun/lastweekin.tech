@@ -361,9 +361,7 @@ class Briefer:
             }
         models = list(
             dict.fromkeys(
-                [self.settings.repair_model, *self.settings.fallback_models]
-                if self.settings.repair_model
-                else (self.models[0], selection_model, *self.models)
+                self.settings.repair_models or (self.models[0], selection_model, *self.models)
             )
         )
         for model in models[:MAX_EDITORIAL_ATTEMPTS]:

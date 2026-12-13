@@ -214,9 +214,7 @@ class Editor:
         intro_sources = {key: text for source in sources.values() for key, text in source.items()}
         models = list(
             dict.fromkeys(
-                [self.settings.repair_model, *self.settings.fallback_models]
-                if self.settings.repair_model
-                else [self.last_model or self.models[0], *self.models]
+                self.settings.repair_models or [self.last_model or self.models[0], *self.models]
             )
         )
         for model in models[:MAX_EDITORIAL_ATTEMPTS]:

@@ -79,15 +79,15 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
     name = "baseline" if baseline else "configured"
     daily, weekly, summary = config.ai_daily.briefing, config.editor, config.summarizer
     if not fallbacks:
-        daily = replace(daily, fallback_models=[])
-        weekly = replace(weekly, fallback_models=[])
+        daily = replace(daily, fallback_models=[], repair_models=daily.repair_models[:1])
+        weekly = replace(weekly, fallback_models=[], repair_models=weekly.repair_models[:1])
         summary = replace(summary, fallback_models=[])
     print(f"RESULT {name} fallbacks={fallbacks}")
     if baseline:
         daily = replace(
-            daily, model_name=OLD_EDITOR, repair_model=OLD_EDITOR, review_model=OLD_EDITOR
+            daily, model_name=OLD_EDITOR, repair_models=[OLD_EDITOR], review_model=OLD_EDITOR
         )
-        weekly = replace(weekly, model_name=OLD_EDITOR, repair_model=OLD_EDITOR)
+        weekly = replace(weekly, model_name=OLD_EDITOR, repair_models=[OLD_EDITOR])
         summary = replace(summary, model_name=OLD_SUMMARY)
     passed, attempts = _review_probe(daily)
     print(f"RESULT {name} role_check={passed}")

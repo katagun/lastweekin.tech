@@ -243,10 +243,11 @@ being silently ignored.
 Claude Sonnet 5.5 selects stories for both editions and writes AI Daily.
 GPT-5.6 Luna independently reviews AI Daily rewrites. Claude Haiku 5.5
 summarizes Weekly stories and fills missing editorial notes in both editions.
-Selection can fall back to Haiku and then Gemini 3.7 Flash. Repairs can
-fall back to Gemini. The separate Perplexity search stage is unchanged.
+Selection can fall back to Haiku and then Gemini 3.7 Flash. Daily repairs can
+fall back to Gemini. Weekly repairs can fall back to Sonnet 5.
+The separate Perplexity search stage is unchanged.
 
-Set `editor.repair_model`, `ai_daily.briefing.repair_model` and
+Set `editor.repair_models`, `ai_daily.briefing.repair_models` and
 `ai_daily.briefing.review_model` to override the selection models for
 these tasks. OpenRouter editorial responses use strict JSON schemas.
 The model sees short labels such as `C2S1` for candidate 2, sentence 1.

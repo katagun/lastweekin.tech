@@ -49,7 +49,7 @@ def check_requests(create, expected):
         options = call.kwargs
         assert options["model"] == model
         assert "temperature" not in options
-        assert options["extra_body"]["reasoning"]["effort"] == effort
+        assert options["extra_body"].get("reasoning", {}).get("effort") == effort
         fmt = options["response_format"]
         assert fmt["type"] == "json_schema"
         assert fmt["json_schema"]["name"] == stage
@@ -121,7 +121,7 @@ def test_weekly_editor_and_repair(candidate):
         [
             (SONNET, "weekly_selection", "medium"),
             (HAIKU, "weekly_repair", "none"),
-            (FLASH, "weekly_repair", "minimal"),
+            ("anthropic/claude-sonnet-5", "weekly_repair", None),
         ],
     )
 

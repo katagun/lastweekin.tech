@@ -47,7 +47,7 @@ class TestFromYaml:
             ("window_days: 'seven'", "window_days"),
             ("ai_daily: {enabled: 'false'}", "ai_daily.enabled"),
             ("perplexity: {api_key: 42}", "perplexity.api_key"),
-            ("editor: {repair_model: ' '}", "editor.repair_model"),
+            ("editor: {repair_models: [' ']}", "editor.repair_models"),
             ("ai_daily: {briefing: {review_model: ''}}", "ai_daily.briefing.review_model"),
         ],
     )

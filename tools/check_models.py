@@ -63,8 +63,8 @@ def configured_chains(config: Config) -> dict[str, list[tuple[str, str]]]:
             chains[name] = [
                 ("OpenRouter", model) for model in [settings.model_name, *settings.fallback_models]
             ]
-            if settings.repair_model:
-                models = dict.fromkeys([settings.repair_model, *settings.fallback_models])
+            if settings.repair_models:
+                models = dict.fromkeys(settings.repair_models)
                 chains[f"{name} repair"] = [
                     ("OpenRouter", model) for model in list(models)[:MAX_EDITORIAL_ATTEMPTS]
                 ]
