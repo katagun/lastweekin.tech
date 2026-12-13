@@ -1,8 +1,8 @@
 """Paid, read-only OpenRouter smoke test on previously selected public stories.
 
-Use identical schemas and local gates in both arms. No fallback models, discovery,
-downloads, publication or writes. The sample measures copy handling, not recall
-on the original pool of candidates.
+Use identical schemas and local gates in both arms. Only the standalone configured
+run enables fallbacks. No discovery, downloads, publication or writes.
+Archived selections can measure copy handling but cannot establish retrieval recall.
 """
 
 import json
@@ -74,12 +74,15 @@ def _summarize(summarizer: Summarizer, story: Story) -> str:
     return summarizer.summarize(text, accept=accept)
 
 
-def compare(baseline: bool) -> bool:
+def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
     config = get_config()
     name = "baseline" if baseline else "configured"
-    daily = replace(config.ai_daily.briefing, fallback_models=[])
-    weekly = replace(config.editor, fallback_models=[])
-    summary = replace(config.summarizer, fallback_models=[])
+    daily, weekly, summary = config.ai_daily.briefing, config.editor, config.summarizer
+    if not fallbacks:
+        daily = replace(daily, fallback_models=[])
+        weekly = replace(weekly, fallback_models=[])
+        summary = replace(summary, fallback_models=[])
+    print(f"RESULT {name} fallbacks={fallbacks}")
     if baseline:
         daily = replace(
             daily, model_name=OLD_EDITOR, repair_model=OLD_EDITOR, review_model=OLD_EDITOR
@@ -140,7 +143,8 @@ if __name__ == "__main__":
             "AI Daily copy review",
         ))
     )
-    if os.getenv("CONFIGURED_ONLY") != "true":
+    configured_only = os.getenv("CONFIGURED_ONLY") == "true"
+    if not configured_only:
         compare(baseline=True)
-    if not compare(baseline=False):
+    if not compare(baseline=False, fallbacks=configured_only):
         raise SystemExit("Configured models failed the archived sample checks.")

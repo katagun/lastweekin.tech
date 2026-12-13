@@ -263,7 +263,8 @@ For a paid, read-only comparison with Sonnet 5 and Haiku 4.5, run
 `uv run --locked python -m evals.model_benchmark` with `OPENROUTER_API_KEY`
 or enable **benchmark** when manually dispatching **Model availability**.
 Both runs use the same schemas and archived inputs with fallbacks disabled.
-Select **configured_only** to skip the baseline on a rerun. The Daily sample
+Select **configured_only** to exercise the production fallback chains and
+skip the baseline instead. The Daily sample
 requests two to three picks per date from small archived pools. Scheduled
 editions continue to require at least four supported picks.
 This checks a small sample of previously published stories and a deliberate

@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
       configured_only:
-        description: Skip the paid baseline on a benchmark rerun
+        description: Test the configured chain including fallbacks and skip the baseline
         type: boolean
         default: false
 
