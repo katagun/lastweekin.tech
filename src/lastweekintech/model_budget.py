@@ -46,6 +46,10 @@ class ModelBudget:
         self.attempts.clear()
         self.deadline = None
 
+    def start_next_stage(self) -> None:
+        """Start a new deadline while retaining earlier attempt metrics."""
+        self.deadline = None
+
     @property
     def timeout(self) -> float:
         if self.deadline is None:

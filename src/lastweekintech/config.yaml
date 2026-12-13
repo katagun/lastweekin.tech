@@ -62,7 +62,7 @@ editor:
   model_name: "anthropic/claude-sonnet-5.5"
   repair_models:
     - "anthropic/claude-haiku-5.5"
-    - "anthropic/claude-sonnet-5"
+    - "anthropic/claude-sonnet-5.5"
   fallback_models:
     - "anthropic/claude-haiku-5.5"
     - "google/gemini-3.7-flash"

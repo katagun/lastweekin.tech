@@ -205,6 +205,8 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
         )
     costs = [a.cost for a in attempts if a.cost is not None]
     print(f"RESULT {name} billed={len(costs)}/{len(attempts)} reported_cost={sum(costs):.6f}")
+    final = [a for a in attempts if a.stage.endswith("_final_review")]
+    passed &= len(final) == 3 and all(a.fields_approved is not None for a in final)
     return passed and summaries == 2 and len(costs) == len(attempts)
 
 

@@ -340,6 +340,9 @@ class Editor:
                 " ".join(s.summary or "" for s in digest.stories),
             )
         )
+        # Selection and summaries can consume the whole selection deadline.
+        # Final review gets one bounded request of its own.
+        self.budget.start_next_stage()
         approved = approved_fields(
             fields,
             self.settings.review_model,
