@@ -4,9 +4,9 @@ import json
 import logging
 import re
 from collections import Counter, defaultdict, deque
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, time
 from html.parser import HTMLParser
 from typing import Any
@@ -28,7 +28,10 @@ from lastweekintech.text import article_url, normalize_url
 SourceDownload = Callable[[str], Download | str]
 _MAX_CITATIONS = 3
 _MAX_REVIEW_LINKS = 30
-_REVIEW_REASONS = {"undated", "unconfirmed_update", "missing_article_title"}
+_MAX_LINKS_PER_COLLECTION = 4
+_MAX_ADDITIONAL_ARTICLES = 12
+_COLLECTION_TYPES = {"CollectionPage", "SearchResultsPage"}
+_REVIEW_REASONS = {"undated", "unconfirmed_update", "missing_article_title", "collection_page"}
 _PUBLISHED_FIELDS = {"article:published_time", "datepublished"}
 _UPDATED_FIELDS = {"article:modified_time", "datemodified"}
 _ARTICLE_TYPES = {"Article", "NewsArticle", "BlogPosting", "TechArticle", "ReportageNewsArticle"}
@@ -53,6 +56,25 @@ class VerificationResult:
     resolved: dict[str, str]
     rejected: dict[str, int]
     review: list[dict[str, str]]
+    # Full URLs stay in memory. Only redacted archive matches go into run reports.
+    outcomes: dict[str, tuple[str, str]] = field(default_factory=dict, repr=False)
+
+    def archive_matches(self, prior: dict[str, str]) -> list[dict[str, str]]:
+        """Match complete normalized identities before removing query strings for reporting."""
+        return [
+            {
+                "url": _review_url(key),
+                "previous_date": prior[key],
+                "channels": channels,
+                "reason": reason,
+            }
+            for key, (channels, reason) in self.outcomes.items()
+            if key in prior
+        ]
+
+
+def _review_url(key: str) -> str:
+    return urlsplit(key)._replace(query="", fragment="").geturl()
 
 
 def publisher_domain(url: str) -> str:
@@ -83,6 +105,20 @@ def _round_robin(grouped: dict[str, list[SourceCandidate]]) -> Iterator[str]:
                 del hosts[host]
 
 
+def _collection_candidates(
+    links: Iterable[str], known: set[str]
+) -> dict[str, list[SourceCandidate]]:
+    """Allow one bounded round of discoveries, independent of the parent signals."""
+    children: dict[str, list[SourceCandidate]] = {}
+    for link in links:
+        key = normalize_url(link)
+        if key and key not in known and key not in children:
+            children[key] = [SourceCandidate(Article("", link, ""), "collection")]
+            if len(children) == _MAX_ADDITIONAL_ARTICLES:
+                break
+    return children
+
+
 def verify_daily_sources(
     candidates: list[SourceCandidate],
     start: datetime,
@@ -100,38 +136,62 @@ def verify_daily_sources(
     limiter = _HostRateLimiter(delay)
     download = download or _download_page
 
-    def verify(group: list[SourceCandidate]) -> tuple[Article | None, str, str]:
+    def verify(key: str) -> tuple[Article | None, str, str, list[str]]:
+        group = grouped[key]
         url = group[0].article.url
         try:
             page = limiter.run(url, download)
             final = article_url(page.url) if isinstance(page, Download) else url
-            article, reason = _verify_page(
-                group, page, final, start, end, observed_at, aggregator_domains
-            )
-            return article, reason, normalize_url(final)
+            if not final:
+                return None, "invalid_final_url", "", []
+            publisher = publisher_domain(final)
+            if publisher in aggregator_domains:
+                return None, "aggregator", normalize_url(final), []
+            if group[0].channel == "collection" and publisher != publisher_domain(url):
+                return None, "different_publisher", normalize_url(final), []
+            metadata = _PageMetadata(final)
+            if isinstance(page, Download):
+                metadata.feed(page.body.decode("utf-8", errors="replace"))
+                metadata.close()
+            # A feed date or an embedded article must never date a rolling index.
+            if (links := metadata.collection_links()) is not None:
+                return None, "collection_page", normalize_url(final), links
+            article, reason = _verify_page(group, page, final, start, end, observed_at, metadata)
+            return article, reason, normalize_url(final), []
         except Exception as exc:  # noqa: BLE001 - one bad article must not cost the briefing
             logging.debug("AI Daily article verification failed: %s", type(exc).__name__)
-            return None, "unavailable", ""
+            return None, "unavailable", "", []
 
     by_final_url: dict[str, Article] = {}
-    resolved = {}
+    resolved: dict[str, str] = {}
     rejected: Counter[str] = Counter()
+    reasons = {}
     review: list[dict[str, str]] = []
-    incomplete = []
-    if grouped:
-        scheduled = list(_round_robin(grouped))
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for original, (verified, reason, final) in zip(
-                scheduled, pool.map(verify, (grouped[url] for url in scheduled)), strict=True
-            ):
-                if verified is None:
-                    incomplete.append((original, final, reason))
-                    continue
-                resolved[original] = final
-                if existing := by_final_url.get(final):
-                    _merge_discoveries(existing, grouped[original], observed_at)
-                else:
-                    by_final_url[final] = verified
+    incomplete: list[tuple[str, str, str]] = []
+
+    def check_batch(pool: ThreadPoolExecutor, pending: list[str]) -> list[str]:
+        discovered = []
+        for original, (verified, reason, final, links) in zip(
+            pending, pool.map(verify, pending), strict=True
+        ):
+            if verified is None:
+                incomplete.append((original, final, reason))
+                discovered.extend(links)
+                continue
+            resolved[original] = final
+            if existing := by_final_url.get(final):
+                _merge_discoveries(existing, grouped[original], observed_at)
+            else:
+                by_final_url[final] = verified
+        return discovered
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        links = check_batch(pool, list(_round_robin(grouped)))
+        if links:
+            children = _collection_candidates(links, grouped.keys() | by_final_url.keys())
+            grouped.update(children)
+            check_batch(pool, list(_round_robin(children)))
+
     for original, final, reason in incomplete:
         group = grouped[original]
         # Another discovery can establish a publication date for the same
@@ -140,13 +200,21 @@ def verify_daily_sources(
             _merge_discoveries(existing, group, observed_at)
             resolved[original] = final
             continue
+        reasons[original] = reason
         channels = sorted({candidate.channel for candidate in group})
         for channel in channels:
             rejected[f"{channel}:{reason}"] += 1
         if reason in _REVIEW_REASONS and len(review) < _MAX_REVIEW_LINKS:
-            url = urlsplit(original)._replace(query="", fragment="").geturl()
+            url = _review_url(original)
             review.append({"url": url, "channels": ", ".join(channels), "reason": reason})
-    return VerificationResult(list(by_final_url.values()), resolved, dict(rejected), review)
+    outcomes = {}
+    for key in sorted(resolved.keys() | reasons.keys()):
+        channels_text = ", ".join(sorted({candidate.channel for candidate in grouped[key]}))
+        reason = reasons.get(key) or ("verified" if resolved[key] == key else "redirected")
+        outcomes[key] = (channels_text, reason)
+    return VerificationResult(
+        list(by_final_url.values()), resolved, dict(rejected), review, outcomes
+    )
 
 
 def _download_page(url: str) -> Download:
@@ -160,19 +228,9 @@ def _verify_page(
     start: datetime,
     end: datetime,
     observed_at: datetime,
-    aggregator_domains: frozenset[str],
+    metadata: "_PageMetadata",
 ) -> tuple[Article | None, str]:
-    if not url:
-        return None, "invalid_final_url"
     publisher = publisher_domain(url)
-    if publisher in aggregator_domains:
-        return None, "aggregator"
-
-    metadata = _PageMetadata(url)
-    if isinstance(page, Download):
-        metadata.feed(page.body.decode("utf-8", errors="replace"))
-        metadata.close()
-
     # The feed date is usable for a direct publisher link. A redirected link
     # to a different publisher needs dating on the destination itself.
     direct_feeds = [
@@ -329,16 +387,28 @@ def _confirmed_update(
     return max(updates, key=lambda update: update.timestamp, default=None)
 
 
-def _schema_articles(data: Any) -> Iterator[dict[str, Any]]:
+def _schema_nodes(data: Any) -> Iterator[dict[str, Any]]:
+    """Visit top-level entities, excluding nested recommendations and breadcrumbs."""
     if isinstance(data, list):
         for item in data:
-            yield from _schema_articles(item)
+            yield from _schema_nodes(item)
     elif isinstance(data, dict):
-        types = data.get("@type")
-        types = types if isinstance(types, list) else [types]
-        if any(t in _ARTICLE_TYPES for t in types if isinstance(t, str)):
-            yield data
-        yield from _schema_articles(data.get("@graph"))
+        yield data
+        yield from _schema_nodes(data.get("@graph"))
+
+
+def _has_type(node: dict[str, Any], kinds: set[str]) -> bool:
+    types = node.get("@type")
+    return any(
+        t in kinds for t in (types if isinstance(types, list) else [types]) if isinstance(t, str)
+    )
+
+
+def _address(node: dict[str, Any]) -> str:
+    address = node.get("url") or node.get("mainEntityOfPage") or node.get("@id")
+    if isinstance(address, dict):
+        address = address.get("@id")
+    return address if isinstance(address, str) else ""
 
 
 class _PageMetadata(HTMLParser):
@@ -352,7 +422,7 @@ class _PageMetadata(HTMLParser):
         self._og_title: str = ""
         self._capture: str = ""
         self._buffer: list[str] = []
-        self._articles: list[dict[str, Any]] = []
+        self._nodes: list[dict[str, Any]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -388,28 +458,62 @@ class _PageMetadata(HTMLParser):
             self._title = content
             return
         try:
-            self._articles.extend(_schema_articles(json.loads(content)))
+            self._nodes.extend(_schema_nodes(json.loads(content)))
         except (ValueError, RecursionError):
             return
 
-    def _schema(self) -> dict[str, Any]:
-        unnamed = []
-        for article in self._articles:
-            address = article.get("url") or article.get("mainEntityOfPage") or article.get("@id")
-            if isinstance(address, dict):
-                address = address.get("@id")
-            if not isinstance(address, str):
-                unnamed.append(article)
+    def _link(self, address: str) -> str:
+        try:
+            return article_url(urljoin(self.url, address))
+        except ValueError:
+            return ""
+
+    def _schema_for(self, kinds: set[str]) -> dict[str, Any]:
+        nodes = [node for node in self._nodes if _has_type(node, kinds)]
+        for node in nodes:
+            address = _address(node)
+            if address and normalize_url(self._link(address)) == normalize_url(self.url):
+                return node
+        return nodes[0] if len(nodes) == 1 and not _address(nodes[0]) else {}
+
+    def collection_links(self) -> list[str] | None:
+        """None for an ordinary page, an empty list for an index without usable links."""
+        collection = self._schema_for(_COLLECTION_TYPES)
+        if not collection:
+            return None
+        listing = collection.get("mainEntity", collection)
+        if not isinstance(listing, dict):
+            return []
+        if (ref := listing.get("@id")) and "itemListElement" not in listing:
+            listing = next(
+                (
+                    node
+                    for node in self._nodes
+                    if node.get("@id") == ref and _has_type(node, {"ItemList"})
+                ),
+                {},
+            )
+        items = listing.get("itemListElement")
+        if not isinstance(items, list):
+            return []
+        links: dict[str, str] = {}
+        publisher = publisher_domain(self.url)
+        page_key = normalize_url(self.url)
+        for entry in items:
+            item = entry.get("item", entry) if isinstance(entry, dict) else entry
+            address = _address(item) if isinstance(item, dict) else item
+            if not isinstance(address, str) or not (url := self._link(address)):
                 continue
-            try:
-                if normalize_url(urljoin(self.url, address)) == normalize_url(self.url):
-                    return article
-            except ValueError:
+            key = normalize_url(url)
+            if key == page_key or publisher_domain(url) != publisher:
                 continue
-        return unnamed[0] if len(self._articles) == len(unnamed) == 1 else {}
+            links.setdefault(key, url)
+            if len(links) == _MAX_LINKS_PER_COLLECTION:
+                break
+        return list(links.values())
 
     def dating(self) -> tuple[datetime | None, str]:
-        schema = self._schema()
+        schema = self._schema_for(_ARTICLE_TYPES)
         if moment := _timestamp(schema.get("datePublished")):
             self.published.append(moment)
         if moment := _timestamp(schema.get("dateModified")):
@@ -419,6 +523,6 @@ class _PageMetadata(HTMLParser):
 
     @property
     def title(self) -> str:
-        headline = self._schema().get("headline")
+        headline = self._schema_for(_ARTICLE_TYPES).get("headline")
         title = self._og_title or (headline if isinstance(headline, str) else "") or self._title
         return " ".join(title.split())[:300]

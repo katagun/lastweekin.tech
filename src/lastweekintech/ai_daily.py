@@ -136,6 +136,10 @@ def build_ai_daily(
     record.articles_after_dedupe = len(verified.articles)
     record.source_verification_rejected = verified.rejected
     record.source_review = verified.review
+    prior_dates: dict[str, str] = {}
+    for key, published, _, _ in _archive_entries(editions or [], now.date()):
+        prior_dates[key] = max(prior_dates.get(key, ""), published.isoformat())
+    record.archived_source_matches = verified.archive_matches(prior_dates)
     record.source_publishers = dict(Counter(article.source for article in verified.articles))
     logging.info(
         "AI Daily verified %d sources. Rejected: %s", len(verified.articles), verified.rejected
@@ -243,11 +247,10 @@ def _distinct_reporting(citations: Iterable[Article]) -> bool:
     return len(publishers) >= 2 and len(bodies) >= 2
 
 
-def _attach_follow_ups(
-    stories: list[Story], editions: list[dict[str, Any]], edition_date: date
-) -> None:
-    """Allow a repeat when the same article documents a later development."""
-    prior: dict[str, list[tuple[EarlierCoverage, datetime | None]]] = {}
+def _archive_entries(
+    editions: list[dict[str, Any]], edition_date: date
+) -> Iterable[tuple[str, date, dict[str, Any], dict[str, Any]]]:
+    """Use the same earlier documents for intake diagnostics and follow-up eligibility."""
     for edition in editions:
         if not isinstance(edition, dict):
             continue
@@ -255,6 +258,20 @@ def _attach_follow_ups(
         published = _parse_date(label)
         if published is None or label != published.isoformat() or published >= edition_date:
             continue
+        entries = edition.get("stories")
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if isinstance(entry, dict) and (key := normalize_url(entry.get("url", ""))):
+                yield key, published, edition, entry
+
+
+def _attach_follow_ups(
+    stories: list[Story], editions: list[dict[str, Any]], edition_date: date
+) -> None:
+    """Allow a repeat when the same article documents a later development."""
+    prior: dict[str, list[tuple[EarlierCoverage, datetime | None]]] = {}
+    for key, published, edition, entry in _archive_entries(editions, edition_date):
         try:
             generated = datetime.fromisoformat(str(edition.get("generated_at", "")))
         except ValueError:
@@ -267,15 +284,11 @@ def _attach_follow_ups(
             or generated <= datetime.combine(published, time.min, tzinfo=UTC)
         ):
             generated = None
-        entries = edition.get("stories")
-        if not isinstance(entries, list):
-            continue
-        for entry in entries:
-            if not isinstance(entry, dict) or not (key := normalize_url(entry.get("url", ""))):
-                continue
-            summary = entry.get("what_happened") or entry.get("summary")
-            coverage = EarlierCoverage(label, summary if isinstance(summary, str) else "")
-            prior.setdefault(key, []).append((coverage, generated))
+        summary = entry.get("what_happened") or entry.get("summary")
+        coverage = EarlierCoverage(
+            published.isoformat(), summary if isinstance(summary, str) else ""
+        )
+        prior.setdefault(key, []).append((coverage, generated))
 
     for story in stories:
         article = brief_source(story.articles)
