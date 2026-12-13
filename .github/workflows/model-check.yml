@@ -14,6 +14,11 @@ on:
       # the job never gets exercised until the next Sunday.
       - ".github/workflows/model-check.yml"
   workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Compare editorial models on archived stories (uses OpenRouter credits)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -100,3 +105,20 @@ jobs:
               owner, repo, title: 'Model availability check needs attention',
               labels: [LABEL], body,
             });
+
+  benchmark:
+    if: github.event_name == 'workflow_dispatch' && inputs.benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+      - run: uv sync --locked
+      - name: Compare fixed archived editions without publishing
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: uv run --locked python -u -m evals.model_benchmark

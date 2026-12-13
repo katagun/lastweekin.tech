@@ -37,8 +37,8 @@ from lastweekintech.evidence import (
     supported_note,
 )
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
+from lastweekintech.openrouter import OPENROUTER_BASE_URL, CompleteFn, Completion, complete_chat
 from lastweekintech.quality import split_sentences
-from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
 from lastweekintech.text import article_url
 
 MAX_WHY_CLAIMS = 1
@@ -168,7 +168,9 @@ class Editor:
         for model in self.models:
             try:
                 logging.info(f"Asking {model} to pick the edition...")
-                with self.budget.attempt(OPENROUTER_BASE_URL, model) as attempt:
+                with self.budget.attempt(
+                    OPENROUTER_BASE_URL, model, stage="weekly_selection"
+                ) as attempt:
                     completion = self._complete(model, messages, self.settings.max_tokens)
             except BudgetExhausted:
                 break
@@ -210,7 +212,13 @@ class Editor:
         if not urls:
             return
         intro_sources = {key: text for source in sources.values() for key, text in source.items()}
-        models = list(dict.fromkeys([self.last_model or self.models[0], *self.models]))
+        models = list(
+            dict.fromkeys(
+                [self.settings.repair_model, *self.settings.fallback_models]
+                if self.settings.repair_model
+                else [self.last_model or self.models[0], *self.models]
+            )
+        )
         for model in models[:MAX_EDITORIAL_ATTEMPTS]:
             stories = [
                 {
@@ -231,7 +239,9 @@ class Editor:
                 {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
             ]
             try:
-                with self.budget.attempt(OPENROUTER_BASE_URL, model) as attempt:
+                with self.budget.attempt(
+                    OPENROUTER_BASE_URL, model, stage="weekly_repair"
+                ) as attempt:
                     response = self._complete(
                         model, messages, min(MAX_EDITORIAL_TOKENS, self.max_tokens)
                     )
@@ -297,23 +307,8 @@ class Editor:
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int
     ) -> Completion:
-        response = self.budget.request(
-            lambda timeout: self._client.chat.completions.create(
-                model=model,
-                messages=messages,  # type: ignore[arg-type]
-                max_tokens=max_tokens,
-                temperature=self.settings.temperature,
-                timeout=timeout,
-            )
-        )
-        choice = response.choices[0]
-        usage = getattr(response, "usage", None)
-        details = getattr(usage, "completion_tokens_details", None)
-        return Completion(
-            text=choice.message.content or "",
-            finish_reason=choice.finish_reason,
-            completion_tokens=getattr(usage, "completion_tokens", None),
-            reasoning_tokens=getattr(details, "reasoning_tokens", None),
+        return complete_chat(
+            self._client, self.budget, model, messages, max_tokens, self.settings.temperature
         )
 
 

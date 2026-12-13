@@ -104,7 +104,7 @@ class TestFromYaml:
         assert config.ai_daily.window_days == 1
         assert config.ai_daily.story_count == 5
         assert config.ai_daily.min_story_count == 4
-        assert config.ai_daily.briefing.model_name == "anthropic/claude-sonnet-5"
+        assert config.ai_daily.briefing.model_name == "anthropic/claude-sonnet-5.5"
 
     def test_rejects_an_unknown_ai_daily_key(self, tmp_path):
         body = MINIMAL + "\nai_daily:\n  nonsense: 1\n"

@@ -62,6 +62,11 @@ def configured_chains(config: Config) -> dict[str, list[tuple[str, str]]]:
             chains[name] = [
                 ("OpenRouter", model) for model in [settings.model_name, *settings.fallback_models]
             ]
+            if settings.repair_model:
+                models = dict.fromkeys([settings.repair_model, *settings.fallback_models])
+                chains[f"{name} repair"] = [("OpenRouter", model) for model in list(models)[:2]]
+    if config.ai_daily.enabled and config.ai_daily.briefing.review_model:
+        chains["AI Daily review"] = [("OpenRouter", config.ai_daily.briefing.review_model)]
     return chains
 
 
