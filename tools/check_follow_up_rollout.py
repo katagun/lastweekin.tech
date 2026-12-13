@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 from collections import Counter
 from copy import deepcopy
-from datetime import datetime
+from datetime import UTC, datetime
 from functools import cache
 from html import unescape
 from pathlib import Path
@@ -17,6 +17,7 @@ from lastweekintech import ai_daily, discovery, hn, pipeline, sources
 from lastweekintech.briefer import Briefer, brief_source
 from lastweekintech.config import get_config
 from lastweekintech.metrics import RunMetrics
+from lastweekintech.quality import split_sentences
 from lastweekintech.text import normalize_url
 
 
@@ -70,6 +71,67 @@ def verify_render(output, edition_date, follow_ups, site_url):
             assert follow_up["what_changed"] in unescape(rendered)
 
 
+class FollowUpDiagnostics:
+    """Observe the production stages and report counts without sharing source URLs."""
+
+    def __init__(self, archive):
+        self.prior = {}
+        for edition in sorted(archive, key=lambda item: item["date"]):
+            for story in edition["stories"]:
+                if key := normalize_url(story.get("url", "")):
+                    self.prior[key] = (edition, story)
+        self.counts = Counter()
+        self.rejected = Counter()
+
+    def observe_verification(self, candidates, verified):
+        incoming = {normalize_url(candidate.article.url) for candidate in candidates}
+        accepted = {normalize_url(article.url) for article in verified.articles}
+        self.counts["intake_matching_archived_urls"] = len(self.prior.keys() & incoming)
+        self.counts["verified_matching_archived_urls"] = len(self.prior.keys() & accepted)
+
+    def observe_ranked(self, stories):
+        for story in stories:
+            article = brief_source(story.articles)
+            if article is None or (prior := self.prior.get(normalize_url(article.url))) is None:
+                continue
+            self.counts["ranked_stories_with_matching_source"] += 1
+            if story.follow_up:
+                self.counts["eligible_before_shortlist"] += 1
+            else:
+                self.rejected[self.rejection_reason(article, *prior)] += 1
+
+    @staticmethod
+    def rejection_reason(article, edition, earlier_story):
+        update = article.verification.update if article.verification else None
+        if update is None:
+            return "no_verified_update_note"
+        if not update.sentence:
+            return "no_update_claim"
+        generated = sources._timestamp(edition.get("generated_at"))
+        midnight = datetime.fromisoformat(edition["date"]).replace(tzinfo=UTC)
+        if generated is None or generated <= midnight:
+            return "unknown_prior_publication_time"
+        if update.earliest_at <= generated:
+            return "update_not_after_earlier_coverage"
+        summary = earlier_story.get("what_happened") or earlier_story.get("summary")
+        if not isinstance(summary, str) or not split_sentences(summary):
+            return "no_prior_claim_to_compare"
+        return "rejected_by_novelty_check"
+
+    def report(self, shortlisted):
+        return {
+            "intake_matching_archived_urls": self.counts["intake_matching_archived_urls"],
+            "verified_matching_archived_urls": self.counts["verified_matching_archived_urls"],
+            "ranked_stories_with_matching_source": self.counts[
+                "ranked_stories_with_matching_source"
+            ],
+            "ranked_follow_up_rejections": dict(sorted(self.rejected.items())),
+            "eligible_before_shortlist": self.counts["eligible_before_shortlist"],
+            "eligible_below_shortlist": self.counts["eligible_before_shortlist"] - shortlisted,
+            "eligible_on_shortlist": shortlisted,
+        }
+
+
 def main():
     if not os.environ.get("OPENROUTER_API_KEY"):
         raise SystemExit("The rollout check needs the scheduled model credential.")
@@ -117,6 +179,19 @@ def main():
     )
     real_brief = briefer.brief
     candidates_by_mode = {}
+    verify_sources = ai_daily.verify_daily_sources
+    drop_repeats = ai_daily.drop_recently_published
+
+    def observe_verification(candidates, *args, **kwargs):
+        verified = verify_sources(candidates, *args, **kwargs)
+        follow_up_diagnostics.observe_verification(candidates, verified)
+        return verified
+
+    def observe_ranking(stories, *args, **kwargs):
+        # Follow-ups have already been attached by the production decision path.
+        if config.ai_daily.follow_ups_enabled:
+            follow_up_diagnostics.observe_ranked(stories)
+        return drop_repeats(stories, *args, **kwargs)
 
     def capture_candidates(candidates, *args, **kwargs):
         candidates_by_mode[mode] = [
@@ -135,6 +210,7 @@ def main():
     }
     for mode in ("baseline", "opt_in"):
         config.ai_daily.follow_ups_enabled = mode == "opt_in"
+        follow_up_diagnostics = FollowUpDiagnostics(archive)
         record = RunMetrics(week=label, product="ai_daily")
         log = BriefLog()
         logger = logging.getLogger()
@@ -146,7 +222,11 @@ def main():
         logging.disable(logging.NOTSET)
         calls_before = model_calls
         try:
-            with patch.object(discovery, "fetch_consensus", side_effect=consensus):
+            with (
+                patch.object(discovery, "fetch_consensus", side_effect=consensus),
+                patch.object(ai_daily, "verify_daily_sources", side_effect=observe_verification),
+                patch.object(ai_daily, "drop_recently_published", side_effect=observe_ranking),
+            ):
                 digest = ai_daily.build_ai_daily(
                     config,
                     briefer,
@@ -166,10 +246,11 @@ def main():
             digest.briefs, date=label, now=cutoff, intro=digest.intro
         )
         follow_ups = [story["follow_up"] for story in edition["stories"] if "follow_up" in story]
+        eligible_on_shortlist = sum(flag for _, flag in candidates)
         mode_result = {
             "verified_sources": record.articles_after_dedupe,
             "candidate_count": len(candidates),
-            "eligible_follow_ups": sum(flag for _, flag in candidates),
+            "eligible_follow_ups": eligible_on_shortlist,
             "accepted_stories": len(digest.briefs),
             "selected_follow_ups": len(follow_ups),
             "previous_coverage_dates": sorted({item["previous_date"] for item in follow_ups}),
@@ -182,6 +263,10 @@ def main():
             "fresh_model_calls": model_calls - calls_before,
             "scratch_render_passed": False,
         }
+        if config.ai_daily.follow_ups_enabled:
+            mode_result["follow_up_diagnostics"] = follow_up_diagnostics.report(
+                eligible_on_shortlist
+            )
         result[mode] = mode_result
         if not problem:
             out = scratch / mode

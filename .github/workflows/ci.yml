@@ -30,9 +30,11 @@ jobs:
           path: scheduled
           persist-credentials: false
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
-      - name: Verify the offline follow-up replay
+      - name: Verify diagnostics and the offline follow-up replay
         working-directory: scheduled
-        run: uv run --locked pytest -q tests/test_ai_daily.py -k replays_a_follow_up
+        run: |
+          uv run --locked pytest -q ../tools/test_check_follow_up_rollout.py
+          uv run --locked pytest -q tests/test_ai_daily.py -k replays_a_follow_up
       - name: Compare the scheduled cutoff with follow-ups off and on
         working-directory: scheduled
         env:
