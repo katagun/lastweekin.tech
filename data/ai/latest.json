@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "generated_at": "2026-12-12T13:14:26.379181+00:00",
-  "intro": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. WhatsApp has begun rolling out a \"scam alert\" feature that warns users when they receive a message from an unknown sender that has the hallmarks of a potential scam.",
+  "intro": "WhatsApp is putting scam detection on the phone itself. In Russia, a proposal backed by Vladimir Putin would put data centers underground in an Arctic mining town.",
   "stories": [
     {
       "rank": 1,
@@ -16,15 +16,15 @@
       "hn_points": null,
       "score": 0.872,
       "what_happened": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday.",
-      "why_it_matters": "On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes.",
-      "watch_next": "The company does not say whether any of the searches succeeded.",
+      "why_it_matters": "Without confirmation of what was taken, affected organizations may have trouble judging the scale of the incident.",
+      "watch_next": "Will investigators establish whether any sensitive information was actually exposed?",
       "summary": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday.",
       "summary_source_url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
       "what_happened_evidence": [
         "1-0338c16918f4"
       ],
       "why_it_matters_evidence": [
-        "2-ed8784028234"
+        "3-7f00129fb767"
       ],
       "watch_next_evidence": [
         "3-7f00129fb767"
@@ -59,8 +59,8 @@
       "hn_points": null,
       "score": 0.886,
       "what_happened": "WhatsApp has begun rolling out a \"scam alert\" feature that warns users when they receive a message from an unknown sender that has the hallmarks of a potential scam. The new tool, which uses a machine learning algorithm running locally on the device, analyzes conversations with the aim of flagging risks for recipients before they interact with the sender.",
-      "why_it_matters": "According to \"The Great Messaging Heist\"—an international study from cybersecurity company Kapersky—the Meta-owned instant messaging platform is the most commonly used digital channel for scammers.",
-      "watch_next": "",
+      "why_it_matters": "Processing messages on the phone could give users an early warning without sending the text elsewhere for analysis.",
+      "watch_next": "How often will legitimate first messages trigger a warning?",
       "summary": "WhatsApp has begun rolling out a \"scam alert\" feature that warns users when they receive a message from an unknown sender that has the hallmarks of a potential scam. The new tool, which uses a machine learning algorithm running locally on the device, analyzes conversations with the aim of flagging risks for recipients before they interact with the sender.",
       "summary_source_url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
       "what_happened_evidence": [
@@ -68,7 +68,7 @@
         "2-5e3efc4edb01"
       ],
       "why_it_matters_evidence": [
-        "3-71e943e5cb82"
+        "2-5e3efc4edb01"
       ],
       "source_verification": [
         {
@@ -85,6 +85,9 @@
             }
           ]
         }
+      ],
+      "watch_next_evidence": [
+        "2-5e3efc4edb01"
       ]
     },
     {
@@ -100,8 +103,8 @@
       "hn_points": null,
       "score": 0.975,
       "what_happened": "Russian President Vladimir Putin supported plans to build underground data centers in the Arctic mining town of Vorkuta during his annual public Q&A broadcast on Thursday.",
-      "why_it_matters": "The latest example comes from Russia, where President Putin and other officials have floated the idea of repurposing old coal mines in the country's sparsely populated far north, which could offer several advantages.",
-      "watch_next": "",
+      "why_it_matters": "Reusing a mine could reduce demand for new sites, but the economics depend on the cost of bringing power and connectivity underground.",
+      "watch_next": "Look for a site survey or cost estimate before treating the proposal as a construction project.",
       "summary": "Russian President Vladimir Putin supported plans to build underground data centers in the Arctic mining town of Vorkuta during his annual public Q&A broadcast on Thursday.",
       "summary_source_url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
       "what_happened_evidence": [
@@ -125,6 +128,9 @@
             }
           ]
         }
+      ],
+      "watch_next_evidence": [
+        "2-6f93a39ebc62"
       ]
     },
     {
@@ -140,8 +146,8 @@
       "hn_points": null,
       "score": 0.948,
       "what_happened": "But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months.",
-      "why_it_matters": "But these newer AI videos lack the heart and homespun ingenuity that can make amateur tributes enjoyable to watch.",
-      "watch_next": "Given that the videos range anywhere from 1-5 minutes, they all appear to be most generated with consumer-grade AI tools, and they each reportedly cost between 2,500–5,000 rupees ($24–57) to produce, consumer-grade AI tools could encourage more amateur creators to produce synthetic video series.",
+      "why_it_matters": "The appeal of a fan film may depend as much on seeing how its makers solved a problem as on the finished scene.",
+      "watch_next": "Will creators show enough of their process for viewers to see the choices behind the result?",
       "summary": "But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months.",
       "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
       "what_happened_evidence": [
@@ -151,7 +157,7 @@
         "4-3232c2421c57"
       ],
       "watch_next_evidence": [
-        "7-ad3be1026a4e"
+        "4-3232c2421c57"
       ],
       "source_verification": [
         {
@@ -173,12 +179,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "1-0338c16918f4",
-      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+      "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+      "evidence_id": "2-5e3efc4edb01"
     },
     {
-      "evidence_id": "1-6abd16a52895",
-      "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+      "url": "https://www.techspot.com/news/114939-putin-wants-put-ai-data-centers-abandoned-arctic.html",
+      "evidence_id": "3-58ab9c9fbdb0"
     }
   ]
 }

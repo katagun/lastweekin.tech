@@ -35,7 +35,8 @@ _ARTICLE_TYPES = {"Article", "NewsArticle", "BlogPosting", "TechArticle", "Repor
 _UPDATE_NOTE = re.compile(
     r"(?:^|[.!?])\s*(?:updates?|corrections?)\s*[:—(,-]\s*"
     r"(?P<date>\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?"
-    r"(?:Z|[+-]\d{2}:?\d{2})?)?|[a-z]{3,9}\.?\s+\d{1,2},\s+\d{4})(?=$|[\s.,:;)—-])",
+    r"(?:Z|[+-]\d{2}:?\d{2})?)?|\d{1,2}/\d{1,2}/\d{4}|"
+    r"[a-z]{3,9}\.?\s+\d{1,2},\s+\d{4})(?=$|[\s.,:;)—-])",
     re.IGNORECASE | re.MULTILINE,
 )
 
@@ -214,7 +215,12 @@ def _verify_page(
     if not body.strip():
         return None, "no_article_body"
     update = (
-        _confirmed_update(body, max(start, date) if fresh and date else start, modified)
+        _confirmed_update(
+            body,
+            max(start, date) if fresh and date else start,
+            modified,
+            language=metadata.language,
+        )
         if can_be_update and modified is not None
         else None
     )
@@ -271,7 +277,15 @@ def _timestamp(value: Any) -> datetime | None:
         return None
 
 
-def _note_date(value: str) -> date | None:
+def _note_date(value: str, language: str) -> date | None:
+    # Do not use the modification date to guess which way round a numeric date reads.
+    if "/" in value:
+        if language != "en-us":
+            return None
+        try:
+            return datetime.strptime(value, "%m/%d/%Y").date()
+        except ValueError:
+            return None
     try:
         return date.fromisoformat(value)
     except ValueError:
@@ -283,13 +297,15 @@ def _note_date(value: str) -> date | None:
         return None
 
 
-def _confirmed_update(body: str, start: datetime, modified: datetime) -> VerifiedUpdate | None:
+def _confirmed_update(
+    body: str, start: datetime, modified: datetime, *, language: str = ""
+) -> VerifiedUpdate | None:
     updates = []
     for note in _UPDATE_NOTE.finditer(body):
         value = " ".join(note["date"].split())
         if moment := _timestamp(value):
             earliest = timestamp = moment
-        elif (day := _note_date(value)) == modified.date():
+        elif (day := _note_date(value, language)) == modified.date():
             # A date-only note could have been written at any time that day.
             # Use the publisher's offset to check the earliest possible time.
             earliest = datetime.combine(day, time.min, tzinfo=modified.tzinfo)
@@ -301,6 +317,13 @@ def _confirmed_update(body: str, start: datetime, modified: datetime) -> Verifie
             # The surrounding report can still describe the original event.
             passage = body[note.end() : note.end() + 440].split("\n", 1)[0].lstrip(" \t.:;,)—-")
             opening = next(iter(split_sentences(passage)), "")
+            # Remove only the publisher's explicit clarification wrapper. Keep the
+            # complete assertion, including its attribution, scope and negation.
+            opening = re.sub(
+                r"^This (?:post|article) has been updated to clarify that the ",
+                "The ",
+                opening,
+            )
             sentence = next(iter(article_evidence_sentences(opening)), "")
             updates.append(VerifiedUpdate(as_utc(timestamp), as_utc(earliest), sentence))
     return max(updates, key=lambda update: update.timestamp, default=None)
@@ -322,6 +345,7 @@ class _PageMetadata(HTMLParser):
     def __init__(self, url: str):
         super().__init__()
         self.url = url
+        self.language = ""
         self.published: list[datetime] = []
         self.modified: list[datetime] = []
         self._title: str = ""
@@ -332,6 +356,8 @@ class _PageMetadata(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag == "html":
+            self.language = (attributes.get("lang") or "").strip().casefold()
         if tag == "title" or (tag == "script" and attributes.get("type") == "application/ld+json"):
             self._capture = tag
             self._buffer = []

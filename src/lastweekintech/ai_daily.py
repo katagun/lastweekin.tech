@@ -40,7 +40,7 @@ from lastweekintech.domain import (
     Story,
     as_utc,
 )
-from lastweekintech.evidence import supported_analysis
+from lastweekintech.evidence import supported_analysis, supported_note
 from lastweekintech.metrics import RunMetrics
 from lastweekintech.pipeline import (
     PACKAGE_DIR,
@@ -364,13 +364,13 @@ def build_ai_edition(
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
         citations = brief_editorial_citations(brief.title, main_article, excerpt_chars)
-        why, why_references = supported_analysis(
+        why, why_references = supported_note(
             brief.why_it_matters,
             brief.why_it_matters_evidence,
             citations,
             limit=MAX_ANALYSIS_CLAIMS,
         )
-        watch, watch_references = supported_analysis(
+        watch, watch_references = supported_note(
             brief.watch_next,
             brief.watch_next_evidence,
             citations,
@@ -483,7 +483,10 @@ def _parse_date(value: Any) -> date | None:
 
 def _render_editions(editions: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep archive links resolvable and show the change sentence only once."""
-    labels = {edition["date"] for edition in editions}
+    coverage = {
+        edition["date"]: {normalize_url(story.get("url", "")) for story in edition["stories"]}
+        for edition in editions
+    }
     views = []
     for edition in editions:
         stories = []
@@ -501,7 +504,8 @@ def _render_editions(editions: list[dict[str, Any]]) -> list[dict[str, Any]]:
             facts = story.get("what_happened")
             if (
                 not isinstance(previous, str)
-                or previous not in labels
+                or not (url := normalize_url(story.get("url", "")))
+                or url not in coverage.get(previous, set())
                 or not (previous_date := _parse_date(previous))
                 or previous != previous_date.isoformat()
                 or previous >= edition["date"]

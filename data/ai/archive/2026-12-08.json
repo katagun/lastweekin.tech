@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "generated_at": "2026-12-08T13:14:41.705576+00:00",
-  "intro": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology.",
+  "intro": "Microsoft’s president called for federal legislation on AI risks. California is already putting a concrete requirement on large businesses that use automated customer service, giving customers a way to reach a person.",
   "stories": [
     {
       "rank": 1,
@@ -16,8 +16,8 @@
       "hn_points": null,
       "score": 0.974,
       "what_happened": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
-      "why_it_matters": "Smith warned that \"leaders in Silicon Valley and world capitals will soon be outrun by an intelligence no one fully understands.\"",
-      "watch_next": "",
+      "why_it_matters": "Support for federal rules from a major technology supplier could give lawmakers an industry ally.",
+      "watch_next": "Which specific obligations would Microsoft accept for its own products?",
       "summary": "Microsoft President Brad Smith is sounding the alarm over the growing power of artificial intelligence, calling for urgent federal legislation to address the risks posed by the rapidly advancing technology. In a blog post published Tuesday, Smith warned that AI \"is slipping beyond our control\" and that \"technology is moving faster than our collective ability to keep the public safe.\"",
       "summary_source_url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
       "what_happened_evidence": [
@@ -25,7 +25,7 @@
         "3-506160daf75f"
       ],
       "why_it_matters_evidence": [
-        "4-c16a4713d2a0"
+        "1-f96c8f587115"
       ],
       "source_verification": [
         {
@@ -42,6 +42,9 @@
             }
           ]
         }
+      ],
+      "watch_next_evidence": [
+        "1-f96c8f587115"
       ]
     },
     {
@@ -57,8 +60,8 @@
       "hn_points": null,
       "score": 0.975,
       "what_happened": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
-      "why_it_matters": "",
-      "watch_next": "",
+      "why_it_matters": "If the result holds up, a shorter search for promising materials could cut the cost of laboratory experiments.",
+      "watch_next": "Can another lab reproduce the result with the same number of trials?",
       "summary": "A team in Japan, however, says an AI system helped it land on a promising material in just two rounds of experiments. Their paper, published last week in npj Computational Materials, describes a film with magnetic grains under 5 nanometers wide.",
       "summary_source_url": "https://www.techspot.com/news/114860-new-material-discovered-ai-could-double-hard-drive.html",
       "what_happened_evidence": [
@@ -80,6 +83,12 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "3-de092218e240"
+      ],
+      "watch_next_evidence": [
+        "3-de092218e240"
       ]
     },
     {
@@ -95,8 +104,8 @@
       "hn_points": null,
       "score": 0.948,
       "what_happened": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
-      "why_it_matters": "",
-      "watch_next": "Given that Though consumers can't sue companies directly under this law, a company faces a civil penalty of up to $5,000 for a first violation and up to $10,000 for each violation thereafter, companies could face escalating fines for repeated violations.",
+      "why_it_matters": "Customers who get stuck in a chatbot loop could gain a practical way to resolve unusual cases.",
+      "watch_next": "How quickly can a customer reach a person during peak demand?",
       "summary": "Beginning January 1, the state will require larger companies (defined as those with over $500 million in annual revenue) to offer a human-centered customer service option. At this point, almost everyone has found themselves stuck in a perpetual loop with a customer service bot that can't seem to fulfill a request a human could wrap up in five minutes.",
       "summary_source_url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
       "what_happened_evidence": [
@@ -104,7 +113,7 @@
         "1-5ae2e0fec021"
       ],
       "watch_next_evidence": [
-        "8-c824bb264862"
+        "3-d96a1e51e73d"
       ],
       "source_verification": [
         {
@@ -121,6 +130,9 @@
             }
           ]
         }
+      ],
+      "why_it_matters_evidence": [
+        "3-d96a1e51e73d"
       ]
     },
     {
@@ -136,8 +148,8 @@
       "hn_points": null,
       "score": 0.956,
       "what_happened": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
-      "why_it_matters": "Given that \"Nvidia's business depends on the government's trust,\" the lawsuit said, Nvidia could risk losing government trust over leadership decisions.",
-      "watch_next": "",
+      "why_it_matters": "The suit could force directors to explain the process they used to decide whether to reinstate the chief executive.",
+      "watch_next": "Will the court allow shareholders to examine records of the board’s deliberations?",
       "summary": "Nvidia shareholder Rob Jennis, acting as trustee of The Jennis Trust, filed the lawsuit in Delaware's Court of Chancery against Nvidia's board. The complaint names Huang and ten other directors as defendants, alleging that the board put Huang's interests ahead of the company's when it voted to reinstate him.",
       "summary_source_url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
       "what_happened_evidence": [
@@ -145,7 +157,7 @@
         "4-df2551e2d242"
       ],
       "why_it_matters_evidence": [
-        "12-04b8a8f2e4c4"
+        "2-12dd0ab72c36"
       ],
       "source_verification": [
         {
@@ -162,13 +174,20 @@
             }
           ]
         }
+      ],
+      "watch_next_evidence": [
+        "2-12dd0ab72c36"
       ]
     }
   ],
   "intro_evidence": [
     {
-      "evidence_id": "2-abc2aa68022d",
-      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/"
+      "url": "https://6abc.com/story/microsoft-president-warns-ai-is-slipping-beyond-control/20131410/",
+      "evidence_id": "1-f96c8f587115"
+    },
+    {
+      "url": "https://www.extremetech.com/internet/california-becomes-the-first-state-to-require-human-customer-service-agents",
+      "evidence_id": "3-d96a1e51e73d"
     }
   ]
 }

@@ -35,8 +35,13 @@ def pick(n, theme=THEMES[0], *, facts=FACTS, article=None, reference=None):
         "n": n,
         "theme": theme,
         "what_happened": [claim.copy()],
-        "why_it_matters": [claim.copy()],
-        "watch_next": [claim.copy()],
+        "why_it_matters": [
+            claim | {"text": f"Given that {facts[:-1]}, this could lower costs for customers."}
+        ],
+        "watch_next": [
+            claim
+            | {"text": f"Given that {facts[:-1]}, this could prompt competitors to cut prices."}
+        ],
     }
 
 
@@ -189,6 +194,61 @@ class TestBrief:
         assert [p.n for p in result.picks] == [1, 2]
         assert result.intro == "" and result.intro_evidence == ()
 
+    def test_selecting_source_ids_recovers_the_four_story_floor_with_a_reserve(self):
+        payload = verdict_for(1, 2, 3, 4, 5)
+        payload["reserves"] = [payload["picks"].pop()]
+        for row in payload["picks"] + payload["reserves"]:
+            ref = row["what_happened"][0]["evidence_id"]
+            row["what_happened"] = [ref, ref]
+        payload["picks"][1]["what_happened"] = payload["picks"][0]["what_happened"]
+        result = make_briefer(payload).brief(pool(), 4, 4, 0, [])
+        assert result is not None
+        assert [p.n for p in result.picks] == [1, 3, 4, 5]
+        assert all(
+            p.what_happened == FACTS and len(p.what_happened_evidence) == 1 for p in result.picks
+        )
+        payload["reserves"][0]["what_happened"] = ["unknown"]
+        assert make_briefer(payload).brief(pool(), 4, 4, 0, []) is None
+
+    def test_first_pass_composes_structured_notes_using_the_selected_source(self):
+        payload = verdict_for(1)
+        [row] = payload["picks"]
+        ref = row["what_happened"][0]["evidence_id"]
+        row["what_happened"] = [ref]
+        row["why_it_matters"] = {"subject": "this", "outcome": "cut costs", "evidence_id": ref}
+        row["watch_next"] = {"subject": "this", "outcome": "reach new markets", "evidence_id": ref}
+        result = make_briefer(payload).brief(pool(), 1, 1, 0, [])
+        assert result is not None
+        [selected] = result.picks
+        assert selected.why_it_matters.endswith("this could cut costs.")
+        assert selected.watch_next.endswith("this could reach new markets.")
+        assert selected.why_it_matters_evidence == selected.watch_next_evidence == (ref,)
+
+    def test_factual_repetition_requests_distinct_implications(self):
+        payload = verdict_for(1)
+        row = payload["picks"][0]
+        row["why_it_matters"] = row["watch_next"] = row["what_happened"]
+        calls = []
+
+        def complete(_model, messages, _max_tokens):
+            data = json.loads(messages[1]["content"])
+            calls.append(data)
+            if "candidates" in data:
+                return Completion(text=json.dumps(payload))
+            note = {
+                "subject": "this",
+                "outcome": "reduce costs for buyers",
+                "evidence_id": row["what_happened"][0]["evidence_id"],
+            }
+            return Completion(
+                text=json.dumps({"picks": [{"n": 1, "why_it_matters": note, "watch_next": note}]})
+            )
+
+        result = Briefer(AiBriefingSettings(), complete=complete).brief(pool(), 1, 1, 0, [])
+        assert calls[1]["stories"][0]["missing"] == ["why_it_matters", "watch_next"]
+        assert result.picks[0].why_it_matters.endswith("could reduce costs for buyers.")
+        assert not result.picks[0].watch_next
+
     def test_does_not_request_editorial_repair_for_a_complete_briefing(self):
         calls = []
 
@@ -269,8 +329,8 @@ class TestBrief:
         assert [row["n"] for row in first["stories"]] == [1]
         assert first["stories"][0]["missing"] == second["stories"][0]["missing"] == ["watch_next"]
         assert unselected not in first["stories"][0]["source_sentences"]
-        assert result.intro == original and result.intro_evidence == (ref,)
-        assert selected.theme == proposal["theme"] and selected.what_happened == original
+        assert result.intro == article.content and result.intro_evidence == (ref,)
+        assert selected.theme == proposal["theme"] and selected.what_happened == article.content
         assert selected.what_happened_evidence == (ref,)
         assert selected.why_it_matters == original and selected.why_it_matters_evidence == (ref,)
         assert selected.watch_next.endswith("Northstar could face closer scrutiny.")
@@ -288,7 +348,8 @@ class TestBrief:
         result = briefer.brief(pool(), 1, 1, 0, [])
         assert result is not None
         assert len(calls) == 1
-        assert result.picks[0].what_happened == result.picks[0].why_it_matters == FACTS
+        assert result.picks[0].what_happened == FACTS
+        assert result.picks[0].why_it_matters.endswith("could lower costs for customers.")
         assert not result.intro and not result.picks[0].watch_next
 
     def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):

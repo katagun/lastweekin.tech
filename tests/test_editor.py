@@ -384,6 +384,79 @@ class TestBuildDigestWithEditor:
         assert len(digest.stories) == 3
         assert not record.editor_used
 
+    def test_weekly_repair_preserves_the_lineup_when_the_budget_runs_out(self, config):
+        from test_build_digest import feeds_for, unique_entries
+
+        calls = []
+
+        def complete(model, _messages, _max_tokens):
+            calls.append(model)
+            editor.budget.deadline = 0
+            return Completion(text=json.dumps({"picks": [{"n": n} for n in (1, 2, 3)]}))
+
+        editor = Editor(config.editor, complete=complete)
+        digest, record = self.run(
+            config,
+            editor,
+            feeds_for({"ars": unique_entries(5)}),
+            download=lambda _: "The researchers released a new product after completing the tests.",
+        )
+        assert len(calls) == 1 and record.editor_used
+        assert not digest.intro and len(digest.stories) == 3
+        assert all(story.summary and not story.why for story in digest.stories)
+
+    def test_repairs_final_lineup_after_overrides_without_cross_story_citations(self, config):
+        from test_build_digest import entry, feeds_for, unique_entries
+
+        parse = feeds_for({
+            "ars": [
+                *unique_entries(5),
+                entry("OpenAI releases new models", "https://ars.example/ai", age_hours=20),
+            ]
+        })
+        fact = "The researchers released a new product after completing the tests."
+        calls = []
+
+        def complete(_model, messages, _max_tokens):
+            data = json.loads(messages[1]["content"])
+            calls.append(data)
+            if "candidates" in data:
+                return Completion(text=json.dumps({"picks": [{"n": n} for n in (1, 2, 3)]}))
+            rows = data["stories"]
+            notes = []
+            for row in rows:
+                key = next(iter(row["source_sentences"]))
+                if row["n"] == 2:
+                    key = next(iter(rows[0]["source_sentences"])) if len(rows) > 1 else "unknown"
+                notes.append({
+                    "n": row["n"],
+                    "why": {
+                        "evidence_id": key,
+                        "subject": "this",
+                        "outcome": "broaden access for buyers",
+                    },
+                })
+            return Completion(
+                text=json.dumps({
+                    "intro": [next(iter(rows[-1]["source_sentences"]))],
+                    "picks": notes,
+                })
+            )
+
+        digest, record = self.run(
+            config, Editor(config.editor, complete=complete), parse, download=lambda _: fact
+        )
+        assert record.editor_overridden == 1
+        assert [row["title"] for row in calls[1]["stories"]] == [
+            story.title for story in digest.stories
+        ]
+        assert digest.intro == fact
+        assert digest.intro_evidence[0].url == digest.stories[-1].articles[0].url
+        assert digest.stories[1].why is None
+        for story in (digest.stories[0], digest.stories[2]):
+            assert story.why.endswith("could broaden access for buyers.")
+            assert story.why_evidence[0].url == story.articles[0].url
+
     def test_keeps_only_intro_claims_from_picks_that_survive_the_guards(self, config):
         from test_build_digest import entry, feeds_for, unique_entries
 

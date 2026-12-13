@@ -217,6 +217,10 @@ class TestBuildAiDaily:
         parse = feeds_for({ARS_FEED: [entry(title, url)]})
         other = "why_it_matters" if field == "watch_next" else "watch_next"
         other_fact = "Meridian supplies accelerators to cloud providers."
+        other_note = (
+            "Given that Meridian supplies accelerators to cloud providers, "
+            "Meridian could reach more customers."
+        )
         evidence_ids = []
 
         def complete(_model, messages, _max_tokens):
@@ -236,7 +240,7 @@ class TestBuildAiDaily:
                                 {"text": claim, "evidence_id": first},
                                 {"text": other_fact, "evidence_id": second},
                             ],
-                            other: [{"text": other_fact, "evidence_id": second}],
+                            other: [{"text": other_note, "evidence_id": second}],
                         }
                     ]
                 })
@@ -252,14 +256,14 @@ class TestBuildAiDaily:
         edition = ai_daily.build_ai_edition(digest.briefs, date=NOW.date().isoformat(), now=NOW)
         [story] = edition["stories"]
         assert story["what_happened"] == fact
-        assert story[other] == other_fact
+        assert story[other] == other_note
         assert story[f"{other}_evidence"] == [evidence_ids[1]]
         if accepted:
-            assert story[field] == f"{claim} {other_fact}"
-            assert story[f"{field}_evidence"] == evidence_ids
+            assert story[field] == claim
+            assert story[f"{field}_evidence"] == [evidence_ids[0]]
         else:
-            assert story[field] == other_fact
-            assert story[f"{field}_evidence"] == [evidence_ids[1]]
+            assert story[field] == ""
+            assert f"{field}_evidence" not in story
 
         generate(tmp_path, [edition])
         page = (tmp_path / "ai" / "index.html").read_text()
@@ -268,9 +272,9 @@ class TestBuildAiDaily:
         assert atom is not None
         for output in (page, atom):
             assert (claim in output) is accepted
-            assert other_fact in output
+            assert other_note in output
         label = "Why it matters" if field == "why_it_matters" else "What to watch"
-        assert f"<strong>{label}</strong>" in atom
+        assert (f"<strong>{label}</strong>" in atom) is accepted
 
     def test_intro_citations_must_come_from_the_selected_stories(self, config, tmp_path):
         config = small_config(config)
@@ -838,6 +842,118 @@ class TestBuildAiDaily:
         assert "A fresh AI story" in briefer.seen_candidates
 
     @pytest.mark.parametrize(
+        ("language", "date_label", "hour"),
+        [
+            ("", "12/11/2026", 23),
+            ("en-GB", "12/11/2026", 23),
+            ("en-US", "11/12/2026", 23),
+            ("en-US", "12/11/2026", 13),
+        ],
+    )
+    def test_numeric_update_needs_an_explicit_locale_and_a_fresh_day(
+        self, language, date_label, hour
+    ):
+        from lastweekintech.sources import SourceCandidate, verify_daily_sources
+
+        url = "https://example.com/report"
+        html = (
+            f'<html lang="{language}"><head><title>Report</title>'
+            '<meta property="article:modified_time" content="2026-12-11T16:43:22Z">'
+            f"</head><article><p>Update ({date_label}): The company revised its guidance "
+            "for customers of the new product.</p></article></html>"
+        )
+        start = (
+            datetime(2026, 12, 10, 23, tzinfo=UTC)
+            if hour == 23
+            else datetime(2026, 12, 11, 13, tzinfo=UTC)
+        )
+        result = verify_daily_sources(
+            [SourceCandidate(make_article(url=url), "search")],
+            start,
+            start + timedelta(days=1),
+            download=lambda _: Download(url, html.encode(), "text/html"),
+        )
+        assert result.rejected == {"search:unconfirmed_update": 1}
+
+    def test_replay_links_only_to_an_edition_covering_the_same_article(self, config, tmp_path):
+        # Google clarified its Dec 4 story on Dec 11. Replay at the end of that UTC day.
+        archive = Path(__file__).resolve().parents[1] / "data/ai/archive"
+        previous = json.loads((archive / "2026-12-04.json").read_text())
+        source = next(s for s in previous["stories"] if s["source"] == "blog.google")
+        change = (
+            "The upcoming change affects only certificates that chain to a root "
+            "included in the Chrome Root Store."
+        )
+        url = source["url"]
+        schema = {
+            "@type": "NewsArticle",
+            "mainEntityOfPage": url,
+            "headline": source["title"],
+            "datePublished": "2026-12-03T22:26:00+00:00",
+            "dateModified": "2026-12-11T16:43:22.242951+00:00",
+        }
+        html = (
+            '<html lang="en-US"><head>'
+            f'<script type="application/ld+json">{json.dumps(schema)}</script></head>'
+            "<article><p>Update (12/11/2026): This post has been updated to clarify that "
+            f"the {change[4:]}</p></article></html>"
+        )
+        config = small_config(config)
+        config.ai_daily.follow_ups_enabled = True
+        now = datetime(2026, 12, 11, 23, 59, 59, tzinfo=UTC)
+
+        def complete(_model, messages, _max_tokens):
+            data = json.loads(messages[1]["content"])
+            if "candidates" not in data:
+                return Completion(text="{}")
+            [candidate] = data["candidates"]
+            ref = candidate["follow_up"]["update_evidence_id"]
+            return Completion(
+                text=json.dumps({
+                    "picks": [{"n": 1, "theme": source["theme"], "what_happened": [ref]}]
+                })
+            )
+
+        digest = run(
+            config,
+            Briefer(config.ai_daily.briefing, complete=complete),
+            now=now,
+            editions=[previous],
+            download=lambda _: Download(url, html.encode(), "text/html"),
+            hn_fetch=lambda *_: {
+                "hits": [hn_hit(source["title"], url) | {"created_at_i": int(now.timestamp())}]
+            },
+        )
+        assert ai_daily.briefing_problem(digest.briefs, config.ai_daily) is None
+        current = ai_daily.build_ai_edition(digest.briefs, date=now.date().isoformat(), now=now)
+        assert current["stories"][0]["follow_up"]["what_changed"] == change
+        for include_source in (True, False):
+            output = tmp_path / str(include_source)
+            earlier = (
+                previous
+                if include_source
+                else {
+                    **previous,
+                    "intro": "",
+                    "intro_evidence": [],
+                    "stories": previous["stories"][1:],
+                }
+            )
+            generate(output, [current, earlier])
+            page = (output / "ai/index.html").read_text()
+            atom = ET.parse(output / "ai/feed.xml").findtext("{*}entry/{*}content")  # noqa: S314
+            assert ("Previously covered" in page) is include_source
+            if include_source:
+                assert 'href="archive/2026-12-04.html"' in page
+            assert (
+                'href="https://lastweekin.tech/ai/archive/2026-12-04.html"' in atom
+            ) is include_source
+            assert page.count(change) == atom.count(change) == 1
+            assert (
+                source["url"] in (output / "ai/archive/2026-12-04.html").read_text()
+            ) is include_source
+
+    @pytest.mark.parametrize(
         "version", ["updated", "resurfaced", "already covered", "restates", "uncited", "disabled"]
     )
     def test_replays_a_follow_up_and_hn_resubmissions_of_the_same_url(
@@ -992,15 +1108,16 @@ class TestAiEditionStorage:
         article = brief.articles[0]
         article.content = f"{first} {second}"
         first_id, second_id = brief_citations(brief.title, article, 600)
-        brief.why_it_matters = second
+        note = "Given that the company named a new chief executive, it could change strategy."
+        brief.why_it_matters = note
         brief.why_it_matters_evidence = (first_id,)
-        brief.watch_next = second
+        brief.watch_next = note
         brief.watch_next_evidence = (second_id,)
 
         [story] = ai_daily.build_ai_edition([brief], date="2026-09-15", now=NOW)["stories"]
         assert story["why_it_matters"] == ""
         assert "why_it_matters_evidence" not in story
-        assert story["watch_next"] == second
+        assert story["watch_next"] == note
         assert story["watch_next_evidence"] == [second_id]
 
     def test_save_and_list_round_trip(self, tmp_path):
