@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T13:14:02.553268+00:00",
+  "intro": "The lead: Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, now says AI labs should simply stop training more capable models, the Financial Times reports. LEAD: Anthropic's first major investor says stop training bigger models Background: Anthropic and OpenAI have both floated ideas for \"pacing the frontier\", slowing down how fast they push AI forward.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Daily AI news, Sunday, 13 December 2026 | ToolSift.ai",
+      "source": "toolsift.ai",
+      "sources": [
+        "toolsift.ai"
+      ],
+      "source_count": 1,
+      "url": "https://toolsift.ai/news/2026-12-13/",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.518,
+      "what_happened": "The lead: Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, now says AI labs should simply stop training more capable models, the Financial Times reports.",
+      "why_it_matters": "Given that the lead: Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, now says AI labs should simply stop training more capable models, the Financial Times reports, this could pressure other investors to demand training pauses.",
+      "watch_next": "Given that the lead: Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, now says AI labs should simply stop training more capable models, the Financial Times reports, AI labs could face mounting pressure to slow capability advances.",
+      "summary": "The lead: Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, now says AI labs should simply stop training more capable models, the Financial Times reports.",
+      "summary_source_url": "https://toolsift.ai/news/2026-12-13/",
+      "what_happened_evidence": [
+        "2-581a0cfe5e5f"
+      ],
+      "why_it_matters_evidence": [
+        "2-581a0cfe5e5f"
+      ],
+      "watch_next_evidence": [
+        "2-581a0cfe5e5f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://toolsift.ai/news/2026-12-13/",
+          "publisher": "toolsift.ai",
+          "timestamp": "2026-12-13T01:40:19+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "search",
+              "url": "https://toolsift.ai/news/2026-12-13/",
+              "discovered_at": "2026-12-13T13:14:12.330425+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling — margins surge from 20% to 60% amid 14-quarter shortage,",
+      "source": "tomshardware.com",
+      "sources": [
+        "tomshardware.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "theme": "Infrastructure & Chips",
+      "hn_points": 222,
+      "score": 3.944,
+      "what_happened": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling — margins surge from 20% to 60% amid 14-quarter shortage, The company sees no ceiling for HDD pricing. On the latter, the firm says it hasn't seen a price ceiling for its products yet, as customers are willing to pay higher prices.",
+      "why_it_matters": "Given that Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling — margins surge from 20% to 60% amid 14-quarter shortage, The company sees no ceiling for HDD pricing, Seagate could raise prices further.",
+      "watch_next": "Given that the company expects exabyte shipment growth in the mid-20% range over the next two to three years, including potential benefits from new technology and manufacturing efficiencies, exabyte shipment growth could exceed current expectations.",
+      "summary": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling — margins surge from 20% to 60% amid 14-quarter shortage, The company sees no ceiling for HDD pricing. On the latter, the firm says it hasn't seen a price ceiling for its products yet, as customers are willing to pay higher prices.",
+      "summary_source_url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "what_happened_evidence": [
+        "1-8478ef25d5c2",
+        "3-93c8c6b91afe"
+      ],
+      "why_it_matters_evidence": [
+        "1-8478ef25d5c2"
+      ],
+      "watch_next_evidence": [
+        "10-800bbf803b8f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+          "publisher": "tomshardware.com",
+          "timestamp": "2026-12-12T19:05:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+              "discovered_at": "2026-12-13T01:05:38+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "source": "bleepingcomputer.com",
+      "sources": [
+        "bleepingcomputer.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "theme": "Security & Safety",
+      "hn_points": 26,
+      "score": 0.519,
+      "what_happened": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. The test was designed by cybersecurity threat deception company Tracebit, which used \"game lures\" modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops.",
+      "why_it_matters": "Given that AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks, this could inspire new defensive tactics against autonomous AI attackers.",
+      "watch_next": "Given that the test was designed by cybersecurity threat deception company Tracebit, which used \"game lures\" modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops, Tracebit could expand game lure testing to other AI agent frameworks.",
+      "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. The test was designed by cybersecurity threat deception company Tracebit, which used \"game lures\" modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "what_happened_evidence": [
+        "1-7b66a90270c1",
+        "2-26aacb98bb95"
+      ],
+      "why_it_matters_evidence": [
+        "1-7b66a90270c1"
+      ],
+      "watch_next_evidence": [
+        "2-26aacb98bb95"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-12T15:16:54+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+              "discovered_at": "2026-12-13T13:14:12.330425+00:00",
+              "timestamp_basis": "intake_observed"
+            },
+            {
+              "channel": "hacker_news",
+              "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+              "discovered_at": "2026-12-12T18:52:38+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
+      "source": "wired.com",
+      "sources": [
+        "wired.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.928,
+      "what_happened": "Now, the company is fully pushing image models into their editing era with Nano Banana 3, released earlier this week.",
+      "why_it_matters": "Given that Even more so, Nano Banana 3 signals that Google hopes these generative AI tools become fully entrenched in corporate creative teams more concerned with editable layers and accurate text formatting than horny fruit memes, Nano Banana 3 could reshape corporate creative workflows.",
+      "watch_next": "",
+      "summary": "Now, the company is fully pushing image models into their editing era with Nano Banana 3, released earlier this week.",
+      "summary_source_url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+      "what_happened_evidence": [
+        "4-7be2f2aca56e"
+      ],
+      "why_it_matters_evidence": [
+        "7-3306f749890c"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+          "publisher": "wired.com",
+          "timestamp": "2026-12-13T11:30:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+              "discovered_at": "2026-12-13T13:14:12.330425+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Opus & Sonnet keep breaking written rules in skills",
+      "source": "ajaychavda.com",
+      "sources": [
+        "ajaychavda.com"
+      ],
+      "source_count": 1,
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "theme": "Security & Safety",
+      "hn_points": 30,
+      "score": 1.109,
+      "what_happened": "Opus & Sonnet keep breaking written rules in skills If your coding agent runs a frontier model, uninstall Superpowers or other skills and keep only the checks that test the result. With Superpowers, Sol solved 54.8% of them instead of 65.5%, and its median cost per issue rose from $0.75 to $2.19.",
+      "why_it_matters": "Given that With Superpowers, Sol solved 54.8% of them instead of 65.5%, and its median cost per issue rose from $0.75 to $2.19, this could undermine trust in coding agent safety guardrails.",
+      "watch_next": "Given that On a smaller model like Luna, Olson's numbers favour keeping Superpowers installed, Superpowers could remain useful for smaller models.",
+      "summary": "Opus & Sonnet keep breaking written rules in skills If your coding agent runs a frontier model, uninstall Superpowers or other skills and keep only the checks that test the result. With Superpowers, Sol solved 54.8% of them instead of 65.5%, and its median cost per issue rose from $0.75 to $2.19.",
+      "summary_source_url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "what_happened_evidence": [
+        "1-cabd2b179679",
+        "4-7f7ae7086661"
+      ],
+      "why_it_matters_evidence": [
+        "4-7f7ae7086661"
+      ],
+      "watch_next_evidence": [
+        "16-4e1b708db96d"
+      ],
+      "source_verification": [
+        {
+          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+          "publisher": "ajaychavda.com",
+          "timestamp": "2026-12-13T03:50:22+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+              "discovered_at": "2026-12-13T03:53:26+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "2-581a0cfe5e5f",
+      "url": "https://toolsift.ai/news/2026-12-13/"
+    },
+    {
+      "evidence_id": "3-14b314d7e0b5",
+      "url": "https://toolsift.ai/news/2026-12-13/"
+    }
+  ]
+}
