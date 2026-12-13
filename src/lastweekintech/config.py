@@ -63,9 +63,9 @@ class EditorSettings:
     """The editorial selection stage: one model call that picks the edition."""
 
     enabled: bool = True
-    model_name: str = "anthropic/claude-sonnet-5"
+    model_name: str = "anthropic/claude-sonnet-5.5"
     fallback_models: list[str] = field(
-        default_factory=lambda: ["anthropic/claude-haiku-4.5", "google/gemini-3.7-flash"]
+        default_factory=lambda: ["anthropic/claude-haiku-5.5", "google/gemini-3.7-flash"]
     )
     # Generous on purpose: reasoning-capable models spend part of this budget
     # thinking, and a budget sized for the JSON alone truncated the primary
@@ -74,15 +74,16 @@ class EditorSettings:
     temperature: float = 0.2
     # How many characters of each candidate's body the editor reads.
     excerpt_chars: int = 300
+    repair_models: list[str] = field(default_factory=list)
 
 
 @dataclass
 class AiBriefingSettings:
     """The AI Daily analysis stage: one model call that selects and writes the brief."""
 
-    model_name: str = "anthropic/claude-sonnet-5"
+    model_name: str = "anthropic/claude-sonnet-5.5"
     fallback_models: list[str] = field(
-        default_factory=lambda: ["anthropic/claude-haiku-4.5", "google/gemini-3.7-flash"]
+        default_factory=lambda: ["anthropic/claude-haiku-5.5", "google/gemini-3.7-flash"]
     )
     # Five stories' worth of analysis (three substantial text fields each) in
     # one JSON reply needs real headroom — editor.max_tokens hit this same
@@ -93,6 +94,8 @@ class AiBriefingSettings:
     temperature: float = 0.3
     # How many characters of each candidate's body the briefer reads.
     excerpt_chars: int = 600
+    repair_models: list[str] = field(default_factory=list)
+    review_model: str | None = None
 
 
 @dataclass
@@ -301,6 +304,15 @@ class Config:
                 )
         if self.ai_daily.window_days < 1:
             problems.append("ai_daily.window_days must be at least 1")
+        for name, editorial in (
+            ("editor", self.editor),
+            ("ai_daily.briefing", self.ai_daily.briefing),
+        ):
+            if any(not model.strip() for model in editorial.repair_models):
+                problems.append(f"{name}.repair_models must contain nonempty names")
+        reviewer = self.ai_daily.briefing.review_model
+        if reviewer is not None and not reviewer.strip():
+            problems.append("ai_daily.briefing.review_model must be nonempty")
         for name, weights in (
             ("weights", self.weights),
             ("ai_daily.weights", self.ai_daily.weights),

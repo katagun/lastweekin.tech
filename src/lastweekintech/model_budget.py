@@ -24,12 +24,18 @@ class ModelAttempt:
     model: str
     outcome: str = "rejected"
     elapsed_seconds: float = 0
+    stage: str = ""
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    cost: float | None = None
 
 
 class ModelBudget:
     def __init__(self, attempt_seconds: float, stage_seconds: float):
         self.attempt_seconds = attempt_seconds
         self.stage_seconds = stage_seconds
+        self.active: ModelAttempt | None = None
         self.attempts: list[ModelAttempt] = []
         self.deadline: float | None = None
 
@@ -73,13 +79,14 @@ class ModelBudget:
         return result.result(timeout=max(0, deadline - time.monotonic()))
 
     @contextmanager
-    def attempt(self, provider: str, model: str) -> Iterator[ModelAttempt]:
+    def attempt(self, provider: str, model: str, *, stage: str = "") -> Iterator[ModelAttempt]:
         started = time.monotonic()
         if self.deadline is None:
             self.deadline = started + self.stage_seconds
         if started >= self.deadline:
             raise BudgetExhausted("Model stage deadline reached.")
-        attempt = ModelAttempt(provider, model)
+        attempt = ModelAttempt(provider, model, stage=stage)
+        previous, self.active = self.active, attempt
         self.attempts.append(attempt)
         try:
             yield attempt
@@ -90,4 +97,5 @@ class ModelBudget:
             attempt.outcome = "error"
             raise
         finally:
+            self.active = previous
             attempt.elapsed_seconds = round(time.monotonic() - started, 3)

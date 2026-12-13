@@ -58,9 +58,12 @@ hn:
 # ranking. One call a week justifies the strongest model in the chain.
 editor:
   enabled: true
-  model_name: "anthropic/claude-sonnet-5"
+  model_name: "anthropic/claude-sonnet-5.5"
+  repair_models:
+    - "anthropic/claude-haiku-5.5"
+    - "anthropic/claude-sonnet-5"
   fallback_models:
-    - "anthropic/claude-haiku-4.5"
+    - "anthropic/claude-haiku-5.5"
     - "google/gemini-3.7-flash"
   # Generous on purpose: reasoning models spend part of the budget thinking,
   # and a budget sized for the JSON alone truncated the first live verdict.
@@ -121,7 +124,7 @@ digest:
 # provider's outage cannot empty an edition, with a free model last so a
 # billing lapse still ships something.
 summarizer:
-  model_name: "anthropic/claude-haiku-4.5"
+  model_name: "anthropic/claude-haiku-5.5"
   fallback_models:
     - "google/gemini-3.7-flash"
     - "openai/gpt-5-mini"
@@ -165,9 +168,13 @@ ai_daily:
     # dated coverage of the same story from two distinct publishers.
     consensus: 4
   briefing:
-    model_name: "anthropic/claude-sonnet-5"
+    model_name: "anthropic/claude-sonnet-5.5"
+    review_model: "openai/gpt-5.6-luna"
+    repair_models:
+      - "anthropic/claude-haiku-5.5"
+      - "google/gemini-3.7-flash"
     fallback_models:
-      - "anthropic/claude-haiku-4.5"
+      - "anthropic/claude-haiku-5.5"
       - "google/gemini-3.7-flash"
     # Five stories' worth of analysis (three substantial text fields each) in
     # one JSON reply needs real headroom — a live run truncated at 6000
