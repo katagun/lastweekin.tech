@@ -79,6 +79,7 @@ class Summarizer:
                 with self.budget.attempt(
                     self._provider(model), model, stage="weekly_summary"
                 ) as attempt:
+                    attempt.fallback = model != self.primary_model
                     summary = self._summarize_with_model(model, text)
                     if summary and (accept is None or accept(summary)):
                         attempt.outcome = "accepted"

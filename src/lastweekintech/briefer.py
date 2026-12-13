@@ -44,6 +44,7 @@ from lastweekintech.quality import (
     split_sentences,
     trailing_fragment,
 )
+from lastweekintech.review import Field, approved_fields
 from lastweekintech.text import normalize_url, roundup_title
 
 MAX_CLAIMS = 4
@@ -224,6 +225,7 @@ class Briefer:
                 with self.budget.attempt(
                     OPENROUTER_BASE_URL, model, stage="daily_selection"
                 ) as attempt:
+                    attempt.fallback = model != self.models[0]
                     completion = self._complete(model, messages, self.settings.max_tokens)
             except BudgetExhausted:
                 break
@@ -372,6 +374,7 @@ class Briefer:
                 with self.budget.attempt(
                     OPENROUTER_BASE_URL, model, stage="daily_repair"
                 ) as attempt:
+                    attempt.fallback = model != models[0]
                     response = self._complete(
                         model, messages, min(self.settings.max_tokens, MAX_EDITORIAL_TOKENS)
                     )
@@ -384,6 +387,10 @@ class Briefer:
             if edited != verdict:
                 attempt.outcome = "accepted"
                 verdict = edited
+        if self.settings.review_model:
+            verdict = self._review_notes(
+                verdict, citations, intro_sources, self.settings.review_model
+            )
         logging.info(
             "AI Daily missing editorial fields (intro, Why it matters, What to watch): "
             "%s after parsing, %s after validation, %s after repair.",
@@ -392,6 +399,53 @@ class Briefer:
             _editorial_gaps(verdict),
         )
         return verdict
+
+    def _review_notes(
+        self,
+        verdict: BriefVerdict,
+        citations: dict[int, dict[str, str]],
+        intro_sources: dict[str, str],
+        model: str,
+    ) -> BriefVerdict:
+        # Rewrites have already been audited against their sentence IDs. Include all
+        # remaining prose, even for items with no rewrite or with a rejected draft.
+        fields = [
+            Field(
+                "intro",
+                verdict.intro,
+                [intro_sources.get(k, "") for k in verdict.intro_evidence],
+                " ".join(p.account for p in verdict.picks),
+            )
+        ]
+        for p in verdict.picks:
+            source = citations[p.n]
+            fields.extend([
+                Field(
+                    f"impact-{p.n}",
+                    p.why_it_matters,
+                    [source.get(k, "") for k in p.why_it_matters_evidence],
+                    p.account,
+                ),
+                Field(
+                    f"watch-{p.n}",
+                    p.watch_next,
+                    [source.get(k, "") for k in p.watch_next_evidence],
+                    f"{p.account} {p.why_it_matters}",
+                ),
+            ])
+        approved = approved_fields(
+            fields, model, "daily_final_review", self.budget, self._complete, self.max_tokens
+        )
+        picks = []
+        for p in verdict.picks:
+            if f"impact-{p.n}" not in approved:
+                p = replace(p, why_it_matters="", why_it_matters_evidence=())
+            if f"watch-{p.n}" not in approved:
+                p = replace(p, watch_next="", watch_next_evidence=())
+            picks.append(p)
+        if "intro" not in approved:
+            verdict = replace(verdict, intro="", intro_evidence=())
+        return replace(verdict, picks=picks)
 
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int

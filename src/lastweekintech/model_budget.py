@@ -29,6 +29,9 @@ class ModelAttempt:
     completion_tokens: int | None = None
     reasoning_tokens: int | None = None
     cost: float | None = None
+    fields_checked: int | None = None
+    fields_approved: int | None = None
+    fallback: bool = False
 
 
 class ModelBudget:

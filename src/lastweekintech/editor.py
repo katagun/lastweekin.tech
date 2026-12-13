@@ -39,6 +39,7 @@ from lastweekintech.evidence import (
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
 from lastweekintech.openrouter import OPENROUTER_BASE_URL, CompleteFn, Completion, complete_chat
 from lastweekintech.quality import split_sentences
+from lastweekintech.review import Field, approved_fields
 from lastweekintech.text import article_url
 
 MAX_WHY_CLAIMS = 1
@@ -171,6 +172,7 @@ class Editor:
                 with self.budget.attempt(
                     OPENROUTER_BASE_URL, model, stage="weekly_selection"
                 ) as attempt:
+                    attempt.fallback = model != self.models[0]
                     completion = self._complete(model, messages, self.settings.max_tokens)
             except BudgetExhausted:
                 break
@@ -240,6 +242,7 @@ class Editor:
                 with self.budget.attempt(
                     OPENROUTER_BASE_URL, model, stage="weekly_repair"
                 ) as attempt:
+                    attempt.fallback = model != models[0]
                     response = self._complete(
                         model, messages, min(MAX_EDITORIAL_TOKENS, self.max_tokens)
                     )
@@ -301,6 +304,57 @@ class Editor:
             not digest.intro,
             sum(not story.why for story in digest.stories),
         )
+
+    def review(self, digest: Digest) -> None:
+        """Check the final lineup, including promotions, source changes and repaired notes."""
+        if not self.settings.review_model:
+            return
+        fields = []
+        citations: dict[str, str] = {}
+        for n, story in enumerate(digest.stories, 1):
+            local: dict[str, str] = {}
+            for extra in (0, EDITORIAL_CONTEXT_CHARS):
+                url, text = editor_source(story, self.settings.excerpt_chars + extra)
+                local.update(source_citations(url, text))
+            citations.update(local)
+            fields.append(
+                Field(
+                    f"summary-{n}",
+                    story.summary or "",
+                    [story.summary_evidence.excerpt] if story.summary_evidence else [],
+                )
+            )
+            fields.append(
+                Field(
+                    f"impact-{n}",
+                    story.why or "",
+                    [local.get(r.evidence_id, "") for r in story.why_evidence],
+                    story.summary or "",
+                )
+            )
+        fields.append(
+            Field(
+                "intro",
+                digest.intro or "",
+                [citations.get(r.evidence_id, "") for r in digest.intro_evidence],
+                " ".join(s.summary or "" for s in digest.stories),
+            )
+        )
+        approved = approved_fields(
+            fields,
+            self.settings.review_model,
+            "weekly_final_review",
+            self.budget,
+            self._complete,
+            self.max_tokens,
+        )
+        if "intro" not in approved:
+            digest.intro, digest.intro_evidence = None, ()
+        for n, story in enumerate(digest.stories, 1):
+            if f"summary-{n}" not in approved:
+                story.summary, story.summary_evidence = None, None
+            if not story.summary or f"impact-{n}" not in approved:
+                story.why, story.why_evidence = None, ()
 
     def _complete_via_api(
         self, model: str, messages: list[dict[str, str]], max_tokens: int

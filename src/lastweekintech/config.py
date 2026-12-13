@@ -75,6 +75,7 @@ class EditorSettings:
     # How many characters of each candidate's body the editor reads.
     excerpt_chars: int = 300
     repair_models: list[str] = field(default_factory=list)
+    review_model: str | None = None
 
 
 @dataclass
@@ -310,9 +311,9 @@ class Config:
         ):
             if any(not model.strip() for model in editorial.repair_models):
                 problems.append(f"{name}.repair_models must contain nonempty names")
-        reviewer = self.ai_daily.briefing.review_model
-        if reviewer is not None and not reviewer.strip():
-            problems.append("ai_daily.briefing.review_model must be nonempty")
+            reviewer = editorial.review_model
+            if reviewer is not None and not reviewer.strip():
+                problems.append(f"{name}.review_model must be nonempty")
         for name, weights in (
             ("weights", self.weights),
             ("ai_daily.weights", self.ai_daily.weights),

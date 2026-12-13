@@ -1038,6 +1038,11 @@ def build_digest(
     ):
         with record.stage("editorial_repair"):
             editor.repair(digest)
+    if isinstance(editor, editorial.Editor) and editor.settings.review_model:
+        with record.stage("editorial_review"):
+            editor.review(digest)
+        record.summaries = sum(bool(s.summary) for s in selected)
+        record.summaries_failed = len(selected) - record.summaries
     return digest
 
 
