@@ -81,7 +81,8 @@ SYSTEM_PROMPT = (
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
     '- "what_happened": copy 1-3 evidence_id strings from this candidate exactly. '
-    "Choose self-contained statements "
+    "IDs have format C{{n}}S{{sentence}}, where n is the original candidate number, "
+    "not the rank in your output. Candidate 2 starts at C2S1. Choose self-contained statements "
     "ending in periods, at least 40 characters combined. Include the update ID for a "
     "follow-up. Avoid headings, newsletters, commentary, and repeated facts.\n"
     '- "summary": write one concise sentence per chosen ID in the same order. Preserve '

@@ -1,6 +1,7 @@
 """OpenAI-compatible transport, with stage-specific OpenRouter controls."""
 
 import json
+import logging
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -117,10 +118,11 @@ def _shorten_citations(
     payload = json.loads(messages[-1]["content"])
     aliases: dict[str, str] = {}
 
-    def alias(key: str) -> str:
-        return aliases.setdefault(key, f"S{len(aliases) + 1}")
-
     for row in payload.get("candidates", payload.get("stories", [])):
+
+        def alias(key: str, n: int = row["n"], start: int = len(aliases)) -> str:
+            return aliases.setdefault(key, f"C{n}S{len(aliases) - start + 1}")
+
         sentences = row["source_sentences"]
         if isinstance(sentences, dict):
             row["source_sentences"] = {alias(key): value for key, value in sentences.items()}
@@ -141,6 +143,17 @@ def _restore_citations(text: str, references: dict[str, str]) -> str:
     def restore(row: dict[str, Any]) -> dict[str, Any]:
         if isinstance(ref := row.get("evidence_id"), str):
             row["evidence_id"] = references.get(ref, "")
+        if isinstance(claims := row.get("what_happened"), list):
+            logging.info(
+                "Briefer: pick %s citation matches %s",
+                row.get("n"),
+                [
+                    ("local" if key.startswith(f"C{row.get('n')}S") else "other")
+                    if isinstance(key, str) and key in references
+                    else "unknown"
+                    for key in claims
+                ],
+            )
         for key in ("intro", "what_happened"):
             if isinstance(row.get(key), list):
                 row[key] = [

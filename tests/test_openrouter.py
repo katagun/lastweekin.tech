@@ -64,7 +64,7 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
     pick = {
         "n": 1,
         "theme": "Companies",
-        "what_happened": ["S1"],
+        "what_happened": ["C1S1"],
         "headline": "Northstar buys chip designer Meridian",
         "summary": ["Northstar paid 40 million dollars to acquire chip designer Meridian."],
         "why_it_matters": None,
@@ -141,3 +141,55 @@ def test_weekly_summary_remains_plain_text(cost, recorded):
     [attempt] = summarizer.budget.attempts
     assert attempt.stage == "weekly_summary"
     assert attempt.cost == recorded
+
+
+def test_short_citations_preserve_followups_notes_and_literal_prose():
+    from lastweekintech.openrouter import _restore_citations, _shorten_citations
+
+    data = {
+        "candidates": [
+            {
+                "n": 1,
+                "source_sentences": [{"evidence_id": "update-abc", "text": "S2 is literal."}],
+                "follow_up": {"update_evidence_id": "update-abc"},
+            },
+            {"n": 2, "source_sentences": [{"evidence_id": "1-def", "text": "Another source."}]},
+        ]
+    }
+    messages = [{"role": "user", "content": json.dumps(data)}]
+    sent, references = _shorten_citations(messages)
+    assert json.loads(messages[0]["content"]) == data
+    first, second = json.loads(sent[0]["content"])["candidates"]
+    assert first["follow_up"]["update_evidence_id"] == "C1S1"
+    assert first["source_sentences"] == [{"evidence_id": "C1S1", "text": "S2 is literal."}]
+    assert second["source_sentences"][0]["evidence_id"] == "C2S1"
+
+    answer = {
+        "intro": ["C1S1"],
+        "picks": [
+            {
+                "what_happened": ["C2S1", "S99"],
+                "summary": ["S2 is literal."],
+                "watch_next": {"evidence_id": "C1S1", "text": "Watch S1."},
+            }
+        ],
+    }
+    restored = json.loads(_restore_citations(json.dumps(answer), references))
+    assert restored["intro"] == ["update-abc"]
+    [pick] = restored["picks"]
+    assert pick["what_happened"] == ["1-def", ""]
+    assert pick["summary"] == ["S2 is literal."]
+    assert pick["watch_next"] == {"evidence_id": "update-abc", "text": "Watch S1."}
+    assert not _restore_citations('{"picks":', references)
+
+
+def test_repair_references_are_scoped_to_the_current_request():
+    from lastweekintech.openrouter import _shorten_citations
+
+    data = {"stories": [{"n": 1, "source_sentences": {"1-aaa": "One.", "2-bbb": "Two."}}]}
+    sent, references = _shorten_citations([{"role": "user", "content": json.dumps(data)}])
+    assert references == {"C1S1": "1-aaa", "C1S2": "2-bbb"}
+    assert json.loads(sent[0]["content"])["stories"][0]["source_sentences"] == {
+        "C1S1": "One.",
+        "C1S2": "Two.",
+    }
