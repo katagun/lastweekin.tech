@@ -7,8 +7,8 @@ on the original pool of candidates.
 
 import json
 import logging
+import os
 from dataclasses import replace
-from functools import partial
 from pathlib import Path
 
 from lastweekintech.briefer import Briefer, BriefPick, BriefVerdict
@@ -16,8 +16,9 @@ from lastweekintech.config import AiBriefingSettings, get_config
 from lastweekintech.domain import Article, Digest, EditorialCopy, Story
 from lastweekintech.editor import Editor
 from lastweekintech.model_budget import ModelAttempt
-from lastweekintech.pipeline import _acceptable_summary
+from lastweekintech.quality import assess_summary
 from lastweekintech.summarizer import Summarizer
+from lastweekintech.validation import BLOCKING_CHECKS
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 OLD_EDITOR = "anthropic/claude-sonnet-5"
@@ -57,6 +58,20 @@ def _review_probe(settings: AiBriefingSettings) -> tuple[bool, list[ModelAttempt
     return [p.n for p in result.picks if p.reviewed_copy] == [1], briefer.budget.attempts
 
 
+def _summarize(summarizer: Summarizer, story: Story) -> str:
+    text = story.articles[0].content or ""
+
+    def accept(value: str) -> bool:
+        failed = BLOCKING_CHECKS.intersection(
+            assess_summary(story.title, text, value).failed_checks
+        )
+        if failed:
+            print(f"REJECT summary checks={sorted(failed)}")
+        return not failed
+
+    return summarizer.summarize(text, accept=accept)
+
+
 def compare(baseline: bool) -> bool:
     config = get_config()
     name = "baseline" if baseline else "configured"
@@ -93,11 +108,7 @@ def compare(baseline: bool) -> bool:
     digest = Digest(stories[:2])
     summarizer = Summarizer(summary)
     for story in digest.stories:
-        text = story.articles[0].content or ""
-        story.summary = summarizer.summarize(
-            text,
-            accept=partial(_acceptable_summary, story.title, text),
-        )
+        story.summary = _summarize(summarizer, story)
     editor.repair(digest)
     attempts.extend(editor.budget.attempts)
     attempts.extend(summarizer.budget.attempts)
@@ -118,7 +129,18 @@ def compare(baseline: bool) -> bool:
 
 
 if __name__ == "__main__":
-    logging.disable(logging.WARNING)
-    compare(baseline=True)
+    logging.basicConfig(level=logging.ERROR)
+    logging.getLogger().addFilter(
+        lambda record: record.getMessage().startswith((
+            "Briefer:",
+            "Briefing model",
+            "AI Daily missing",
+            "Model ",
+            "AI Daily copy review",
+        ))
+    )
+    logging.getLogger().setLevel(logging.INFO)
+    if os.getenv("CONFIGURED_ONLY") != "true":
+        compare(baseline=True)
     if not compare(baseline=False):
         raise SystemExit("Configured models failed the archived sample checks.")

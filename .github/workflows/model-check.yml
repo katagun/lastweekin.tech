@@ -19,6 +19,10 @@ on:
         description: Compare editorial models on archived stories (uses OpenRouter credits)
         type: boolean
         default: false
+      configured_only:
+        description: Skip the paid baseline on a benchmark rerun
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -120,5 +124,6 @@ jobs:
       - run: uv sync --locked
       - name: Compare fixed archived editions without publishing
         env:
+          CONFIGURED_ONLY: ${{ inputs.configured_only }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run --locked python -u -m evals.model_benchmark

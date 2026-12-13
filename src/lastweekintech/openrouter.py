@@ -28,6 +28,16 @@ class Completion:
 CompleteFn = Callable[[str, list[dict[str, str]], int], Completion]
 
 
+THEMES = (
+    "Capabilities",
+    "Companies",
+    "Open Source",
+    "Policy & Regulation",
+    "Security & Safety",
+    "Infrastructure & Chips",
+    "Industry & Economics",
+)
+
 Schema = dict[str, Any]
 
 
@@ -50,7 +60,7 @@ _NOTE = _object(text=_STRING, evidence_id=_STRING)
 _OPTIONAL_NOTE = {"anyOf": [_NOTE, {"type": "null"}]}
 _DAILY_PICK = _object(
     n=_INTEGER,
-    theme=_STRING,
+    theme={"type": "string", "enum": list(THEMES)},
     what_happened=_array(_STRING),
     headline=_STRING,
     summary=_array(_STRING),
@@ -74,7 +84,7 @@ _SCHEMAS = {
     ),
 }
 _EFFORT = {
-    "anthropic/claude-sonnet-5.5": "low",
+    "anthropic/claude-sonnet-5.5": "medium",
     "anthropic/claude-haiku-5.5": "none",
     "openai/gpt-5.6-luna": "low",
     "google/gemini-3.7-flash": "minimal",

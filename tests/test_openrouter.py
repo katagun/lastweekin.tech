@@ -87,7 +87,7 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
     check_requests(
         create,
         [
-            (SONNET, "daily_selection", "low"),
+            (SONNET, "daily_selection", "medium"),
             (LUNA, "daily_review", "low"),
             (HAIKU, "daily_repair", "none"),
             (FLASH, "daily_repair", "minimal"),
@@ -118,7 +118,7 @@ def test_weekly_editor_and_repair(candidate):
     check_requests(
         create,
         [
-            (SONNET, "weekly_selection", "low"),
+            (SONNET, "weekly_selection", "medium"),
             (HAIKU, "weekly_repair", "none"),
             (FLASH, "weekly_repair", "minimal"),
         ],

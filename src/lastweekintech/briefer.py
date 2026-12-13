@@ -26,7 +26,13 @@ from lastweekintech.evidence import (
     supported_note,
 )
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
-from lastweekintech.openrouter import OPENROUTER_BASE_URL, CompleteFn, Completion, complete_chat
+from lastweekintech.openrouter import (
+    OPENROUTER_BASE_URL,
+    THEMES,
+    CompleteFn,
+    Completion,
+    complete_chat,
+)
 from lastweekintech.quality import (
     check_contract,
     check_number_grounding,
@@ -40,15 +46,6 @@ from lastweekintech.quality import (
 )
 from lastweekintech.text import normalize_url, roundup_title
 
-THEMES = (
-    "Capabilities",
-    "Companies",
-    "Open Source",
-    "Policy & Regulation",
-    "Security & Safety",
-    "Infrastructure & Chips",
-    "Industry & Economics",
-)
 MAX_CLAIMS = 4
 MAX_ANALYSIS_CLAIMS = 2
 MAX_INTRO_CLAIMS = 2
@@ -83,7 +80,8 @@ SYSTEM_PROMPT = (
     "\n"
     "For each pick, write:\n"
     '- "theme": exactly one of {themes}\n'
-    '- "what_happened": choose 1-3 evidence IDs for complete, self-contained statements '
+    '- "what_happened": copy 1-3 full evidence_id strings from this candidate, including the '
+    "entire suffix after the dash. Do not use sentence numbers. Choose self-contained statements "
     "ending in periods, at least 40 characters combined. Include the update ID for a "
     "follow-up. Avoid headings, newsletters, commentary, and repeated facts.\n"
     '- "summary": write one concise sentence per chosen ID in the same order. Preserve '
