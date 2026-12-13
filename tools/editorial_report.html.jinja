@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Editorial quality · LastWeekIn.Tech</title>
+    <style>
+      :root {
+        --ink: #172537;
+        --sub: #536474;
+        --line: #d6dce1;
+        --blue: #2548bc;
+        --green: #007969;
+        --amber: #a34b12;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fafaf7;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1220px;
+        margin: auto;
+        padding: 30px 4vw 70px;
+      }
+      header,
+      .controls,
+      .heading,
+      .key {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 16px;
+      }
+      .brand {
+        font:
+          bold 24px Georgia,
+          serif;
+        letter-spacing: -1px;
+      }
+      .brand span {
+        color: var(--blue);
+      }
+      small,
+      th,
+      label {
+        font-size: 11px;
+        letter-spacing: 1.1px;
+        font-weight: 650;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        line-height: 1.14;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(36px, 5vw, 55px);
+      }
+      h2 {
+        font-size: 28px;
+      }
+      .heading {
+        margin: 32px 0 22px;
+        align-items: end;
+      }
+      p,
+      footer,
+      .key {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      p {
+        margin-top: 6px;
+      }
+      select {
+        display: block;
+        margin-top: 5px;
+        background: white;
+        border: 1px solid #aab6c0;
+        border-radius: 5px;
+        padding: 9px 26px 9px 10px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--blue);
+      }
+      .stats > div {
+        padding: 20px;
+        border-right: 1px solid var(--line);
+      }
+      .stats > div:last-child {
+        border: 0;
+      }
+      strong {
+        display: block;
+        font:
+          normal 37px/1.25 Georgia,
+          serif;
+        color: var(--blue);
+        letter-spacing: -0.04em;
+        margin: 4px 0;
+      }
+      section {
+        border-bottom: 1px solid var(--line);
+        padding: 26px 0;
+      }
+      .key {
+        justify-content: start;
+        font-size: 12px;
+      }
+      .key i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 5px;
+        background: var(--green);
+      }
+      .key i.low {
+        background: var(--amber);
+      }
+      .key i.na {
+        background: #dce3e7;
+      }
+      #trend {
+        height: 108px;
+        display: flex;
+        gap: 3px;
+        align-items: stretch;
+        margin-top: 16px;
+        background: linear-gradient(#e1e5e8 1px, transparent 1px);
+        background-size: 100% 50%;
+      }
+      #trend button {
+        border: 0;
+        border-bottom: 2px solid transparent;
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        background: transparent;
+        min-width: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      #trend button span {
+        display: block;
+        width: 100%;
+        background: var(--green);
+        min-height: 2px;
+      }
+      #trend button.low span {
+        background: var(--amber);
+      }
+      #trend button:hover span,
+      #trend button:focus span,
+      #trend button.active span {
+        background: var(--blue);
+      }
+      #trend button.active {
+        border-color: var(--blue);
+      }
+      #detail {
+        margin-top: 12px;
+        font-weight: 550;
+        color: var(--ink);
+        min-height: 24px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 410px;
+        margin-top: 15px;
+      }
+      table {
+        width: 100%;
+        white-space: nowrap;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #eef1f3;
+        position: sticky;
+        top: 0;
+      }
+      td:first-child,
+      th:first-child,
+      td:nth-child(2),
+      th:nth-child(2) {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      td.gap {
+        color: var(--amber);
+        font-weight: 650;
+      }
+      tr.active {
+        background: #e6edff;
+      }
+      footer {
+        margin-top: 20px;
+      }
+      @media (max-width: 780px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stats > div {
+          padding: 13px;
+        }
+        .stats > div:nth-child(2) {
+          border-right: none;
+        }
+        .controls {
+          gap: 8px;
+        }
+        strong {
+          font-size: 31px;
+        }
+        #trend {
+          gap: 1px;
+        }
+        main {
+          padding: 16px;
+        }
+        .key {
+          margin-top: 8px;
+        }
+        th,
+        td {
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">LastWeekIn<span>.Tech</span></div>
+        <small>Editorial desk &nbsp; / &nbsp; Published editions</small>
+      </header>
+      <div class="heading">
+        <div>
+          <h1>Editorial quality</h1>
+          <p id="range"></p>
+        </div>
+        <div class="controls">
+          <label
+            >Edition<select id="product">
+              <option>All editions</option>
+              <option>AI Daily</option>
+              <option>Weekly</option>
+            </select></label
+          >
+          <label
+            >Period<select id="days">
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="0">Full archive</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <section>
+        <div class="heading" style="margin: 0">
+          <h2>Section coverage</h2>
+          <div class="key">
+            <span><i></i>Complete</span><span><i class="low"></i>Gaps</span
+            ><span style="color: var(--blue)">■ Selected</span>
+          </div>
+        </div>
+        <p>
+          One bar per edition, oldest first. Counts the intro and each story’s summary, impact and Daily
+          watch note.
+        </p>
+        <div id="trend"></div>
+        <p id="detail" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2>Model performance</h2>
+        <p id="sample"></p>
+        <div class="scroll"><table id="models"></table></div>
+        <p>
+          Rejected responses and request errors are separate. Field approvals count final reviews only.
+          Credits include paid rejections.
+        </p>
+      </section>
+      <section>
+        <h2>Edition history</h2>
+        <p>
+          Counts show sections present out of those possible. An omitted note may reflect an evidence
+          check.
+        </p>
+        <div class="scroll"><table id="editions"></table></div>
+        <div id="flags"></div>
+      </section>
+      <footer>
+        Based on archived editions and matching published OpenRouter run records. Dashes indicate
+        unavailable or inapplicable data. The report excludes separate discovery providers and benchmark
+        runs. Coverage measures presence, not accuracy.
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const data = {{ rows|tojson }};
+      const $ = (id) => document.getElementById(id);
+      const add = (parent, tag, value, cls = "") => {
+        const e = document.createElement(tag);
+        e.className = cls;
+        e.textContent = value;
+        parent.append(e);
+        return e;
+      };
+      const sum = (rows, get) => rows.reduce((n, r) => n + Number(get(r)), 0);
+      const pct = (x, y) => (y ? Math.round((x * 100) / y) + "%" : "—");
+      const ratio = (x, y) => (y ? x + " / " + y : "—");
+      const cost = (calls) => {
+        const paid = calls.filter((c) => c.cost !== null);
+        return paid.length
+          ? sum(paid, (c) => c.cost).toFixed(4) + (paid.length < calls.length ? "*" : "")
+          : "—";
+      };
+      function table(id, headers) {
+        const t = $(id);
+        t.replaceChildren();
+        const h = t.createTHead().insertRow();
+        headers.forEach((x) => add(h, "th", x));
+        const body = t.createTBody();
+        return (cells) => {
+          const tr = body.insertRow();
+          cells.forEach((value) => add(tr, "td", value));
+          return tr;
+        };
+      }
+      function draw() {
+        const days = Number($("days").value),
+          product = $("product").value;
+        const rows = data.filter(
+          (r) =>
+            (!days || Date.parse(data[0].date) - Date.parse(r.date) < days * 86400000) &&
+            (product === "All editions" || product === r.product),
+        );
+        const n = sum(rows, (r) => r.count),
+          calls = rows.flatMap((r) => r.calls);
+        const daily = sum(rows, (r) => (r.watch === null ? 0 : r.count));
+        $("range").textContent = rows.length
+          ? [rows.at(-1).date + " – " + rows[0].date, rows.length + " editions", n + " stories"].join(
+              "   ·   ",
+            )
+          : "No editions in this period";
+        $("stats").replaceChildren();
+        const stat = (title, value, note) => {
+          const box = add($("stats"), "div", "");
+          add(box, "small", title);
+          add(box, "strong", value);
+          add(box, "p", note);
+        };
+        const filled = (key, total, title, unit) => {
+          const count = sum(rows, (r) => r[key]);
+          stat(title, pct(count, total), total ? ratio(count, total) + " " + unit : "Not applicable");
+        };
+        filled("intro", rows.length, "Introductions", "editions");
+        filled("impact", n, "Why it matters", "stories");
+        filled("watch", daily, "What to watch", "Daily stories");
+        const billed = calls.filter((c) => c.cost !== null).length;
+        stat(
+          "Reported credits",
+          cost(calls),
+          billed ? ratio(billed, calls.length) + " calls priced" : "No cost records",
+        );
+        $("sample").textContent =
+          rows.filter((r) => r.calls.length).length +
+          " of " +
+          rows.length +
+          " editions have attempt records · " +
+          calls.length +
+          " calls" +
+          (billed && billed < calls.length ? " · * Partial cost data" : "");
+        const byModel = new Map();
+        for (const c of calls) {
+          const key = c.model + "|" + c.stage;
+          if (!byModel.has(key)) byModel.set(key, []);
+          byModel.get(key).push(c);
+        }
+        const model = table("models", [
+          "Model",
+          "Stage",
+          "Calls",
+          "Rejected",
+          "Errors",
+          "Fallbacks",
+          "Approved fields",
+          "Avg time",
+          "Credits",
+        ]);
+        for (const group of [...byModel.values()].sort((a, b) => b.length - a.length)) {
+          const c = group[0],
+            reviews = group.filter((a) => a.approved !== null);
+          const timed = group.filter((a) => a.seconds !== null),
+            tagged = group.filter((a) => a.fallback !== null);
+          model([
+            c.model.split("/").at(-1),
+            c.stage.replaceAll("_", " "),
+            group.length,
+            pct(group.filter((a) => a.outcome === "rejected").length, group.length),
+            group.filter((a) => ["error", "timeout"].includes(a.outcome)).length,
+            ratio(
+              sum(tagged, (a) => a.fallback),
+              tagged.length,
+            ),
+            ratio(
+              sum(reviews, (a) => a.approved),
+              sum(reviews, (a) => a.checked),
+            ),
+            timed.length ? (sum(timed, (a) => a.seconds) / timed.length).toFixed(1) + "s" : "—",
+            cost(group),
+          ]);
+        }
+        if (!calls.length) model(["No recorded calls"]);
+        const edition = table("editions", [
+          "Date",
+          "Edition",
+          "Intro",
+          "Summary",
+          "Impact",
+          "Watch",
+          "Flags",
+          "Calls",
+          "Credits",
+        ]);
+        const history = new Map();
+        $("flags").replaceChildren();
+        for (const r of rows) {
+          const tr = edition([
+            r.date,
+            r.product,
+            r.intro ? "Yes" : "No",
+            ratio(r.summary, r.count),
+            ratio(r.impact, r.count),
+            r.watch === null ? "—" : ratio(r.watch, r.count),
+            r.flags.length,
+            r.calls.length || "—",
+            cost(r.calls),
+          ]);
+          history.set(r, tr);
+          [
+            !r.intro,
+            r.summary < r.count,
+            r.impact < r.count,
+            r.watch !== null && r.watch < r.count,
+            r.flags.length,
+          ].forEach((gap, i) => {
+            if (gap) tr.cells[i + 2].className = "gap";
+          });
+          for (const flag of r.flags) add($("flags"), "p", r.date + " · " + r.product + " · " + flag);
+        }
+        $("trend").replaceChildren();
+        $("detail").textContent = "";
+        let active;
+        for (const r of [...rows].reverse()) {
+          const total = 1 + r.count * (r.watch === null ? 2 : 3),
+            count = Number(r.intro) + r.summary + r.impact + (r.watch || 0);
+          const btn = add($("trend"), "button", "", count < total ? "low" : "");
+          const text = [
+            r.date,
+            r.product,
+            pct(count, total) + " coverage",
+            ratio(count, total) + " sections",
+            ratio(r.impact, r.count) + " impacts",
+          ].join("  ·  ");
+          btn.title = text;
+          btn.setAttribute("aria-label", text);
+          add(btn, "span", "").style.height = (count * 100) / total + "%";
+          const select = () => {
+            if (active) {
+              active[0].classList.remove("active");
+              active[1].classList.remove("active");
+            }
+            active = [btn, history.get(r)];
+            active.forEach((el) => el.classList.add("active"));
+            $("detail").textContent = text;
+            const tr = history.get(r);
+            tr.closest(".scroll").scrollTop =
+              tr.getBoundingClientRect().top - tr.parentElement.getBoundingClientRect().top;
+          };
+          btn.onclick = select;
+          btn.onfocus = select;
+          if (r === rows[0]) select();
+        }
+      }
+      $("days").onchange = draw;
+      $("product").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>

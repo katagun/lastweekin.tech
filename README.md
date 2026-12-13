@@ -244,12 +244,19 @@ Claude Sonnet 5.5 selects stories for both editions and writes AI Daily.
 GPT-5.6 Luna independently reviews AI Daily rewrites. Claude Haiku 5.5
 summarizes Weekly stories and fills missing editorial notes in both editions.
 Selection can fall back to Haiku and then Gemini 3.7 Flash. Daily repairs can
-fall back to Gemini. Weekly repairs can fall back to Sonnet 5.
+fall back to Gemini. Weekly repairs can fall back to Sonnet 5.5.
 The separate Perplexity search stage is unchanged.
 
-Set `editor.repair_models`, `ai_daily.briefing.repair_models` and
-`ai_daily.briefing.review_model` to override the selection models for
-these tasks. OpenRouter editorial responses use strict JSON schemas.
+After the last repair, Luna checks each intro and note against its own cited
+sentences. Weekly summaries are checked against the excerpt the summarizer
+actually used. Only field IDs can be approved. A failed final check removes
+unapproved text and its evidence links. The Weekly publication gate still
+applies to missing summaries. Daily retains verified facts when a rewrite
+fails review. There is no further generation after the final check.
+
+Set `repair_models` and `review_model` under `editor` and `ai_daily.briefing`
+to configure each edition. Omitting the reviewer disables the extra final
+check for custom configurations. OpenRouter editorial responses use strict JSON schemas.
 The model sees short labels such as `C2S1` for candidate 2, sentence 1.
 The pipeline restores the original evidence IDs before validating citations.
 Weekly summaries use plain prose and pass through local quality checks.
@@ -265,11 +272,40 @@ For a paid, read-only comparison with Sonnet 5 and Haiku 4.5, run
 or enable **benchmark** when manually dispatching **Model availability**.
 Both runs use the same schemas and archived inputs with fallbacks disabled.
 Select **configured_only** to exercise the production fallback chains and
-skip the baseline instead. The Daily sample
-requests two to three picks per date from small archived pools. Scheduled
+skip the baseline instead. The Daily sample requests two to three picks
+per date from small archived pools. Scheduled
 editions continue to require at least four supported picks.
 This checks a small sample of previously published stories and a deliberate
 role reversal. It cannot measure selection recall or predict full edition costs.
+
+The configured benchmark requires valid final reviews, a successful
+role-reversal check, both Weekly summaries, at least one Weekly impact, and
+at least one accepted Daily rewrite, impact and watch note across the sample.
+The benchmark checks each date for supported picks and each call for cost.
+Intros are optional when no distinct background is available.
+
+To isolate Weekly repairs, enable **benchmark** and **repairs_only** or run
+`REPAIRS_ONLY=true uv run --locked python -m evals.model_benchmark`.
+This mode takes precedence over **configured_only**. It compares Sonnet 5,
+Sonnet 5.5 and Haiku 5.5 on the same nine archived stories with no fallback.
+Each model sees the first sentence as a fixed summary and the archived
+account as evidence. Luna evaluates the surviving fields. Scores separate
+repair charges from review charges. These are small, single-run samples.
+
+### Editorial quality report
+
+Download the **editorial-quality** artifact from the
+[Editorial quality report workflow](https://github.com/katagun/lastweekin.tech/actions/workflows/editorial-report.yml)
+or generate the offline HTML locally with
+`uv run --locked python tools/editorial_report.py editorial-quality.html`.
+The report refreshes after edition workflows finish and can run manually.
+It stays outside the public site.
+
+Filter by edition and period to see section coverage, repeated text, model
+outcomes, fallbacks, final review approvals and reported OpenRouter charges.
+The period ends at the latest archived edition. Older editions may lack
+attempt records or cost data. An asterisk marks a partial total across
+recorded calls. Coverage measures presence. Use the flags to inspect prose.
 
 ## Deployment
 

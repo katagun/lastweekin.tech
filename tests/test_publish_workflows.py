@@ -108,3 +108,16 @@ def test_paid_benchmark_is_opt_in_and_read_only():
     assert job["steps"][0]["with"]["persist-credentials"] is False
     assert json.dumps(workflow).count("secrets.OPENROUTER_API_KEY") == 1
     assert "evals.model_benchmark" in job["steps"][-1]["run"]
+
+
+def test_editorial_report_reads_main_without_publishing_or_using_model_keys():
+    workflow = yaml.safe_load((WORKFLOWS / "editorial-report.yml").read_text())
+    assert workflow["permissions"] == {"contents": "read"}
+    assert "secrets." not in json.dumps(workflow)
+    assert set(workflow[True]["workflow_run"]["workflows"]) == {
+        "Weekly Tech Digest",
+        "AI Daily Briefing",
+    }
+    steps = workflow["jobs"]["report"]["steps"]
+    assert steps[0]["with"] == {"ref": "main", "persist-credentials": False}
+    assert steps[-1]["with"]["path"] == "editorial-quality.html"
