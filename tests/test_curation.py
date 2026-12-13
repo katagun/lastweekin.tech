@@ -202,6 +202,16 @@ class TestDropRecentlyPublished:
             keep_at_least=keep_at_least,
         )
 
+    def test_matches_the_original_title_after_a_headline_rewrite(self):
+        old_title = "Northstar buys Meridian to expand cloud computing services"
+        old = edition("2026-08-03", ("A deal for cloud capacity", "https://a.example/story"))
+        old["stories"][0]["source_title"] = old_title
+        fresh = make_story(title="Unrelated news")
+        repeated = make_story(
+            title=old_title, articles=[make_article(url="https://b.example/news")]
+        )
+        assert self.drop([fresh, repeated], [old]) == [fresh]
+
     def test_drops_a_story_already_published_at_the_same_url(self):
         stories = [
             make_story(title="Fresh news", articles=[make_article(url="https://a.example/new")]),

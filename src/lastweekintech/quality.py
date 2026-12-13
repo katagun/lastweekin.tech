@@ -545,6 +545,9 @@ def check_subject_coverage(title: str | None, summary: str | None) -> CheckResul
     digest: does the reader learn what the item is about?
     """
     entities = distinctive_entities(title)
+    # A generic beat name cannot stand in for an identifiable headline subject.
+    specific = [entity for entity in entities if entity.casefold() not in {"ai", "tech", "news"}]
+    entities = specific or entities
     if not entities:
         return CheckResult(
             SUBJECT_COVERAGE, True, "no distinctive entity in the title to look for", skipped=True
@@ -632,6 +635,18 @@ def check_entity_grounding(source_text: str | None, summary: str | None) -> Chec
     )
 
 
+_NEWSLETTER_LABEL = re.compile(
+    r"\b(?:(?:the )?lead|background|why it matters|what to watch|"
+    r"what happened|top story|in brief):\s+",
+    re.IGNORECASE,
+)
+
+
+def clean_sentence(text: str) -> str:
+    """Remove a leading section label without changing the citation's source text."""
+    return _NEWSLETTER_LABEL.sub("", text, count=1) if _NEWSLETTER_LABEL.match(text) else text
+
+
 def check_contract(summary: str | None) -> CheckResult:
     """The summary is reported prose, not commentary or a note about itself."""
     text = normalize_text(summary)
@@ -639,6 +654,10 @@ def check_contract(summary: str | None) -> CheckResult:
         return CheckResult(CONTRACT, False, "the summary is empty")
 
     problems = []
+    if _NEWSLETTER_LABEL.search(text):
+        problems.append("newsletter heading in prose")
+    if re.match(r"^(?:On the latter|On the former|Even more so),", text):
+        problems.append("opening refers to missing context")
 
     meta = sorted({match.group(0).lower() for match in _META_PATTERN.finditer(text)})
     if meta:
@@ -773,13 +792,13 @@ def factual_claim_supported(claim: str, sentence: str) -> bool:
 
     # A source question does not establish the assertion it asks about.
     return normalize_text(sentence).rstrip("\"')]").endswith(".") and (
-        signature(claim) == signature(sentence)
+        signature(claim) == signature(clean_sentence(sentence))
     )
 
 
-_CONDITIONAL_ANALYSIS = re.compile(
-    r"(?:If|Given that) (?P<premise>.+), "
-    r"(?P<subject>[^,;:.!?]+?) (?:could|may|might) (?P<outcome>[^,;:.!?]+)\."
+_IMPACT = re.compile(r"(?P<subject>[^,;:.!?]{1,70}) (?:could|may|might) (?P<outcome>[^,;:.!?]+)\.")
+_WATCH = re.compile(
+    r"(?:Watch (?:whether|for|how) (?P<signal>[^,;:.!?]+)\.|Will (?P<question>[^,;:.!?]+)\?)"
 )
 _OUTCOME_ASSERTION = re.compile(
     r"\b(?:already|and|but|because|since|that|though|although|while|who|whose|which|will|shall|"
@@ -788,25 +807,90 @@ _OUTCOME_ASSERTION = re.compile(
 )
 
 
-def analysis_claim_supported(claim: str, source: str) -> bool:
-    """Check a reported sentence or a qualitative inference from an explicit cited premise."""
-    if _EDITORIAL_DIRECTIVE.search(claim) or not check_contract(claim).passed:
-        return False
-    if factual_claim_supported(claim, source):
-        return True
+def _terms(text: str) -> set[str]:
+    return {
+        word.removesuffix("'s").removesuffix("s")
+        for word in re.findall(r"[a-z][a-z']{2,}", text.casefold())
+        if word not in _COMMON_WORDS and word not in {"watch", "whether", "given"}
+    }
 
-    conditional = _CONDITIONAL_ANALYSIS.fullmatch(" ".join(normalize_text(claim).split()))
-    if conditional is None:
+
+def repeats(text: str, other: str) -> bool:
+    """Catch a copied sentence, a long shared premise or nearly identical wording."""
+    words = re.findall(r"\w+", _normalized_prose(text))
+    previous = re.findall(r"\w+", _normalized_prose(other))
+    if not words or not previous:
         return False
-    premise, subject, outcome = conditional.group("premise", "subject", "outcome")
+    if words == previous:
+        return True
+    spans = {tuple(words[i : i + 10]) for i in range(len(words) - 9)}
+    if any(tuple(previous[i : i + 10]) in spans for i in range(len(previous) - 9)):
+        return True
+    left, right = _terms(text), _terms(other)
+    return len(left & right) >= 3 and len(left & right) >= 0.8 * len(left | right)
+
+
+def analysis_claim_supported(claim: str, source: str, *, watch: bool = False) -> bool:
+    """Screen a prospective impact or observable signal against one cited sentence."""
+    if (
+        not source.rstrip().endswith(".")
+        or len(claim) > 200
+        or _EDITORIAL_DIRECTIVE.search(claim)
+        or not check_contract(claim).passed
+        or repeats(claim, source)
+    ):
+        return False
+    if watch:
+        signal = _WATCH.fullmatch(claim)
+        if not signal:
+            return False
+        outcome = signal["signal"] or signal["question"]
+        if re.search(r"\b(?:could|might|may)\b", outcome, re.I):
+            return False
+    else:
+        impact = _IMPACT.fullmatch(claim)
+        if not impact:
+            return False
+        subject, outcome = impact.group("subject", "outcome")
+        if subject.casefold() not in {"it", "they", "this"} and not _mentions(source, subject):
+            return False
+    # The consequence itself must have a topical anchor. Repeating the actor
+    # before an unrelated speculation is insufficient.
+    terms = _terms(outcome)
     return (
-        factual_claim_supported(f"{premise}.", source)
-        and (subject.casefold() in {"it", "they", "this"} or _mentions(source, subject))
-        and not _OUTCOME_ASSERTION.search(f"{subject} {outcome}")
+        len(terms) >= 2
+        and bool(terms & _terms(source))
+        and not _OUTCOME_ASSERTION.search(outcome)
         and not re.search(r"\d", outcome)
         and not _SPELLED_NUMBER_PATTERN.search(outcome)
         and check_entity_grounding(source, outcome).passed
     )
+
+
+_NEGATION = re.compile(r"\b(?:no|not|never|without|denied|declined|refused|rejected)\b|n't\b", re.I)
+
+
+def plausible_rewrite(text: str, source: str) -> bool:
+    """Reject obvious reversals before asking for a separate entailment review."""
+    if not supported_editorial_prose(text, [source]):
+        return False
+    if factual_claim_supported(text, source):
+        return True
+    if bool(_NEGATION.search(normalize_text(text))) != bool(
+        _NEGATION.search(normalize_text(source))
+    ):
+        return False
+    # Do not approve a free rewrite that interchanges the actor and target.
+    # Known passive transformations are handled by factual_claim_supported.
+    if re.search(r"\b(?:acquir\w+|buys?|bought|purchases?|sues?|sued|pays?|paid)\b", text, re.I):
+        names = [term.casefold() for term in distinctive_entities(source)]
+        shared = [
+            name.casefold() for name in distinctive_entities(text) if name.casefold() in names
+        ]
+        positions = [names.index(name) for name in shared]
+        if positions != sorted(positions):
+            return False
+    return True
 
 
 def supported_editorial_prose(text: str, evidence: list[str]) -> str:

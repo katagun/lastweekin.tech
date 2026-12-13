@@ -23,7 +23,7 @@ from lastweekintech.pipeline import (
     extract_article_text,
 )
 from lastweekintech.quality import article_evidence_sentences, split_sentences
-from lastweekintech.text import article_url, normalize_url
+from lastweekintech.text import article_url, normalize_url, roundup_title
 
 SourceDownload = Callable[[str], Download | str]
 _MAX_CITATIONS = 3
@@ -156,6 +156,15 @@ def verify_daily_sources(
             # A feed date or an embedded article must never date a rolling index.
             if (links := metadata.collection_links()) is not None:
                 return None, "collection_page", normalize_url(final), links
+            # Dated newsletter issues often declare themselves to be NewsArticle.
+            # Only follow links in the reporting area, never inherit the issue date.
+            if roundup_title(metadata.title):
+                return (
+                    None,
+                    "collection_page",
+                    normalize_url(final),
+                    list(metadata.report_links.values()),
+                )
             article, reason = _verify_page(group, page, final, start, end, observed_at, metadata)
             return article, reason, normalize_url(final), []
         except Exception as exc:  # noqa: BLE001 - one bad article must not cost the briefing
@@ -295,6 +304,9 @@ def _verify_page(
     if not title:
         return None, "missing_article_title"
 
+    if roundup_title(title):
+        return None, "collection_page"
+
     points = [a.article.hn_points for a in group if a.article.hn_points is not None]
     discoveries = tuple(dict.fromkeys(_discovery(a, observed_at) for a in group))
     source = VerifiedSource(publisher, basis, discoveries, update)
@@ -423,9 +435,39 @@ class _PageMetadata(HTMLParser):
         self._capture: str = ""
         self._buffer: list[str] = []
         self._nodes: list[dict[str, Any]] = []
+        self.report_links: dict[str, str] = {}
+        self._content_depth = 0
+        self._excluded_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag in {"article", "main"}:
+            self._content_depth += 1
+        if tag in {"header", "footer", "nav", "aside"}:
+            self._excluded_depth += 1
+        if (
+            tag == "a"
+            and self._content_depth
+            and not self._excluded_depth
+            and len(self.report_links) < _MAX_LINKS_PER_COLLECTION
+            and (address := attributes.get("href"))
+            and (link := self._link(address))
+            and (path := urlsplit(link).path.strip("/"))
+            and not path.casefold().endswith((
+                ".mp3",
+                ".mp4",
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp",
+                ".svg",
+                ".gif",
+            ))
+            and not normalize_url(self.url).startswith(normalize_url(link) + "/")
+            and normalize_url(link) != normalize_url(self.url)
+            and not {"sponsored", "ugc"}.intersection((attributes.get("rel") or "").split())
+        ):
+            self.report_links.setdefault(normalize_url(link), link)
         if tag == "html":
             self.language = (attributes.get("lang") or "").strip().casefold()
         if tag == "title" or (tag == "script" and attributes.get("type") == "application/ld+json"):
@@ -450,6 +492,10 @@ class _PageMetadata(HTMLParser):
             self._buffer.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag in {"article", "main"}:
+            self._content_depth = max(0, self._content_depth - 1)
+        if tag in {"header", "footer", "nav", "aside"}:
+            self._excluded_depth = max(0, self._excluded_depth - 1)
         if not self._capture or tag != self._capture:
             return
         self._capture = ""

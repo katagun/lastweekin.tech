@@ -180,10 +180,12 @@ channels and verification outcome for each matching intake URL, even when
 follow-ups are disabled. Matching uses normalized URLs. Reports omit query
 strings and fragments.
 
-AI Daily treats pages marked as collections or search results in JSON-LD
-as discovery sources. It checks up to four links from each publisher's
-structured list, with at most twelve extra downloads per run and no nested
-expansion. Each article needs its own evidence and date. A collection's
+AI Daily treats structured collection pages, search results and recognizable
+newsletter editions as discovery sources. Structured lists supply links from
+the same publisher. A newsletter can link directly to reporting elsewhere.
+AI Daily checks up to four links per issue and twelve extra pages per run,
+with no nested expansion. Weekly also filters roundup titles before ranking.
+Each article needs its own evidence and date. A collection's
 timestamp, votes and search citations never transfer to the articles.
 
 To preview AI Daily follow-ups, copy the bundled config, set
@@ -197,15 +199,22 @@ modification day, and the start of that day must fall inside the window.
 A later modification alone cannot refresh an old note.
 
 AI Daily asks for sentence IDs and resolves them against the selected
-article before checking the factual account and any reserve picks.
+article before checking the factual account and any reserve picks. It screens
+proposed headlines and rewrites against the selected sentences, then asks the
+briefing model to review them in a separate call within the same time budget.
+A failed or missing review leaves the verified source account in place.
+Follow-ups keep the cited update text. The archive records `source_title`
+when the displayed headline changes, so repeat detection can use both titles.
+
 New editions record the evidence IDs in sentence order under
 `what_happened_evidence`, `why_it_matters_evidence`, and `watch_next_evidence`.
 Weekly “Why it matters” notes record their citation under `why_evidence`.
 Both intros cite the stories that made the final edition and record source
 URLs and evidence IDs in sentence order under `intro_evidence`.
-Generated analysis must add a conditional implication to its cited premise.
-A repeated fact can appear in an intro but cannot stand alone as analysis.
-Both pipelines retry missing fields within their model budgets using only
+An impact note explains a possible consequence. A watch note identifies an
+observable action. Each must connect to its cited evidence without quoting the
+whole premise. Both pipelines screen for repeated prose across sections and
+retry missing or rejected fields within their model budgets using only
 the final stories' citations, including Weekly stories promoted by the
 selection rules. AI Daily keeps the previous edition live when the supported
 stories and reserves fall below the briefing minimum.

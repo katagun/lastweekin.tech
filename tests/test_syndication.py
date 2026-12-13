@@ -101,6 +101,15 @@ class TestWriteFeed:
         root = parse(syndication.write_feed(editions, tmp_path, SITE, limit=3))
         assert len(root.findall(f"{ATOM}entry")) == 3
 
+    def test_correction_updates_the_feed_without_changing_the_entry_id(self, tmp_path):
+        original = edition()
+        first = parse(syndication.write_feed([original], tmp_path, SITE))
+        corrected = original | {"revised_at": "2026-08-10T12:00:00Z"}
+        feed = parse(syndication.write_feed([corrected], tmp_path, SITE))
+        assert feed.findtext(f"{ATOM}entry/{ATOM}id") == first.findtext(f"{ATOM}entry/{ATOM}id")
+        assert feed.findtext(f"{ATOM}entry/{ATOM}updated") == corrected["revised_at"]
+        assert feed.findtext(f"{ATOM}updated") == corrected["revised_at"]
+
     def test_feed_updated_tracks_the_newest_edition(self, tmp_path):
         editions = [
             edition(week="2026-07-27", generated_at="2026-07-27T11:34:14Z"),

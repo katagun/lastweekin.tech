@@ -195,14 +195,12 @@ class TestBuildAiDaily:
             ),
             (
                 "why_it_matters",
-                "Given that Northstar bought Meridian for 40 million dollars, Northstar could "
-                "expand its chip business.",
+                "Northstar could integrate Meridian into its business.",
                 True,
             ),
             (
                 "watch_next",
-                "If Northstar acquired Meridian for 40 million dollars, Meridian might "
-                "reach more customers.",
+                "Will Northstar retain Meridian employees?",
                 True,
             ),
         ],
@@ -218,8 +216,9 @@ class TestBuildAiDaily:
         other = "why_it_matters" if field == "watch_next" else "watch_next"
         other_fact = "Meridian supplies accelerators to cloud providers."
         other_note = (
-            "Given that Meridian supplies accelerators to cloud providers, "
-            "Meridian could reach more customers."
+            "Meridian could win new orders from cloud providers."
+            if other == "why_it_matters"
+            else "Will more cloud providers adopt the accelerators?"
         )
         evidence_ids = []
 
@@ -283,7 +282,8 @@ class TestBuildAiDaily:
         title = "Northstar acquires Meridian"
         fact = "Northstar acquired Meridian for 40 million dollars."
         discarded = "Borealis raised new funding to build its next accelerator."
-        bodies = {article: fact, unused: discarded}
+        context = "Meridian designs accelerators for cloud providers."
+        bodies = {article: f"{fact} {context}", unused: discarded}
         parse = feeds_for({
             ARS_FEED: [
                 entry(title, article),
@@ -297,7 +297,7 @@ class TestBuildAiDaily:
                 for candidate in json.loads(messages[1]["content"])["candidates"]
             }
             selected = by_title[title]
-            [included] = selected["source_sentences"]
+            [included, background] = selected["source_sentences"]
             [excluded] = by_title["Borealis raises new funding"]["source_sentences"]
             return Completion(
                 text=json.dumps({
@@ -308,7 +308,7 @@ class TestBuildAiDaily:
                             "what_happened": [included],
                         }
                     ],
-                    "intro": [excluded, included],
+                    "intro": [excluded, background],
                 })
             )
 
@@ -318,7 +318,7 @@ class TestBuildAiDaily:
             parse=parse,
             download=bodies.__getitem__,
         )
-        assert digest.intro == fact
+        assert digest.intro == context
         [reference] = digest.intro_evidence
         assert reference.url == article
         edition = ai_daily.build_ai_edition(
@@ -333,8 +333,8 @@ class TestBuildAiDaily:
         feed = ET.parse(tmp_path / "ai" / "feed.xml").getroot()  # noqa: S314 - generated fixture
         atom = feed.findtext("{*}entry/{*}content")
         assert atom is not None
-        assert f'<p class="standfirst">{fact}</p>' in html
-        assert atom.startswith(f"<p>{fact}</p>")
+        assert f'<p class="standfirst">{context}</p>' in html
+        assert atom.startswith(f"<p>{context}</p>")
         assert discarded not in html and discarded not in atom
 
     def test_completes_a_facts_only_fallback_before_saving_and_rendering(self, config, tmp_path):
@@ -395,13 +395,19 @@ class TestBuildAiDaily:
                     "n": story["n"],
                     "why_it_matters": {
                         "evidence_id": fact_ref,
-                        "subject": issuer,
-                        "outcome": "reach more customers",
+                        "text": (
+                            "Northstar could consolidate Meridian operations."
+                            if issuer == "Northstar"
+                            else "Borealis could attract buyers through independent benchmarks."
+                        ),
                     },
                     "watch_next": {
                         "evidence_id": context_ref,
-                        "subject": issuer,
-                        "outcome": "publish more details about its plans",
+                        "text": (
+                            "Will Northstar retain both chip-design teams?"
+                            if issuer == "Northstar"
+                            else "Will external evaluators replicate the results?"
+                        ),
                     },
                 })
             return Completion(text=json.dumps(repaired))
@@ -435,7 +441,10 @@ class TestBuildAiDaily:
             assert story["what_happened"] == fact and story["summary_source_url"] == url
             assert context in edition["intro"]
             assert story["why_it_matters_evidence"] == story["what_happened_evidence"]
-            assert context.rstrip(".") in story["watch_next"]
+            assert (
+                story["watch_next"].startswith("Will ")
+                and context.rstrip(".") not in story["watch_next"]
+            )
             assert story["watch_next_evidence"] != story["why_it_matters_evidence"]
 
         generate(tmp_path, [edition])
@@ -1108,7 +1117,7 @@ class TestAiEditionStorage:
         article = brief.articles[0]
         article.content = f"{first} {second}"
         first_id, second_id = brief_citations(brief.title, article, 600)
-        note = "Given that the company named a new chief executive, it could change strategy."
+        note = "Will the chief executive change strategy?"
         brief.why_it_matters = note
         brief.why_it_matters_evidence = (first_id,)
         brief.watch_next = note

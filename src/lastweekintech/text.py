@@ -495,3 +495,27 @@ def trim_to_sentence(text: str) -> str:
 
     trimmed = stripped[: matches[-1].end()].strip()
     return trimmed or stripped
+
+
+_ROUNDUP_TITLE = re.compile(
+    r"^(?:(?:daily|weekly|today['\u2019]s|this week['\u2019]s)\s+)?"
+    r"(?:(?:ai|tech|technology|artificial intelligence)\s+)?"
+    r"(?:(?:daily|weekly)\s+)?(?:news(?:\s+today)?|(?:news\s+)?"
+    r"(?:round[- ]?up|digest|newsletter|briefing|recap))"
+    r"(?:$|\s*[,|:#—\u2013-]|\s+(?:for\s+)?(?:\d|monday|tuesday|wednesday|thursday|friday|"
+    r"saturday|sunday))",
+    re.IGNORECASE,
+)
+
+
+def roundup_title(title: str) -> bool:
+    """Recognize edition headings without rejecting a report about a newsletter."""
+    return bool(_ROUNDUP_TITLE.match(" ".join(title.split())))
+
+
+def display_headline(title: str, publisher: str) -> str:
+    """Strip a trailing publisher credit only when it matches the outlet."""
+    headline, _, credit = title.rpartition(" | ")
+    if headline and credit.casefold() in {publisher.casefold(), publisher.casefold().split(".")[0]}:
+        title = headline
+    return title.rstrip(" ,")

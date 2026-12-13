@@ -29,14 +29,15 @@ from lastweekintech.evidence import (
     MAX_EDITORIAL_ATTEMPTS,
     MAX_EDITORIAL_TOKENS,
     NOTE_INSTRUCTIONS,
-    conditional_note,
     parse_claims,
+    parse_note,
     select_sentences,
     source_citations,
     supported_analysis,
     supported_note,
 )
 from lastweekintech.model_budget import BudgetExhausted, ModelBudget
+from lastweekintech.quality import split_sentences
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
 from lastweekintech.text import article_url
 
@@ -67,8 +68,7 @@ SYSTEM_PROMPT = (
     "candidate's evidence. Explain its significance in one sentence. In up to three "
     "short intro sentences, orient the reader to the week's main developments. "
     "The intro can use evidence from any selected story. "
-    "Keep the cited fact's meaning and attribution. For every why note, "
-    'write "Given that <cited fact>, <subject> could <outcome>." '
+    "Keep the cited fact's meaning and attribution. {note_instructions} "
     "Leave an empty array where there is no supported prose.\n"
     "\n"
     "Reply with JSON only, no prose around it:\n"
@@ -85,7 +85,7 @@ REPAIR_PROMPT = (
     "missing why, explain its significance using evidence from that story alone. "
     + NOTE_INSTRUCTIONS
     + ' Example: {"intro":["<source ID>"],"picks":[{"n":1,"why":'
-    '{"evidence_id":"<source ID>","subject":"this","outcome":"reduce costs for buyers"}}]}.'
+    '{"evidence_id":"<source ID>","text":"<impact>"}}]}.'
 )
 
 
@@ -156,7 +156,10 @@ class Editor:
             {
                 "role": "system",
                 "content": SYSTEM_PROMPT.format(
-                    count=wanted, min_ai=min_ai, max_per_source=max_per_source
+                    count=wanted,
+                    min_ai=min_ai,
+                    max_per_source=max_per_source,
+                    note_instructions=NOTE_INSTRUCTIONS,
                 ),
             },
             {"role": "user", "content": _render_candidates(candidates, self.settings)},
@@ -214,6 +217,7 @@ class Editor:
                     "n": n,
                     "title": story.title,
                     "needs_why": not story.why,
+                    "summary": story.summary,
                     "source_sentences": sources[n],
                 }
                 for n, story in enumerate(digest.stories, 1)
@@ -244,7 +248,17 @@ class Editor:
                 continue
             if not digest.intro:
                 intro, refs = select_sentences(raw.get("intro"), intro_sources, MAX_INTRO_CLAIMS)
-                intro, refs = supported_analysis(intro, refs, intro_sources, limit=MAX_INTRO_CLAIMS)
+                intro, refs = supported_analysis(
+                    intro,
+                    refs,
+                    intro_sources,
+                    limit=MAX_INTRO_CLAIMS,
+                    exclude=tuple(
+                        sentence
+                        for story in digest.stories
+                        for sentence in split_sentences(story.summary)
+                    ),
+                )
                 if intro:
                     digest.intro = intro
                     digest.intro_evidence = tuple(EvidenceReference(key, urls[key]) for key in refs)
@@ -262,8 +276,14 @@ class Editor:
                 story = digest.stories[index - 1]
                 if story.why:
                     continue
-                why, refs = conditional_note(row.get("why"), sources[index])
-                why, refs = supported_note(why, refs, sources[index], limit=MAX_WHY_CLAIMS)
+                why, refs = parse_note(row.get("why"), MAX_WHY_CLAIMS)
+                why, refs = supported_note(
+                    why,
+                    refs,
+                    sources[index],
+                    limit=MAX_WHY_CLAIMS,
+                    exclude=tuple(split_sentences(story.summary)),
+                )
                 if why:
                     story.why = why
                     story.why_evidence = tuple(EvidenceReference(key, urls[key]) for key in refs)
@@ -329,7 +349,11 @@ def _render_candidates(candidates: list[Story], settings: EditorSettings) -> str
 
 
 def editor_source(story: Story, limit: int) -> tuple[str, str]:
-    article = max(story.articles, key=lambda a: len(a.content or ""), default=None)
+    article = max(
+        (a for a in story.articles if a.content),
+        key=lambda a: (not a.aggregator, len(a.content or "")),
+        default=None,
+    )
     if article is None:
         return "", ""
     url = article_url(article.url)

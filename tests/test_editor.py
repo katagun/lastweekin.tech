@@ -307,10 +307,7 @@ class TestBuildDigestWithEditor:
 
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
         source = "Northstar acquired Meridian for 40 million dollars."
-        supported = (
-            "Given that Northstar bought Meridian for 40 million dollars, "
-            "Northstar could expand its chip business."
-        )
+        supported = "Northstar could integrate Meridian into its business."
         unsupported = "Meridian acquired Northstar for 40 million dollars."
 
         def complete(_model, messages, _max_tokens):
@@ -336,7 +333,7 @@ class TestBuildDigestWithEditor:
 
         editor = Editor(config.editor, complete=complete)
         digest, record = self.run(config, editor, parse, download=lambda _: source)
-        assert digest.intro == f"{source} {supported}"
+        assert digest.intro == source
         assert len(digest.stories) == 3
         assert [story.why for story in digest.stories] == [supported, None, None]
         assert record.editor_used
@@ -347,10 +344,9 @@ class TestBuildDigestWithEditor:
         [first_story, _, third_story] = edition["stories"]
         assert [ref["url"] for ref in edition["intro_evidence"]] == [
             third_story["url"],
-            first_story["url"],
         ]
         [reference] = first_story["why_evidence"]
-        assert reference == edition["intro_evidence"][1]
+        assert reference["url"] == first_story["url"]
 
         pipeline.generate_site([edition], tmp_path)
         html = (tmp_path / "index.html").read_text()
@@ -358,7 +354,7 @@ class TestBuildDigestWithEditor:
         assert feed is not None
         for output in (html, feed):
             assert "Why it matters" in output and supported in output and unsupported not in output
-            assert "Source 1" in output and "Source 2" in output
+            assert "Source 1" in output and "Source 2" not in output
 
     def test_records_the_editor_token_budget_and_usage(self, config):
         # Without the budget alongside the usage, a number like 7100 says
@@ -432,8 +428,7 @@ class TestBuildDigestWithEditor:
                     "n": row["n"],
                     "why": {
                         "evidence_id": key,
-                        "subject": "this",
-                        "outcome": "broaden access for buyers",
+                        "text": "This could encourage independent tests by buyers.",
                     },
                 })
             return Completion(
@@ -454,7 +449,7 @@ class TestBuildDigestWithEditor:
         assert digest.intro_evidence[0].url == digest.stories[-1].articles[0].url
         assert digest.stories[1].why is None
         for story in (digest.stories[0], digest.stories[2]):
-            assert story.why.endswith("could broaden access for buyers.")
+            assert story.why == "This could encourage independent tests by buyers."
             assert story.why_evidence[0].url == story.articles[0].url
 
     def test_keeps_only_intro_claims_from_picks_that_survive_the_guards(self, config):
@@ -482,8 +477,8 @@ class TestBuildDigestWithEditor:
             config, Editor(config.editor, complete=complete), parse, download=lambda _: claim
         )
         assert record.editor_overridden == 1
-        assert digest.intro == f"{claim} {claim}"
-        assert len(digest.intro_evidence) == 2
+        assert digest.intro == claim
+        assert len(digest.intro_evidence) == 1
         assert {reference.url for reference in digest.intro_evidence} <= {
             article.url for story in digest.stories for article in story.articles
         }

@@ -10,7 +10,10 @@ from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import VerifiedSource
 from lastweekintech.summarizer import Completion
 
-FACTS = "The story describes an independently verified development."
+FACTS = "The company lowered the wholesale cost of its processors."
+CONTEXT = "The new price applies to shipments starting in June."
+IMPACT = "The company could attract buyers for its processors."
+WATCH = "Will retailers pass on the lower wholesale cost?"
 
 
 def canned(payload, finish_reason=None):
@@ -35,23 +38,22 @@ def pick(n, theme=THEMES[0], *, facts=FACTS, article=None, reference=None):
         "n": n,
         "theme": theme,
         "what_happened": [claim.copy()],
-        "why_it_matters": [
-            claim | {"text": f"Given that {facts[:-1]}, this could lower costs for customers."}
-        ],
-        "watch_next": [
-            claim
-            | {"text": f"Given that {facts[:-1]}, this could prompt competitors to cut prices."}
-        ],
+        "why_it_matters": [claim | {"text": IMPACT}],
+        "watch_next": [claim | {"text": WATCH}],
     }
 
 
 def verdict_for(*ns):
     picks = [pick(n) for n in ns]
-    return {"intro": picks[0]["what_happened"] if picks else [], "picks": picks}
+    first = candidate_article(ns[0] - 1, "Example")
+    context_ref = list(brief_citations(first.title, first, 600))[1]
+    return {"intro": [context_ref], "picks": picks}
 
 
 def candidate_article(i, source):
-    return make_article(title=f"story {i}", url=f"https://x/{i}", source=source, content=FACTS)
+    return make_article(
+        title=f"story {i}", url=f"https://x/{i}", source=source, content=f"{FACTS} {CONTEXT}"
+    )
 
 
 def pool(count=6, source="Example"):
@@ -138,8 +140,8 @@ class TestBrief:
         assert [p.n for p in verdict.picks] == [2, 1, 3]
         assert verdict.picks[0].theme == THEMES[0]
         assert verdict.picks[0].what_happened == FACTS
-        assert verdict.intro == FACTS
-        assert verdict.intro_evidence == verdict.picks[0].what_happened_evidence
+        assert verdict.intro == CONTEXT
+        assert verdict.intro_evidence != verdict.picks[0].what_happened_evidence
 
     def test_accepts_a_pick_count_within_the_min_max_range(self):
         briefer = make_briefer(verdict_for(1, 2, 3, 4))
@@ -215,13 +217,13 @@ class TestBrief:
         [row] = payload["picks"]
         ref = row["what_happened"][0]["evidence_id"]
         row["what_happened"] = [ref]
-        row["why_it_matters"] = {"subject": "this", "outcome": "cut costs", "evidence_id": ref}
-        row["watch_next"] = {"subject": "this", "outcome": "reach new markets", "evidence_id": ref}
+        row["why_it_matters"] = {"text": IMPACT, "evidence_id": ref}
+        row["watch_next"] = {"text": WATCH, "evidence_id": ref}
         result = make_briefer(payload).brief(pool(), 1, 1, 0, [])
         assert result is not None
         [selected] = result.picks
-        assert selected.why_it_matters.endswith("this could cut costs.")
-        assert selected.watch_next.endswith("this could reach new markets.")
+        assert selected.why_it_matters == IMPACT
+        assert selected.watch_next == WATCH
         assert selected.why_it_matters_evidence == selected.watch_next_evidence == (ref,)
 
     def test_factual_repetition_requests_distinct_implications(self):
@@ -236,8 +238,7 @@ class TestBrief:
             if "candidates" in data:
                 return Completion(text=json.dumps(payload))
             note = {
-                "subject": "this",
-                "outcome": "reduce costs for buyers",
+                "text": IMPACT,
                 "evidence_id": row["what_happened"][0]["evidence_id"],
             }
             return Completion(
@@ -246,7 +247,7 @@ class TestBrief:
 
         result = Briefer(AiBriefingSettings(), complete=complete).brief(pool(), 1, 1, 0, [])
         assert calls[1]["stories"][0]["missing"] == ["why_it_matters", "watch_next"]
-        assert result.picks[0].why_it_matters.endswith("could reduce costs for buyers.")
+        assert result.picks[0].why_it_matters == IMPACT
         assert not result.picks[0].watch_next
 
     def test_does_not_request_editorial_repair_for_a_complete_briefing(self):
@@ -269,7 +270,9 @@ class TestBrief:
         candidates = [make_story(title=article.title, articles=[article]), *pool(1)]
         proposal = pick(1, article=article, facts=article.content)
         note = proposal["why_it_matters"][0]
-        original = note["text"]
+        original = note["text"] = "Northstar could integrate Meridian into its business."
+        article.content += " " + CONTEXT
+        context_ref = list(brief_citations(article.title, article, 600))[1]
         ref = note["evidence_id"]
         unselected = next(iter(brief_citations("story 0", candidates[1].articles[0], 600)))
         proposal["watch_next"] = [
@@ -279,19 +282,17 @@ class TestBrief:
         responses = iter([
             {"picks": [proposal], "intro": []},
             {
-                "intro": [unselected, ref],
+                "intro": [unselected, context_ref],
                 "picks": [
                     {
                         "n": 1,
                         "why_it_matters": {
                             "evidence_id": ref,
-                            "subject": "Northstar",
-                            "outcome": "expand",
+                            "text": "Northstar might restructure Meridian.",
                         },
                         "watch_next": {
                             "evidence_id": ref,
-                            "subject": "Northstar",
-                            "outcome": "reach 500 new markets",
+                            "text": "Will Northstar open 500 offices?",
                         },
                     }
                 ],
@@ -304,8 +305,7 @@ class TestBrief:
                         "what_happened": [],
                         "watch_next": {
                             "evidence_id": ref,
-                            "subject": "Northstar",
-                            "outcome": "face closer scrutiny",
+                            "text": "Will Northstar retain Meridian staff?",
                         },
                     }
                 ]
@@ -329,11 +329,14 @@ class TestBrief:
         assert [row["n"] for row in first["stories"]] == [1]
         assert first["stories"][0]["missing"] == second["stories"][0]["missing"] == ["watch_next"]
         assert unselected not in first["stories"][0]["source_sentences"]
-        assert result.intro == article.content and result.intro_evidence == (ref,)
-        assert selected.theme == proposal["theme"] and selected.what_happened == article.content
+        assert result.intro == CONTEXT and result.intro_evidence == (context_ref,)
+        assert (
+            selected.theme == proposal["theme"]
+            and selected.what_happened == proposal["what_happened"][0]["text"]
+        )
         assert selected.what_happened_evidence == (ref,)
         assert selected.why_it_matters == original and selected.why_it_matters_evidence == (ref,)
-        assert selected.watch_next.endswith("Northstar could face closer scrutiny.")
+        assert selected.watch_next == "Will Northstar retain Meridian staff?"
         assert selected.watch_next_evidence == (ref,)
 
     def test_editorial_repair_stops_at_the_selection_stage_deadline(self):
@@ -349,7 +352,7 @@ class TestBrief:
         assert result is not None
         assert len(calls) == 1
         assert result.picks[0].what_happened == FACTS
-        assert result.picks[0].why_it_matters.endswith("could lower costs for customers.")
+        assert result.picks[0].why_it_matters == IMPACT
         assert not result.intro and not result.picks[0].watch_next
 
     def test_rejects_distinct_indices_with_the_same_normalized_article_link(self):
@@ -602,3 +605,115 @@ class TestBrief:
             [multi_source], count=1, min_count=1, max_per_source=0, recent_titles=[]
         )
         assert json.loads(seen["prompt"])["candidates"][0]["source"] == "site.com"
+
+
+def test_newsletter_lead_is_removed_without_changing_citations():
+    from lastweekintech.quality import check_subject_coverage
+
+    title = "Daily AI news, Sunday, 13 December 2026 | ToolSift.ai"
+    fact = (
+        "Jaan Tallinn, the Skype co-founder who led Anthropic's first big funding round, "
+        "now says AI labs should simply stop training more capable models, "
+        "the Financial Times reports."
+    )
+    assert not check_subject_coverage(title, fact).passed
+    article = make_article(
+        title="Jaan Tallinn calls for a training pause",
+        url="https://toolsift.ai/news/2026-12-13/",
+        content=f"Good morning, here is the briefing. The lead: {fact} "
+        "LEAD: An investor speaks Background: The labs discussed new proposals.",
+    )
+    candidate = make_story(title=article.title, articles=[article])
+    _, ref, stitched = brief_citations(article.title, article, 600)
+    assert ref == "2-581a0cfe5e5f"
+    payload = {
+        "intro": [ref, stitched],
+        "picks": [
+            {
+                "n": 1,
+                "theme": "Policy & Regulation",
+                "what_happened": [ref],
+                "why_it_matters": {
+                    "text": "This could increase demand for winter coats.",
+                    "evidence_id": ref,
+                },
+                "watch_next": {
+                    "text": f"Given that the lead: {fact[:-1]}, AI labs could face pressure.",
+                    "evidence_id": ref,
+                },
+            }
+        ],
+    }
+    result = make_briefer(payload).brief([candidate], 1, 1, 0, [])
+    assert result is not None and not result.intro and not result.intro_evidence
+    [story] = result.picks
+    assert story.what_happened == fact and story.what_happened_evidence == (ref,)
+    assert not story.why_it_matters and not story.watch_next
+    assert not story.why_it_matters_evidence and not story.watch_next_evidence
+
+
+@pytest.mark.parametrize(
+    "decision", ["approve", "reject", "timeout", "wrong_index", "invented_figure"]
+)
+def test_only_reviewed_copy_reaches_readers(decision):
+    from lastweekintech.ai_daily import build_ai_edition, select_ai_daily_edition
+
+    article = make_article(
+        title="Northstar acquires Meridian | Example",
+        source="Example",
+        content="Northstar acquired chip designer Meridian for 40 million dollars.",
+    )
+    candidate = make_story(title=article.title, articles=[article])
+    [ref] = brief_citations(article.title, article, 600)
+    headline = "Northstar buys chip designer Meridian"
+    amount = 99 if decision == "invented_figure" else 40
+    summary = f"Northstar paid {amount} million dollars to acquire chip designer Meridian."
+    calls = []
+
+    def complete(_model, messages, _max_tokens):
+        data = json.loads(messages[1]["content"])
+        calls.append(data)
+        if "candidates" in data:
+            return Completion(
+                text=json.dumps({
+                    "picks": [
+                        {
+                            "n": 1,
+                            "theme": "Companies",
+                            "what_happened": [ref],
+                            "headline": headline,
+                            "summary": [summary],
+                            "why_it_matters": {
+                                "text": "Northstar could bring chip design in house.",
+                                "evidence_id": ref,
+                            },
+                        }
+                    ]
+                })
+            )
+        if "drafts" in data:
+            if decision == "timeout":
+                raise TimeoutError
+            approved = {"reject": [], "wrong_index": [True, 2]}.get(decision, [1])
+            return Completion(
+                text=json.dumps({"approved": approved, "reject_impact": [1], "reject_watch": []})
+            )
+        return Completion(text="{}")
+
+    result = Briefer(AiBriefingSettings(), complete=complete).brief([candidate], 1, 1, 0, [])
+    assert result is not None
+    assert any("drafts" in call for call in calls) == (decision != "invented_figure")
+    [story] = build_ai_edition(select_ai_daily_edition([candidate], result), "2026-12-13")[
+        "stories"
+    ]
+    assert story["source_title"] == article.title
+    assert story["what_happened_evidence"] == [ref]
+    assert story["what_happened"] == story["summary"]
+    if decision == "approve":
+        assert story["title"] == headline
+        assert story["summary"] == summary
+        assert not story["why_it_matters"]
+        assert "why_it_matters" in calls[2]["stories"][0]["missing"]
+    else:
+        assert story["title"] == "Northstar acquires Meridian"
+        assert story["summary"] == article.content
