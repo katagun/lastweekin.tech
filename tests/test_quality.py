@@ -27,6 +27,8 @@ from lastweekintech.quality import (
     judge_available,
     judge_summary,
     parse_judge_response,
+    plausible_rewrite,
+    repeats,
     split_sentences,
     supported_editorial_prose,
     trailing_fragment,
@@ -595,3 +597,21 @@ class TestMarkdownArtifacts:
         from lastweekintech.quality import check_contract
 
         assert check_contract("The repository trended at #1 on GitHub this week.").passed
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "Meridian acquired Northstar for 40 million dollars.",
+        "Northstar declined to acquire Meridian for 40 million dollars.",
+        "Northstar acquired Meridian for 41 million dollars.",
+    ],
+)
+def test_obvious_reversals_do_not_reach_copy_review(claim):
+    assert not plausible_rewrite(claim, "Northstar acquired Meridian for 40 million dollars.")
+
+
+def test_shared_words_alone_do_not_make_an_observable_signal_redundant():
+    impact = "This could increase demand for rented processors."
+    assert repeats("Will demand for rented processors increase?", impact)
+    assert not repeats("Will cloud providers raise their rental rates for processors?", impact)

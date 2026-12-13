@@ -10,7 +10,7 @@ from typing import Any
 from lastweekintech.config import Config, get_config
 from lastweekintech.domain import Article, Story
 from lastweekintech.pipeline import score_stories
-from lastweekintech.quality import supported_editorial_prose
+from lastweekintech.quality import analysis_claim_supported, supported_editorial_prose
 
 CORPUS = Path(__file__).with_name("ai_daily_replay.json")
 
@@ -71,7 +71,12 @@ def _claim_metrics(claims: list[dict[str, Any]]) -> dict[str, list[str]]:
     false_accepts = []
     false_rejects = []
     for claim in claims:
-        accepted = bool(supported_editorial_prose(claim["text"], [claim["evidence"]]))
+        if claim.get("section") in {"why_it_matters", "watch_next"}:
+            accepted = analysis_claim_supported(
+                claim["text"], claim["evidence"], watch=claim["section"] == "watch_next"
+            )
+        else:
+            accepted = bool(supported_editorial_prose(claim["text"], [claim["evidence"]]))
         if accepted and not claim["supported"]:
             false_accepts.append(claim["id"])
         elif not accepted and claim["supported"]:

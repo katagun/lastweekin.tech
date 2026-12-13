@@ -114,6 +114,15 @@ class Digest:
     intro_evidence: tuple[EvidenceReference, ...] = ()
 
 
+@dataclass(frozen=True)
+class EditorialCopy:
+    """Optional reader-facing prose tied to the source sentences it summarizes."""
+
+    headline: str
+    summary: str
+    evidence: tuple[str, ...]
+
+
 @dataclass
 class AiBrief:
     """One AI Daily item: a story plus its analysis."""
@@ -129,6 +138,7 @@ class AiBrief:
     follow_up: EarlierCoverage | None = None
     why_it_matters_evidence: tuple[str, ...] = ()
     watch_next_evidence: tuple[str, ...] = ()
+    reviewed_copy: EditorialCopy | None = None
 
 
 @dataclass

@@ -222,3 +222,42 @@ def test_archive_diagnostics_separate_rejections_and_redirects_beyond_review_lim
     assert len(matches) == 3
     assert "private" not in json.dumps(matches)
     assert "fragment" not in json.dumps(matches)
+
+
+def test_dated_newsletter_is_discovery_only_even_with_article_schema():
+    issue = "https://toolsift.ai/news/2026-12-13/"
+    report = "https://reporter.com/news/training-pause"
+    title = "Daily AI news, Sunday, 13 December 2026 | ToolSift.ai"
+    pages = {
+        issue: page(
+            issue,
+            title,
+            published=NOW,
+            structured=True,
+            body=f"""
+          <a href="/news/">Daily AI news</a>
+          <a href="/news/audio/2026-12-13.mp3">Download</a>
+          <a href="https://commons.example/File:photo.jpg">Credit</a>
+          <aside><a href="/subscribe">Subscribe</a></aside>
+          <p>The lead: a report on the future of training.</p>
+          <a href="{report}">Read the report</a>
+          <a href="{report}?utm_source=repeat">Duplicate</a>
+          <a href="https://reporter.com/stale">Earlier report</a>
+        """,
+        ),
+        report: page(report, "Investor calls for a pause in model training", published=NOW),
+        "https://reporter.com/stale": page(
+            "https://reporter.com/stale", "Older report", published=NOW - timedelta(days=2)
+        ),
+    }
+    calls = []
+
+    def download(url):
+        calls.append(url)
+        return pages[url]
+
+    result = verify([issue], download)
+    assert sorted(calls) == sorted(pages)
+    assert result.rejected == {"search:collection_page": 1, "collection:outside_window": 1}
+    assert result.resolved == {report: report}
+    assert [a.source for a in result.articles] == ["reporter.com"]

@@ -62,7 +62,7 @@ from lastweekintech.sources import (
     search_citations,
     verify_daily_sources,
 )
-from lastweekintech.text import article_url, normalize_url
+from lastweekintech.text import article_url, display_headline, normalize_url
 
 AI_DAILY_SUBDIR = "ai"
 DEFAULT_SITE_URL = "https://lastweekin.tech"
@@ -204,6 +204,9 @@ def build_ai_daily(
         verdict.intro_evidence,
         intro_citations,
         limit=MAX_INTRO_CLAIMS,
+        exclude=tuple(
+            sentence for brief in briefs for sentence in split_sentences(brief.what_happened)
+        ),
     )
     return AiDigest(
         briefs=briefs,
@@ -321,6 +324,7 @@ def select_ai_daily_edition(candidates: list[Story], verdict: BriefVerdict) -> l
 def _to_ai_brief(story: Story, pick: BriefPick) -> AiBrief:
     return AiBrief(
         title=story.title,
+        reviewed_copy=pick.reviewed_copy,
         articles=story.articles,
         theme=pick.theme,
         what_happened=pick.what_happened,
@@ -377,21 +381,34 @@ def build_ai_edition(
         url = article_url(main_article.url) if main_article else ""
         sources = sorted({a.source for a in brief.articles})
         citations = brief_editorial_citations(brief.title, main_article, excerpt_chars)
+        title = display_headline(brief.title, main_article.source if main_article else "")
+        summary = brief.what_happened
+        copy = brief.reviewed_copy
+        if (
+            copy
+            and copy.evidence == brief.what_happened_evidence
+            and all(ref in citations for ref in copy.evidence)
+        ):
+            title, summary = copy.headline or title, copy.summary
+        facts = tuple(split_sentences(summary))
         why, why_references = supported_note(
             brief.why_it_matters,
             brief.why_it_matters_evidence,
             citations,
             limit=MAX_ANALYSIS_CLAIMS,
+            exclude=facts,
         )
         watch, watch_references = supported_note(
             brief.watch_next,
             brief.watch_next_evidence,
             citations,
             limit=MAX_ANALYSIS_CLAIMS,
+            watch=True,
+            exclude=(*facts, why),
         )
         entry = {
             "rank": rank,
-            "title": brief.title,
+            "title": title,
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
@@ -399,14 +416,16 @@ def build_ai_edition(
             "theme": brief.theme,
             "hn_points": main_article.hn_points if main_article else None,
             "score": round(brief.score, 3),
-            "what_happened": brief.what_happened,
+            "what_happened": summary,
             "why_it_matters": why,
             "watch_next": watch,
             # A flattened summary, for the syndication helpers shared with
             # the weekly digest (_stories_html renders a single paragraph).
-            "summary": brief.what_happened,
+            "summary": summary,
             "summary_source_url": url if brief.what_happened else "",
         }
+        if title != brief.title:
+            entry["source_title"] = brief.title
         if brief.what_happened_evidence:
             entry["what_happened_evidence"] = list(brief.what_happened_evidence)
         if why_references:

@@ -328,7 +328,8 @@ def _updated(edition: dict[str, Any]) -> str:
     ``+00:00``; both parse, and anything unusable falls back to the week itself so a
     malformed archive entry cannot break the whole feed.
     """
-    raw = str(edition.get("generated_at") or "")
+    # A corrected issue keeps the original curation cutoff for source dating.
+    raw = str(edition.get("revised_at") or edition.get("generated_at") or "")
     try:
         moment = datetime.fromisoformat(raw)
     except ValueError:

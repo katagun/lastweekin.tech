@@ -38,7 +38,7 @@ from lastweekintech.download import fetch_public
 from lastweekintech.evidence import source_citations, supported_analysis, supported_note
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
-from lastweekintech.quality import assess_summary
+from lastweekintech.quality import assess_summary, repeats, split_sentences
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
@@ -48,7 +48,9 @@ from lastweekintech.text import (
     article_url,
     contains_category_terms,
     count_category_terms,
+    display_headline,
     normalize_url,
+    roundup_title,
 )
 from lastweekintech.validation import BLOCKING_CHECKS
 
@@ -587,9 +589,9 @@ def _recently_published(
             key = normalize_url(str(entry.get("url") or ""))
             if key:
                 urls.add(key)
-            title = entry.get("title")
-            if isinstance(title, str) and title.strip():
-                titles.append(title)
+            for title in (entry.get("title"), entry.get("source_title")):
+                if isinstance(title, str) and title.strip():
+                    titles.append(title)
 
     return urls, titles
 
@@ -905,7 +907,9 @@ def build_digest(
     record.articles_before_dedupe = len(feed_articles) + len(hn_articles)
 
     with record.stage("dedupe"):
-        articles = dedupe_articles(feed_articles + hn_articles)
+        articles = [
+            a for a in dedupe_articles(feed_articles + hn_articles) if not roundup_title(a.title)
+        ]
         hn.merge_hn_points(articles, hn_articles)
     record.articles_after_dedupe = len(articles)
 
@@ -1011,11 +1015,29 @@ def build_digest(
             )
 
     digest = Digest(stories=selected, intro=intro, intro_evidence=intro_evidence)
-    if isinstance(editor, editorial.Editor) and (not intro or any(not s.why for s in selected)):
-        with record.stage("editorial_repair"):
-            editor.repair(digest)
     with record.stage("summarize"):
         digest.stories = summarize_stories(selected, summarizer, metrics=record)
+    summaries = [sentence for story in selected for sentence in split_sentences(story.summary)]
+    for story in selected:
+        if story.why and any(
+            repeats(story.why, sentence) for sentence in split_sentences(story.summary)
+        ):
+            story.why, story.why_evidence = None, ()
+    if digest.intro:
+        kept = [
+            (sentence, ref)
+            for sentence, ref in zip(
+                split_sentences(digest.intro), digest.intro_evidence, strict=True
+            )
+            if not any(repeats(sentence, summary) for summary in summaries)
+        ]
+        digest.intro = " ".join(sentence for sentence, _ in kept) or None
+        digest.intro_evidence = tuple(ref for _, ref in kept)
+    if isinstance(editor, editorial.Editor) and (
+        not digest.intro or any(not s.why for s in selected)
+    ):
+        with record.stage("editorial_repair"):
+            editor.repair(digest)
     return digest
 
 
@@ -1037,7 +1059,7 @@ def build_edition(
         sources = sorted({a.source for a in story.articles})
         entries.append({
             "rank": rank,
-            "title": story.title,
+            "title": display_headline(story.title, main_article.source if main_article else ""),
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
@@ -1050,6 +1072,8 @@ def build_edition(
             "why": (story.why or "") if story.why_evidence else "",
             "consensus": story.consensus,
         })
+        if entries[-1]["title"] != story.title:
+            entries[-1]["source_title"] = story.title
         if story.why and story.why_evidence:
             entries[-1]["why_evidence"] = [asdict(reference) for reference in story.why_evidence]
 

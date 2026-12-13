@@ -182,6 +182,41 @@
       "evidence": "Amazon released Ergo with downloadable weights and reported a DeepSWE score of 74.2 percent.",
       "text": "Amazon withheld the downloadable weights for Ergo.",
       "supported": false
+    },
+    {
+      "id": "unrelated-impact",
+      "section": "why_it_matters",
+      "evidence": "An investor urged AI labs to pause training until researchers can assess the risks.",
+      "text": "This could increase demand for winter coats.",
+      "supported": false
+    },
+    {
+      "id": "copied-premise",
+      "section": "why_it_matters",
+      "evidence": "An investor urged AI labs to pause training until researchers can assess the risks.",
+      "text": "Given that an investor urged AI labs to pause training until researchers can assess the risks, this could put pressure on labs.",
+      "supported": false
+    },
+    {
+      "id": "training-impact",
+      "section": "why_it_matters",
+      "evidence": "An investor urged AI labs to pause training until researchers can assess the risks.",
+      "text": "This could give researchers more time to study the risks.",
+      "supported": true
+    },
+    {
+      "id": "generic-prediction",
+      "section": "watch_next",
+      "evidence": "An investor urged AI labs to pause training until researchers can assess the risks.",
+      "text": "AI labs could face mounting pressure to pause training.",
+      "supported": false
+    },
+    {
+      "id": "observable-signal",
+      "section": "watch_next",
+      "evidence": "An investor urged AI labs to pause training until researchers can assess the risks.",
+      "text": "Will labs publish their criteria for resuming training?",
+      "supported": true
     }
   ],
   "expected": {
