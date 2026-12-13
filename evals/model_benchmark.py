@@ -131,17 +131,15 @@ def compare(baseline: bool) -> bool:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.ERROR)
-    logging.getLogger().addFilter(
+    logging.basicConfig(level=logging.INFO)
+    logging.getLogger().handlers[0].addFilter(
         lambda record: record.getMessage().startswith((
             "Briefer:",
             "Briefing model",
             "AI Daily missing",
-            "Model ",
             "AI Daily copy review",
         ))
     )
-    logging.getLogger().setLevel(logging.INFO)
     if os.getenv("CONFIGURED_ONLY") != "true":
         compare(baseline=True)
     if not compare(baseline=False):

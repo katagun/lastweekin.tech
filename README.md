@@ -249,8 +249,9 @@ fall back to Gemini. The separate Perplexity search stage is unchanged.
 Set `editor.repair_model`, `ai_daily.briefing.repair_model` and
 `ai_daily.briefing.review_model` to override the selection models for
 these tasks. OpenRouter editorial responses use strict JSON schemas.
-Weekly summaries use plain prose. Local citation and quality checks
-still apply to both formats.
+The model sees short labels such as `C2S1` for candidate 2, sentence 1.
+The pipeline restores the original evidence IDs before validating citations.
+Weekly summaries use plain prose and pass through local quality checks.
 
 Each entry in the run record's `model_attempts` includes the stage, model,
 outcome and any prompt, completion and reasoning token counts reported by
@@ -262,6 +263,9 @@ For a paid, read-only comparison with Sonnet 5 and Haiku 4.5, run
 `uv run --locked python -m evals.model_benchmark` with `OPENROUTER_API_KEY`
 or enable **benchmark** when manually dispatching **Model availability**.
 Both runs use the same schemas and archived inputs with fallbacks disabled.
+Select **configured_only** to skip the baseline on a rerun. The Daily sample
+requests two to three picks per date from small archived pools. Scheduled
+editions continue to require at least four supported picks.
 This checks a small sample of previously published stories and a deliberate
 role reversal. It cannot measure selection recall or predict full edition costs.
 

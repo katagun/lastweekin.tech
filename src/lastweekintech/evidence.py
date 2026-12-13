@@ -20,7 +20,10 @@ MAX_EDITORIAL_ATTEMPTS = 2
 MAX_EDITORIAL_TOKENS = 4000
 NOTE_INSTRUCTIONS = (
     "Use one short sentence with text and evidence_id per note. For an impact, use a "
-    "subject from the citation followed by could, may or might and a specific consequence. "
+    "short subject copied exactly from the citation, followed immediately by could, "
+    "may or might and a specific consequence. After the modal verb, reuse a concrete "
+    "noun from that sentence. Example for a manufacturer cutting processor prices: "
+    "'The manufacturer could attract new processor buyers.' Do not use commas. "
     "For a watch note, ask Will ...? or write Watch whether ... with an observable action. "
     "Use a specific term from the source in the consequence or action. Do not repeat the "
     "premise, add names, figures, deadlines, conjunctions or new factual assertions. "
