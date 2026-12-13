@@ -408,6 +408,52 @@ _AI_PATTERN = _CATEGORY_PATTERNS[AI_CATEGORY]
 _SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]?(?=\s|$)")  # noqa: RUF001 - curly quotes intended
 
 
+# The word immediately before a candidate boundary.
+_WORD_BEFORE = re.compile(r"([A-Za-z][A-Za-z0-9]*)$")
+
+# Abbreviations whose trailing period is not a sentence end. Single letters
+# ("U.S.", "A.I.", initials) are handled separately.
+_ABBREVIATIONS = {
+    "al", "approx", "apr", "aug", "capt", "co", "corp", "dec", "dept", "dr", "eng", "est", "etc",
+    "feb", "fig", "gen", "gov", "inc", "jan", "jr", "jul", "jun", "lt", "ltd", "mar", "mr", "mrs",
+    "ms", "no", "nov", "oct", "prof", "rep", "rev", "sen", "sept", "sep", "sr", "st", "univ", "vs",
+}  # fmt: skip
+
+
+def sentence_ends(text: str) -> list[int]:
+    """Return the offsets just past each real sentence boundary in ``text``."""
+    ends = []
+    for match in _SENTENCE_END.finditer(text):
+        before = _WORD_BEFORE.search(text[: match.start()])
+        if before:
+            word = before.group(1)
+            # "Inc." and single letters ("U.S.", initials) keep their period.
+            if word.lower() in _ABBREVIATIONS or len(word) == 1:
+                continue
+        rest = text[match.end() :].lstrip()
+        # Prose does not start a sentence in lower case; an abbreviation the
+        # list above misses usually does.
+        if rest and rest[0].islower():
+            continue
+        ends.append(match.end())
+    return ends
+
+
+def summary_paragraphs(text: str, *, daily: bool = False) -> list[str]:
+    """Respect the editor's break or divide a dense legacy summary between sentences."""
+    text = text.strip()
+    if not text:
+        return []
+    paragraphs = re.split(r"\n\s*\n", text)
+    if len(paragraphs) > 1 or len(text.split()) < (45 if daily else 60):
+        return paragraphs
+    breaks = [end for end in sentence_ends(text) if end < len(text)]
+    if not breaks:
+        return [text]
+    middle = min(breaks, key=lambda end: abs(2 * end - len(text)))
+    return [text[:middle], text[middle:].lstrip()]
+
+
 def article_url(value: object) -> str:
     """Return an absolute HTTP(S) link that is safe to put in an href."""
     if not isinstance(value, str):

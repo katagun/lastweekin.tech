@@ -48,7 +48,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="{{ root }}index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -77,15 +77,11 @@
       <ol class="story-list" id="stories">
         {% for story in edition.stories %}
         {% set category = story.category | default('', true) | string %}
-        {% set outlets = story.source_count | default(0, true) %}
         {% set signals = [] %}
         {% if story.hn_points %}
         {% set _ = signals.append(
           story.hn_points ~ ' point' ~ ('' if story.hn_points == 1 else 's') ~ ' on Hacker News'
         ) %}
-        {% endif %}
-        {% if outlets > 1 %}
-        {% set _ = signals.append('Covered by ' ~ outlets ~ ' outlets') %}
         {% endif %}
         {% if story.consensus %}
         {% set _ = signals.append('Led the wider press') %}
@@ -102,7 +98,6 @@
                 >{{ category }}</span
               >
               {% endif %}
-              <span class="story-source">{{ story.source }}</span>
             </p>
             <h2 class="story-title">
               {% if story.url %}
@@ -113,20 +108,15 @@
               {{ story.title }}
               {% endif %}
             </h2>
-            {% if story.summary %}
-            <p class="story-summary">{{ story.summary }}</p>
-            {% endif %}
+            {% for paragraph in story.paragraphs | default([story.summary] if story.summary else []) %}
+            <p class="story-summary">{{ paragraph }}</p>
+            {% endfor %}
             {% if story.why %}
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> {{ story.why }}
             </p>
             {% endif %}
             {% include "summary_source.html.jinja" %}
-            {% if signals %}
-            <p class="story-why" {% if story.sources %}title="{{ story.sources | join(', ') }}"{% endif %}>
-              <span class="visually-hidden">Why it made the cut: </span>{{ signals | join(' · ') }}
-            </p>
-            {% endif %}
           </div>
         </li>
         {% endfor %}

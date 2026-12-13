@@ -956,6 +956,7 @@ def build_digest(
 
     with record.stage("select"):
         verdict = None
+        headlines: dict[int, str] = {}
         intro = None
         intro_evidence: tuple[EvidenceReference, ...] = ()
         if editor is not None:
@@ -988,6 +989,7 @@ def build_digest(
             for pick in verdict.picks:
                 story = candidates[pick.n - 1]
                 if id(story) in final:
+                    headlines[id(story)] = pick.headline
                     url, excerpt = editorial.editor_source(story, config.editor.excerpt_chars)
                     citations = source_citations(url, excerpt)
                     why, references = supported_note(
@@ -1040,7 +1042,7 @@ def build_digest(
             editor.repair(digest)
     if isinstance(editor, editorial.Editor) and editor.settings.review_model:
         with record.stage("editorial_review"):
-            editor.review(digest)
+            editor.review(digest, headlines)
         record.summaries = sum(bool(s.summary) for s in selected)
         record.summaries_failed = len(selected) - record.summaries
     return digest
@@ -1064,7 +1066,8 @@ def build_edition(
         sources = sorted({a.source for a in story.articles})
         entries.append({
             "rank": rank,
-            "title": display_headline(story.title, main_article.source if main_article else ""),
+            "title": story.reviewed_headline
+            or display_headline(story.title, main_article.source if main_article else ""),
             "source": main_article.source if main_article else "",
             "sources": sources,
             "source_count": len(sources),
@@ -1077,6 +1080,14 @@ def build_edition(
             "why": (story.why or "") if story.why_evidence else "",
             "consensus": story.consensus,
         })
+        if len(sources) > 1:
+            links: dict[str, str] = {}
+            for article in story.articles:
+                if url := article_url(article.url):
+                    links.setdefault(article.source, url)
+            if main_article and (url := article_url(main_article.url)):
+                links[main_article.source] = url
+            entries[-1]["source_urls"] = links
         if entries[-1]["title"] != story.title:
             entries[-1]["source_title"] = story.title
         if story.why and story.why_evidence:

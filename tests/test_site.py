@@ -8,6 +8,7 @@ from urllib.parse import urljoin, urlsplit
 import pytest
 from conftest import NOW, make_article, make_story
 from jinja2 import Environment, FileSystemLoader, Template
+from lxml import html
 from test_ai_daily import ai_edition
 
 from lastweekintech import ai_daily, pipeline
@@ -120,6 +121,18 @@ class TestGenerateSite:
         generate(tmp_path, [edition(summary="")])
         assert "story-summary" not in (tmp_path / "index.html").read_text()
 
+    @pytest.mark.parametrize("separator", [" ", "\n\n"])
+    def test_summary_paragraphs_keep_the_original_text_in_html_and_atom(self, tmp_path, separator):
+        first = "The U.S. agency reported “progress” on its long-running investigation. " * 4
+        second = "The results include <observations> from a separate team of researchers. " * 4
+        paragraphs = [first.strip(), second.strip()]
+        generate(tmp_path, [edition(summary=separator.join(paragraphs))])
+        page = html.parse(tmp_path / "index.html")
+        assert page.xpath('//p[@class="story-summary"]/text()') == paragraphs
+        feed = html.fromstring((tmp_path / "feed.xml").read_bytes())
+        fragment = html.fragment_fromstring(feed.xpath("string(//content)"), create_parent=True)
+        assert fragment.xpath("//li/p/text()")[-2:] == paragraphs
+
     def test_returns_every_page_it_wrote(self, tmp_path):
         pages = generate(tmp_path, [edition(week="2026-08-10"), edition(week="2026-08-03")])
         assert {p for p in pages if p.suffix == ".html"} == {
@@ -147,6 +160,32 @@ class TestWhyItMadeTheCut:
     def test_reports_hacker_news_traction(self, tmp_path):
         generate(tmp_path, [edition(articles=[make_article(source="WIRED", hn_points=512)])])
         assert "512 points on Hacker News" in (tmp_path / "index.html").read_text()
+
+    def test_source_disclosure_links_each_outlet_and_keeps_the_kicker_clean(self, tmp_path):
+        articles = [
+            make_article(source="WIRED", url="https://wired.com/news"),
+            make_article(source="The Verge", url="https://theverge.com/news"),
+        ]
+        issue = edition(articles=articles)
+        story = issue["stories"][0]
+        story["summary_source_url"] = articles[0].url
+        story["why_evidence"] = [{"url": articles[0].url}]
+        generate(tmp_path, [issue])
+        page = html.parse(tmp_path / "index.html")
+        assert "WIRED" not in page.xpath('string(//p[@class="story-meta"])')
+        assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["WIRED"]
+        assert page.xpath("string(//details/summary)") == "View both sources"
+        assert set(page.xpath("//details//a/@href")) == {a.url for a in articles}
+
+    def test_legacy_or_unsafe_coverage_is_listed_without_making_up_links(self, tmp_path):
+        issue = edition(articles=multi_outlet_story())
+        story = issue["stories"][0]
+        story["source_urls"] = {"Ars Technica": "javascript:alert(1)"}
+        generate(tmp_path, [issue])
+        page = html.parse(tmp_path / "index.html")
+        assert "Ars Technica" in page.xpath("string(//details)")
+        assert "The Verge" in page.xpath("string(//details)")
+        assert page.xpath("//details//a/@href") == [story["url"]]
 
     def test_reports_breadth_of_coverage(self, tmp_path):
         generate(tmp_path, [edition(articles=multi_outlet_story())])

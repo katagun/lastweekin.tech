@@ -62,10 +62,20 @@ the latest edition, `archive/index.html` groups editions by year, and
 `archive/<date>.html` is the permanent URL for a dated edition. Each site
 has its own `feed.xml` and `sitemap.xml`.
 
-New editions include a **Read the source** link below each factual summary
-with a recorded source, on the site and in Atom. In the edition JSON,
-`summary_source_url` identifies the article used to write that summary.
-The headline's `url` may point to different coverage of the same story.
+The Weekly Digest opens with a short overview of several stories. Each summary
+aims for 60–90 words in two paragraphs. The story footer links to the reporting
+and any separate analysis source. Expand **View all sources** to see the other
+outlets. Weekly editions store their article links in `source_urls` when
+multiple outlets covered the story. Older editions may have only outlet names.
+
+AI Daily keeps four or five full-width briefs. Its introduction draws on
+different stories, and each factual account aims for 25–50 words. **Why it
+matters** explains a consequence and **What to watch** identifies a signal to
+follow. Both notes are optional. The same source list uses verified article
+links from `source_verification`, keeping the publisher domains in the archive.
+
+On both sites and in Atom, `summary_source_url` identifies the article used to
+write the summary. The headline's `url` may point to different coverage.
 Intros and analysis are optional. The editorial checks drop a note when its
 source quote is missing from the supplied excerpt or its names, figures, or
 wording fail the evidence checks. These checks screen for common problems.
@@ -249,7 +259,10 @@ The separate Perplexity search stage is unchanged.
 
 After the last repair, Luna checks each intro and note against its own cited
 sentences. Weekly summaries are checked against the excerpt the summarizer
-actually used. Only field IDs can be approved. A failed final check removes
+actually used. A proposed 8–12 word Weekly headline must also pass review
+against the approved summary. Otherwise the site uses the original headline.
+The archive keeps the original in `source_title` when the headline changes.
+Only field IDs can be approved. A failed final check removes
 unapproved text and its evidence links. The Weekly publication gate still
 applies to missing summaries. Daily retains verified facts when a rewrite
 fails review. There is no further generation after the final check.

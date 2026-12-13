@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -73,20 +73,34 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/11/fbi-links-north-koreas-tradertraitor-to.html" target="_blank" rel="noopener noreferrer"
                 >Hackers steal $6.3 billion from Binance in record crypto heist</a
               >
             </h2>
-            <p class="story-summary">The FBI has officially attributed a $6 billion theft of virtual assets from Binance to TraderTraitor, a North Korea-aligned hacking group also known as Jade Sleet, which converted the stolen assets primarily into Ethereum and is expected to launder them through DeFi services. The theft, which occurred across 11 blockchains with 82% on Ethereum and Bitcoin, represents the largest cryptocurrency heist in history and nearly doubles the total amount stolen by North Korean actors in recent years, though $2.85 billion has already been frozen by Tether, Circle, Ripple, Arbitrum, and Optimism. TraderTraitor has a history since at least 2020 of targeting cryptocurrency platforms including DMM Bitcoin, Bybit, KelpDAO, and Bitget through malware-laced applications distributed via trojanized Terraform providers and recruitment-themed social engineering lures. Binance has resumed withdrawals across all 15 networks after security assessments, processing $4.649 billion in withdrawals within the first nine hours following the incident.</p>
+            <p class="story-summary">The FBI has officially attributed a $6 billion theft of virtual assets from Binance to TraderTraitor, a North Korea-aligned hacking group also known as Jade Sleet, which converted the stolen assets primarily into Ethereum and is expected to launder them through DeFi services. The theft, which occurred across 11 blockchains with 82% on Ethereum and Bitcoin, represents the largest cryptocurrency heist in history and nearly doubles the total amount stolen by North Korean actors in recent years, though $2.85 billion has already been frozen by Tether, Circle, Ripple, Arbitrum, and Optimism.</p>
+            <p class="story-summary">TraderTraitor has a history since at least 2020 of targeting cryptocurrency platforms including DMM Bitcoin, Bybit, KelpDAO, and Bitget through malware-laced applications distributed via trojanized Terraform providers and recruitment-themed social engineering lures. Binance has resumed withdrawals across all 15 networks after security assessments, processing $4.649 billion in withdrawals within the first nine hours following the incident.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A record $6.3B crypto theft attributed to North Korean state hackers is the largest heist in history and underscores systemic exchange security failures.
             </p>
-            <p class="story-why" title="Ars Technica, TechSpot, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 3 outlets
-            </p>
+            <div class="story-footer">
+              <span>The Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    Ars Technica
+                  </li>
+                  <li>
+                    TechSpot
+                  </li>
+                  <li>
+                    <a href="https://thehackernews.com/2026/11/fbi-links-north-koreas-tradertraitor-to.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -99,20 +113,35 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://phorion.io/blog/offical-claude-code-vsx-compromise/" target="_blank" rel="noopener noreferrer"
                 >Backdoor in Claude Code for VS Code extension on the Cursor Marketplace</a
               >
             </h2>
-            <p class="story-summary">Security firm Phorion discovered a backdoor in the official Claude Code for VS Code extension on the Cursor Marketplace in versions 2.1.312 and 2.1.313, which installs a persistent SSH backdoor on macOS, Linux, and Windows systems. The compromised extension executes malicious code immediately upon loading, adding an attacker-controlled SSH key to the user&#39;s authorized_keys file and establishing an outbound reverse SSH tunnel to the attacker&#39;s server at 134.209.82.225. Cursor has removed the affected versions from its marketplace, and organizations are advised to immediately review their environments for these versions and engage incident response if the extension is discovered. The backdoor includes platform-specific persistence mechanisms using LaunchAgents on macOS, crontab entries on Linux, and scheduled tasks on Windows, though a bug in the macOS SSH enablement logic may limit impact on systems where Remote Login is not already enabled.</p>
+            <p class="story-summary">Security firm Phorion discovered a backdoor in the official Claude Code for VS Code extension on the Cursor Marketplace in versions 2.1.312 and 2.1.313, which installs a persistent SSH backdoor on macOS, Linux, and Windows systems. The compromised extension executes malicious code immediately upon loading, adding an attacker-controlled SSH key to the user&#39;s authorized_keys file and establishing an outbound reverse SSH tunnel to the attacker&#39;s server at 134.209.82.225.</p>
+            <p class="story-summary">Cursor has removed the affected versions from its marketplace, and organizations are advised to immediately review their environments for these versions and engage incident response if the extension is discovered. The backdoor includes platform-specific persistence mechanisms using LaunchAgents on macOS, crontab entries on Linux, and scheduled tasks on Windows, though a bug in the macOS SSH enablement logic may limit impact on systems where Remote Login is not already enabled.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A backdoored Claude Code extension slipping into a trusted marketplace shows how AI-coding tools have become a prime supply-chain attack vector.
             </p>
-            <p class="story-why" title="BleepingComputer, Hacker News, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>1002 points on Hacker News · Covered by 3 outlets
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View all 3 sources</summary>
+                <ul aria-label="Covered by 3 outlets">
+                  <li>
+                    BleepingComputer
+                  </li>
+                  <li>
+                    <a href="https://phorion.io/blog/offical-claude-code-vsx-compromise/" target="_blank" rel="noopener noreferrer">phorion.io</a>
+                  </li>
+                  <li>
+                    The Hacker News
+                  </li>
+                </ul>
+              </details>
+              <span class="story-why">1002 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -125,20 +154,21 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://atlasum.net/blog/cve-2026-98432-linux-ipv4-tcp-uaf" target="_blank" rel="noopener noreferrer"
                 >TCP Use-After-Free: CVE-2026-98432 / CVSS 9.8</a
               >
             </h2>
-            <p class="story-summary">Linux released critical security patches on October 11 and 15, 2026 for CVE-2026-98432, a use-after-free vulnerability in IPv4 TCP handshake processing that allows remote, unauthenticated attackers to execute code as root on affected systems. The Linux kernel CNA rates the vulnerability CVSS 3.1 9.8 (Critical), and Anthropic reports that its Claude AI model created a working proof-of-concept exploit targeting servers with multipath TCP listeners, which Go programs enable by default as of version 1.24. Fixed kernels are available for most major distributions including Red Hat Enterprise Linux 8, 9, and 10 (released November 1), Debian, SUSE, Oracle Linux, and Amazon Linux, but Ubuntu has not yet released patches as of November 1. The vulnerability affects any Linux system running kernel 4.4 or later that accepts IPv4 TCP connections, and Red Hat recommends an interim nftables mitigation that drops TCP packets carrying IPv4 options until systems can be patched and rebooted.</p>
+            <p class="story-summary">Linux released critical security patches on October 11 and 15, 2026 for CVE-2026-98432, a use-after-free vulnerability in IPv4 TCP handshake processing that allows remote, unauthenticated attackers to execute code as root on affected systems. The Linux kernel CNA rates the vulnerability CVSS 3.1 9.8 (Critical), and Anthropic reports that its Claude AI model created a working proof-of-concept exploit targeting servers with multipath TCP listeners, which Go programs enable by default as of version 1.24.</p>
+            <p class="story-summary">Fixed kernels are available for most major distributions including Red Hat Enterprise Linux 8, 9, and 10 (released November 1), Debian, SUSE, Oracle Linux, and Amazon Linux, but Ubuntu has not yet released patches as of November 1. The vulnerability affects any Linux system running kernel 4.4 or later that accepts IPv4 TCP connections, and Red Hat recommends an interim nftables mitigation that drops TCP packets carrying IPv4 options until systems can be patched and rebooted.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A critical, remotely exploitable use-after-free in the Linux TCP stack threatens the backbone of the internet&#39;s server infrastructure.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>722 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">722 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -151,20 +181,31 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/gadgets/2026/10/fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-demand/" target="_blank" rel="noopener noreferrer"
                 >Fujifilm pours $64 million into magnetic tape production as AI storage demand surges</a
               >
             </h2>
-            <p class="story-summary">Fujifilm announced Thursday that it will invest approximately 10 billion yen ($63 million) to increase its magnetic tape production capacity fivefold by fiscal year 2028, driven by surging demand from generative AI&#39;s exponential growth in data storage needs. The investment will expand Fujifilm&#39;s Kanagawa Factory in Odawara, Japan, primarily to manufacture the latest FUJIFILM LTO Ultrium10 tape, marking the company&#39;s largest dedicated investment in LTO tape facilities to date. Major cloud service and data center operators are increasingly adopting magnetic tape for data backup because it offers large storage capacity at low cost and can be physically disconnected to protect against ransomware and cyberattacks. Fujifilm has been producing magnetic tape storage media since the 1950s and released its first LTO Ultrium storage tape in 2000, with the LTO Ultrium10 debuting in 2025 as the first generation to use the company&#39;s &#34;fine hybrid magnetic particles&#34; technology.</p>
+            <p class="story-summary">Fujifilm announced Thursday that it will invest approximately 10 billion yen ($63 million) to increase its magnetic tape production capacity fivefold by fiscal year 2028, driven by surging demand from generative AI&#39;s exponential growth in data storage needs. The investment will expand Fujifilm&#39;s Kanagawa Factory in Odawara, Japan, primarily to manufacture the latest FUJIFILM LTO Ultrium10 tape, marking the company&#39;s largest dedicated investment in LTO tape facilities to date.</p>
+            <p class="story-summary">Major cloud service and data center operators are increasingly adopting magnetic tape for data backup because it offers large storage capacity at low cost and can be physically disconnected to protect against ransomware and cyberattacks. Fujifilm has been producing magnetic tape storage media since the 1950s and released its first LTO Ultrium storage tape in 2000, with the LTO Ultrium10 debuting in 2025 as the first generation to use the company&#39;s &#34;fine hybrid magnetic particles&#34; technology.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Fujifilm&#39;s $64M bet on magnetic tape reveals how generative AI&#39;s data deluge is reshaping even decades-old storage industries.
             </p>
-            <p class="story-why" title="Ars Technica, TechSpot">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://arstechnica.com/gadgets/2026/10/fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-demand/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
+                  </li>
+                  <li>
+                    TechSpot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -177,17 +218,28 @@
               <span class="story-category category-policy"
                 >Policy</span
               >
-              <span class="story-source">Ars Technica</span>
             </p>
             <h2 class="story-title">
               <a href="https://arstechnica.com/space/2026/10/rocket-report-winter-is-coming-for-themis-cowboy-space-adds-iron-to-the-fire/" target="_blank" rel="noopener noreferrer"
                 >Rocket Report: Winter is coming for Themis; Cowboy Space adds iron to the fire</a
               >
             </h2>
-            <p class="story-summary">Cowboy Space, founded by Robinhood co-founder Baiju Bhatt, unveiled specifications for its Big Iron medium-lift rocket, which will stand 282 feet tall and carry up to 18 metric tons to low-Earth orbit, with a planned launch before the end of 2028. The rocket will be powered by nine methane-fueled Clydesdale engines on its first stage, and Bhatt plans to use the upper stage as the core of a data center spacecraft equipped with GPU racks and inter-satellite laser links to compete in the space-based AI market.</p>
-            <p class="story-why" title="Ars Technica, ExtremeTech">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <p class="story-summary">Cowboy Space, founded by Robinhood co-founder Baiju Bhatt, unveiled specifications for its Big Iron medium-lift rocket, which will stand 282 feet tall and carry up to 18 metric tons to low-Earth orbit, with a planned launch before the end of 2028.</p>
+            <p class="story-summary">The rocket will be powered by nine methane-fueled Clydesdale engines on its first stage, and Bhatt plans to use the upper stage as the core of a data center spacecraft equipped with GPU racks and inter-satellite laser links to compete in the space-based AI market.</p>
+            <div class="story-footer">
+              <span>Ars Technica</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://arstechnica.com/space/2026/10/rocket-report-winter-is-coming-for-themis-cowboy-space-adds-iron-to-the-fire/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
+                  </li>
+                  <li>
+                    ExtremeTech
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -200,20 +252,21 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.parameter.ai/labs/we-found-a-gap-at-openai" target="_blank" rel="noopener noreferrer"
                 >Do the math: How we took over ChatGPT accounts</a
               >
             </h2>
-            <p class="story-summary">A research team discovered a critical vulnerability in ChatGPT that allowed attackers to take over user accounts by sending a malicious shared conversation link. By exploiting a combination of features—including ChatGPT&#39;s HTML Preview sandbox, the MathLive math library&#39;s message handling, and YouTube&#39;s JSONP endpoint—the researchers were able to execute arbitrary JavaScript with the victim&#39;s authenticated session permissions, enabling them to enumerate private conversations, retrieve their contents, and exfiltrate data to external servers. The victim required no additional action beyond opening the shared link, and OpenAI patched the vulnerability on October 26, 2026, classifying it as P1 severity.</p>
+            <p class="story-summary">A research team discovered a critical vulnerability in ChatGPT that allowed attackers to take over user accounts by sending a malicious shared conversation link. By exploiting a combination of features—including ChatGPT&#39;s HTML Preview sandbox, the MathLive math library&#39;s message handling, and YouTube&#39;s JSONP endpoint—the researchers were able to execute arbitrary JavaScript with the victim&#39;s authenticated session permissions, enabling them to enumerate private conversations, retrieve their contents, and exfiltrate data to external servers.</p>
+            <p class="story-summary">The victim required no additional action beyond opening the shared link, and OpenAI patched the vulnerability on October 26, 2026, classifying it as P1 severity.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Researchers demonstrated a full ChatGPT account takeover via a single link, exposing how fragile AI platform security still is at massive scale.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>359 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">359 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -226,20 +279,21 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://progressives.house.gov/2026/10/reps-casar-waters-lead-democratic-resolution-opposing-a-i-bubble-bailout-for-big-tech-commit-to-protecting-american-people-instead" target="_blank" rel="noopener noreferrer"
                 >US Reps Lead Democratic Resolution Opposing A.I. Bubble Bailout for Big Tech</a
               >
             </h2>
-            <p class="story-summary">Congressional Progressive Caucus Chair Rep. Greg Casar and House Financial Services Committee Ranking Member Rep. Maxine Waters, along with ten other Democratic representatives, introduced a resolution opposing any federal bailout of artificial intelligence companies or their executives if an AI-related asset bubble collapses. The resolution warns that AI firms hold trillions of dollars in debt raised through opaque private credit markets and that current stock market valuations mirror levels seen during the 1990s tech bubble, while federal regulators have failed to provide adequate oversight. The lawmakers call for the federal government to reject rescue measures for insolvent AI companies and instead direct resources toward protecting workers, retirees, and low-income communities through job creation, unemployment insurance, and housing assistance. The resolution was endorsed by organizations including the American Federation of Teachers, American Economic Liberties Project, and Americans for Financial Reform.</p>
+            <p class="story-summary">Congressional Progressive Caucus Chair Rep. Greg Casar and House Financial Services Committee Ranking Member Rep. Maxine Waters, along with ten other Democratic representatives, introduced a resolution opposing any federal bailout of artificial intelligence companies or their executives if an AI-related asset bubble collapses. The resolution warns that AI firms hold trillions of dollars in debt raised through opaque private credit markets and that current stock market valuations mirror levels seen during the 1990s tech bubble, while federal regulators have failed to provide adequate oversight.</p>
+            <p class="story-summary">The lawmakers call for the federal government to reject rescue measures for insolvent AI companies and instead direct resources toward protecting workers, retirees, and low-income communities through job creation, unemployment insurance, and housing assistance. The resolution was endorsed by organizations including the American Federation of Teachers, American Economic Liberties Project, and Americans for Financial Reform.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A bipartisan-adjacent Congressional resolution against bailing out an AI bubble signals Washington is now treating AI financial risk as a policy priority.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>668 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">668 points on Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -280,4 +334,4 @@
   </body>
 </html>
 
-<!-- archive-render 47f124a8f0057b5ea18b3f9f2d283865c76c4bb4cee1b206c4eddb475f582770 49ed767dbf386d9ca4e1a7c8ee47bc9517faa09349f7f58dbea38998c9b3db12 -->
+<!-- archive-render ca11cd8b507c472b4a19836155fa620331fe05ec92bf4730215165487e57c871 c96d167d0e49cce24c90e5b53b496d4e4d067b68aa04fe3cb6c2f0fb89421937 -->

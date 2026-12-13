@@ -250,6 +250,28 @@ class TestBrief:
         assert result.picks[0].why_it_matters == IMPACT
         assert not result.picks[0].watch_next
 
+    def test_repair_replaces_a_two_sentence_intro_about_just_one_pick(self):
+        candidates = pool(2)
+        extra = "The manufacturer introduced a new discount for schools."
+        other = "Retailers extended their delivery schedules for laptop orders."
+        candidates[0].articles[0].content = f"{FACTS} {CONTEXT} {extra}"
+        candidates[1].articles[0].content = f"{FACTS} {other}"
+        _, first, duplicate = brief_citations("story 0", candidates[0].articles[0], 600)
+        _, second = brief_citations("story 1", candidates[1].articles[0], 600)
+        selection = verdict_for(1, 2)
+        selection["intro"] = [first, duplicate]
+
+        def complete(model, messages, max_tokens):
+            data = json.loads(messages[1]["content"])
+            if "candidates" in data:
+                return Completion(json.dumps(selection))
+            assert data["needs_intro"]
+            return Completion(json.dumps({"intro": [first, second], "picks": []}))
+
+        result = Briefer(AiBriefingSettings(), complete=complete).brief(candidates, 2, 2, 0, [])
+        assert result.intro == f"{CONTEXT} {other}"
+        assert result.intro_evidence == (first, second)
+
     def test_does_not_request_editorial_repair_for_a_complete_briefing(self):
         calls = []
 

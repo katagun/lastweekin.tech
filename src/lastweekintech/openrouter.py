@@ -72,7 +72,7 @@ _SCHEMAS = {
     "daily_final_review": _object(approved=_array(_STRING)),
     "weekly_final_review": _object(approved=_array(_STRING)),
     "weekly_selection": _object(
-        intro=_array(_NOTE), picks=_array(_object(n=_INTEGER, why=_array(_NOTE)))
+        intro=_array(_NOTE), picks=_array(_object(n=_INTEGER, headline=_STRING, why=_array(_NOTE)))
     ),
     "weekly_repair": _object(intro=_array(_STRING), picks=_array(_object(n=_INTEGER, why=_NOTE))),
     "daily_selection": _object(

@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 
 from lastweekintech.domain import Story
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
+from lastweekintech.text import sentence_ends
 
 # Placeholder text emitted by earlier versions of the pipeline, and the length
 # below which a "summary" is a fragment. These live here rather than in the
@@ -155,26 +156,9 @@ class QualityReport:
 # Text primitives
 # --------------------------------------------------------------------------- #
 
-# Sentence terminator, optionally followed by a closing quote or bracket, that
-# is followed by whitespace or the end of the text. Same shape as
-# ``text._SENTENCE_END``; kept here because this module also needs the match
-# positions to look either side of the boundary.
-_SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]?(?=\s|$)")  # noqa: RUF001 - curly quotes intended
-
-# The word immediately before a candidate boundary.
-_WORD_BEFORE = re.compile(r"([A-Za-z][A-Za-z0-9]*)$")
-
 # A trailing ellipsis is an explicit truncation marker even though it ends in a
 # period the sentence splitter would happily accept.
 _TRAILING_ELLIPSIS = re.compile(r"(?:\.\s*\.\s*\.|…)[\"'”’)\]]?\s*$")  # noqa: RUF001
-
-# Abbreviations whose trailing period is not a sentence end. Single letters
-# ("U.S.", "A.I.", initials) are handled separately.
-_ABBREVIATIONS = {
-    "al", "approx", "apr", "aug", "capt", "co", "corp", "dec", "dept", "dr", "eng", "est", "etc",
-    "feb", "fig", "gen", "gov", "inc", "jan", "jr", "jul", "jun", "lt", "ltd", "mar", "mr", "mrs",
-    "ms", "no", "nov", "oct", "prof", "rep", "rev", "sen", "sept", "sep", "sr", "st", "univ", "vs",
-}  # fmt: skip
 
 # Words that are capitalised without being names: sentence openers, headline
 # verbs and calendar terms. Everything here is excluded from entity extraction,
@@ -319,25 +303,6 @@ def normalize_text(text: str | None) -> str:
     return flattened
 
 
-def _sentence_ends(text: str) -> list[int]:
-    """Return the offsets just past each real sentence boundary in ``text``."""
-    ends = []
-    for match in _SENTENCE_END.finditer(text):
-        before = _WORD_BEFORE.search(text[: match.start()])
-        if before:
-            word = before.group(1)
-            # "Inc." and single letters ("U.S.", initials) keep their period.
-            if word.lower() in _ABBREVIATIONS or len(word) == 1:
-                continue
-        rest = text[match.end() :].lstrip()
-        # Prose does not start a sentence in lower case; an abbreviation the
-        # list above misses usually does.
-        if rest and rest[0].islower():
-            continue
-        ends.append(match.end())
-    return ends
-
-
 def split_sentences(text: str | None) -> list[str]:
     """Split ``text`` into its *complete* sentences.
 
@@ -351,7 +316,7 @@ def split_sentences(text: str | None) -> list[str]:
 
     sentences = []
     start = 0
-    for end in _sentence_ends(stripped):
+    for end in sentence_ends(stripped):
         sentence = stripped[start:end].strip()
         if sentence:
             sentences.append(sentence)
@@ -364,7 +329,7 @@ def trailing_fragment(text: str | None) -> str:
     stripped = normalize_text(text).strip()
     if not stripped:
         return ""
-    ends = _sentence_ends(stripped)
+    ends = sentence_ends(stripped)
     return stripped[ends[-1] :].strip() if ends else stripped
 
 

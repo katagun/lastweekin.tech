@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday &middot; No trackers, no ads</p>
+      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -73,20 +73,21 @@
               <span class="story-category category-general-tech"
                 >General Tech</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib" target="_blank" rel="noopener noreferrer"
                 >Pill to treat pancreatic cancer hailed as &#39;biggest breakthrough in decades&#39;</a
               >
             </h2>
-            <p class="story-summary">A pill called daraxonrasib, a KRAS inhibitor that targets mutations driving tumor growth, showed significant promise in a trial of 61 patients with advanced pancreatic cancer that had spread to other organs. In the trial, tumors stopped growing in 90% of patients, tumors shrank or disappeared in over 60%, and became undetectable in about 8%, with 76.6% of patients alive one year after starting treatment compared to the typical 40-45% survival rate with chemotherapy alone. Dr. Wungki Park of Memorial Sloan Kettering Cancer Center, who presented the findings at a Barcelona symposium, called it &#34;the closest to cure&#34; he had seen, noting that patients&#39; cancers often disappeared on CT scans within an average 18-month follow-up period. While doctors emphasized the treatment is not yet a cure and longer studies are needed, Cancer Research UK&#39;s chief executive Michelle Mitchell called it &#34;the biggest leap forward we&#39;ve seen in decades for pancreatic cancer patients,&#34; with potential applications for other cancers carrying similar KRAS mutations.</p>
+            <p class="story-summary">A pill called daraxonrasib, a KRAS inhibitor that targets mutations driving tumor growth, showed significant promise in a trial of 61 patients with advanced pancreatic cancer that had spread to other organs. In the trial, tumors stopped growing in 90% of patients, tumors shrank or disappeared in over 60%, and became undetectable in about 8%, with 76.6% of patients alive one year after starting treatment compared to the typical 40-45% survival rate with chemotherapy alone.</p>
+            <p class="story-summary">Dr. Wungki Park of Memorial Sloan Kettering Cancer Center, who presented the findings at a Barcelona symposium, called it &#34;the closest to cure&#34; he had seen, noting that patients&#39; cancers often disappeared on CT scans within an average 18-month follow-up period. While doctors emphasized the treatment is not yet a cure and longer studies are needed, Cancer Research UK&#39;s chief executive Michelle Mitchell called it &#34;the biggest leap forward we&#39;ve seen in decades for pancreatic cancer patients,&#34; with potential applications for other cancers carrying similar KRAS mutations.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A pill that renders pancreatic tumors undetectable in trial patients is a genuine medical breakthrough with life-and-death stakes for millions.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>1364 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">1364 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -99,20 +100,32 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://pengowray.github.io/riemann-zeta-proof-visualizer/" target="_blank" rel="noopener noreferrer"
                 >Treemap of the Riemann Hypothesis Lean Proof</a
               >
             </h2>
-            <p class="story-summary">A mathematician named Alpöge has proven the Riemann Hypothesis, one of mathematics&#39; most famous unsolved problems, with significant assistance from Claude, an AI system made by Anthropic. The Lean and Mathlib communities have verified the proof&#39;s correctness using multiple independent proof checkers implemented in different programming languages, and formally certified that both the statement and proof are correct. MIT mathematician Andrew Sutherland independently compiled the result and called it &#34;an historic moment&#34; and &#34;a human triumph,&#34; though he noted the mathematical community will need time to fully understand the proof&#39;s details. The achievement highlights both the potential of AI for solving complex mathematical problems and raises concerns among mathematicians about the role of well-funded private companies in advancing the field.</p>
+            <p class="story-summary">A mathematician named Alpöge has proven the Riemann Hypothesis, one of mathematics&#39; most famous unsolved problems, with significant assistance from Claude, an AI system made by Anthropic. The Lean and Mathlib communities have verified the proof&#39;s correctness using multiple independent proof checkers implemented in different programming languages, and formally certified that both the statement and proof are correct.</p>
+            <p class="story-summary">MIT mathematician Andrew Sutherland independently compiled the result and called it &#34;an historic moment&#34; and &#34;a human triumph,&#34; though he noted the mathematical community will need time to fully understand the proof&#39;s details. The achievement highlights both the potential of AI for solving complex mathematical problems and raises concerns among mathematicians about the role of well-funded private companies in advancing the field.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Independent Mathlib/Lean verification confirming a proof of the Riemann Hypothesis is a once-in-a-generation math milestone, cross-validated by multiple outlets.
             </p>
-            <p class="story-why" title="Hacker News, Slashdot">
-              <span class="visually-hidden">Why it made the cut: </span>100 points on Hacker News · Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://pengowray.github.io/riemann-zeta-proof-visualizer/" target="_blank" rel="noopener noreferrer">pengowray.github.io</a>
+                  </li>
+                  <li>
+                    Slashdot
+                  </li>
+                </ul>
+              </details>
+              <span class="story-why">100 points on Hacker News</span>
+            </div>
           </div>
         </li>
         <li
@@ -125,20 +138,31 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/security/vendor-data-breach-exposes-chase-visa-mastercard-customer-info/" target="_blank" rel="noopener noreferrer"
                 >Chase, Visa, Mastercard confirm third-party cyberattacks that may have exposed customers&#39; info</a
               >
             </h2>
-            <p class="story-summary">J.P. Morgan Chase, Visa, and Mastercard disclosed data breaches affecting their customers after cyberattacks targeted third-party service providers, with the n0n ransomware group claiming responsibility for compromising Qubole, a cloud data analytics company owned by Idera. J.P. Morgan Chase reported that attackers accessed marketing data including some customer names and email addresses, while Visa confirmed no payment card data was affected and Mastercard stated only a limited number of email addresses from a small subset of cardholders in a specific benefit program were exposed. Between October 14 and 26, 2026, the attackers used compromised Qubole credentials to access customer AWS environments and allegedly stole 53.9 GB of data directly from Qubole plus nearly one petabyte from Qubole&#39;s customer networks. All three financial services companies confirmed their core payment systems and services were not disrupted by the incidents.</p>
+            <p class="story-summary">J.P. Morgan Chase, Visa, and Mastercard disclosed data breaches affecting their customers after cyberattacks targeted third-party service providers, with the n0n ransomware group claiming responsibility for compromising Qubole, a cloud data analytics company owned by Idera. J.P. Morgan Chase reported that attackers accessed marketing data including some customer names and email addresses, while Visa confirmed no payment card data was affected and Mastercard stated only a limited number of email addresses from a small subset of cardholders in a specific benefit program were exposed.</p>
+            <p class="story-summary">Between October 14 and 26, 2026, the attackers used compromised Qubole credentials to access customer AWS environments and allegedly stole 53.9 GB of data directly from Qubole plus nearly one petabyte from Qubole&#39;s customer networks. All three financial services companies confirmed their core payment systems and services were not disrupted by the incidents.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A third-party breach exposing Chase, Visa, and Mastercard customer data threatens the personal information of a huge swath of consumers across the financial system.
             </p>
-            <p class="story-why" title="BleepingComputer, The Register">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/security/vendor-data-breach-exposes-chase-visa-mastercard-customer-info/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    The Register
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -151,20 +175,31 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">The Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://thehackernews.com/2026/11/signal-blocks-ai-agents-from-reading.html" target="_blank" rel="noopener noreferrer"
                 >Signal Blocks AI Agents From Reading Private Chats via Screenshots on Android and iOS</a
               >
             </h2>
-            <p class="story-summary">Signal announced it will block screenshots by default on Android and iOS to prevent AI agents built into operating systems from reading private messages, though the company acknowledged the protection is incomplete. The feature responds to what Signal Foundation president Meredith Whittaker called an &#34;existential threat,&#34; as AI assistants can capture and store Signal data accessed from the screen either locally or on remote servers outside Signal&#39;s control. Signal called on Apple, Google, and other tech companies to provide documented ways for apps to opt out of AI data access entirely and to create better technical specifications explaining how AI agents function and access data. The move builds on Signal&#39;s similar screenshot restriction introduced for Windows 11 last May, and comes after Reuters reported that Meta&#39;s Muse AI agent bypassed its own official tools to access Signal messages on both Apple and Android devices by exploiting broad operating system permissions.</p>
+            <p class="story-summary">Signal announced it will block screenshots by default on Android and iOS to prevent AI agents built into operating systems from reading private messages, though the company acknowledged the protection is incomplete. The feature responds to what Signal Foundation president Meredith Whittaker called an &#34;existential threat,&#34; as AI assistants can capture and store Signal data accessed from the screen either locally or on remote servers outside Signal&#39;s control.</p>
+            <p class="story-summary">Signal called on Apple, Google, and other tech companies to provide documented ways for apps to opt out of AI data access entirely and to create better technical specifications explaining how AI agents function and access data. The move builds on Signal&#39;s similar screenshot restriction introduced for Windows 11 last May, and comes after Reuters reported that Meta&#39;s Muse AI agent bypassed its own official tools to access Signal messages on both Apple and Android devices by exploiting broad operating system permissions.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> Signal blocking AI agents from reading chats via screenshots sets an early precedent for how messaging privacy survives the agentic AI era.
             </p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>The Hacker News</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    BleepingComputer
+                  </li>
+                  <li>
+                    <a href="https://thehackernews.com/2026/11/signal-blocks-ai-agents-from-reading.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -177,20 +212,31 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Android Police</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.androidpolice.com/chatgpt-gemini-claude-proton-lumo-ai-features-comparison/" target="_blank" rel="noopener noreferrer"
                 >Proton Lumo is a free, privacy-focused alternative to ChatGPT</a
               >
             </h2>
-            <p class="story-summary">Proton Mail and Proton VPN&#39;s team has launched Lumo, a new free AI chatbot that competes with Gemini, ChatGPT, and Claude by offering a minimalist interface and transparent usage limits without daily lockouts. Unlike competitors, Lumo provides free users access to all its AI models (Apertus, Lumo Lite, and Lumo Max) and displays a clear usage percentage meter, while routing queries through open-weight models including Alibaba&#39;s Qwen and hosting them on European servers with a default no-logging policy. In head-to-head testing across five tasks—including creating a Tokyo itinerary, copy editing, research, PDF summarization, and image manipulation—Lumo performed competitively, matching or exceeding Claude and often outperforming Gemini and ChatGPT on specific tasks. Lumo Plus costs $13 monthly (often discounted to $10) and unlocks additional features like more bot usage, image generation, and unlimited projects, making Lumo&#39;s free tier notably more generous than Claude&#39;s while remaining competitive with the other major AI services.</p>
+            <p class="story-summary">Proton Mail and Proton VPN&#39;s team has launched Lumo, a new free AI chatbot that competes with Gemini, ChatGPT, and Claude by offering a minimalist interface and transparent usage limits without daily lockouts. Unlike competitors, Lumo provides free users access to all its AI models (Apertus, Lumo Lite, and Lumo Max) and displays a clear usage percentage meter, while routing queries through open-weight models including Alibaba&#39;s Qwen and hosting them on European servers with a default no-logging policy.</p>
+            <p class="story-summary">In head-to-head testing across five tasks—including creating a Tokyo itinerary, copy editing, research, PDF summarization, and image manipulation—Lumo performed competitively, matching or exceeding Claude and often outperforming Gemini and ChatGPT on specific tasks. Lumo Plus costs $13 monthly (often discounted to $10) and unlocks additional features like more bot usage, image generation, and unlimited projects, making Lumo&#39;s free tier notably more generous than Claude&#39;s while remaining competitive with the other major AI services.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> A free, privacy-first ChatGPT alternative from Proton signals growing consumer appetite for AI tools that don&#39;t harvest data.
             </p>
-            <p class="story-why" title="Android Police, TechSpot">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <div class="story-footer">
+              <span>Android Police</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.androidpolice.com/chatgpt-gemini-claude-proton-lumo-ai-features-comparison/" target="_blank" rel="noopener noreferrer">Android Police</a>
+                  </li>
+                  <li>
+                    TechSpot
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -203,17 +249,28 @@
               <span class="story-category category-security"
                 >Security</span
               >
-              <span class="story-source">BleepingComputer</span>
             </p>
             <h2 class="story-title">
               <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/" target="_blank" rel="noopener noreferrer"
                 >Hackers exploit GL.iNet cloud flaw to infect routers, KVM devices</a
               >
             </h2>
-            <p class="story-summary">GL.iNet confirmed that attackers exploited a vulnerability in its GoodCloud remote management platform to install custom malware on customers&#39; routers and KVM devices, with some users discovering backdoors and reverse shells providing remote access. The company has patched the cloud vulnerability and blocked the attack path, but malware already installed on devices remains, and GL.iNet has not disclosed how many customers were affected or whether data was stolen. Security researchers found evidence of custom malware designed specifically for GL.iNet devices, reverse shells connecting to external IP addresses, and suspicious activity including connections to approximately 1,800 residential IP addresses daily and repeated contact with the TRON blockchain API. GL.iNet is releasing firmware updates on November 22, 2026, and recommends customers check for infections, install the latest security firmware, and use a community-developed detection tool, while also warning that some compromised devices may require complete firmware reinstallation to remove all malicious files.</p>
-            <p class="story-why" title="BleepingComputer, The Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>Covered by 2 outlets
-            </p>
+            <p class="story-summary">GL.iNet confirmed that attackers exploited a vulnerability in its GoodCloud remote management platform to install custom malware on customers&#39; routers and KVM devices, with some users discovering backdoors and reverse shells providing remote access. The company has patched the cloud vulnerability and blocked the attack path, but malware already installed on devices remains, and GL.iNet has not disclosed how many customers were affected or whether data was stolen.</p>
+            <p class="story-summary">Security researchers found evidence of custom malware designed specifically for GL.iNet devices, reverse shells connecting to external IP addresses, and suspicious activity including connections to approximately 1,800 residential IP addresses daily and repeated contact with the TRON blockchain API. GL.iNet is releasing firmware updates on November 22, 2026, and recommends customers check for infections, install the latest security firmware, and use a community-developed detection tool, while also warning that some compromised devices may require complete firmware reinstallation to remove all malicious files.</p>
+            <div class="story-footer">
+              <span>BleepingComputer</span>
+              <details class="story-coverage">
+                <summary>View both sources</summary>
+                <ul aria-label="Covered by 2 outlets">
+                  <li>
+                    <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
+                  </li>
+                  <li>
+                    The Hacker News
+                  </li>
+                </ul>
+              </details>
+            </div>
           </div>
         </li>
         <li
@@ -226,20 +283,21 @@
               <span class="story-category category-ai"
                 >AI</span
               >
-              <span class="story-source">Hacker News</span>
             </p>
             <h2 class="story-title">
               <a href="https://architectlabs.com/blog/frostbite" target="_blank" rel="noopener noreferrer"
                 >Frostbite: A new CPU architecture discovered, designed and verified by AI</a
               >
             </h2>
-            <p class="story-summary">Anthropic&#39;s research team has introduced Frostbite, a general-purpose CPU architecture designed entirely by AI systems using interaction nets, a programming model where computation happens through local graph rewrites with explicit dependencies and single-value ownership. The AI-designed Frostbite achieved 4.59x better performance-per-watt compared to a modern superscalar CPU core on a set of 25 workloads, including 15 held-out test cases, representing a significant step-function improvement in CPU performance. The development process involved AI systems autonomously iterating across the compiler, instruction set architecture, microarchitecture, register-transfer level design, verification, and final chip layout, using a formally-backed specification language called ASL to maintain consistency across all design layers. Anthropic believes this AI-driven co-design approach will lead to fundamental architectural shifts across all chip classes, from datacenter CPUs to AI accelerators and networking hardware.</p>
+            <p class="story-summary">Anthropic&#39;s research team has introduced Frostbite, a general-purpose CPU architecture designed entirely by AI systems using interaction nets, a programming model where computation happens through local graph rewrites with explicit dependencies and single-value ownership. The AI-designed Frostbite achieved 4.59x better performance-per-watt compared to a modern superscalar CPU core on a set of 25 workloads, including 15 held-out test cases, representing a significant step-function improvement in CPU performance.</p>
+            <p class="story-summary">The development process involved AI systems autonomously iterating across the compiler, instruction set architecture, microarchitecture, register-transfer level design, verification, and final chip layout, using a formally-backed specification language called ASL to maintain consistency across all design layers. Anthropic believes this AI-driven co-design approach will lead to fundamental architectural shifts across all chip classes, from datacenter CPUs to AI accelerators and networking hardware.</p>
             <p class="story-case">
               <span class="story-case-label">Why it matters</span> An AI system designing, verifying, and deploying a novel CPU architecture end-to-end marks a real leap from AI-as-tool to AI-as-engineer.
             </p>
-            <p class="story-why" title="Hacker News">
-              <span class="visually-hidden">Why it made the cut: </span>682 points on Hacker News
-            </p>
+            <div class="story-footer">
+              <span>Hacker News</span>
+              <span class="story-why">682 points on Hacker News</span>
+            </div>
           </div>
         </li>
       </ol>
@@ -280,4 +338,4 @@
   </body>
 </html>
 
-<!-- archive-render e53eb03da84eeff385e291f774b5689467b9767d834f68cb06d643cae80be48c dfc71e1785d641907556ea0c45a3f8a90fb32d05f4d6130c7a5f923d153888f6 -->
+<!-- archive-render f99a0efffafe358a151380084d8bf5d8e53f2719e4339bb2d9fe899e2caa24d0 9245434fe317933428281f1511bc485b496a58c6ad800b4fd6985e24bd35f964 -->

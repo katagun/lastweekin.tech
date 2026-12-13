@@ -1,9 +1,9 @@
 {% if edition.intro %}
 <p class="standfirst">{{ edition.intro }}</p>
-{% if edition.intro_source_urls %}
+{% if edition.intro_sources %}
 <p class="intro-sources">
-  {% for url in edition.intro_source_urls %}
-  <a href="{{ url }}">Source {{ loop.index }}</a>
+  {% for url, label in edition.intro_sources.items() %}
+  <a href="{{ url }}">{{ label }}</a>
   {% endfor %}
 </p>
 {% endif %}
