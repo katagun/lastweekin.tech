@@ -56,6 +56,7 @@ class RunMetrics:
     source_verification_rejected: dict[str, int] = field(default_factory=dict)
     source_publishers: dict[str, int] = field(default_factory=dict)
     source_review: list[dict[str, str]] = field(default_factory=list)
+    archived_source_matches: list[dict[str, str]] = field(default_factory=list)
 
     # Clustering. ``multi_source_stories`` is the one to watch: breadth of
     # coverage is weighted heavily in the ranking but fires rarely, so a run

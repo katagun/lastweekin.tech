@@ -174,7 +174,17 @@ remain a ranking signal. Search can add verified articles, and the consensus
 bonus requires coverage of the same story by two verified publishers.
 Edition JSON records the source checks. The workflow attempt record includes
 publisher counts, rejection reasons, and up to 30 links for manual review
-when a source's date or update could not be confirmed.
+when a source's date or update could not be confirmed. The separate
+`archived_source_matches` list records the latest earlier edition, discovery
+channels and verification outcome for each matching intake URL, even when
+follow-ups are disabled. Matching uses normalized URLs. Reports omit query
+strings and fragments.
+
+AI Daily treats pages marked as collections or search results in JSON-LD
+as discovery sources. It checks up to four links from each publisher's
+structured list, with at most twelve extra downloads per run and no nested
+expansion. Each article needs its own evidence and date. A collection's
+timestamp, votes and search citations never transfer to the articles.
 
 To preview AI Daily follow-ups, copy the bundled config, set
 `ai_daily.follow_ups_enabled` to `true`, and pass the copy with `--config`.
