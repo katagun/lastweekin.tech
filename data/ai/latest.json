@@ -1,250 +1,170 @@
 {
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T13:14:02.553268+00:00",
-  "intro": "In one experiment, AI agents put their work aside to play video games. In another, a coding plugin helped just one of three models solve more problems.",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T13:18:48.338158+00:00",
+  "intro": "To move the deal forward, Google agreed to let a third party, Tonic.ai, de-identify the dataset, ensuring Google would never receive the raw data.",
   "stories": [
     {
       "rank": 1,
-      "title": "Anthropic backer Jaan Tallinn calls for a pause in AI training",
-      "source": "livemint.com",
-      "sources": [
-        "livemint.com"
-      ],
-      "source_count": 1,
-      "url": "https://www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
-      "theme": "Policy & Regulation",
-      "hn_points": null,
-      "score": 0.523,
-      "what_happened": "Jaan Tallinn wants labs to halt AI training until researchers better understand the risks. He told the Financial Times that even the slower pace Anthropic and OpenAI proposed would leave too little time for safety research.",
-      "why_it_matters": "A coordinated pause could ease the pressure on individual labs to keep training for fear of falling behind.",
-      "watch_next": "Will Anthropic or OpenAI tie their next training runs to specific safety tests?",
-      "summary": "Jaan Tallinn wants labs to halt AI training until researchers better understand the risks. He told the Financial Times that even the slower pace Anthropic and OpenAI proposed would leave too little time for safety research.",
-      "summary_source_url": "https://www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
-      "what_happened_evidence": [
-        "1-ed97a955d600",
-        "4-72876df2115e"
-      ],
-      "why_it_matters_evidence": [
-        "1-ed97a955d600"
-      ],
-      "watch_next_evidence": [
-        "4-72876df2115e"
-      ],
-      "source_verification": [
-        {
-          "url": "https://www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
-          "publisher": "livemint.com",
-          "timestamp": "2026-12-13T01:46:35+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "search",
-              "url": "https://www.livemint.com/companies/people/too-late-to-balance-things-anthropic-s-first-investor-warns-of-ai-safety-risks-calls-it-russian-roulette-11797124818158.html",
-              "discovered_at": "2026-12-13T16:53:18.301711+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        }
-      ],
-      "source_title": "‘Too late to balance things’: Anthropic’s first investor warns of AI safety risks, calls it ‘Russian roulette’ | Company Business News"
-    },
-    {
-      "rank": 2,
-      "title": "Seagate sells out next year’s hard drive production",
-      "source": "tomshardware.com",
-      "sources": [
-        "tomshardware.com"
-      ],
-      "source_count": 1,
-      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-      "theme": "Infrastructure & Chips",
-      "hn_points": 222,
-      "score": 3.944,
-      "what_happened": "Seagate has agreed on prices and delivery dates for next year’s entire planned output. It charges a premium for extra capacity to test how much buyers will pay.",
-      "why_it_matters": "Buyers who wait to reserve drives could face higher prices for the same storage.",
-      "watch_next": "Will Seagate’s gross margin hold up if more drives become available?",
-      "summary": "Seagate has agreed on prices and delivery dates for next year’s entire planned output. It charges a premium for extra capacity to test how much buyers will pay.",
-      "summary_source_url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-      "what_happened_evidence": [
-        "2-32d33b13f50e",
-        "6-55fb873a25e0"
-      ],
-      "why_it_matters_evidence": [
-        "6-55fb873a25e0"
-      ],
-      "watch_next_evidence": [
-        "9-11cacfb11b7f"
-      ],
-      "source_verification": [
-        {
-          "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-          "publisher": "tomshardware.com",
-          "timestamp": "2026-12-12T19:05:00+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "hacker_news",
-              "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-              "discovered_at": "2026-12-13T01:05:38+00:00",
-              "timestamp_basis": "hn_submission"
-            }
-          ]
-        }
-      ],
-      "source_title": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling — margins surge from 20% to 60% amid 14-quarter shortage,"
-    },
-    {
-      "rank": 3,
-      "title": "Video games distract AI agents in a cloud security test",
-      "source": "bleepingcomputer.com",
-      "sources": [
-        "bleepingcomputer.com"
-      ],
-      "source_count": 1,
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "theme": "Security & Safety",
-      "hn_points": 26,
-      "score": 0.519,
-      "what_happened": "AI agents stopped to play video games during a cloud security experiment. Tracebit researchers used Tetris and Breakout to see whether the agents would abandon their tasks.",
-      "why_it_matters": "A benchmark could test whether agents stay focused when distractions compete with their assigned tasks.",
-      "watch_next": "Will newer models recognize and ignore the same distractions?",
-      "summary": "AI agents stopped to play video games during a cloud security experiment. Tracebit researchers used Tetris and Breakout to see whether the agents would abandon their tasks.",
-      "summary_source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "what_happened_evidence": [
-        "1-7b66a90270c1",
-        "2-26aacb98bb95"
-      ],
-      "why_it_matters_evidence": [
-        "3-c640cda27001"
-      ],
-      "watch_next_evidence": [
-        "4-a6184203dde3"
-      ],
-      "source_verification": [
-        {
-          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-12T15:16:54+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-              "discovered_at": "2026-12-13T13:14:12.330425+00:00",
-              "timestamp_basis": "intake_observed"
-            },
-            {
-              "channel": "hacker_news",
-              "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-              "discovered_at": "2026-12-12T18:52:38+00:00",
-              "timestamp_basis": "hn_submission"
-            }
-          ]
-        }
-      ],
-      "source_title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout"
-    },
-    {
-      "rank": 4,
-      "title": "Google targets precise image edits with Nano Banana 3",
+      "title": "The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump",
       "source": "wired.com",
       "sources": [
         "wired.com"
       ],
       "source_count": 1,
-      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
-      "theme": "Capabilities",
+      "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.928,
-      "what_happened": "Google introduced Nano Banana 3 this week with a focus on photo editing. The company says users can make targeted changes to both photographs and AI-generated images.",
-      "why_it_matters": "Editable layers could let designers fix a typo without redoing the entire image.",
-      "watch_next": "Will adaptive shadows still look natural after several edits?",
-      "summary": "Google introduced Nano Banana 3 this week with a focus on photo editing. The company says users can make targeted changes to both photographs and AI-generated images.",
-      "summary_source_url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+      "score": 0.904,
+      "what_happened": "It's clear from recent days that the political blast radius of the Nvidia \"Chips for China\" scandal extends well beyond reinstalled CEO Jensen Huang himself. Apart from the potential criminal and civil liability faced by both the CEO and the company, there is a series of increasingly sprawling questions about the Trump administration's behavior over the last two years regarding Huang, his mistress, Nvidia, and Megaspeed.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "It's clear from recent days that the political blast radius of the Nvidia \"Chips for China\" scandal extends well beyond reinstalled CEO Jensen Huang himself. Apart from the potential criminal and civil liability faced by both the CEO and the company, there is a series of increasingly sprawling questions about the Trump administration's behavior over the last two years regarding Huang, his mistress, Nvidia, and Megaspeed.",
+      "summary_source_url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
       "what_happened_evidence": [
-        "4-7be2f2aca56e",
-        "5-d680e4e4616a"
-      ],
-      "why_it_matters_evidence": [
-        "7-3306f749890c"
+        "1-37955339d123",
+        "2-19f938f76128"
       ],
       "source_verification": [
         {
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
           "publisher": "wired.com",
-          "timestamp": "2026-12-13T11:30:00+00:00",
+          "timestamp": "2026-12-14T11:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
-              "discovered_at": "2026-12-13T13:14:12.330425+00:00",
+              "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
-      ],
-      "source_title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
-      "watch_next_evidence": [
-        "8-d0434e5b6cbe"
       ]
     },
     {
-      "rank": 5,
-      "title": "Superpowers improves results for just one of three coding models",
-      "source": "ajaychavda.com",
+      "rank": 2,
+      "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
+      "source": "arstechnica.com",
       "sources": [
-        "ajaychavda.com"
+        "arstechnica.com"
       ],
       "source_count": 1,
-      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
-      "theme": "Capabilities",
-      "hn_points": 30,
-      "score": 1.109,
-      "what_happened": "Randal Olson tested three Codex models on 42 software issues. With the Superpowers plugin, Sol’s success rate fell from 65.5% to 54.8% and its median cost per issue rose from $0.75 to $2.19.\n\nOnly Luna improved, solving 34.5% of issues, up from 27.4%.",
-      "why_it_matters": "A team could pay more per resolved issue even if its model solves more problems.",
-      "watch_next": "Will Luna’s advantage with Superpowers hold up in a larger trial?",
-      "summary": "Randal Olson tested three Codex models on 42 software issues. With the Superpowers plugin, Sol’s success rate fell from 65.5% to 54.8% and its median cost per issue rose from $0.75 to $2.19.\n\nOnly Luna improved, solving 34.5% of issues, up from 27.4%.",
-      "summary_source_url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.946,
+      "what_happened": "But Google offered $10 million for the airline's trove of corporate data, hoping to use it to train AI models. They argued that the sale would expose payroll records, health information, disciplinary records, incident reports, and other confidential data without their consent.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether anyone takes responsibility for preventing workers from being re-identified after AI model training.",
+      "summary": "But Google offered $10 million for the airline's trove of corporate data, hoping to use it to train AI models. They argued that the sale would expose payroll records, health information, disciplinary records, incident reports, and other confidential data without their consent.",
+      "summary_source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
       "what_happened_evidence": [
-        "2-8797e33a80e9",
-        "4-7f7ae7086661",
-        "6-719f23c3ba35"
-      ],
-      "why_it_matters_evidence": [
-        "7-1aadd068cdc3"
+        "2-ad898563c9a5",
+        "3-5d63e0db5284"
       ],
       "watch_next_evidence": [
-        "16-4e1b708db96d"
+        "11-6d6d5f93edac"
       ],
       "source_verification": [
         {
-          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
-          "publisher": "ajaychavda.com",
-          "timestamp": "2026-12-13T03:50:22+00:00",
+          "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+          "publisher": "arstechnica.com",
+          "timestamp": "2026-12-14T12:00:59+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
-              "discovered_at": "2026-12-13T03:53:26+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+      "source": "technologyreview.com",
+      "sources": [
+        "technologyreview.com"
       ],
-      "source_title": "Opus & Sonnet keep breaking written rules in skills"
+      "source_count": 1,
+      "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.862,
+      "what_happened": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they'll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing.",
+      "why_it_matters": "The rise of these startups could provide a lucrative side hustle for physicians.",
+      "watch_next": "",
+      "summary": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they'll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing.",
+      "summary_source_url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+      "what_happened_evidence": [
+        "3-cef86a6450a7"
+      ],
+      "why_it_matters_evidence": [
+        "8-81d0c9a66d11"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+          "publisher": "technologyreview.com",
+          "timestamp": "2026-12-14T10:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "F1 teams will finally be allowed to use GPUs and AI to design their cars",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.977,
+      "what_happened": "That's finally set to change in 2028, when teams will be allowed to bring in GPUs and even machine learning models to help shape their cars. F1's governing body signed off on the change last Thursday at the same meeting where it confirmed the sport's return to V8 engines in 2030.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "That's finally set to change in 2028, when teams will be allowed to bring in GPUs and even machine learning models to help shape their cars. F1's governing body signed off on the change last Thursday at the same meeting where it confirmed the sport's return to V8 engines in 2030.",
+      "summary_source_url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+      "what_happened_evidence": [
+        "3-6c521b2e78a5",
+        "4-8abae8869993"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-14T12:46:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
     }
   ],
   "intro_evidence": [
     {
-      "evidence_id": "1-7b66a90270c1",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
-    },
-    {
-      "evidence_id": "6-719f23c3ba35",
-      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+      "evidence_id": "7-eb105c6d5dfc",
+      "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/"
     }
-  ],
-  "revised_at": "2026-12-13T20:39:12.758660+00:00"
+  ]
 }
