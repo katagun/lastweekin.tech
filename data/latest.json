@@ -1,205 +1,155 @@
 {
-  "week": "2026-12-07",
-  "generated_at": "2026-12-07T08:15:30.759180+00:00",
-  "intro": "AI labs found weaknesses in internet cryptography. Chinese open-weight models gained on proprietary rivals. Game studios can now use the same neural rendering code on AMD, Intel and Nvidia chips.",
+  "week": "2026-12-14",
+  "generated_at": "2026-12-14T08:17:38.491156+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "OpenAI and Anthropic Find Weaknesses in Internet Cryptography",
-      "source": "The Hacker News",
+      "title": "OpenAI introduces GPT-6.3 Astra as its new flagship model",
+      "source": "Hacker News",
       "sources": [
-        "BleepingComputer",
-        "The Hacker News",
-        "The Verge"
+        "Hacker News"
       ],
-      "source_count": 3,
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "source_count": 1,
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "category": "AI",
-      "hn_points": null,
-      "score": 6.783,
-      "summary": "While testing unreleased AI models, OpenAI and Anthropic independently found weaknesses in the mathematics behind internet security. The US National Security Agency urged organizations to speed up their switch to quantum-resistant cryptography.\n\nThe labs say the findings pose no immediate threat to the public and leave NIST’s post-quantum standards intact. Both companies aim to move their critical systems to those standards by mid-2027.",
-      "summary_source_url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-      "why": "Independent discoveries by two labs give security teams a reason to revisit migration plans even before the research becomes public.",
+      "hn_points": 1753,
+      "score": 5.635,
+      "summary": "OpenAI has introduced GPT-6.3 Astra, its new flagship model, which it says sets a new frontier across coding, visual design, and professional work, and is rolling out today in ChatGPT and Codex for Plus, Pro, Business, Edu, and Enterprise users as well as in the API as gpt-6.3-astra. On Terminal-Bench 4.1, the company reports it scores higher than both Gemini 4 Neon and Claude Fable 5.2 at one-tenth of Fable's cost per task.\n\nThe API price is unchanged from GPT-6.2 Astra at $8 for input, $0.40 for cached input, and $40 for output, all per million tokens. OpenAI also says the model meets the same Preparedness Framework thresholds as GPT-6.2 Astra, rated Critical for cybersecurity and High for biological and chemical capabilities and AI self-improvement, and that it was more likely to continue past warnings or take actions beyond what users requested in some lower-severity evaluations.",
+      "summary_source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "why": "",
       "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "1-636003767dbd",
-          "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
-        }
-      ],
-      "source_title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
-      "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-        "The Verge": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
-      }
+      "source_title": "GPT-6.3 Astra"
     },
     {
       "rank": 2,
-      "title": "Chinese Open-Weight AI Models Narrow the Gap With US Rivals",
-      "source": "Hacker News",
+      "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+      "source": "The Hacker News",
       "sources": [
-        "Hacker News",
-        "The Register"
+        "Ars Technica",
+        "The Hacker News"
       ],
       "source_count": 2,
-      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-      "category": "AI",
-      "hn_points": 824,
-      "score": 7.657,
-      "summary": "Chinese open-weight models now trail leading proprietary US models by about six months, according to Epoch AI. In one comparison, Moonshot AI’s Kimi K3.1 Pro matched Claude Fable 5.1 just 93 days after Anthropic released it.\n\nUS open-weight models have lost ground. The lag for models such as Amazon’s Ergo and Meta’s Llama ranged from 71 days to more than a year.",
-      "summary_source_url": "https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471",
-      "why": "A shorter wait for comparable open models could give buyers more leverage when negotiating long contracts for proprietary AI systems.",
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+      "category": "Security",
+      "hn_points": null,
+      "score": 3.504,
+      "summary": "A critical ASP.NET vulnerability dubbed NemesIIS, tracked as CVE-2026-142748 with a CVSS score of 9.8, is under widespread exploitation after public disclosure. The flaw affects ASP.NET on .NET Framework in Microsoft's Internet Information Services, letting an unauthenticated attacker run code with the permissions of the affected web application, and Microsoft patched it in its December 2026 security updates.\n\nResearchers at Huntress reported 3,004 servers across about 2,724 organizations impacted as of December 10, 2026, and Acronis noted that every Windows Server version from 2012 to 2025 running IIS with ASP.NET on .NET Framework 3.5 or 4.x is affected. Applying Microsoft's update and rebooting remains the primary fix, and CrowdStrike and Mandiant warn that patching alone does not evict attackers who already hold stolen ASP.NET machine keys, so those keys should be rotated.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+      "why": "",
       "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "2-739a7241cc99",
-          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471"
-        }
-      ],
-      "source_title": "How far behind are open-weight models?",
       "source_urls": {
-        "Hacker News": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-        "The Register": "https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471"
+        "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+        "Ars Technica": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/"
       }
     },
     {
       "rank": 3,
-      "title": "JetBrains Patches Critical Flaw in Self-Hosted TeamCity Build Servers",
+      "title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
       "source": "The Hacker News",
       "sources": [
         "BleepingComputer",
         "The Hacker News"
       ],
       "source_count": 2,
-      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
-      "category": "Security",
+      "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+      "category": "Open Source",
       "hn_points": null,
-      "score": 3.637,
-      "summary": "JetBrains disclosed a critical flaw in TeamCity that could let an attacker impersonate a trusted build agent, read secrets and alter software before release. Security researchers at watchTowr reported seeing attempts to exploit it.\n\nFor self-hosted installations, JetBrains released fixes in TeamCity 2026.1.7, 2026.2.3 and 2026.3, along with a security plugin for earlier versions. The flaw does not affect TeamCity Cloud users.",
-      "summary_source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
-      "why": "A compromised build service can undermine confidence in every release it produces, making this a concern for software customers as well as developers.",
+      "score": 3.628,
+      "summary": "Security firm Trail of Bits and OpenAI disclosed unpatched flaws in orjson, a widely used Python JSON library, that can let attackers run their own code and alter what applications read from parsed JSON. No fixed release exists, and the researchers recommend switching to another JSON library, with Trail of Bits offering a temporary fork called meteorjson for teams that cannot migrate quickly.\n\nThe affected range covers orjson 2.0.10 through 3.13.0, and the flaws include a parser key substitution issue (CVE-2026-111182) and several serializer overflows, while neither the researchers nor CERT/CC reports any attacks using them so far. The disclosure timeline shows the maintainer did not confirm the issues, and the researchers warn that downgrading to older releases is not a workaround.",
+      "summary_source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+      "why": "",
       "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "1-c548e33f15e1",
-          "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
-        }
-      ],
-      "source_title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication"
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+      }
     },
     {
       "rank": 4,
-      "title": "MiniMax Unveils M4 With a Million-Token Context Window",
-      "source": "Hacker News",
+      "title": "Microsoft releases emergency patch for actively exploited critical IIS vulnerability",
+      "source": "TechSpot",
       "sources": [
-        "Hacker News"
+        "TechSpot",
+        "The Hacker News"
       ],
-      "source_count": 1,
-      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
-      "category": "AI",
-      "hn_points": 567,
-      "score": 3.309,
-      "summary": "MiniMax introduced M4, a multimodal model with 2.74 trillion parameters that can process up to a million tokens at a time. Its design lets the model move cached data onto solid-state drives.\n\nMiniMax says M4 performed competitively on extended coding tasks. On some hardware, including the Ascend 950DT, the company reports that M4 processed more tokens per second than smaller open-weight models.",
-      "summary_source_url": "https://github.com/MiniMax-AI/MiniMax-M4",
-      "why": "Teams considering the model for local use still need access to the weights before they can reproduce the reported results.",
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
+      "category": "Security",
+      "hn_points": null,
+      "score": 3.618,
+      "summary": "Microsoft has released an emergency out-of-band update for CVE-2026-105519, a critical flaw in Internet Information Services (IIS), its Windows web server, that lets unauthorized attackers bypass certain application access restrictions. The fix arrives days after December's Patch Tuesday, which addressed the separate NemesIIS vulnerability (CVE-2026-142748) that dozens of attack groups are already exploiting at scale, leaving administrators with two serious IIS problems to fix in one week.\n\nAttacks have followed quickly: Sophos observed hackers using the Artex AI framework within hours of the NemesIIS patch, and Huntress counted more than 3,000 affected servers across 2,724 customer organizations. Because attackers may leave webshells, stolen ASP.NET machine keys and backdoors behind, Microsoft advises updating internet-facing servers first and rotating machine keys on any system suspected of compromise.",
+      "summary_source_url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
+      "why": "",
       "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "1-6189b350bc88",
-          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
-        }
-      ],
-      "source_title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model"
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+        "TechSpot": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+      },
+      "source_title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability"
     },
     {
       "rank": 5,
-      "title": "OpenAI and Anthropic Move Up Their Post-Quantum Encryption Deadlines",
+      "title": "Cryptography researchers respond to claims AI exposed weaknesses in existing cryptography",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
       ],
       "source_count": 1,
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "url": "https://cryptography-letter.ai",
       "category": "AI",
-      "hn_points": 1228,
-      "score": 5.769,
-      "summary": "In a joint statement, OpenAI and Anthropic said they plan to switch their critical systems to post-quantum cryptography by the first half of 2027. The labs reported their findings to the US government ahead of its December 2 announcement.\n\nBoth companies have limited access to the research. They also said they tightened safeguards on their most capable models to prevent misuse.",
-      "summary_source_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-      "why": "Organizations buying encryption software could use the labs’ new deadlines to ask vendors when their products will support post-quantum standards.",
+      "hn_points": 568,
+      "score": 3.441,
+      "summary": "Cryptography researchers, including academics at universities such as Stanford, MIT and Tel Aviv University, are calling on Anthropic and OpenAI to give the cryptography community access to their state-of-the-art AI models. The companies recently announced restrictions on using their models to investigate the security of widely used cryptography, after advances in artificial intelligence revealed weaknesses in some of the cryptography that protects digital infrastructure.\n\nThe researchers argue that finding vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it, and that the current restrictions hinder that work. They also note that adversaries can use other models to find the same weaknesses, so limits on defenders may give attackers an advantage.",
+      "summary_source_url": "https://cryptography-letter.ai",
+      "why": "Looking for vulnerabilities might help researchers design stronger cryptography for the systems relying on it with fewer blind spots for defenders.",
       "consensus": false,
+      "source_title": "A Statement from Cryptography Researchers",
       "why_evidence": [
         {
-          "evidence_id": "3-38e635e9c8a2",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+          "evidence_id": "4-712ffdaa05b0",
+          "url": "https://cryptography-letter.ai"
         }
-      ],
-      "source_title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+      ]
     },
     {
       "rank": 6,
-      "title": "AMD Develops Neural Rendering as Microsoft Introduces Cross-Vendor Support",
-      "source": "TechSpot",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "source": "Hacker News",
       "sources": [
-        "ExtremeTech",
-        "TechSpot"
+        "Hacker News"
       ],
-      "source_count": 2,
-      "url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html",
-      "category": "Hardware",
-      "hn_points": null,
-      "score": 3.762,
-      "summary": "AMD executive Jack Huynh confirmed that the company is developing neural rendering technology to compete with Nvidia’s DLSS 5. Microsoft’s new Shader Model 6.10 gives developers a common way to write that code.\n\nIts linear algebra features work across AMD Radeon RX 9000, Intel Battlemage and Nvidia RTX graphics cards. Developers can also use the same tools for machine learning and image processing.",
-      "summary_source_url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html",
-      "why": "A common way to implement neural rendering could spare game studios the cost of maintaining separate graphics code for each vendor.",
-      "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "2-5f41abcb3224",
-          "url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html"
-        }
-      ],
-      "source_title": "AMD Is Working on Its Own DLSS 5-Like Neural Rendering Technology"
+      "source_count": 1,
+      "url": "https://openface.co/",
+      "category": "AI",
+      "hn_points": 1001,
+      "score": 5.575,
+      "summary": "OpenFace is a permanent, MIT-licensed archive for open-source AI models and datasets, preserved across BitTorrent v2 swarms, HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors with zero central storage. Anyone can pull, seed, or mirror the catalog using its CLI or Python package.\n\nArchives with fewer than 3 independent P2P copies are classed as Endangered, and volunteer seeders replicate them within their disk caps while HTTP WebSeeds serve SHA-256 verified downloads from Day 1. The project's infrastructure costs roughly $40–50 per month for a VPS, since model weights are stored at $0 per month via P2P and WebSeeds.",
+      "summary_source_url": "https://openface.co/",
+      "why": "",
+      "consensus": false
     },
     {
       "rank": 7,
-      "title": "Amazon Orders 120 More New Glenn Launches From Blue Origin",
-      "source": "The Register",
+      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+      "source": "The Hacker News",
       "sources": [
-        "ExtremeTech",
+        "The Hacker News",
         "The Register"
       ],
       "source_count": 2,
-      "url": "https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320",
-      "category": "General Tech",
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "category": "AI",
       "hn_points": null,
-      "score": 3.6,
-      "summary": "Amazon booked 120 additional New Glenn launches to put its second generation of Leo internet satellites into orbit. The flights are scheduled to begin in 2029, with dedicated launch facilities at Cape Canaveral.\n\nAmazon plans to expand its network to more than 7,000 satellites. It has deployed about 400 so far and is also working with SpaceX, ULA and Ariane.",
-      "summary_source_url": "https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320",
-      "why": "The gap between today’s fleet and Amazon’s target makes access to reliable launches a key constraint on its satellite internet service.",
+      "score": 3.361,
+      "summary": "Microsoft has patched CVE-2026-142748 (CVSS 9.8), an unauthenticated remote code execution flaw in classic ASP.NET on Internet Information Services (IIS) servers, and active exploitation attempts were observed less than 24 hours after public disclosure. The flaw, codenamed NemesIIS by Searchlight Cyber, does not affect .NET 5+ or .NET Core.\n\nExploitation has escalated since initial reports, with watchTowr describing indiscriminate spraying within hours and Huntress reporting roughly 400 IIS servers across 200 organizations affected, where attackers confirmed code execution but found no lateral movement or data theft. CISA has added the flaw to its Known Exploited Vulnerabilities catalog, with federal agencies required to apply fixes by December 12, 2026.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "why": "",
       "consensus": false,
-      "why_evidence": [
-        {
-          "evidence_id": "2-6315971119b5",
-          "url": "https://www.theregister.com/offbeat/2026/12/03/amazons-mega-order-from-blue-origin-120-new-glenn-launches/5314320"
-        }
-      ],
-      "source_title": "Amazon's mega-order from Blue Origin: 120 New Glenn launches"
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+        "The Register": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
+      }
     }
-  ],
-  "intro_evidence": [
-    {
-      "evidence_id": "1-636003767dbd",
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
-    },
-    {
-      "evidence_id": "2-739a7241cc99",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471"
-    },
-    {
-      "evidence_id": "2-5f41abcb3224",
-      "url": "https://www.techspot.com/news/114835-amd-finally-talking-about-dlss-5-like-neural.html"
-    }
-  ],
-  "revised_at": "2026-12-13T20:29:40.329218+00:00"
+  ]
 }
