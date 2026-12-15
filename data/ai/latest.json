@@ -1,40 +1,70 @@
 {
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T13:18:48.338158+00:00",
-  "intro": "To move the deal forward, Google agreed to let a third party, Tonic.ai, de-identify the dataset, ensuring Google would never receive the raw data.",
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T13:17:27.484665+00:00",
+  "intro": "Gemini Agent is free to use and available through Google's existing mobile apps as well as Gemini's desktop site. In light of the exploitation activity, organizations are recommended to apply the fixes as soon as possible, restrict access to the SVM management interface, and ensure it's not exposed to untrusted networks.",
   "stories": [
     {
       "rank": 1,
-      "title": "The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump",
+      "title": "Google Takes on Meta’s Muse With Gemini Agent",
       "source": "wired.com",
       "sources": [
+        "androidpolice.com",
+        "engadget.com",
         "wired.com"
       ],
-      "source_count": 1,
-      "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
-      "theme": "Policy & Regulation",
+      "source_count": 3,
+      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "theme": "Companies",
       "hn_points": null,
-      "score": 0.904,
-      "what_happened": "It's clear from recent days that the political blast radius of the Nvidia \"Chips for China\" scandal extends well beyond reinstalled CEO Jensen Huang himself. Apart from the potential criminal and civil liability faced by both the CEO and the company, there is a series of increasingly sprawling questions about the Trump administration's behavior over the last two years regarding Huang, his mistress, Nvidia, and Megaspeed.",
+      "score": 6.476,
+      "what_happened": "Gemini Agent, announced on Monday, now features a continuous conversation thread. This move appears to directly challenge Muse's popularity, which has surpassed more than 35 million downloads since its September launch.",
       "why_it_matters": "",
       "watch_next": "",
-      "summary": "It's clear from recent days that the political blast radius of the Nvidia \"Chips for China\" scandal extends well beyond reinstalled CEO Jensen Huang himself. Apart from the potential criminal and civil liability faced by both the CEO and the company, there is a series of increasingly sprawling questions about the Trump administration's behavior over the last two years regarding Huang, his mistress, Nvidia, and Megaspeed.",
-      "summary_source_url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+      "summary": "Gemini Agent, announced on Monday, now features a continuous conversation thread. This move appears to directly challenge Muse's popularity, which has surpassed more than 35 million downloads since its September launch.",
+      "summary_source_url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
       "what_happened_evidence": [
-        "1-37955339d123",
-        "2-19f938f76128"
+        "2-d3f192d2b212",
+        "4-8e2ee58c92cf"
       ],
       "source_verification": [
         {
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+          "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
           "publisher": "wired.com",
-          "timestamp": "2026-12-14T11:00:00+00:00",
+          "timestamp": "2026-12-14T17:01:57.398000+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
-              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
+          "publisher": "engadget.com",
+          "timestamp": "2026-12-14T18:52:47+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.androidpolice.com/google-rolls-out-gemini-agent/",
+          "publisher": "androidpolice.com",
+          "timestamp": "2026-12-15T00:42:56+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.androidpolice.com/google-rolls-out-gemini-agent/",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -43,39 +73,54 @@
     },
     {
       "rank": 2,
-      "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
-      "source": "arstechnica.com",
+      "title": "OpenAI's Skydive lets ChatGPT operate your computer, but this time it's 20x faster than before",
+      "source": "techspot.com",
       "sources": [
-        "arstechnica.com"
+        "techspot.com",
+        "theverge.com"
       ],
-      "source_count": 1,
-      "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-      "theme": "Industry & Economics",
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
+      "theme": "Capabilities",
       "hn_points": null,
-      "score": 0.946,
-      "what_happened": "But Google offered $10 million for the airline's trove of corporate data, hoping to use it to train AI models. They argued that the sale would expose payroll records, health information, disciplinary records, incident reports, and other confidential data without their consent.",
-      "why_it_matters": "",
-      "watch_next": "Watch whether anyone takes responsibility for preventing workers from being re-identified after AI model training.",
-      "summary": "But Google offered $10 million for the airline's trove of corporate data, hoping to use it to train AI models. They argued that the sale would expose payroll records, health information, disciplinary records, incident reports, and other confidential data without their consent.",
-      "summary_source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+      "score": 3.379,
+      "what_happened": "OpenAI has introduced Skydive, a new ChatGPT feature that lets you control your computer by speaking or typing instructions. OpenAI's latest technology suggests that reducing latency could be just as transformative as making AI models smarter.",
+      "why_it_matters": "OpenAI's latest technology could make agent latency less painful.",
+      "watch_next": "",
+      "summary": "OpenAI has introduced Skydive, a new ChatGPT feature that lets you control your computer by speaking or typing instructions. OpenAI's latest technology suggests that reducing latency could be just as transformative as making AI models smarter.",
+      "summary_source_url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
       "what_happened_evidence": [
-        "2-ad898563c9a5",
-        "3-5d63e0db5284"
+        "3-656fb3ddc6eb",
+        "2-c7b27692d800"
       ],
-      "watch_next_evidence": [
-        "11-6d6d5f93edac"
+      "why_it_matters_evidence": [
+        "2-c7b27692d800"
       ],
       "source_verification": [
         {
-          "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-          "publisher": "arstechnica.com",
-          "timestamp": "2026-12-14T12:00:59+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-14T19:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-14T22:23:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -84,38 +129,36 @@
     },
     {
       "rank": 3,
-      "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
-      "source": "technologyreview.com",
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "source": "thehackernews.com",
       "sources": [
-        "technologyreview.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-      "theme": "Industry & Economics",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.862,
-      "what_happened": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they'll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing.",
-      "why_it_matters": "The rise of these startups could provide a lucrative side hustle for physicians.",
+      "score": 0.971,
+      "what_happened": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.",
+      "why_it_matters": "",
       "watch_next": "",
-      "summary": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they'll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing.",
-      "summary_source_url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+      "summary": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.",
+      "summary_source_url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
       "what_happened_evidence": [
-        "3-cef86a6450a7"
-      ],
-      "why_it_matters_evidence": [
-        "8-81d0c9a66d11"
+        "1-e5c8ec8874cf",
+        "2-617c1415b80c"
       ],
       "source_verification": [
         {
-          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "publisher": "technologyreview.com",
-          "timestamp": "2026-12-14T10:00:00+00:00",
+          "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-15T12:35:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -124,36 +167,81 @@
     },
     {
       "rank": 4,
-      "title": "F1 teams will finally be allowed to use GPUs and AI to design their cars",
+      "title": "Court documents reveal Meta's plans to buy and destroy millions of books to train AI",
       "source": "techspot.com",
       "sources": [
         "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
-      "theme": "Capabilities",
+      "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
+      "theme": "Companies",
       "hn_points": null,
-      "score": 0.977,
-      "what_happened": "That's finally set to change in 2028, when teams will be allowed to bring in GPUs and even machine learning models to help shape their cars. F1's governing body signed off on the change last Thursday at the same meeting where it confirmed the sport's return to V8 engines in 2030.",
-      "why_it_matters": "",
+      "score": 0.986,
+      "what_happened": "However, Meta may be taking the tactic to new levels to catch up with competitors such as Anthropic, Google, and OpenAI. Recently unsealed court documents acquired by 404 Media outline how Meta planned to push beyond Anthropic's previously reported practice of scanning and destroying books to train AI models.",
+      "why_it_matters": "Meta may face new scrutiny over destroyed books.",
       "watch_next": "",
-      "summary": "That's finally set to change in 2028, when teams will be allowed to bring in GPUs and even machine learning models to help shape their cars. F1's governing body signed off on the change last Thursday at the same meeting where it confirmed the sport's return to V8 engines in 2030.",
-      "summary_source_url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+      "summary": "However, Meta may be taking the tactic to new levels to catch up with competitors such as Anthropic, Google, and OpenAI. Recently unsealed court documents acquired by 404 Media outline how Meta planned to push beyond Anthropic's previously reported practice of scanning and destroying books to train AI models.",
+      "summary_source_url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
       "what_happened_evidence": [
-        "3-6c521b2e78a5",
-        "4-8abae8869993"
+        "2-d523b6c479ac",
+        "3-edad2980c879"
+      ],
+      "why_it_matters_evidence": [
+        "3-edad2980c879"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
+          "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
           "publisher": "techspot.com",
-          "timestamp": "2026-12-14T12:46:00+00:00",
+          "timestamp": "2026-12-15T12:58:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/114952-f1-teams-finally-allowed-use-gpus-ai-design.html",
-              "discovered_at": "2026-12-14T13:19:01.168849+00:00",
+              "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Anthropic surveys nearly half a million Claude users about AI",
+      "source": "extremetech.com",
+      "sources": [
+        "extremetech.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
+      "theme": "Industry & Economics",
+      "hn_points": null,
+      "score": 0.946,
+      "what_happened": "Anthropic recently published results of a survey of nearly half a million Claude users on what they want from the AI industry. The Anthropic Institute used Anthropic Interviewer to ask 490,074 people in 180 countries about AI use and its broader impact.",
+      "why_it_matters": "Many respondents could negotiate higher salaries.",
+      "watch_next": "",
+      "summary": "Anthropic recently published results of a survey of nearly half a million Claude users on what they want from the AI industry. The Anthropic Institute used Anthropic Interviewer to ask 490,074 people in 180 countries about AI use and its broader impact.",
+      "summary_source_url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
+      "source_title": "The Wealthier Members of Anthropic's Own Audience Fear AI Is Getting Out of Hand",
+      "what_happened_evidence": [
+        "1-89d083747088",
+        "3-f5d95a97729a"
+      ],
+      "why_it_matters_evidence": [
+        "10-eab0a0ae101e"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-15T12:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
+              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -163,8 +251,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "7-eb105c6d5dfc",
-      "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/"
+      "evidence_id": "8-59bbe384590c",
+      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/"
+    },
+    {
+      "evidence_id": "5-78111efcb1a7",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
     }
   ]
 }
