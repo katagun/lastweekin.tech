@@ -316,6 +316,7 @@ class TestBuildDigestWithEditor:
         parse = feeds_for({"ars": unique_entries(5), "wired": []})
         source = "Northstar acquired Meridian for 40 million dollars."
         supported = "Northstar could integrate Meridian into its business."
+        watch = "Will Northstar retain Meridian employees?"
         unsupported = "Meridian acquired Northstar for 40 million dollars."
 
         def complete(_model, messages, _max_tokens):
@@ -327,9 +328,17 @@ class TestBuildDigestWithEditor:
             return Completion(
                 text=json.dumps({
                     "picks": [
-                        {"n": 3, "why": [{"text": supported, "evidence_id": third_ref}]},
+                        {
+                            "n": 3,
+                            "why": [{"text": supported, "evidence_id": third_ref}],
+                            "watch_next": {"text": watch, "evidence_id": third_ref},
+                        },
                         {"n": 1, "why": [{"text": unsupported, "evidence_id": first_ref}]},
-                        {"n": 2, "why": [{"text": supported, "evidence_id": first_ref}]},
+                        {
+                            "n": 2,
+                            "why": [{"text": supported, "evidence_id": first_ref}],
+                            "watch_next": {"text": watch, "evidence_id": first_ref},
+                        },
                     ],
                     "intro": [
                         {"text": unsupported, "evidence_id": third_ref},
@@ -344,6 +353,7 @@ class TestBuildDigestWithEditor:
         assert digest.intro == source
         assert len(digest.stories) == 3
         assert [story.why for story in digest.stories] == [supported, None, None]
+        assert [story.watch_next for story in digest.stories] == [watch, None, None]
         assert record.editor_used
 
         edition = pipeline.build_edition(
@@ -355,12 +365,15 @@ class TestBuildDigestWithEditor:
         ]
         [reference] = first_story["why_evidence"]
         assert reference["url"] == first_story["url"]
+        assert first_story["watch_next_evidence"] == [reference]
 
         pipeline.generate_site([edition], tmp_path)
         html = (tmp_path / "index.html").read_text()
         feed = ET.parse(tmp_path / "feed.xml").getroot().findtext("{*}entry/{*}content")  # noqa: S314
         assert feed is not None
-        for output in (html, feed):
+        dated = (tmp_path / "archive/2026-08-10.html").read_text()
+        for output in (html, feed, dated):
+            assert output.count("What to watch") == 1 and watch in output
             assert "Why it matters" in output and supported in output and unsupported not in output
             assert "Source 1" not in output
             assert f'href="{third_story["url"]}">{third_story["source"]}</a>' in output

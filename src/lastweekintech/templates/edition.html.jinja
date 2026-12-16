@@ -48,7 +48,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
+      <p class="masthead-note">Every Monday &middot; No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="{{ root }}index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -80,7 +80,7 @@
         {% set signals = [] %}
         {% if story.hn_points %}
         {% set _ = signals.append(
-          story.hn_points ~ ' point' ~ ('' if story.hn_points == 1 else 's') ~ ' on Hacker News'
+          '{:,}'.format(story.hn_points) ~ ' point' ~ ('' if story.hn_points == 1 else 's') ~ ' on Hacker News'
         ) %}
         {% endif %}
         {% if story.consensus %}
@@ -111,11 +111,9 @@
             {% for paragraph in story.paragraphs | default([story.summary] if story.summary else []) %}
             <p class="story-summary">{{ paragraph }}</p>
             {% endfor %}
-            {% if story.why %}
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> {{ story.why }}
-            </p>
-            {% endif %}
+            {% with impact = story.why %}
+            {% include "story_notes.html.jinja" %}
+            {% endwith %}
             {% include "summary_source.html.jinja" %}
           </div>
         </li>
@@ -135,10 +133,16 @@
 
     <footer>
       <p>
-        Curated automatically from {{ edition.stories | map(attribute='source') | unique | list |
-        length }} sources. No trackers, no ads.
+        {% if edition.outlet_count %}
+        Coverage from {{ edition.outlet_count }} outlet{{ '' if edition.outlet_count == 1 else 's' }}.
+        {% endif %}
+        No trackers, no ads.
       </p>
-      <p class="generated">Generated {{ edition.generated_at[:10] }}.</p>
+      {% if edition.revised_at %}
+      <p class="generated">Updated {{ pretty_date(edition.revised_at[:10]) }} UTC</p>
+      {% else %}
+      <p class="generated">Published {{ pretty_date(edition.generated_at[:10]) }}</p>
+      {% endif %}
       <p class="ai-daily-link"><a href="{{ root }}ai/">Also: AI Daily, a shorter briefing every day</a></p>
     </footer>
   </body>

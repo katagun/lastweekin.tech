@@ -52,7 +52,7 @@ hn:
   limit: 200
 
 # Editorial selection: one model call that reads the candidate pool with a
-# rubric and picks the edition, with a one-line case per story and a short
+# rubric and picks the edition, with impact and watch notes per story and a short
 # read on the week. Its picks still pass the mechanical guards (AI floor,
 # source cap, body preference), and any failure falls back to the score
 # ranking. One call a week justifies the strongest model in the chain.

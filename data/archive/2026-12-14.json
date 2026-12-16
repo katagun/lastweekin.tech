@@ -17,9 +17,22 @@
       "score": 5.635,
       "summary": "OpenAI is rolling out its new flagship model to paid ChatGPT and Codex users and to developers through its API. As with GPT-6.2 Astra, a million tokens cost $8 for input, $0.40 for cached input and $40 for output.\n\nOpenAI reported a drawback in some lower-severity tests. GPT-6.3 Astra was more likely to continue past warnings or take actions beyond what users requested.",
       "summary_source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "why": "",
+      "why": "Output could account for most of the API bill on tasks with long responses.",
       "consensus": false,
-      "source_title": "GPT-6.3 Astra"
+      "source_title": "GPT-6.3 Astra",
+      "why_evidence": [
+        {
+          "evidence_id": "66-b7beb51b7ea7",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "watch_next": "Will later evaluations show fewer cases of the model ignoring warnings?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "57-f523f8fcdde3",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
     },
     {
       "rank": 2,
@@ -37,14 +50,27 @@
       "score": 3.504,
       "summary": "Huntress reported 3,004 affected servers across about 2,724 organizations as of December 10. Microsoft patched the flaw, CVE-2026-142748, in its December security updates.\n\nThe vulnerability affects ASP.NET applications running on the .NET Framework under Microsoft’s IIS web server. CrowdStrike and Mandiant warned that installing the patch alone would leave attackers who already held stolen machine keys with access.",
       "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "why": "",
+      "why": "Persistent access could force teams to reassess the security of previously patched servers.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
         "Ars Technica": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
         "The Register": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
       },
-      "source_title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts"
+      "source_title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+      "why_evidence": [
+        {
+          "evidence_id": "10-b42796ccda1c",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        }
+      ],
+      "watch_next": "Will reports of new NemesIIS incidents fall as the patch reaches more servers?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "1-e28231ef74c7",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        }
+      ]
     },
     {
       "rank": 3,
@@ -61,13 +87,26 @@
       "score": 3.628,
       "summary": "Trail of Bits and OpenAI disclosed flaws in orjson that could allow attackers to run code or change the data applications read. The researchers and CERT/CC reported no known attacks at the time of disclosure.\n\nThe affected versions run from 2.0.10 through 3.13.0. With no fixed release available, Trail of Bits offered a temporary fork called meteorjson for teams unable to switch libraries immediately.",
       "summary_source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "why": "",
+      "why": "Moving to another JSON library could mean retesting how applications handle unusual JSON inputs.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
         "BleepingComputer": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
       },
-      "source_title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws"
+      "source_title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
+      "why_evidence": [
+        {
+          "evidence_id": "3-6adc7d55afef",
+          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+        }
+      ],
+      "watch_next": "Will the next orjson release address all the reported flaws?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "3-6adc7d55afef",
+          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+        }
+      ]
     },
     {
       "rank": 4,
@@ -84,13 +123,26 @@
       "score": 3.618,
       "summary": "Microsoft released an emergency update for CVE-2026-105519, a flaw that lets attackers bypass access restrictions in some web applications.\n\nThe December Patch Tuesday update addressed a separate vulnerability, NemesIIS. Servers with that update still need the emergency fix.",
       "summary_source_url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
-      "why": "",
+      "why": "The emergency fix could force another round of IIS maintenance.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
         "TechSpot": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
       },
-      "source_title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability"
+      "source_title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "why_evidence": [
+        {
+          "evidence_id": "2-f65d2c191d8c",
+          "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+        }
+      ],
+      "watch_next": "Will Microsoft include the emergency update in its next monthly release?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "1-57c3e3965fd7",
+          "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+        }
+      ]
     },
     {
       "rank": 5,
@@ -106,12 +158,19 @@
       "score": 3.441,
       "summary": "Researchers at Stanford, MIT and Tel Aviv University are among those asking the labs to let cryptographers test their most capable AI models. Both companies restricted research into weaknesses in widely used cryptography.\n\nThe researchers argue that attackers can turn to other models, leaving defenders at a disadvantage.",
       "summary_source_url": "https://cryptography-letter.ai",
-      "why": "Finding weaknesses early could help researchers design stronger encryption for the systems that depend on it.",
+      "why": "Looking for vulnerabilities could uncover design flaws before new cryptography reaches production systems.",
       "consensus": false,
       "source_title": "A Statement from Cryptography Researchers",
       "why_evidence": [
         {
           "evidence_id": "4-712ffdaa05b0",
+          "url": "https://cryptography-letter.ai"
+        }
+      ],
+      "watch_next": "Will Anthropic or OpenAI offer researchers access under the proposed safeguards?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "3-dc6465650c67",
           "url": "https://cryptography-letter.ai"
         }
       ]
@@ -130,9 +189,22 @@
       "score": 5.575,
       "summary": "OpenFace distributes models and datasets through BitTorrent and web mirrors. Volunteers can use its command-line tools or Python package to store and share copies.\n\nThe archive flags a model as endangered when fewer than three independent copies remain on the peer-to-peer network.",
       "summary_source_url": "https://openface.co/",
-      "why": "",
+      "why": "Volunteer seeders could keep downloads available if the original host disappears.",
       "consensus": false,
-      "source_title": "OpenFace – A permanent archive for open-source AI models"
+      "source_title": "OpenFace – A permanent archive for open-source AI models",
+      "why_evidence": [
+        {
+          "evidence_id": "7-fa3383eb6591",
+          "url": "https://openface.co/"
+        }
+      ],
+      "watch_next": "Will more volunteer seeders move endangered models above the archive’s threshold?",
+      "watch_next_evidence": [
+        {
+          "evidence_id": "7-fa3383eb6591",
+          "url": "https://openface.co/"
+        }
+      ]
     },
     {
       "score": 0.946,
@@ -150,8 +222,15 @@
       "category": "Policy",
       "consensus": false,
       "summary": "New York State has used AI to review its regulations, Governor Kathy Hochul reported. The review sought to identify outdated rules and places where multiple regulations cover the same ground.",
-      "why": "The potential savings for residents depend on which fees and requirements agencies actually remove.",
+      "why": "The effort could lower costs for residents facing multiple fees.",
       "why_evidence": [
+        {
+          "evidence_id": "2-dd4726bd15d1",
+          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
+        }
+      ],
+      "watch_next": "Will state agencies publish a list of the fees they eliminate?",
+      "watch_next_evidence": [
         {
           "evidence_id": "2-dd4726bd15d1",
           "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
@@ -169,5 +248,5 @@
       "url": "https://cryptography-letter.ai"
     }
   ],
-  "revised_at": "2026-12-16T01:31:31.860307+00:00"
+  "revised_at": "2026-12-16T01:48:11.580714+00:00"
 }

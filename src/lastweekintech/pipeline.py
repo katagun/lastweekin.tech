@@ -35,7 +35,7 @@ from lastweekintech.domain import (
     representative_article,
 )
 from lastweekintech.download import fetch_public
-from lastweekintech.evidence import source_citations, supported_analysis, supported_note
+from lastweekintech.evidence import source_citations, supported_analysis
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
 from lastweekintech.quality import assess_summary, repeats, split_sentences
@@ -1041,11 +1041,7 @@ def build_digest(
                     headlines[id(story)] = pick.headline
                     url, excerpt = editorial.editor_source(story, config.editor.excerpt_chars)
                     citations = source_citations(url, excerpt)
-                    why, references = supported_note(
-                        pick.why, pick.why_evidence, citations, limit=editorial.MAX_WHY_CLAIMS
-                    )
-                    story.why = why or None
-                    story.why_evidence = tuple(EvidenceReference(key, url) for key in references)
+                    editorial.fill_notes(story, pick, citations, dict.fromkeys(citations, url))
                     intro_citations.update(citations)
                     intro_urls.update(dict.fromkeys(citations, url))
             text, references = supported_analysis(
@@ -1074,6 +1070,10 @@ def build_digest(
             repeats(story.why, sentence) for sentence in split_sentences(story.summary)
         ):
             story.why, story.why_evidence = None, ()
+        if story.watch_next and any(
+            repeats(story.watch_next, sentence) for sentence in split_sentences(story.summary)
+        ):
+            story.watch_next, story.watch_next_evidence = None, ()
     if digest.intro:
         kept = [
             (sentence, ref)
@@ -1085,7 +1085,7 @@ def build_digest(
         digest.intro = " ".join(sentence for sentence, _ in kept) or None
         digest.intro_evidence = tuple(ref for _, ref in kept)
     if isinstance(editor, editorial.Editor) and (
-        not digest.intro or any(not s.why for s in selected)
+        not digest.intro or any(not s.why or not s.watch_next for s in selected)
     ):
         with record.stage("editorial_repair"):
             editor.repair(digest)
@@ -1127,6 +1127,7 @@ def build_edition(
             "summary": story.summary or "",
             "summary_source_url": article_url(evidence.url) if story.summary and evidence else "",
             "why": (story.why or "") if story.why_evidence else "",
+            "watch_next": (story.watch_next or "") if story.watch_next_evidence else "",
             "consensus": story.consensus,
         })
         if len(sources) > 1:
@@ -1141,6 +1142,11 @@ def build_edition(
             entries[-1]["source_title"] = story.title
         if story.why and story.why_evidence:
             entries[-1]["why_evidence"] = [asdict(reference) for reference in story.why_evidence]
+
+        if story.watch_next and story.watch_next_evidence:
+            entries[-1]["watch_next_evidence"] = [
+                asdict(reference) for reference in story.watch_next_evidence
+            ]
 
     edition = {
         "week": week,

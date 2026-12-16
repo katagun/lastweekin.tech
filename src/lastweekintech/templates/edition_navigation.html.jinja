@@ -6,7 +6,7 @@
     {% for label in recent_editions %}
     <li>
       <a href="{{ root }}archive/{{ label }}.html"{% if loop.first %} rel="prev"{% endif %}>
-        {{ pretty_date(label) }}
+        <time datetime="{{ label }}">{{ pretty_date(label, aligned=true) }}</time>
       </a>
     </li>
     {% endfor %}

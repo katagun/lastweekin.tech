@@ -161,11 +161,11 @@ body {
 }
 
 .masthead-note {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-wrap: balance;
   color: var(--ink-muted);
@@ -454,34 +454,21 @@ main {
 }
 
 .story-footer {
-  align-items: flex-start;
-  margin-top: 1rem;
+  margin-top: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
+/* Let citation links and story signals share one flex row and baseline. */
 .story-footer .story-source-links {
-  margin: 0;
+  display: contents;
+  font: inherit;
 }
 
-.story-coverage summary {
-  cursor: pointer;
-  color: var(--accent);
+.story-why {
+  font-variant-numeric: tabular-nums;
 }
 
-.story-coverage summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.story-coverage ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.4rem 0 0;
-  line-height: 1.9;
-}
-
-/* The editor's case for the story — the one element this site has that no
-   feed reader does, so it carries the page's signature: a blue rule and
-   the display face in roman. */
+/* Cited editorial notes share a blue rule and roman display type. */
 .story-case {
   margin: 0.85rem 0 0;
   padding: 0.15rem 0 0.15rem 0.95rem;
@@ -506,7 +493,7 @@ main {
   color: var(--accent);
 }
 
-/* Daily pairs the consequence with an observable next step. A lone note
+/* Each edition pairs the consequence with an observable next step. A lone note
    keeps the full measure, as does the update at the top of a follow-up. */
 .briefing-notes {
   display: grid;
@@ -611,6 +598,10 @@ main {
   font-size: 0.9375rem;
 }
 
+.subscribe a {
+  white-space: nowrap;
+}
+
 .subscribe a,
 .archive a,
 footer a {
@@ -689,6 +680,29 @@ footer a {
   font-size: 0.9375rem;
 }
 
+.archive .recent-editions {
+  padding-left: 0;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  column-gap: 0.75rem;
+}
+
+.archive .recent-editions a,
+.archive .edition-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  text-underline-offset: 0.16em;
+}
+
+.archive .recent-editions a {
+  text-decoration: none;
+}
+
+.recent-editions time {
+  border-bottom: 1px solid currentColor;
+  line-height: 1.2;
+}
+
 .archive .edition-navigation {
   display: flex;
   flex-wrap: wrap;
@@ -725,9 +739,29 @@ main.archive {
   overflow-wrap: anywhere;
 }
 
+.archive time {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.date-month,
+.date-day {
+  display: inline-block;
+}
+
+.date-month {
+  width: 1.95em;
+}
+
+.date-day {
+  width: 2ch;
+  text-align: right;
+}
+
 .archive-entries time {
   color: var(--ink-muted);
-  font: 500 0.875rem var(--sans);
+  font-family: var(--sans);
+  font-size: 0.875rem;
 }
 
 .archive-entries a:is(:hover, :focus-visible) span {
@@ -761,11 +795,26 @@ footer {
 
 footer p {
   margin: 0.3rem 0;
+  text-wrap: balance;
 }
 
 /* ---- Small screens -------------------------------------------------- */
 
 @media (max-width: 39.99rem) {
+  .story-footer {
+    margin-top: 0.6rem;
+    line-height: 1.75rem;
+    row-gap: 0;
+  }
+
+  .subscribe {
+    margin-top: 1.5rem;
+  }
+
+  .subscribe p {
+    text-wrap: balance;
+  }
+
   .story-list {
     margin-top: 0.5rem;
   }
@@ -776,15 +825,7 @@ footer p {
     line-height: 1.4;
   }
 
-  .intro-sources a,
-  .story-footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-  }
-
-  .story-coverage summary {
-    display: list-item;
+  .intro-sources a {
     line-height: 1.75rem;
   }
 
@@ -822,14 +863,6 @@ footer p {
   }
 }
 
-@media (max-width: 28rem) {
-  .masthead-divider {
-    display: block;
-    height: 0;
-    overflow: hidden;
-  }
-}
-
 @media (max-width: 30rem) {
   .site-header {
     padding-top: 1.125rem;
@@ -841,6 +874,8 @@ footer p {
 
   .masthead-note {
     margin-bottom: 0.625rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
   }
 
   .dateline {
@@ -853,10 +888,6 @@ footer p {
   .story-title,
   .brief .story-title {
     font-size: 1.25rem;
-  }
-
-  .archive ul {
-    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
   }
 }
 
