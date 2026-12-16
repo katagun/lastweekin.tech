@@ -271,7 +271,14 @@ The archive keeps the original in `source_title` when the headline changes.
 Only field IDs can be approved. A failed final check removes
 unapproved text and its evidence links. The Weekly publication gate still
 applies to missing summaries. Daily retains verified facts when a rewrite
-fails review. There is no further generation after the final check.
+fails review.
+
+If either note is missing after review, the first repair model gets one
+batch of gaps on verified stories within the remaining deadline. The
+pipeline discards reused drafts, repeated openings, stock phrases and
+invalid citations. A separate review must approve each replacement. This
+adds at most two requests per edition. Previously approved fields stay
+intact, and unsupported notes stay blank.
 
 Set `repair_models` and `review_model` under `editor` and `ai_daily.briefing`
 to configure each edition. Omitting the reviewer disables the extra final
@@ -325,6 +332,37 @@ outcomes, fallbacks, final review approvals and reported OpenRouter charges.
 The period ends at the latest archived edition. Older editions may lack
 attempt records or cost data. An asterisk marks a partial total across
 recorded calls. Coverage measures presence. Use the flags to inspect prose.
+
+After uploading the report, the workflow runs
+`uv run --locked python tools/check_editorial.py` on both latest editions.
+Missing sections or note citations, unexpected story counts, potential
+duplicates and AI Daily items without an AI signal in the headline or
+account produce GitHub Actions annotations and a failed report check.
+Publication and deployment run independently. Inspect the flagged story
+numbers in the workflow summary before making a correction.
+
+### Desktop and mobile visual checks
+
+CI compares the approved pages and the current renderer with identical
+archived stories in one Chromium session. It covers both front pages and
+archives at 390px and 1280px in light and dark mode. The latest published
+pages also get layout checks for clipping, dates, the masthead, source
+links and analysis notes. Download the **visual-regressions** artifact
+to inspect failures.
+
+To reproduce locally, use the reference commit pinned in
+`.github/workflows/ci.yml`.
+
+```sh
+reference=$(mktemp -d)
+git archive 3f3a7ffbc9e449afaf074aca33dff2b59ae08eef data public | tar -x -C "$reference"
+uv run --locked --group browser playwright install chromium --only-shell
+uv run --locked --group browser python tools/check_visuals.py "$reference"
+```
+
+For an intentional design change, inspect the before and after images,
+then update the reference in CI and this command to the reviewed commit
+containing the regenerated pages. Routine story changes need no refresh.
 
 ## Deployment
 

@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 from lastweekintech.domain import Story
 from lastweekintech.summarizer import OPENROUTER_BASE_URL, CompleteFn, Completion
-from lastweekintech.text import sentence_ends
+from lastweekintech.text import roundup_title, sentence_ends
 
 # Placeholder text emitted by earlier versions of the pipeline, and the length
 # below which a "summary" is a fragment. These live here rather than in the
@@ -793,6 +793,42 @@ def repeats(text: str, other: str) -> bool:
         return True
     left, right = _terms(text), _terms(other)
     return len(left & right) >= 3 and len(left & right) >= 0.8 * len(left | right)
+
+
+_STOCK_NOTE = re.compile(
+    r"\b(?:game[- ]changer|change the game|only time will tell|remains to be seen|"
+    r"reshape the (?:industry|landscape)|have far[- ]reaching implications|"
+    r"mark a (?:major|significant) (?:shift|milestone))\b",
+    re.I,
+)
+_TEASER = re.compile(
+    r"\b(?:you (?:won.t|will not) believe|what you need to know|here.s (?:why|how)|"
+    r"everything you need to know|changes everything|game[- ]changing|"
+    r"what happens next|why it matters)\b",
+    re.I,
+)
+
+
+def stock_note(text: str, previous: list[str]) -> bool:
+    """Catch canned takeaways and the same sentence frame across stories."""
+    if _STOCK_NOTE.search(text):
+        return True
+    words = text.casefold().split()
+    return any(
+        repeats(text, other) or (len(words) >= 5 and words[:5] == other.casefold().split()[:5])
+        for other in previous
+    )
+
+
+def usable_headline(title: str) -> bool:
+    """Pre-screen proposed headlines before reviewing them against the reporting."""
+    return (
+        15 <= len(title) <= 115
+        and not any(c in title for c in ("|", "\n", "\r", "!", "…", "..."))
+        and not roundup_title(title)
+        and not _TEASER.search(title)
+        and len(set(title.casefold().split())) >= 3
+    )
 
 
 def analysis_claim_supported(claim: str, source: str, *, watch: bool = False) -> bool:

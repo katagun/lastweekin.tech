@@ -26,7 +26,7 @@
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
         }
       ],
-      "watch_next": "Will later evaluations show fewer cases of the model ignoring warnings?",
+      "watch_next": "Watch for new evaluations of how often the model ignores warnings.",
       "watch_next_evidence": [
         {
           "evidence_id": "57-f523f8fcdde3",
@@ -50,7 +50,7 @@
       "score": 3.504,
       "summary": "Huntress reported 3,004 affected servers across about 2,724 organizations as of December 10. Microsoft patched the flaw, CVE-2026-142748, in its December security updates.\n\nThe vulnerability affects ASP.NET applications running on the .NET Framework under Microsoft’s IIS web server. CrowdStrike and Mandiant warned that installing the patch alone would leave attackers who already held stolen machine keys with access.",
       "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "why": "Persistent access could force teams to reassess the security of previously patched servers.",
+      "why": "Persistent access may leave organizations at risk even after they patch a server.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
@@ -74,7 +74,7 @@
     },
     {
       "rank": 3,
-      "title": "Researchers disclose unpatched flaws in Python’s orjson library",
+      "title": "Trail of Bits and OpenAI report unpatched flaws in Python’s orjson library",
       "source": "The Hacker News",
       "sources": [
         "BleepingComputer",
@@ -87,7 +87,7 @@
       "score": 3.628,
       "summary": "Trail of Bits and OpenAI disclosed flaws in orjson that could allow attackers to run code or change the data applications read. The researchers and CERT/CC reported no known attacks at the time of disclosure.\n\nThe affected versions run from 2.0.10 through 3.13.0. With no fixed release available, Trail of Bits offered a temporary fork called meteorjson for teams unable to switch libraries immediately.",
       "summary_source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "why": "Moving to another JSON library could mean retesting how applications handle unusual JSON inputs.",
+      "why": "Moving to another JSON library may require teams to retest how their applications handle JSON inputs.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
@@ -100,7 +100,7 @@
           "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
         }
       ],
-      "watch_next": "Will the next orjson release address all the reported flaws?",
+      "watch_next": "Watch for a patched orjson release from the maintainers.",
       "watch_next_evidence": [
         {
           "evidence_id": "3-6adc7d55afef",
@@ -123,7 +123,7 @@
       "score": 3.618,
       "summary": "Microsoft released an emergency update for CVE-2026-105519, a flaw that lets attackers bypass access restrictions in some web applications.\n\nThe December Patch Tuesday update addressed a separate vulnerability, NemesIIS. Servers with that update still need the emergency fix.",
       "summary_source_url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
-      "why": "The emergency fix could force another round of IIS maintenance.",
+      "why": "The emergency fix might force administrators to schedule a second round of IIS maintenance.",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
@@ -167,7 +167,7 @@
           "url": "https://cryptography-letter.ai"
         }
       ],
-      "watch_next": "Will Anthropic or OpenAI offer researchers access under the proposed safeguards?",
+      "watch_next": "Watch whether either lab grants researchers access under the proposed safeguards.",
       "watch_next_evidence": [
         {
           "evidence_id": "3-dc6465650c67",
@@ -198,7 +198,7 @@
           "url": "https://openface.co/"
         }
       ],
-      "watch_next": "Will more volunteer seeders move endangered models above the archive’s threshold?",
+      "watch_next": "Watch how many endangered models gain enough independent copies to leave the list.",
       "watch_next_evidence": [
         {
           "evidence_id": "7-fa3383eb6591",
@@ -222,7 +222,7 @@
       "category": "Policy",
       "consensus": false,
       "summary": "New York State has used AI to review its regulations, Governor Kathy Hochul reported. The review sought to identify outdated rules and places where multiple regulations cover the same ground.",
-      "why": "The effort could lower costs for residents facing multiple fees.",
+      "why": "The effort may save residents money on fees for state services.",
       "why_evidence": [
         {
           "evidence_id": "2-dd4726bd15d1",
@@ -248,5 +248,5 @@
       "url": "https://cryptography-letter.ai"
     }
   ],
-  "revised_at": "2026-12-16T01:48:11.580714+00:00"
+  "revised_at": "2026-12-16T02:05:49.410996+00:00"
 }

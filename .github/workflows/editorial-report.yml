@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "tools/editorial_report.*"
+      - "tools/check_editorial.py"
       - ".github/workflows/editorial-report.yml"
       - "data/**"
 
@@ -32,3 +33,5 @@ jobs:
           path: editorial-quality.html
           if-no-files-found: error
           retention-days: 30
+      - name: Flag published editorial issues
+        run: uv run --locked python tools/check_editorial.py

@@ -5,7 +5,7 @@
   "stories": [
     {
       "rank": 1,
-      "title": "Google takes on Meta’s Muse with Gemini Agent",
+      "title": "Google switches Gemini Agent to a single conversation thread",
       "source": "wired.com",
       "sources": [
         "androidpolice.com",
@@ -80,7 +80,7 @@
     },
     {
       "rank": 2,
-      "title": "OpenAI adds computer control to ChatGPT with Skydive",
+      "title": "OpenAI’s Skydive lets users control a computer through ChatGPT",
       "source": "techspot.com",
       "sources": [
         "techspot.com",
@@ -283,5 +283,5 @@
       "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html"
     }
   ],
-  "revised_at": "2026-12-16T01:30:26.766911+00:00"
+  "revised_at": "2026-12-16T02:05:49.413111+00:00"
 }

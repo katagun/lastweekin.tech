@@ -69,6 +69,8 @@ _DAILY_PICK = _object(
     watch_next=_OPTIONAL_NOTE,
 )
 _SCHEMAS = {
+    "note_retry": _object(notes=_array(_object(id=_STRING, text=_STRING, evidence_id=_STRING))),
+    "note_review": _object(approved=_array(_STRING)),
     "daily_final_review": _object(approved=_array(_STRING)),
     "weekly_final_review": _object(approved=_array(_STRING)),
     "weekly_selection": _object(
@@ -180,6 +182,7 @@ def complete_chat(
     )
     references: dict[str, str] = {}
     if attempt and attempt.stage in {
+        "note_retry",
         "daily_selection",
         "daily_repair",
         "weekly_selection",
