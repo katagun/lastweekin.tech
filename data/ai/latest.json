@@ -1,287 +1,176 @@
 {
-  "date": "2026-12-15",
-  "generated_at": "2026-12-15T13:17:27.484665+00:00",
-  "intro": "Google made Gemini Agent free on mobile and desktop. OpenAI’s Skydive lets ChatGPT users control a computer by voice or text.",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T13:12:56.630904+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Google switches Gemini Agent to a single conversation thread",
-      "source": "wired.com",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "source": "blog.google",
       "sources": [
-        "androidpolice.com",
-        "engadget.com",
-        "wired.com"
+        "blog.google"
       ],
-      "source_count": 3,
-      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
-      "theme": "Companies",
-      "hn_points": null,
-      "score": 6.476,
-      "what_happened": "Google announced on Monday that Gemini Agent now uses a single conversation thread. Its rival Muse has passed 35 million downloads since September.",
-      "why_it_matters": "A continuous thread could spare users from repeating context when they return to a task.",
-      "watch_next": "Can users find an earlier instruction after a long conversation?",
-      "summary": "Google announced on Monday that Gemini Agent now uses a single conversation thread. Its rival Muse has passed 35 million downloads since September.",
-      "summary_source_url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "source_count": 1,
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "theme": "Capabilities",
+      "hn_points": 483,
+      "score": 5.324,
+      "what_happened": "It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens.",
+      "why_it_matters": "Better reasoning could run compliance checks over contracts.",
+      "watch_next": "Watch whether independent tests confirm the Artificial Analysis Decision Index result.",
+      "summary": "It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens.",
+      "summary_source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
       "what_happened_evidence": [
-        "2-d3f192d2b212",
-        "4-8e2ee58c92cf"
+        "2-abaa46038b8e",
+        "3-141d4ea1b03c"
+      ],
+      "why_it_matters_evidence": [
+        "9-44d412b9a921"
+      ],
+      "watch_next_evidence": [
+        "2-abaa46038b8e"
       ],
       "source_verification": [
         {
-          "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
-          "publisher": "wired.com",
-          "timestamp": "2026-12-14T17:01:57.398000+00:00",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "publisher": "blog.google",
+          "timestamp": "2026-12-15T21:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
-          "publisher": "engadget.com",
-          "timestamp": "2026-12-14T18:52:47+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.androidpolice.com/google-rolls-out-gemini-agent/",
-          "publisher": "androidpolice.com",
-          "timestamp": "2026-12-15T00:42:56+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.androidpolice.com/google-rolls-out-gemini-agent/",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+              "discovered_at": "2026-12-15T22:07:20+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
-      ],
-      "source_title": "Google Takes on Meta’s Muse With Gemini Agent",
-      "why_it_matters_evidence": [
-        "2-d3f192d2b212"
-      ],
-      "watch_next_evidence": [
-        "2-d3f192d2b212"
       ]
     },
     {
       "rank": 2,
-      "title": "OpenAI’s Skydive lets users control a computer through ChatGPT",
-      "source": "techspot.com",
+      "title": "DeepSeek V4.1 Flash gains 12 points on coding agent index",
+      "source": "x.com",
       "sources": [
-        "techspot.com",
-        "theverge.com"
+        "x.com"
       ],
-      "source_count": 2,
-      "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
-      "theme": "Capabilities",
-      "hn_points": null,
-      "score": 3.379,
-      "what_happened": "Skydive lets users tell ChatGPT what to do on their computer by speaking or typing. The feature puts the focus on how quickly an AI model responds to instructions.",
-      "why_it_matters": "A shorter delay could make a sequence of small tasks less frustrating.",
-      "watch_next": "How much time passes between a spoken request and the first action on screen?",
-      "summary": "Skydive lets users tell ChatGPT what to do on their computer by speaking or typing. The feature puts the focus on how quickly an AI model responds to instructions.",
-      "summary_source_url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
+      "source_count": 1,
+      "url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
+      "theme": "Open Source",
+      "hn_points": 72,
+      "score": 1.702,
+      "what_happened": "DeepSeek V4.1 Flash 1214 gained 12 points on the Artificial Analysis Coding Agent Index to 49, level with Kimi K3.1 Pro as the top open weights model. It has 552B total parameters (16B active), versus 2.8T (104B active) for Kimi K3.1 Pro. The October release of the same size, DeepSeek V4.1 Flash 1017, scored 37.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether independent tests verify the terminal score.",
+      "summary": "DeepSeek V4.1 Flash 1214 gained 12 points on the Artificial Analysis Coding Agent Index to 49, level with Kimi K3.1 Pro as the top open weights model. It has 552B total parameters (16B active), versus 2.8T (104B active) for Kimi K3.1 Pro. The October release of the same size, DeepSeek V4.1 Flash 1017, scored 37.",
+      "summary_source_url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
+      "source_title": "Artificial Analysis (@ArtificialAnlys) on X",
       "what_happened_evidence": [
-        "3-656fb3ddc6eb",
-        "2-c7b27692d800"
+        "1-c0897ffc28fb",
+        "4-c9215459d17c",
+        "5-b89df52ea5eb"
       ],
-      "why_it_matters_evidence": [
-        "2-c7b27692d800"
+      "watch_next_evidence": [
+        "3-271f57c9957c"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-14T19:00:00+00:00",
+          "url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
+          "publisher": "x.com",
+          "timestamp": "2026-12-16T01:15:37+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-14T22:23:00+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+              "discovered_at": "2026-12-16T09:15:56+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
-      ],
-      "source_title": "OpenAI's Skydive lets ChatGPT operate your computer, but this time it's 20x faster than before",
-      "watch_next_evidence": [
-        "3-656fb3ddc6eb"
       ]
     },
     {
       "rank": 3,
-      "title": "Researchers suspect an AI agent in a Citrix NetScaler attack",
-      "source": "thehackernews.com",
-      "sources": [
-        "thehackernews.com"
-      ],
-      "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 0.971,
-      "what_happened": "Defused Cyber reported signs of an automated agent exploiting a recently patched flaw in Citrix NetScaler Service Virtual Machine. The flaw, CVE-2026-141110, allows access to restricted resources without authentication.",
-      "why_it_matters": "The flaw could expose resources normally available only to authenticated users.",
-      "watch_next": "Will investigators confirm which steps an agent carried out?",
-      "summary": "Defused Cyber reported signs of an automated agent exploiting a recently patched flaw in Citrix NetScaler Service Virtual Machine. The flaw, CVE-2026-141110, allows access to restricted resources without authentication.",
-      "summary_source_url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "what_happened_evidence": [
-        "1-e5c8ec8874cf",
-        "2-617c1415b80c"
-      ],
-      "source_verification": [
-        {
-          "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-15T12:35:00+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        }
-      ],
-      "source_title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
-      "why_it_matters_evidence": [
-        "2-617c1415b80c"
-      ],
-      "watch_next_evidence": [
-        "1-e5c8ec8874cf"
-      ]
-    },
-    {
-      "rank": 4,
-      "title": "Court records detail Meta’s plans to scan and destroy books for AI training",
+      "title": "TSMC picks Texas for $22.6 billion chip complex amid AI chip demand",
       "source": "techspot.com",
       "sources": [
         "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
-      "theme": "Companies",
+      "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
+      "theme": "Infrastructure & Chips",
       "hn_points": null,
-      "score": 0.986,
-      "what_happened": "Unsealed documents obtained by 404 Media describe how Meta planned to go beyond Anthropic’s reported practice of scanning and destroying books to train AI models.",
-      "why_it_matters": "The documents could bring more scrutiny to how AI companies acquire books for training.",
-      "watch_next": "Which parts of the plan, if any, did Meta carry out?",
-      "summary": "Unsealed documents obtained by 404 Media describe how Meta planned to go beyond Anthropic’s reported practice of scanning and destroying books to train AI models.",
-      "summary_source_url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
+      "score": 0.997,
+      "what_happened": "TSMC has chosen Brazos County, Texas, for a $22.6 billion chip fabrication complex, its latest move to build advanced semiconductor capacity in the United States. The first phase is expected to create 2,099 jobs, and Texas will contribute more than $260 million in grants. The decision comes as the company works to keep pace with demand for AI chips.",
+      "why_it_matters": "The Texas complex could strain the construction schedule.",
+      "watch_next": "",
+      "summary": "TSMC has chosen Brazos County, Texas, for a $22.6 billion chip fabrication complex, its latest move to build advanced semiconductor capacity in the United States. The first phase is expected to create 2,099 jobs, and Texas will contribute more than $260 million in grants. The decision comes as the company works to keep pace with demand for AI chips.",
+      "summary_source_url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
+      "source_title": "TSMC picks Texas for $22.6 billion chipmaking complex as AI demand surges",
       "what_happened_evidence": [
-        "3-edad2980c879"
+        "1-8070840b16fe",
+        "2-3167ad6c9625",
+        "3-97fccc4b7d8a"
       ],
       "why_it_matters_evidence": [
-        "3-edad2980c879"
+        "4-64b49de492a4"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
+          "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
           "publisher": "techspot.com",
-          "timestamp": "2026-12-15T12:58:00+00:00",
+          "timestamp": "2026-12-16T13:08:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/114963-court-documents-reveal-meta-plans-buy-destroy-millions.html",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
+              "discovered_at": "2026-12-16T13:13:04.121665+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
-      ],
-      "source_title": "Court documents reveal Meta's plans to buy and destroy millions of books to train AI",
-      "watch_next_evidence": [
-        "3-edad2980c879"
       ]
     },
     {
-      "rank": 5,
-      "title": "Anthropic surveys nearly half a million Claude users about AI",
-      "source": "extremetech.com",
+      "rank": 4,
+      "title": "ChatGPT's Skydive voice control mode arrives in the desktop app on MacOS",
+      "source": "theverge.com",
       "sources": [
-        "extremetech.com"
+        "theverge.com"
       ],
       "source_count": 1,
-      "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
-      "theme": "Industry & Economics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+      "theme": "Companies",
       "hn_points": null,
-      "score": 0.946,
-      "what_happened": "Anthropic published a survey of Claude users about what they want from the AI industry. Its research institute used Anthropic Interviewer to question 490,074 people in 180 countries.",
-      "why_it_matters": "The results reflect the priorities of Claude users, who may differ from people who do not use AI.",
-      "watch_next": "Will Anthropic publish a breakdown of responses by country?",
-      "summary": "Anthropic published a survey of Claude users about what they want from the AI industry. Its research institute used Anthropic Interviewer to question 490,074 people in 180 countries.",
-      "summary_source_url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
-      "source_title": "The Wealthier Members of Anthropic's Own Audience Fear AI Is Getting Out of Hand",
+      "score": 0.991,
+      "what_happened": "Skydive is an AI assistant that keeps quiet and gets things done through voice control in ChatGPT. Skydive is part of ChatGPT's desktop app, and it's available only for MacOS right now.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Skydive is an AI assistant that keeps quiet and gets things done through voice control in ChatGPT. Skydive is part of ChatGPT's desktop app, and it's available only for MacOS right now.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+      "source_title": "ChatGPT’s desktop voice control is a wild glimpse of the future",
       "what_happened_evidence": [
-        "1-89d083747088",
-        "3-f5d95a97729a"
-      ],
-      "why_it_matters_evidence": [
-        "1-89d083747088"
+        "4-e88cbe951e95",
+        "5-21ff69a69499"
       ],
       "source_verification": [
         {
-          "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
-          "publisher": "extremetech.com",
-          "timestamp": "2026-12-15T12:00:00+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-16T13:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.extremetech.com/internet/the-wealthier-members-of-anthropics-own-audience-fear-ai-is-getting-out",
-              "discovered_at": "2026-12-15T13:17:37.413254+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+              "discovered_at": "2026-12-16T13:13:04.121665+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
-      ],
-      "watch_next_evidence": [
-        "3-f5d95a97729a"
       ]
     }
-  ],
-  "intro_evidence": [
-    {
-      "evidence_id": "8-59bbe384590c",
-      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/"
-    },
-    {
-      "evidence_id": "3-656fb3ddc6eb",
-      "url": "https://www.techspot.com/news/114962-openai-skydive-chatgpt-operate-computer-but-time-20x.html"
-    }
-  ],
-  "revised_at": "2026-12-16T02:05:49.413111+00:00"
+  ]
 }

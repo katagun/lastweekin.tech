@@ -1,0 +1,349 @@
+{
+  "week": "2026-12-16",
+  "started_at": "2026-12-16T13:12:56.631629+00:00",
+  "attempt_id": "e16007aac7ed450d97333da906f66e66",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.287,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.89,
+        "stage": "daily_selection",
+        "prompt_tokens": 12134,
+        "completion_tokens": 1291,
+        "reasoning_tokens": 0,
+        "cost": 0.037178,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.222,
+        "stage": "daily_review",
+        "prompt_tokens": 873,
+        "completion_tokens": 252,
+        "reasoning_tokens": 224,
+        "cost": 0.000477,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 3.424,
+        "stage": "daily_repair",
+        "prompt_tokens": 4715,
+        "completion_tokens": 527,
+        "reasoning_tokens": 0,
+        "cost": 0.000735,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.112,
+        "stage": "daily_repair",
+        "prompt_tokens": 3266,
+        "completion_tokens": 337,
+        "reasoning_tokens": 0,
+        "cost": 0.00371325,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.627,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1442,
+        "completion_tokens": 241,
+        "reasoning_tokens": 210,
+        "cost": 0.00064955,
+        "fields_checked": 7,
+        "fields_approved": 4,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.032,
+        "stage": "note_retry",
+        "prompt_tokens": 3374,
+        "completion_tokens": 270,
+        "reasoning_tokens": 0,
+        "cost": 0.0004724,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.746,
+        "stage": "note_review",
+        "prompt_tokens": 304,
+        "completion_tokens": 97,
+        "reasoning_tokens": 83,
+        "cost": 0.0001772,
+        "fields_checked": 1,
+        "fields_approved": 0,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 169,
+  "articles_from_hn": 71,
+  "articles_before_dedupe": 244,
+  "articles_after_dedupe": 121,
+  "source_verification_rejected": {
+    "feed:outside_window": 19,
+    "feed:unavailable": 28,
+    "hacker_news:unavailable": 17,
+    "hacker_news:undated": 28,
+    "hacker_news:outside_window": 6,
+    "hacker_news:unconfirmed_update": 5,
+    "search:unavailable": 1,
+    "feed:unconfirmed_update": 19
+  },
+  "source_publishers": {
+    "arstechnica.com": 11,
+    "wired.com": 12,
+    "theverge.com": 10,
+    "techspot.com": 17,
+    "bleepingcomputer.com": 10,
+    "thehackernews.com": 9,
+    "androidpolice.com": 10,
+    "extremetech.com": 3,
+    "engadget.com": 20,
+    "technologyreview.com": 1,
+    "troyhunt.com": 1,
+    "x.com": 3,
+    "ycombinator.com": 5,
+    "abcnews.com": 1,
+    "simonsfoundation.org": 1,
+    "blog.google": 2,
+    "thepricer.org": 1,
+    "comma.ai": 1,
+    "bloomberglaw.com": 2,
+    "cnbc.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cloud-lab-lovis.vercel.app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sparkyniner.github.io/undertone",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/yazinsai/localgpt",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://labs.xbox.com/xbox-pc-app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aeaweb.org/articles",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://vanta.com/changes-to-vantas-team",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://techradar.com/televisions/lg-tvs-may-use-custom-code-to-improve-results-of-independent-benchmarks-specific-code-was-found-in-tvs-software-and-it-appears-to-game-measurements-for-better-test-results",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://health100.com/phr_privacy_policy",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://rewind.haveibeenpwned.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lighthousereports.com/investigation/googles-palestine-blindspot",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pqc.step.toys",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://kybersql.com/whitepaper",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://docs.fly.io/sprites/sprites-2/overview",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://dailymail.com/news/article-16370259/Meta-promoted-AI-dead-boys-photo.html",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ericdidierbolton.com/amazon-is-stealing-your-voice",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.19018",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.404oops.com/theres-a-difference-between-a-programmer-and-vibecoder",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pfw.sh",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://go.dev/blog/llm-era",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://reotrucks.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wired.com/gallery/best-smart-notebooks-and-smart-pens",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://github.com/rfgplk/fibmalloc",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 121,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 3,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.086,
+    "consensus": 3.287,
+    "verify_sources": 23.309,
+    "rank": 0.102,
+    "exclude_repeats": 0.013,
+    "brief": 29.118,
+    "validate": 0.003
+  }
+}
