@@ -120,4 +120,17 @@ def test_editorial_report_reads_main_without_publishing_or_using_model_keys():
     }
     steps = workflow["jobs"]["report"]["steps"]
     assert steps[0]["with"] == {"ref": "main", "persist-credentials": False}
-    assert steps[-1]["with"]["path"] == "editorial-quality.html"
+    assert steps[-2]["with"]["path"] == "editorial-quality.html"
+    assert steps[-1]["run"] == "uv run --locked python tools/check_editorial.py"
+
+
+def test_visual_job_compares_to_pinned_reference_and_preserves_diffs():
+    workflow = yaml.safe_load((WORKFLOWS / "ci.yml").read_text())
+    assert workflow["permissions"] == {"contents": "read"}
+    steps = workflow["jobs"]["visual"]["steps"]
+    baseline = steps[1]["with"]
+    assert len(baseline["ref"]) == 40 and int(baseline["ref"], 16)
+    assert baseline["persist-credentials"] is False
+    assert f"tools/check_visuals.py {baseline['path']}" in steps[-2]["run"]
+    assert steps[-1]["if"] == "failure()"
+    assert steps[-1]["with"]["path"] == "visual-artifacts"

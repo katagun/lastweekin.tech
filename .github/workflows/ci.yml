@@ -54,3 +54,31 @@ jobs:
 
       - name: Test
         run: uv run --locked pytest --cov --cov-report=term-missing
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Load approved editions and rendered pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 3f3a7ffbc9e449afaf074aca33dff2b59ae08eef
+          path: visual-reference
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            public
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+      - name: Compare both editions and archives on desktop and mobile
+        run: |
+          uv run --locked --group browser playwright install chromium --only-shell
+          uv run --locked --group browser python tools/check_visuals.py visual-reference
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: visual-regressions
+          path: visual-artifacts
+          retention-days: 14

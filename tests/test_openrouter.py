@@ -79,12 +79,23 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
         response({"approved": [1], "reject_impact": [], "reject_watch": []}),
         response({"picks": [], "intro": []}),
         response({"picks": [], "intro": []}, cost=None),
+        response({
+            "notes": [
+                {
+                    "id": "impact-1",
+                    "text": "Northstar could bring chip design in house.",
+                    "evidence_id": "C1S1",
+                }
+            ]
+        }),
+        response({"approved": ["impact-1"]}),
     ]
     metrics = RunMetrics()
     metrics.record_model_budget("briefer", briefer)
     result = briefer.brief([candidate], 1, 1, 0, [])
     assert result.picks[0].what_happened_evidence == (ref,)
     assert result.picks[0].reviewed_copy
+    assert result.picks[0].why_it_matters_evidence == (ref,)
     check_requests(
         create,
         [
@@ -92,10 +103,12 @@ def test_daily_routes_review_and_repair_and_keeps_rejected_costs(candidate):
             (LUNA, "daily_review", "low"),
             (HAIKU, "daily_repair", "none"),
             (FLASH, "daily_repair", "minimal"),
+            (HAIKU, "note_retry", "none"),
+            (LUNA, "note_review", "low"),
         ],
     )
     attempts = metrics.to_dict()["model_attempts"]["briefer"]
-    assert [a["cost"] for a in attempts] == [0.001, 0.001, 0.001, None]
+    assert [a["cost"] for a in attempts] == [0.001, 0.001, 0.001, None, 0.001, 0.001]
     assert attempts[2]["outcome"] == "rejected"
     assert attempts[2]["stage"] == "daily_repair"
     assert attempts[0]["prompt_tokens"] == 120

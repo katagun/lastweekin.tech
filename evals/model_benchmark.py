@@ -120,13 +120,15 @@ def compare_repairs() -> bool:
             score.watches += sum(bool(s.watch_next) for s in digest.stories)
             score.intros += int(bool(digest.intro))
             attempts = editor.budget.attempts
-            complete &= [a.stage for a in attempts] == ["weekly_repair", "weekly_final_review"]
+            stages = [a.stage for a in attempts]
+            complete &= stages[:2] == ["weekly_repair", "weekly_final_review"]
+            complete &= stages[2:] in ([], ["note_retry"], ["note_retry", "note_review"])
             complete &= all(
                 a.cost is not None and a.outcome in ("accepted", "rejected") for a in attempts
             )
             complete &= any(a.fields_approved is not None for a in attempts)
             for a in attempts:
-                if a.stage == "weekly_repair":
+                if a.stage in ("weekly_repair", "note_retry"):
                     score.cost += a.cost or 0
                     score.seconds += a.elapsed_seconds
                 else:

@@ -27,7 +27,10 @@ NOTE_INSTRUCTIONS = (
     "For a watch note, ask Will ...? or write Watch whether ... with an observable action. "
     "Use a specific term from the source in the consequence or action. Do not repeat the "
     "premise, add names, figures, deadlines, conjunctions or new factual assertions. "
-    "Omit weak or redundant notes."
+    "Use varied subjects and verbs across stories. Name the practical decision, cost, "
+    "deadline or test a reader can track. Vary watch questions with Watch for or "
+    "Watch how when natural. Avoid stock phrases such as change the game or "
+    "reshape the industry. Omit weak or redundant notes."
 )
 
 

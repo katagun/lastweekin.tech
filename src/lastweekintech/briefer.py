@@ -43,8 +43,9 @@ from lastweekintech.quality import (
     repeats,
     split_sentences,
     trailing_fragment,
+    usable_headline,
 )
-from lastweekintech.review import Field, approved_fields
+from lastweekintech.review import Field, NoteContext, approved_fields, retry_notes
 from lastweekintech.text import contains_ai_terms, display_headline, normalize_url, roundup_title
 
 MAX_CLAIMS = 4
@@ -96,6 +97,7 @@ SYSTEM_PROMPT = (
     "sentence and retain its specific terms. Omit irrelevant context.\n"
     '- "headline": a short factual headline about this development grounded in the '
     "selected sentences. Aim for 8-12 words with a concrete subject and active verb. "
+    "Lead with what changed. Drop teaser questions and promotional adjectives. "
     "Use sentence case, 15-115 characters and no branding.\n"
     '- "why_it_matters": explain a practical consequence for an affected party. '
     '"watch_next": identify a distinct observable event that could confirm a change. '
@@ -361,7 +363,7 @@ class Briefer:
         if reviewed is not verdict:
             verdict = _validate_editorial(reviewed, citations, intro_sources)
         validated = _editorial_gaps(verdict)
-        if any(validated):
+        if any(validated) or self.settings.review_model:
             for pick in verdict.picks:
                 story = candidates[pick.n - 1]
                 citations[pick.n] = brief_editorial_citations(
@@ -445,12 +447,26 @@ class Briefer:
         approved = approved_fields(
             fields, model, "daily_final_review", self.budget, self._complete, self.max_tokens
         )
+        replacements = retry_notes(
+            [NoteContext(p.n, p.account, citations[p.n]) for p in verdict.picks],
+            fields,
+            approved,
+            writer=(self.settings.repair_models or self.models)[0],
+            reviewer=model,
+            budget=self.budget,
+            complete=self._complete,
+            max_tokens=self.max_tokens,
+        )
         picks = []
         for p in verdict.picks:
             if f"impact-{p.n}" not in approved:
                 p = replace(p, why_it_matters="", why_it_matters_evidence=())
             if f"watch-{p.n}" not in approved:
                 p = replace(p, watch_next="", watch_next_evidence=())
+            if impact := replacements.get(f"impact-{p.n}"):
+                p = replace(p, why_it_matters=impact[0], why_it_matters_evidence=(impact[1],))
+            if watch := replacements.get(f"watch-{p.n}"):
+                p = replace(p, watch_next=watch[0], watch_next_evidence=(watch[1],))
             picks.append(p)
         if "intro" not in approved:
             verdict = replace(verdict, intro="", intro_evidence=())
@@ -716,10 +732,8 @@ def _draft_copy(
     # A weak title should not discard a usable, independently reviewed summary.
     headline = headline.strip()
     if (
-        not 15 <= len(headline) <= 115
-        or "|" in headline
+        not usable_headline(headline)
         or len(split_sentences(headline.rstrip(".") + ".")) != 1
-        or roundup_title(headline)
         or not check_subject_coverage(headline, text).passed
         or not plausible_rewrite(headline.rstrip(".") + ".", text)
         or repeats(headline, sentences[0])
