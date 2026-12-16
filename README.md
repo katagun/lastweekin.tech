@@ -147,11 +147,14 @@ overlap, and measures duplicate events and claim-check errors. The samples
 were recaptured after publication and cover a subset of the original intake.
 Review the reported changes before updating the expected results.
 
-Regenerating the social card needs Pillow, which is deliberately not a declared
-dependency:
+Render the Weekly Digest and AI Daily social cards with the site's self-hosted
+fonts. The browser dependency group also supports the post-deploy check, which
+compares a running site to the local `public/` tree and checks font decoding.
 
 ```bash
-uv run --with pillow python tools/make_og_image.py
+uv run --locked --group browser playwright install chromium --only-shell
+uv run --locked --group browser python tools/make_og_image.py
+uv run --locked --group browser python tools/check_pages.py https://lastweekin.tech/
 ```
 
 CI runs the pre-commit checks, actionlint, ShellCheck and the test suite on

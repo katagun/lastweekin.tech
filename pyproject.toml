@@ -23,6 +23,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+browser = ["playwright>=1.66.0"]
 # Installed by a plain `uv sync`, so `uv run ruff`/`mypy`/`pytest` work without
 # remembering an extra flag.
 dev = [

@@ -5,8 +5,8 @@
    The design is a weekly front page: a nameplate masthead, a standfirst, a
    lead story and six more under hanging numerals, hairline rules instead of
    cards. Fraunces (OFL, self-hosted as fraunces*.woff2 — same-origin, so the
-   "no trackers" promise holds) sets the display type; text is set in the
-   reader's own newspaper serifs, which cost no bytes at all. */
+   "no trackers" promise holds) sets the display type.
+   Newsreader sets the body copy. */
 
 @font-face {
   font-family: "Fraunces";
@@ -104,14 +104,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* The printed-page frame: a fixed double rule floating over the scroll on
-   screens wide enough to give it room. Decorative only. */
+/* Keep the double rule in the margins, clear of scrolling text. */
 @media (min-width: 64rem) {
   body::after {
     content: "";
     position: fixed;
     inset: 0.9rem;
-    border: 3px double var(--rule);
+    border-inline: 3px double var(--rule);
     pointer-events: none;
     z-index: 5;
   }
@@ -575,7 +574,15 @@ main {
   padding-left: 0.75rem;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 56.25rem) {
+  .story-list {
+    margin-inline: -5.25rem;
+  }
+
+  .story-card:not(.brief) {
+    margin-inline: 5.25rem;
+  }
+
   .brief {
     grid-column: auto;
   }
@@ -628,15 +635,15 @@ footer a {
   color: var(--ink-muted);
 }
 
-.archive-year {
+.archive-month {
   border-bottom: 1px solid var(--rule);
 }
 
-.archive-year summary {
+.archive-month summary {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  padding: 0.55rem 0.25rem;
+  padding: 0.8rem 0.25rem;
   cursor: pointer;
   font-family: var(--display);
   font-optical-sizing: auto;
@@ -644,11 +651,11 @@ footer a {
   font-size: 1.0625rem;
 }
 
-.archive-year summary::-webkit-details-marker {
+.archive-month summary::-webkit-details-marker {
   display: none;
 }
 
-.archive-year summary::before {
+.archive-month summary::before {
   content: "";
   flex: none;
   width: 0.4rem;
@@ -659,7 +666,7 @@ footer a {
   transition: transform 0.15s ease;
 }
 
-.archive-year[open] summary::before {
+.archive-month[open] summary::before {
   transform: rotate(45deg);
 }
 
@@ -691,6 +698,51 @@ footer a {
 
 main.archive {
   margin: 1.5rem auto 3rem;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.archive .archive-year {
+  margin: 2rem 0 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 0.6rem;
+}
+
+.archive .archive-entries {
+  display: block;
+  padding: 0;
+}
+
+.archive-entries a {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+  border-top: 1px solid var(--rule);
+  padding: 0.75rem 0.25rem;
+  font: 500 1rem/1.4 var(--display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.archive-entries time {
+  color: var(--ink-muted);
+  font: 500 0.875rem var(--sans);
+}
+
+.archive-entries a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.archive-title {
+  font: inherit;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dateline a {
+  color: var(--accent);
 }
 
 /* ---- Colophon ------------------------------------------------------- */
@@ -714,6 +766,28 @@ footer p {
 /* ---- Small screens -------------------------------------------------- */
 
 @media (max-width: 39.99rem) {
+  .story-list {
+    margin-top: 0.5rem;
+  }
+
+  .standfirst {
+    margin-top: 1.1rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .intro-sources a,
+  .story-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+  }
+
+  .story-coverage summary {
+    display: list-item;
+    line-height: 1.75rem;
+  }
+
   .story-card,
   .brief {
     grid-template-columns: auto minmax(0, 1fr);
@@ -758,18 +832,19 @@ footer p {
 
 @media (max-width: 30rem) {
   .site-header {
-    padding-top: 1.6rem;
+    padding-top: 1.125rem;
   }
 
   .site-title {
     font-size: min(2.6rem, 10vw);
   }
 
-  .standfirst {
-    font-size: 1.125rem;
+  .masthead-note {
+    margin-bottom: 0.625rem;
   }
 
   .dateline {
+    margin-top: 0.75rem;
     flex-direction: column;
     gap: 0.15rem;
     align-items: center;

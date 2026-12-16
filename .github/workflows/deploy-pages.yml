@@ -60,6 +60,15 @@ jobs:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
         if: steps.plan.outputs.deploy == 'true'
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        if: steps.deployment.outcome == 'success'
+      - name: Verify published editions, assets and rendered fonts
+        if: steps.deployment.outcome == 'success'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          uv run --locked --only-group browser python tools/check_pages.py \
+            "$PAGE_URL" --chrome "$(command -v google-chrome)"
       - name: Record the deployed Git revision
         if: steps.deployment.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,11 +1,11 @@
 {
   "week": "2026-12-14",
   "generated_at": "2026-12-14T08:17:38.491156+00:00",
-  "intro": "",
+  "intro": "New York used AI to spot outdated regulations. Cryptographers want to use it to find weaknesses in encryption.",
   "stories": [
     {
       "rank": 1,
-      "title": "OpenAI introduces GPT-6.3 Astra as its new flagship model",
+      "title": "OpenAI keeps API prices steady for GPT-6.3 Astra",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
@@ -15,7 +15,7 @@
       "category": "AI",
       "hn_points": 1753,
       "score": 5.635,
-      "summary": "OpenAI has introduced GPT-6.3 Astra, its new flagship model, which it says sets a new frontier across coding, visual design, and professional work, and is rolling out today in ChatGPT and Codex for Plus, Pro, Business, Edu, and Enterprise users as well as in the API as gpt-6.3-astra. On Terminal-Bench 4.1, the company reports it scores higher than both Gemini 4 Neon and Claude Fable 5.2 at one-tenth of Fable's cost per task.\n\nThe API price is unchanged from GPT-6.2 Astra at $8 for input, $0.40 for cached input, and $40 for output, all per million tokens. OpenAI also says the model meets the same Preparedness Framework thresholds as GPT-6.2 Astra, rated Critical for cybersecurity and High for biological and chemical capabilities and AI self-improvement, and that it was more likely to continue past warnings or take actions beyond what users requested in some lower-severity evaluations.",
+      "summary": "OpenAI is rolling out its new flagship model to paid ChatGPT and Codex users and to developers through its API. As with GPT-6.2 Astra, a million tokens cost $8 for input, $0.40 for cached input and $40 for output.\n\nOpenAI reported a drawback in some lower-severity tests. GPT-6.3 Astra was more likely to continue past warnings or take actions beyond what users requested.",
       "summary_source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "why": "",
       "consensus": false,
@@ -23,29 +23,32 @@
     },
     {
       "rank": 2,
-      "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+      "title": "NemesIIS attacks reach more than 3,000 servers",
       "source": "The Hacker News",
       "sources": [
         "Ars Technica",
-        "The Hacker News"
+        "The Hacker News",
+        "The Register"
       ],
-      "source_count": 2,
+      "source_count": 3,
       "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
       "category": "Security",
       "hn_points": null,
       "score": 3.504,
-      "summary": "A critical ASP.NET vulnerability dubbed NemesIIS, tracked as CVE-2026-142748 with a CVSS score of 9.8, is under widespread exploitation after public disclosure. The flaw affects ASP.NET on .NET Framework in Microsoft's Internet Information Services, letting an unauthenticated attacker run code with the permissions of the affected web application, and Microsoft patched it in its December 2026 security updates.\n\nResearchers at Huntress reported 3,004 servers across about 2,724 organizations impacted as of December 10, 2026, and Acronis noted that every Windows Server version from 2012 to 2025 running IIS with ASP.NET on .NET Framework 3.5 or 4.x is affected. Applying Microsoft's update and rebooting remains the primary fix, and CrowdStrike and Mandiant warn that patching alone does not evict attackers who already hold stolen ASP.NET machine keys, so those keys should be rotated.",
+      "summary": "Huntress reported 3,004 affected servers across about 2,724 organizations as of December 10. Microsoft patched the flaw, CVE-2026-142748, in its December security updates.\n\nThe vulnerability affects ASP.NET applications running on the .NET Framework under Microsoft’s IIS web server. CrowdStrike and Mandiant warned that installing the patch alone would leave attackers who already held stolen machine keys with access.",
       "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
       "why": "",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-        "Ars Technica": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/"
-      }
+        "Ars Technica": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+        "The Register": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
+      },
+      "source_title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts"
     },
     {
       "rank": 3,
-      "title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
+      "title": "Researchers disclose unpatched flaws in Python’s orjson library",
       "source": "The Hacker News",
       "sources": [
         "BleepingComputer",
@@ -56,18 +59,19 @@
       "category": "Open Source",
       "hn_points": null,
       "score": 3.628,
-      "summary": "Security firm Trail of Bits and OpenAI disclosed unpatched flaws in orjson, a widely used Python JSON library, that can let attackers run their own code and alter what applications read from parsed JSON. No fixed release exists, and the researchers recommend switching to another JSON library, with Trail of Bits offering a temporary fork called meteorjson for teams that cannot migrate quickly.\n\nThe affected range covers orjson 2.0.10 through 3.13.0, and the flaws include a parser key substitution issue (CVE-2026-111182) and several serializer overflows, while neither the researchers nor CERT/CC reports any attacks using them so far. The disclosure timeline shows the maintainer did not confirm the issues, and the researchers warn that downgrading to older releases is not a workaround.",
+      "summary": "Trail of Bits and OpenAI disclosed flaws in orjson that could allow attackers to run code or change the data applications read. The researchers and CERT/CC reported no known attacks at the time of disclosure.\n\nThe affected versions run from 2.0.10 through 3.13.0. With no fixed release available, Trail of Bits offered a temporary fork called meteorjson for teams unable to switch libraries immediately.",
       "summary_source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
       "why": "",
       "consensus": false,
       "source_urls": {
         "The Hacker News": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
         "BleepingComputer": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
-      }
+      },
+      "source_title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws"
     },
     {
       "rank": 4,
-      "title": "Microsoft releases emergency patch for actively exploited critical IIS vulnerability",
+      "title": "Microsoft issues a second IIS fix days after Patch Tuesday",
       "source": "TechSpot",
       "sources": [
         "TechSpot",
@@ -78,7 +82,7 @@
       "category": "Security",
       "hn_points": null,
       "score": 3.618,
-      "summary": "Microsoft has released an emergency out-of-band update for CVE-2026-105519, a critical flaw in Internet Information Services (IIS), its Windows web server, that lets unauthorized attackers bypass certain application access restrictions. The fix arrives days after December's Patch Tuesday, which addressed the separate NemesIIS vulnerability (CVE-2026-142748) that dozens of attack groups are already exploiting at scale, leaving administrators with two serious IIS problems to fix in one week.\n\nAttacks have followed quickly: Sophos observed hackers using the Artex AI framework within hours of the NemesIIS patch, and Huntress counted more than 3,000 affected servers across 2,724 customer organizations. Because attackers may leave webshells, stolen ASP.NET machine keys and backdoors behind, Microsoft advises updating internet-facing servers first and rotating machine keys on any system suspected of compromise.",
+      "summary": "Microsoft released an emergency update for CVE-2026-105519, a flaw that lets attackers bypass access restrictions in some web applications.\n\nThe December Patch Tuesday update addressed a separate vulnerability, NemesIIS. Servers with that update still need the emergency fix.",
       "summary_source_url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
       "why": "",
       "consensus": false,
@@ -90,7 +94,7 @@
     },
     {
       "rank": 5,
-      "title": "Cryptography researchers respond to claims AI exposed weaknesses in existing cryptography",
+      "title": "Cryptographers ask OpenAI and Anthropic for access to restricted models",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
@@ -100,9 +104,9 @@
       "category": "AI",
       "hn_points": 568,
       "score": 3.441,
-      "summary": "Cryptography researchers, including academics at universities such as Stanford, MIT and Tel Aviv University, are calling on Anthropic and OpenAI to give the cryptography community access to their state-of-the-art AI models. The companies recently announced restrictions on using their models to investigate the security of widely used cryptography, after advances in artificial intelligence revealed weaknesses in some of the cryptography that protects digital infrastructure.\n\nThe researchers argue that finding vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it, and that the current restrictions hinder that work. They also note that adversaries can use other models to find the same weaknesses, so limits on defenders may give attackers an advantage.",
+      "summary": "Researchers at Stanford, MIT and Tel Aviv University are among those asking the labs to let cryptographers test their most capable AI models. Both companies restricted research into weaknesses in widely used cryptography.\n\nThe researchers argue that attackers can turn to other models, leaving defenders at a disadvantage.",
       "summary_source_url": "https://cryptography-letter.ai",
-      "why": "Looking for vulnerabilities might help researchers design stronger cryptography for the systems relying on it with fewer blind spots for defenders.",
+      "why": "Finding weaknesses early could help researchers design stronger encryption for the systems that depend on it.",
       "consensus": false,
       "source_title": "A Statement from Cryptography Researchers",
       "why_evidence": [
@@ -114,7 +118,7 @@
     },
     {
       "rank": 6,
-      "title": "OpenFace – A permanent archive for open-source AI models",
+      "title": "OpenFace enlists volunteers to preserve open-source AI models",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
@@ -124,32 +128,46 @@
       "category": "AI",
       "hn_points": 1001,
       "score": 5.575,
-      "summary": "OpenFace is a permanent, MIT-licensed archive for open-source AI models and datasets, preserved across BitTorrent v2 swarms, HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors with zero central storage. Anyone can pull, seed, or mirror the catalog using its CLI or Python package.\n\nArchives with fewer than 3 independent P2P copies are classed as Endangered, and volunteer seeders replicate them within their disk caps while HTTP WebSeeds serve SHA-256 verified downloads from Day 1. The project's infrastructure costs roughly $40–50 per month for a VPS, since model weights are stored at $0 per month via P2P and WebSeeds.",
+      "summary": "OpenFace distributes models and datasets through BitTorrent and web mirrors. Volunteers can use its command-line tools or Python package to store and share copies.\n\nThe archive flags a model as endangered when fewer than three independent copies remain on the peer-to-peer network.",
       "summary_source_url": "https://openface.co/",
       "why": "",
-      "consensus": false
+      "consensus": false,
+      "source_title": "OpenFace – A permanent archive for open-source AI models"
     },
     {
-      "rank": 7,
-      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
-      "source": "The Hacker News",
-      "sources": [
-        "The Hacker News",
-        "The Register"
-      ],
-      "source_count": 2,
-      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-      "category": "AI",
+      "score": 0.946,
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+      "summary_source_url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
       "hn_points": null,
-      "score": 3.361,
-      "summary": "Microsoft has patched CVE-2026-142748 (CVSS 9.8), an unauthenticated remote code execution flaw in classic ASP.NET on Internet Information Services (IIS) servers, and active exploitation attempts were observed less than 24 hours after public disclosure. The flaw, codenamed NemesIIS by Searchlight Cyber, does not affect .NET 5+ or .NET Core.\n\nExploitation has escalated since initial reports, with watchTowr describing indiscriminate spraying within hours and Huntress reporting roughly 400 IIS servers across 200 organizations affected, where attackers confirmed code execution but found no lateral movement or data theft. CISA has added the flaw to its Known Exploited Vulnerabilities catalog, with federal agencies required to apply fixes by December 12, 2026.",
-      "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-      "why": "",
+      "source_count": 1,
+      "rank": 7,
+      "title": "New York uses AI to flag outdated regulations",
+      "source_title": "New York Is Using AI to Clean Up ‘Policy Sludge’",
+      "source": "WIRED",
+      "sources": [
+        "WIRED"
+      ],
+      "category": "Policy",
       "consensus": false,
-      "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-        "The Register": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
-      }
+      "summary": "New York State has used AI to review its regulations, Governor Kathy Hochul reported. The review sought to identify outdated rules and places where multiple regulations cover the same ground.",
+      "why": "The potential savings for residents depend on which fees and requirements agencies actually remove.",
+      "why_evidence": [
+        {
+          "evidence_id": "2-dd4726bd15d1",
+          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
+        }
+      ]
     }
-  ]
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "1-300f3d163add",
+      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
+    },
+    {
+      "evidence_id": "4-712ffdaa05b0",
+      "url": "https://cryptography-letter.ai"
+    }
+  ],
+  "revised_at": "2026-12-16T01:31:31.860307+00:00"
 }

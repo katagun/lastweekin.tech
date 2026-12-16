@@ -10,9 +10,9 @@ from lastweekintech.config import AiBriefingSettings
 from lastweekintech.domain import VerifiedSource
 from lastweekintech.summarizer import Completion
 
-FACTS = "The company lowered the wholesale cost of its processors."
+FACTS = "The company lowered the wholesale cost of its AI processors."
 CONTEXT = "The new price applies to shipments starting in June."
-IMPACT = "The company could attract buyers for its processors."
+IMPACT = "The company could attract buyers for its AI processors."
 WATCH = "Will retailers pass on the lower wholesale cost?"
 
 
@@ -81,7 +81,7 @@ class TestBrief:
     )
     def test_checks_each_claim_against_its_cited_sentence(self, facts, accepted):
         article = make_article(
-            title="Northstar buys Meridian",
+            title="Northstar buys AI firm Meridian",
             content="Northstar acquired Meridian for 40 million dollars.",
         )
         candidate = make_story(title=article.title, articles=[article])
@@ -120,6 +120,21 @@ class TestBrief:
         assert result is not None
         assert result.picks[0].what_happened == f"{FACTS} {second}"
         assert result.picks[0].what_happened_evidence == (first_id, second_id)
+
+    def test_unrelated_hardware_needs_a_visible_ai_connection_or_a_reserve(self):
+        candidates = pool(2)
+        article = candidates[0].articles[0]
+        article.title = candidates[0].title = "Seagate sells out next year's hard drive production"
+        sold_out = "Seagate has sold all the hard drives it will manufacture next year."
+        demand = "Seagate attributed the additional demand to AI training workloads."
+        article.content = f"{sold_out} {demand}"
+        proposal = pick(1, article=article, facts=sold_out)
+        payload = {"picks": [proposal], "reserves": [pick(2)]}
+        result = make_briefer(payload).brief(candidates, 1, 1, 0, [])
+        assert result and [p.n for p in result.picks] == [2]
+        proposal["what_happened"] = list(brief_citations(article.title, article, 600))
+        result = make_briefer(payload).brief(candidates, 1, 1, 0, [])
+        assert result and [p.n for p in result.picks] == [1]
 
     def test_replaces_an_unsupported_pick_with_a_cited_reserve(self):
         unsupported = pick(1, facts="The story disputed an independently verified development.")
@@ -286,7 +301,7 @@ class TestBrief:
 
     def test_editorial_repair_preserves_existing_notes_and_targets_only_open_gaps(self):
         article = make_article(
-            title="Northstar buys Meridian",
+            title="Northstar buys AI firm Meridian",
             content="Northstar acquired Meridian for 40 million dollars.",
         )
         candidates = [make_story(title=article.title, articles=[article]), *pool(1)]
@@ -384,10 +399,10 @@ class TestBrief:
 
     def test_tries_the_next_model_after_an_unsupported_figure(self):
         candidate = pool(count=1)[0]
-        candidate.articles[0].content = "The project completed a successful external review."
+        candidate.articles[0].content = "The AI project completed a successful external review."
         article = candidate.articles[0]
         bad = pick(
-            1, article=article, facts="The project completed 731 trials during external review."
+            1, article=article, facts="The AI project completed 731 trials during external review."
         )
         good = pick(1, article=article, facts=article.content)
         answers = iter([bad, good])
@@ -683,13 +698,13 @@ def test_only_reviewed_copy_reaches_readers(decision):
     article = make_article(
         title="Northstar acquires Meridian | Example",
         source="Example",
-        content="Northstar acquired chip designer Meridian for 40 million dollars.",
+        content="Northstar acquired AI chip designer Meridian for 40 million dollars.",
     )
     candidate = make_story(title=article.title, articles=[article])
     [ref] = brief_citations(article.title, article, 600)
-    headline = "Northstar buys chip designer Meridian"
+    headline = "Northstar buys AI chip designer Meridian"
     amount = 99 if decision == "invented_figure" else 40
-    summary = f"Northstar paid {amount} million dollars to acquire chip designer Meridian."
+    summary = f"Northstar paid {amount} million dollars to acquire AI chip designer Meridian."
     calls = []
 
     def complete(_model, messages, _max_tokens):

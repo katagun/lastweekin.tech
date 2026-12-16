@@ -247,12 +247,22 @@ def evidence_urls(references: object) -> list[str]:
 
 
 def _hostname(url: str) -> str:
-    return (urlsplit(url).hostname or "").removeprefix("www.")
+    host = (urlsplit(url).hostname or "").removeprefix("www.")
+    return _PUBLICATIONS.get(host, host)
 
 
 # Daily uses domains for publisher limits. Keep those identifiers in the
 # archive, but use publication names where we know the masthead.
 _PUBLICATIONS = {
+    "ajaychavda.com": "Ajay Chavda",
+    "androidpolice.com": "Android Police",
+    "anthropic.com": "Anthropic",
+    "arstechnica.com": "Ars Technica",
+    "blog.google": "Google",
+    "cryptography-letter.ai": "Cryptography researchers",
+    "github.com": "GitHub",
+    "openai.com": "OpenAI",
+    "openface.co": "OpenFace",
     "bleepingcomputer.com": "BleepingComputer",
     "engadget.com": "Engadget",
     "extremetech.com": "ExtremeTech",
@@ -277,12 +287,13 @@ def _outlets(story: dict[str, Any]) -> dict[str, str]:
             if isinstance(report, dict) and isinstance(publisher := report.get("publisher"), str):
                 if url := article_url(report.get("url")):
                     urls.setdefault(publisher, url)
-    outlets = {}
+    outlets: dict[str, str] = {}
     for name in story.get("sources", []):
         url = article_url(story.get("url") if name == story.get("source") else urls.get(name))
         # Hacker News links to the submitted article, not its discussion.
         label = _hostname(url) if url and name == "Hacker News" else name
-        outlets[_PUBLICATIONS.get(label, label)] = url
+        label = _PUBLICATIONS.get(label, label)
+        outlets[label] = url or outlets.get(label, "")
     return outlets
 
 
