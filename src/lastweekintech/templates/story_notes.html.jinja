@@ -1,0 +1,14 @@
+            {% if impact or story.watch_next %}
+            <div class="briefing-notes">
+              {% if impact %}
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> {{ impact }}
+              </p>
+              {% endif %}
+              {% if story.watch_next %}
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> {{ story.watch_next }}
+              </p>
+              {% endif %}
+            </div>
+            {% endif %}

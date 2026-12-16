@@ -1241,11 +1241,11 @@ class TestGenerateAiSite:
                 "Why it matters",
                 "What to watch",
             ]
-            assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["Ars Technica"]
-            assert page.xpath("//details//a/@href") == [story["url"], other]
-            assert page.xpath("//details//a/text()") == ["Ars Technica", "WIRED"]
-            assert "missing.example" in page.xpath("string(//details)")
-            assert page.xpath("string(//summary)") == "Coverage by 3 outlets"
+            [links] = page.xpath('//p[@class="story-source-links"]')
+            assert links.xpath("a/@href") == [story["url"], other]
+            assert links.xpath("a/text()") == ["Ars Technica", "WIRED"]
+            assert links.xpath("span/text()") == ["missing.example"]
+            assert not page.xpath("//details")
 
     def test_daily_preserves_short_accounts_and_breaks_up_longer_copy(self, tmp_path):
         edition = ai_edition()

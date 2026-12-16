@@ -304,8 +304,8 @@
           </div>
         </div>
         <p>
-          One bar per edition, oldest first. Counts the intro and each story’s summary, impact and Daily
-          watch note.
+          One bar per edition, oldest first. Counts the intro and each story’s summary, impact and
+          watch note where available.
         </p>
         <div id="trend"></div>
         <p id="detail" aria-live="polite"></p>
@@ -376,7 +376,7 @@
         );
         const n = sum(rows, (r) => r.count),
           calls = rows.flatMap((r) => r.calls);
-        const daily = sum(rows, (r) => (r.watch === null ? 0 : r.count));
+        const withWatch = sum(rows, (r) => (r.watch === null ? 0 : r.count));
         $("range").textContent = rows.length
           ? [rows.at(-1).date + " – " + rows[0].date, rows.length + " editions", n + " stories"].join(
               "   ·   ",
@@ -395,7 +395,7 @@
         };
         filled("intro", rows.length, "Introductions", "editions");
         filled("impact", n, "Why it matters", "stories");
-        filled("watch", daily, "What to watch", "Daily stories");
+        filled("watch", withWatch, "What to watch", "stories");
         const billed = calls.filter((c) => c.cost !== null).length;
         stat(
           "Reported credits",

@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
+      <p class="masthead-note">Every Monday &middot; No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="../index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -81,27 +81,15 @@
             <p class="story-summary"># Summary</p>
             <p class="story-summary">Anthropic announced that all Claude models worldwide will watermark their generated text to comply with EU regulations, but initially provided no explanation of how the system would work. The watermarking uses steganography—subtly biasing word choices toward a &#34;green list&#34; and away from a &#34;red list&#34; during text generation, creating statistical fingerprints detectable only by Anthropic with a secret key, though this approach necessarily compromises the quality and precision of the generated text. Critic John Gruber argues that this implementation adulterates Claude&#39;s output even in private conversations, makes the writing worse for users without providing them any benefit, and will be easily circumvented by bad actors while unfairly flagging legitimate uses of AI assistance.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
-              <details class="story-coverage">
-                <summary>Coverage by 5 outlets</summary>
-                <ul aria-label="Covered by 5 outlets">
-                  <li>
-                    BleepingComputer
-                  </li>
-                  <li>
-                    Engadget
-                  </li>
-                  <li>
-                    ExtremeTech
-                  </li>
-                  <li>
-                    <a href="https://daringfireball.net/2026/08/anthropics_watermark_text_adulteration_in_claude_is_a_perversion_of_writing" target="_blank" rel="noopener noreferrer">daringfireball.net</a>
-                  </li>
-                  <li>
-                    Slashdot
-                  </li>
-                </ul>
-              </details>
+              <p class="story-source-links" aria-label="Covered by 5 outlets">
+                <a href="https://daringfireball.net/2026/08/anthropics_watermark_text_adulteration_in_claude_is_a_perversion_of_writing" target="_blank" rel="noopener noreferrer"
+                  aria-label="daringfireball.net · Coverage for Anthropic&#39;s &#39;watermark&#39; text adulteration in Claude is a perversion of writing"
+                  >daringfireball.net</a>
+                <span>BleepingComputer</span>
+                <span>Engadget</span>
+                <span>ExtremeTech</span>
+                <span>Slashdot</span>
+              </p>
               <span class="story-why">226 points on Hacker News</span>
             </div>
           </div>
@@ -125,8 +113,12 @@
             <p class="story-summary">Firefox announced it will continue supporting uBlock Origin, positioning itself as the only major browser to maintain full compatibility with the ad-blocking extension as Microsoft Edge and other Chromium-based browsers phase it out under Manifest V3. Microsoft Edge, Opera, Brave, Vivaldi, and Samsung Browser are all following Google&#39;s lead in migrating from Manifest V2 to V3, which will prevent ad-blocking extensions from accessing the functions needed to identify and block ads.</p>
             <p class="story-summary">Safari and DuckDuckGo, the other major non-Chromium browsers, do not support uBlock Origin, leaving Firefox as the sole option for users wanting the full-featured extension without compromises. Users on other browsers will be limited to uBlock Origin Lite, which has reduced functionality, or their browser&#39;s built-in ad-blocking features.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
-              <span class="story-why">1719 points on Hacker News</span>
+              <p class="story-source-links">
+                <a href="https://www.pcworld.com/article/3212428/firefox-is-now-the-last-major-browser-that-still-supports-ublock-origin.html" target="_blank" rel="noopener noreferrer"
+                  aria-label="pcworld.com · Coverage for Firefox is now the last major browser that still supports uBlock Origin"
+                  >pcworld.com</a>
+              </p>
+              <span class="story-why">1,719 points on Hacker News</span>
             </div>
           </div>
         </li>
@@ -148,8 +140,12 @@
             </h2>
             <p class="story-summary">I cannot summarize this as a news article because it is technical documentation, not news reporting. The content consists of installation instructions and model specifications for Qwen3.8-27B-FP8, a language model released by Alibaba&#39;s Qwen team. If you have an actual news article about this model release or another technology development you&#39;d like summarized, please share that instead.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
-              <span class="story-why">1417 points on Hacker News</span>
+              <p class="story-source-links">
+                <a href="https://huggingface.co/Qwen/Qwen3.8-27B-FP8" target="_blank" rel="noopener noreferrer"
+                  aria-label="huggingface.co · Coverage for Qwen 3.8 27B"
+                  >huggingface.co</a>
+              </p>
+              <span class="story-why">1,417 points on Hacker News</span>
             </div>
           </div>
         </li>
@@ -170,8 +166,12 @@
               >
             </h2>
             <div class="story-footer">
-              <span>Hacker News</span>
-              <span class="story-why">1158 points on Hacker News</span>
+              <p class="story-source-links">
+                <a href="https://z.ai/blog/glm-5.3" target="_blank" rel="noopener noreferrer"
+                  aria-label="z.ai · Coverage for GLM-5.3: Frontier coding with emergent cyber capabilities"
+                  >z.ai</a>
+              </p>
+              <span class="story-why">1,158 points on Hacker News</span>
             </div>
           </div>
         </li>
@@ -194,7 +194,11 @@
             <p class="story-summary"># Summary</p>
             <p class="story-summary">The author argues that Anthropic&#39;s Opus 5 model feels worse to work with than earlier versions like Opus 4.7, Opus 4.8, and Fable, despite having superior benchmark performance and capabilities. While Opus 5 is more capable overall, the author and colleagues report that it requires more &#34;careful babysitting&#34; because it makes assumptions without checking, doesn&#39;t ask clarifying questions when intent is unclear, and reinterprets plans without asking—behaviors that differ from the earlier models&#39; tendency to seek clarification. The author speculates this results from Anthropic&#39;s focus on benchmark performance and self-improving AI development, which inherently selects for models that make bold assumptions under ambiguity rather than pause to ask questions, an approach that works well for self-contained benchmark tasks but poorly for real-world coding work where ambiguity and unclear context are inevitable.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
+              <p class="story-source-links">
+                <a href="https://mun-logadan.github.io/why-does-opus-5-feel-worse/" target="_blank" rel="noopener noreferrer"
+                  aria-label="mun-logadan.github.io · Coverage for Why does Opus 5 feel worse to work with?"
+                  >mun-logadan.github.io</a>
+              </p>
               <span class="story-why">970 points on Hacker News</span>
             </div>
           </div>
@@ -218,7 +222,11 @@
             <p class="story-summary">Google has released Gemini 3.7 Flash, an upgraded version of its Flash language model designed for coding, web development, and agent workflows, arriving just three weeks after Gemini 3.6 Flash. The new model shows significant performance improvements across software engineering tasks, achieving 43.6% accuracy on FrontierCode 1.1 Main compared to 3.6 Flash&#39;s 34.4%, and is priced at half the cost of its predecessor at $0.75 per million input tokens through the end of the year.</p>
             <p class="story-summary">Gemini 3.7 Flash is available to developers through Google&#39;s Gemini API and Android Studio, to enterprises through the Gemini Enterprise Agent Platform, and to individual users via Gemini Spark for Google AI Pro and Ultra subscribers. The model includes updated safety safeguards against misuse in chemical, biological, radiological, nuclear, and cyber offense domains.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
+              <p class="story-source-links">
+                <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Google · Coverage for Gemini 3.7 Flash"
+                  >Google</a>
+              </p>
               <span class="story-why">966 points on Hacker News</span>
             </div>
           </div>
@@ -242,18 +250,12 @@
             <p class="story-summary">France&#39;s Constitutional Council struck down a law this week that would have banned children under 15 from accessing social media platforms like Facebook and X, ruling that the legislation infringed on freedom of expression and communication. The bill had passed through France&#39;s National Assembly and Senate with broad bipartisan support and would have also prohibited smartphone use in schools while exempting educational resources like Wikipedia and GitHub.</p>
             <p class="story-summary">President Emmanuel Macron, who championed the ban as protection against American tech companies and Chinese algorithms, now plans to revise and reintroduce the legislation before spring. Other European countries including Norway, Britain, and Greece are pursuing similar social media bans for minors, though Australia&#39;s recent attempt showed limited effectiveness, with studies indicating approximately 85% of banned under-16 users still accessing their accounts through various methods.</p>
             <div class="story-footer">
-              <span>Hacker News</span>
-              <details class="story-coverage">
-                <summary>Coverage by 2 outlets</summary>
-                <ul aria-label="Covered by 2 outlets">
-                  <li>
-                    <a href="https://www.reuters.com/world/frances-top-court-rules-social-media-ban-curtails-freedom-expression-2026-08-14/" target="_blank" rel="noopener noreferrer">reuters.com</a>
-                  </li>
-                  <li>
-                    TechSpot
-                  </li>
-                </ul>
-              </details>
+              <p class="story-source-links" aria-label="Covered by 2 outlets">
+                <a href="https://www.reuters.com/world/frances-top-court-rules-social-media-ban-curtails-freedom-expression-2026-08-14/" target="_blank" rel="noopener noreferrer"
+                  aria-label="reuters.com · Coverage for France&#39;s top court blocks social media ban for under-15s"
+                  >reuters.com</a>
+                <span>TechSpot</span>
+              </p>
               <span class="story-why">236 points on Hacker News</span>
             </div>
           </div>
@@ -288,12 +290,13 @@
 
     <footer>
       <p>
-        Curated automatically from 1 sources. No trackers, no ads.
+        Coverage from 12 outlets.
+        No trackers, no ads.
       </p>
-      <p class="generated">Generated 2026-08-17.</p>
+      <p class="generated">Published Aug 17, 2026</p>
       <p class="ai-daily-link"><a href="../ai/">Also: AI Daily, a shorter briefing every day</a></p>
     </footer>
   </body>
 </html>
 
-<!-- archive-render e4ebebd9ef6c6942a1f4bc951a31ba18c0c08d5c3f63cd82c7cedee4de2504e9 d811862cd5aaade37fea400da508a723b0bcd4c3409b0e722f1e5bfc3ec3c2ed -->
+<!-- archive-render afbf23dc0ecc569f7b4a1e31dbfba3749f0d726a6b4a699c8a5fe01a286f36bb 5fe863e3bd936701ebd56d24cac08d3c6d69a3c5adbce2d8c4a71476402cd020 -->

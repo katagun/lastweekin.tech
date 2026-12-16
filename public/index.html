@@ -37,7 +37,7 @@
     <a class="skip-link" href="#stories">Skip to the stories</a>
 
     <header class="site-header">
-      <p class="masthead-note">Published every Monday <span class="masthead-divider">&middot;</span> No trackers, no ads</p>
+      <p class="masthead-note">Every Monday &middot; No trackers, no ads</p>
       <h1 class="site-title">
         <a class="wordmark" href="index.html"
           >LastWeekIn<span class="dot">.</span>Tech</a
@@ -82,13 +82,21 @@
             </h2>
             <p class="story-summary">OpenAI is rolling out its new flagship model to paid ChatGPT and Codex users and to developers through its API. As with GPT-6.2 Astra, a million tokens cost $8 for input, $0.40 for cached input and $40 for output.</p>
             <p class="story-summary">OpenAI reported a drawback in some lower-severity tests. GPT-6.3 Astra was more likely to continue past warnings or take actions beyond what users requested.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Output could account for most of the API bill on tasks with long responses.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will later evaluations show fewer cases of the model ignoring warnings?
+              </p>
+            </div>
             <div class="story-footer">
               <p class="story-source-links">
                 <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer"
                   aria-label="OpenAI · Read the source for OpenAI keeps API prices steady for GPT-6.3 Astra"
                   >OpenAI</a>
               </p>
-              <span class="story-why">1753 points on Hacker News</span>
+              <span class="story-why">1,753 points on Hacker News</span>
             </div>
           </div>
         </li>
@@ -110,26 +118,26 @@
             </h2>
             <p class="story-summary">Huntress reported 3,004 affected servers across about 2,724 organizations as of December 10. Microsoft patched the flaw, CVE-2026-142748, in its December security updates.</p>
             <p class="story-summary">The vulnerability affects ASP.NET applications running on the .NET Framework under Microsoft’s IIS web server. CrowdStrike and Mandiant warned that installing the patch alone would leave attackers who already held stolen machine keys with access.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Persistent access could force teams to reassess the security of previously patched servers.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will reports of new NemesIIS incidents fall as the patch reaches more servers?
+              </p>
+            </div>
             <div class="story-footer">
-              <p class="story-source-links">
+              <p class="story-source-links" aria-label="Covered by 3 outlets">
                 <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html" target="_blank" rel="noopener noreferrer"
                   aria-label="The Hacker News · Read the source for NemesIIS attacks reach more than 3,000 servers"
                   >The Hacker News</a>
+                <a href="https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Ars Technica · Coverage for NemesIIS attacks reach more than 3,000 servers"
+                  >Ars Technica</a>
+                <a href="https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Register · Coverage for NemesIIS attacks reach more than 3,000 servers"
+                  >The Register</a>
               </p>
-              <details class="story-coverage">
-                <summary>View all 3 sources</summary>
-                <ul aria-label="Covered by 3 outlets">
-                  <li>
-                    <a href="https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/" target="_blank" rel="noopener noreferrer">Ars Technica</a>
-                  </li>
-                  <li>
-                    <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
-                  </li>
-                  <li>
-                    <a href="https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704" target="_blank" rel="noopener noreferrer">The Register</a>
-                  </li>
-                </ul>
-              </details>
             </div>
           </div>
         </li>
@@ -151,23 +159,23 @@
             </h2>
             <p class="story-summary">Trail of Bits and OpenAI disclosed flaws in orjson that could allow attackers to run code or change the data applications read. The researchers and CERT/CC reported no known attacks at the time of disclosure.</p>
             <p class="story-summary">The affected versions run from 2.0.10 through 3.13.0. With no fixed release available, Trail of Bits offered a temporary fork called meteorjson for teams unable to switch libraries immediately.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Moving to another JSON library could mean retesting how applications handle unusual JSON inputs.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will the next orjson release address all the reported flaws?
+              </p>
+            </div>
             <div class="story-footer">
-              <p class="story-source-links">
+              <p class="story-source-links" aria-label="Covered by 2 outlets">
                 <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank" rel="noopener noreferrer"
                   aria-label="The Hacker News · Read the source for Researchers disclose unpatched flaws in Python’s orjson library"
                   >The Hacker News</a>
+                <a href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" target="_blank" rel="noopener noreferrer"
+                  aria-label="BleepingComputer · Coverage for Researchers disclose unpatched flaws in Python’s orjson library"
+                  >BleepingComputer</a>
               </p>
-              <details class="story-coverage">
-                <summary>View both sources</summary>
-                <ul aria-label="Covered by 2 outlets">
-                  <li>
-                    <a href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>
-                  </li>
-                  <li>
-                    <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
-                  </li>
-                </ul>
-              </details>
             </div>
           </div>
         </li>
@@ -189,23 +197,23 @@
             </h2>
             <p class="story-summary">Microsoft released an emergency update for CVE-2026-105519, a flaw that lets attackers bypass access restrictions in some web applications.</p>
             <p class="story-summary">The December Patch Tuesday update addressed a separate vulnerability, NemesIIS. Servers with that update still need the emergency fix.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The emergency fix could force another round of IIS maintenance.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will Microsoft include the emergency update in its next monthly release?
+              </p>
+            </div>
             <div class="story-footer">
-              <p class="story-source-links">
+              <p class="story-source-links" aria-label="Covered by 2 outlets">
                 <a href="https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html" target="_blank" rel="noopener noreferrer"
                   aria-label="TechSpot · Read the source for Microsoft issues a second IIS fix days after Patch Tuesday"
                   >TechSpot</a>
+                <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener noreferrer"
+                  aria-label="The Hacker News · Coverage for Microsoft issues a second IIS fix days after Patch Tuesday"
+                  >The Hacker News</a>
               </p>
-              <details class="story-coverage">
-                <summary>View both sources</summary>
-                <ul aria-label="Covered by 2 outlets">
-                  <li>
-                    <a href="https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html" target="_blank" rel="noopener noreferrer">TechSpot</a>
-                  </li>
-                  <li>
-                    <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>
-                  </li>
-                </ul>
-              </details>
             </div>
           </div>
         </li>
@@ -227,9 +235,14 @@
             </h2>
             <p class="story-summary">Researchers at Stanford, MIT and Tel Aviv University are among those asking the labs to let cryptographers test their most capable AI models. Both companies restricted research into weaknesses in widely used cryptography.</p>
             <p class="story-summary">The researchers argue that attackers can turn to other models, leaving defenders at a disadvantage.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> Finding weaknesses early could help researchers design stronger encryption for the systems that depend on it.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Looking for vulnerabilities could uncover design flaws before new cryptography reaches production systems.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will Anthropic or OpenAI offer researchers access under the proposed safeguards?
+              </p>
+            </div>
             <div class="story-footer">
               <p class="story-source-links">
                 <a href="https://cryptography-letter.ai" target="_blank" rel="noopener noreferrer"
@@ -258,13 +271,21 @@
             </h2>
             <p class="story-summary">OpenFace distributes models and datasets through BitTorrent and web mirrors. Volunteers can use its command-line tools or Python package to store and share copies.</p>
             <p class="story-summary">The archive flags a model as endangered when fewer than three independent copies remain on the peer-to-peer network.</p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> Volunteer seeders could keep downloads available if the original host disappears.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will more volunteer seeders move endangered models above the archive’s threshold?
+              </p>
+            </div>
             <div class="story-footer">
               <p class="story-source-links">
                 <a href="https://openface.co/" target="_blank" rel="noopener noreferrer"
                   aria-label="OpenFace · Read the source for OpenFace enlists volunteers to preserve open-source AI models"
                   >OpenFace</a>
               </p>
-              <span class="story-why">1001 points on Hacker News</span>
+              <span class="story-why">1,001 points on Hacker News</span>
             </div>
           </div>
         </li>
@@ -285,9 +306,14 @@
               >
             </h2>
             <p class="story-summary">New York State has used AI to review its regulations, Governor Kathy Hochul reported. The review sought to identify outdated rules and places where multiple regulations cover the same ground.</p>
-            <p class="story-case">
-              <span class="story-case-label">Why it matters</span> The potential savings for residents depend on which fees and requirements agencies actually remove.
-            </p>
+            <div class="briefing-notes">
+              <p class="story-case">
+                <span class="story-case-label">Why it matters</span> The effort could lower costs for residents facing multiple fees.
+              </p>
+              <p class="story-case">
+                <span class="story-case-label">What to watch</span> Will state agencies publish a list of the fees they eliminate?
+              </p>
+            </div>
             <div class="story-footer">
               <p class="story-source-links">
                 <a href="https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/" target="_blank" rel="noopener noreferrer"
@@ -312,37 +338,37 @@
   <ul class="recent-editions">
     <li>
       <a href="archive/2026-12-07.html" rel="prev">
-        Dec 7, 2026
+        <time datetime="2026-12-07"><span class="date-month">Dec</span> <span class="date-day">7</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-11-30.html">
-        Nov 30, 2026
+        <time datetime="2026-11-30"><span class="date-month">Nov</span> <span class="date-day">30</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-11-23.html">
-        Nov 23, 2026
+        <time datetime="2026-11-23"><span class="date-month">Nov</span> <span class="date-day">23</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-11-16.html">
-        Nov 16, 2026
+        <time datetime="2026-11-16"><span class="date-month">Nov</span> <span class="date-day">16</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-11-09.html">
-        Nov 9, 2026
+        <time datetime="2026-11-09"><span class="date-month">Nov</span> <span class="date-day">9</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-11-02.html">
-        Nov 2, 2026
+        <time datetime="2026-11-02"><span class="date-month">Nov</span> <span class="date-day">2</span>, 2026</time>
       </a>
     </li>
     <li>
       <a href="archive/2026-10-26.html">
-        Oct 26, 2026
+        <time datetime="2026-10-26"><span class="date-month">Oct</span> <span class="date-day">26</span>, 2026</time>
       </a>
     </li>
   </ul>
@@ -354,9 +380,10 @@
 
     <footer>
       <p>
-        Curated automatically from 4 sources. No trackers, no ads.
+        Coverage from 9 outlets.
+        No trackers, no ads.
       </p>
-      <p class="generated">Generated 2026-12-14.</p>
+      <p class="generated">Updated Dec 16, 2026 UTC</p>
       <p class="ai-daily-link"><a href="ai/">Also: AI Daily, a shorter briefing every day</a></p>
     </footer>
   </body>

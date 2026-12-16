@@ -96,8 +96,17 @@ def test_weekly_review_uses_actual_summary_source_and_clears_rejected_notes(stor
     story.articles.append(alternate)
     story.summary_evidence = SummaryEvidence(alternate.url, FACT, "summary-model")
     digest = Digest([story])
-    repair = {"intro": [context], "picks": [{"n": 1, "why": {"text": WHY, "evidence_id": fact}}]}
-    final = {"approved": ["summary-1"] if approve_summary else ["impact-1"]}
+    repair = {
+        "intro": [context],
+        "picks": [
+            {
+                "n": 1,
+                "why": {"text": WHY, "evidence_id": fact},
+                "watch_next": {"text": WATCH, "evidence_id": fact},
+            }
+        ],
+    }
+    final = {"approved": ["summary-1"] if approve_summary else ["impact-1", "watch-1"]}
     complete = Mock(side_effect=[Completion(json.dumps(a)) for a in [repair, final]])
     editor = Editor(get_config().editor, complete=complete)
     editor.repair(digest)
@@ -108,10 +117,12 @@ def test_weekly_review_uses_actual_summary_source_and_clears_rejected_notes(stor
     assert {row["id"]: row["evidence"] for row in fields} == {
         "summary-1": [FACT],
         "impact-1": [FACT],
+        "watch-1": [FACT],
         "intro": [CONTEXT],
     }
     assert bool(story.summary) == bool(story.summary_evidence) == approve_summary
     assert not story.why and not story.why_evidence
+    assert not story.watch_next and not story.watch_next_evidence
     assert not digest.intro and not digest.intro_evidence
     assert [a.stage for a in editor.budget.attempts] == ["weekly_repair", "weekly_final_review"]
 
@@ -133,3 +144,41 @@ def test_weekly_headline_needs_approval_for_both_title_and_summary(story, approv
     else:
         assert published["title"] == story.title
         assert "source_title" not in published
+
+
+def test_weekly_repairs_only_the_missing_watch_and_reviews_it_independently(story):
+    fact, context = brief_citations(story.title, story.articles[0], 600)
+    story.summary = FACT
+    story.summary_evidence = SummaryEvidence(story.articles[0].url, FACT, "summary-model")
+    digest = Digest([story])
+    responses = [
+        {
+            "intro": [context],
+            "picks": [
+                {
+                    "n": 1,
+                    "why": {"text": WHY, "evidence_id": fact},
+                    "watch_next": {"text": WATCH, "evidence_id": "wrong"},
+                }
+            ],
+        },
+        {
+            "picks": [
+                {
+                    "n": 1,
+                    "why": {"text": "This could increase processor costs.", "evidence_id": fact},
+                    "watch_next": {"text": WATCH, "evidence_id": fact},
+                }
+            ]
+        },
+        {"approved": ["summary-1", "watch-1"]},
+    ]
+    complete = Mock(side_effect=[Completion(json.dumps(a)) for a in responses])
+    editor = Editor(get_config().editor, complete=complete)
+    editor.repair(digest)
+    [row] = json.loads(complete.call_args.args[1][-1]["content"])["stories"]
+    assert row["needs_watch_next"] and not row["needs_why"] and row["why"] == WHY
+    assert story.why == WHY and story.watch_next == WATCH
+    editor.review(digest)
+    assert story.watch_next == WATCH and not story.why
+    assert story.watch_next_evidence[0].evidence_id == fact

@@ -84,6 +84,7 @@ class RepairScore:
     local: int = 0
     approved: int = 0
     intros: int = 0
+    watches: int = 0
     cost: float = 0
     judge_cost: float = 0
     seconds: float = 0
@@ -116,6 +117,7 @@ def compare_repairs() -> bool:
             editor.review(digest)
             kept = sum(bool(s.why) for s in digest.stories)
             score.approved += kept
+            score.watches += sum(bool(s.watch_next) for s in digest.stories)
             score.intros += int(bool(digest.intro))
             attempts = editor.budget.attempts
             complete &= [a.stage for a in attempts] == ["weekly_repair", "weekly_final_review"]
@@ -133,7 +135,8 @@ def compare_repairs() -> bool:
     for model, score in scores.items():
         print(
             f"SCORE {model} approved={score.approved}/{score.offered} local={score.local} "
-            f"intros={score.intros} cost={score.cost:.6f} judge={score.judge_cost:.6f} "
+            f"watches={score.watches}/{score.offered} intros={score.intros}"
+            f" cost={score.cost:.6f} judge={score.judge_cost:.6f} "
             f"seconds={score.seconds:.1f}"
         )
     return complete and any(s.approved for s in scores.values())
@@ -189,13 +192,15 @@ def compare(baseline: bool, *, fallbacks: bool = False) -> bool:
         )
     editor.repair(digest)
     editor.review(digest)
-    passed &= any(s.why for s in digest.stories) and impacts > 0 and watches > 0 and reviewed > 0
+    passed &= any(s.why for s in digest.stories) and any(s.watch_next for s in digest.stories)
+    passed &= impacts > 0 and watches > 0 and reviewed > 0
     attempts.extend(editor.budget.attempts)
     attempts.extend(summarizer.budget.attempts)
     summaries = sum(bool(story.summary) for story in digest.stories)
     print(
         f"RESULT {name} weekly_selected={selection is not None} summaries={summaries}/2 "
-        f"repaired={sum(bool(story.why) for story in digest.stories)}/2"
+        f"repaired={sum(bool(story.why) for story in digest.stories)}/2 "
+        f"watches={sum(bool(story.watch_next) for story in digest.stories)}/2"
     )
     for attempt in attempts:
         print(

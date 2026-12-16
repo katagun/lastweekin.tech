@@ -37,3 +37,12 @@ def test_report_handles_partial_history_and_never_embeds_raw_attempts(tmp_path):
     render(tmp_path, target)
     html = target.read_text()
     assert "secret data" not in html and "</script><script>unsafe" not in html
+
+
+def test_weekly_report_counts_empty_watch_slots_as_gaps(tmp_path):
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    stories = [{"title": "A", "watch_next": "Will it ship?"}, {"title": "B", "watch_next": ""}]
+    (archive / "2026-12-14.json").write_text(json.dumps({"stories": stories}))
+    [row] = report_rows(tmp_path)
+    assert row["watch"] == 1 and row["count"] == 2

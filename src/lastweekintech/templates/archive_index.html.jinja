@@ -42,7 +42,7 @@
           {% for label, lead in editions %}
           <li>
             <a href="{{ label }}.html">
-              <time datetime="{{ label }}">{{ pretty_date(label, with_year=false) }}</time>
+              <time datetime="{{ label }}">{{ pretty_date(label, with_year=false, aligned=true) }}</time>
               <span>{{ lead }}</span>
             </a>
           </li>

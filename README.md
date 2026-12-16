@@ -58,15 +58,17 @@ uv run --locked --env-file .env lastweekintech ai-daily
 
 The weekly digest writes edition data to `data/` and the site to `public/`.
 AI Daily uses `data/ai/` and `public/ai/`. Each site's `index.html` shows
-the latest edition, `archive/index.html` groups editions by year, and
+the latest edition, `archive/index.html` groups editions by year and month, and
 `archive/<date>.html` is the permanent URL for a dated edition. Each site
 has its own `feed.xml` and `sitemap.xml`.
 
 The Weekly Digest opens with a short overview of several stories. Each summary
-aims for 60–90 words in two paragraphs. The story footer links to the reporting
-and any separate analysis source. Expand **View all sources** to see the other
-outlets. Weekly editions store their article links in `source_urls` when
-multiple outlets covered the story. Older editions may have only outlet names.
+aims for 60–90 words in two paragraphs. The editor writes **Why it matters**
+and **What to watch** for each story. The site and Atom feed omit notes that
+fail citation checks or final review. The story footer lists the reporting,
+any separate analysis source and other outlets together. Weekly editions store
+their article links in `source_urls` when multiple outlets covered the story.
+Older editions may have only outlet names.
 
 AI Daily keeps four or five full-width briefs. Its introduction draws on
 different stories, and each factual account aims for 25–50 words. **Why it
@@ -221,7 +223,8 @@ when the displayed headline changes, so repeat detection can use both titles.
 
 New editions record the evidence IDs in sentence order under
 `what_happened_evidence`, `why_it_matters_evidence`, and `watch_next_evidence`.
-Weekly “Why it matters” notes record their citation under `why_evidence`.
+Weekly notes record source URLs and evidence IDs under `why_evidence` and
+`watch_next_evidence`.
 Both intros cite the stories that made the final edition and record source
 URLs and evidence IDs in sentence order under `intro_evidence`.
 An impact note explains a possible consequence. A watch note identifies an
@@ -295,7 +298,7 @@ This checks a small sample of previously published stories and a deliberate
 role reversal. It cannot measure selection recall or predict full edition costs.
 
 The configured benchmark requires valid final reviews, a successful
-role-reversal check, both Weekly summaries, at least one Weekly impact, and
+role-reversal check, both Weekly summaries, at least one Weekly impact and watch note, and
 at least one accepted Daily rewrite, impact and watch note across the sample.
 The benchmark checks each date for supported picks and each call for cost.
 Intros are optional when no distinct background is available.

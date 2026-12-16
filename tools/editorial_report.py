@@ -70,7 +70,7 @@ def report_rows(data: Path) -> list[dict[str, Any]]:
                 "summary": sum(bool(s.get("what_happened") or s.get("summary")) for s in stories),
                 "impact": sum(bool(s.get("why_it_matters") or s.get("why")) for s in stories),
                 "watch": sum(bool(s.get("watch_next")) for s in stories)
-                if product == "AI Daily"
+                if product == "AI Daily" or any("watch_next" in s for s in stories)
                 else None,
                 "flags": [
                     f"{i}. {flag} · {s['title']}"

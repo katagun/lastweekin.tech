@@ -161,7 +161,7 @@ class TestWhyItMadeTheCut:
         generate(tmp_path, [edition(articles=[make_article(source="WIRED", hn_points=512)])])
         assert "512 points on Hacker News" in (tmp_path / "index.html").read_text()
 
-    def test_source_disclosure_links_each_outlet_and_keeps_the_kicker_clean(self, tmp_path):
+    def test_inline_coverage_links_each_outlet_once_and_keeps_the_kicker_clean(self, tmp_path):
         articles = [
             make_article(source="WIRED", url="https://wired.com/news"),
             make_article(source="The Verge", url="https://theverge.com/news"),
@@ -173,9 +173,11 @@ class TestWhyItMadeTheCut:
         generate(tmp_path, [issue])
         page = html.parse(tmp_path / "index.html")
         assert "WIRED" not in page.xpath('string(//p[@class="story-meta"])')
-        assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["WIRED"]
-        assert page.xpath("string(//details/summary)") == "View both sources"
-        assert set(page.xpath("//details//a/@href")) == {a.url for a in articles}
+        assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["WIRED", "The Verge"]
+        assert not page.xpath("//details")
+        assert set(page.xpath('//p[@class="story-source-links"]/a/@href')) == {
+            a.url for a in articles
+        }
 
     def test_legacy_or_unsafe_coverage_is_listed_without_making_up_links(self, tmp_path):
         issue = edition(articles=multi_outlet_story())
@@ -183,10 +185,10 @@ class TestWhyItMadeTheCut:
         story["source_urls"] = {"Ars Technica": "javascript:alert(1)"}
         generate(tmp_path, [issue])
         page = html.parse(tmp_path / "index.html")
-        assert "Ars Technica" in page.xpath("string(//details)")
-        assert page.xpath("string(//details/summary)") == "Coverage by 3 outlets"
-        assert "The Verge" in page.xpath("string(//details)")
-        assert page.xpath("//details//a/@href") == [story["url"]]
+        assert "Ars Technica" in page.xpath('string(//p[@class="story-source-links"])')
+        assert not page.xpath("//details")
+        assert "The Verge" in page.xpath('string(//p[@class="story-source-links"])')
+        assert page.xpath('//p[@class="story-source-links"]/a/@href') == [story["url"]]
 
     def test_reports_breadth_of_coverage(self, tmp_path):
         generate(tmp_path, [edition(articles=multi_outlet_story())])
@@ -512,3 +514,49 @@ def test_known_source_domains_label_the_intro_and_story(tmp_path):
     page = html.parse(tmp_path / "index.html")
     assert page.xpath('//p[@class="intro-sources"]/a/text()') == ["GitHub"]
     assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["GitHub"]
+
+
+def test_weekly_watch_only_has_its_own_source_and_counts_each_outlet_once(tmp_path):
+    issue = edition(articles=multi_outlet_story())
+    story = issue["stories"][0]
+    evidence_url = "https://example.org/source"
+    story.update(watch_next="Will the change last?", watch_next_evidence=[{"url": evidence_url}])
+    generate(tmp_path, [issue])
+    page = html.parse(tmp_path / "index.html")
+    assert page.xpath('//div[@class="briefing-notes"]//span/text()') == ["What to watch"]
+    assert page.xpath('//p[@class="story-source-links"]/a/@href')[0] == evidence_url
+    assert "Coverage from 3 outlets" in page.xpath("string(//footer)")
+    assert evidence_url in (tmp_path / "feed.xml").read_text()
+
+
+def test_december_weekly_notes_sources_and_dates_reach_every_reading_surface(tmp_path):
+    import json
+
+    from lxml import etree
+
+    data = STATIC_DIR.parents[2] / "data/archive"
+    issues = [json.loads((data / f"2026-12-{day}.json").read_text()) for day in ("14", "07")]
+    generate(tmp_path, issues)
+    for path in ["index.html", "archive/2026-12-14.html"]:
+        page = html.parse(tmp_path / path)
+        cards = page.xpath('//li[contains(@class,"story-card")]')
+        assert len(cards) == 7
+        for card, story in zip(cards, issues[0]["stories"], strict=True):
+            assert card.xpath('.//span[@class="story-case-label"]/text()') == [
+                "Why it matters",
+                "What to watch",
+            ]
+            links = card.xpath('.//p[@class="story-source-links"]/a/@href')
+            assert len(links) == len(set(links)) == story["source_count"]
+            for key in ("why", "watch_next"):
+                [evidence] = story[f"{key}_evidence"]
+                assert evidence["url"] in links and evidence["evidence_id"]
+                assert story[key] in card.text_content()
+        assert "1,753 points on Hacker News" in cards[0].text_content()
+        assert not page.xpath("//details")
+    feed = etree.parse(tmp_path / "feed.xml").findtext("{*}entry/{*}content")
+    assert feed.count("Why it matters") == feed.count("What to watch") == 7
+    archive = html.parse(tmp_path / "archive/index.html")
+    assert archive.xpath('//time/span[@class="date-day"]/text()') == ["14", "7"]
+    home = html.parse(tmp_path / "index.html")
+    assert home.xpath('//ul[@class="recent-editions"]//span[@class="date-day"]/text()') == ["7"]

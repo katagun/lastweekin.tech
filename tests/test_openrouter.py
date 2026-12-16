@@ -110,12 +110,19 @@ def test_weekly_editor_and_repair(candidate):
     editor._complete = editor._complete_via_api
     create = editor._client.chat.completions.create
     create.side_effect = [
-        response({"picks": [{"n": 1, "why": []}], "intro": []}),
+        response({
+            "picks": [{"n": 1, "headline": "", "why": None, "watch_next": None}],
+            "intro": [],
+        }),
         response({"picks": [], "intro": []}),
         response({"picks": [], "intro": []}),
     ]
     assert editor.select([candidate], 1, 0, 0)
     editor.repair(Digest([candidate]))
+    for call in create.call_args_list:
+        schema = call.kwargs["response_format"]["json_schema"]["schema"]
+        fields = schema["properties"]["picks"]["items"]["required"]
+        assert {"why", "watch_next"}.issubset(fields)
     check_requests(
         create,
         [

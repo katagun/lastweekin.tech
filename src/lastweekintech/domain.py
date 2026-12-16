@@ -95,13 +95,14 @@ class Story:
     category: str = "General Tech"
     # True when the Perplexity consensus check also carried this story.
     consensus: bool = False
-    # The editor's one-line case for the story; None when the editor did not
-    # run or did not pick this story, and the page renders without it.
+    # Editorial notes are independently cited and reviewed.
     why: str | None = None
     summary_evidence: SummaryEvidence | None = None
     follow_up: EarlierCoverage | None = None
     why_evidence: tuple[EvidenceReference, ...] = ()
     reviewed_headline: str = ""
+    watch_next: str | None = None
+    watch_next_evidence: tuple[EvidenceReference, ...] = ()
 
 
 @dataclass
