@@ -37,7 +37,7 @@ def response(body, cost=0.001):
 @pytest.fixture
 def candidate():
     article = make_article(
-        title="Northstar acquires Meridian",
+        title="Northstar acquires AI firm Meridian",
         content="Northstar acquired chip designer Meridian for 40 million dollars.",
     )
     return make_story(title=article.title, articles=[article])

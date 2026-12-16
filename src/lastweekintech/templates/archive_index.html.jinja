@@ -15,24 +15,41 @@
   <body>
     <a class="skip-link" href="#editions">Skip to the editions</a>
     <header class="site-header">
-      <h1 class="site-title">{{ section }} archive</h1>
-      <p class="archive-note"><a href="../index.html">Read the latest edition</a></p>
+      <p class="site-title">
+        <a class="wordmark" href="../">LastWeekIn<span class="dot">.</span>Tech</a>
+      </p>
+      {% with weekly_href = '../../' if daily else '../', daily_href = '../' if daily else '../ai/', current_section = 'daily' if daily else 'weekly', is_latest = false %}
+      {% include "edition_sections.html.jinja" %}
+      {% endwith %}
+      <div class="dateline">
+        <h1 class="archive-title">{{ section }} archive</h1>
+        <a href="../index.html">Read the latest edition</a>
+      </div>
     </header>
     <main id="editions" class="archive">
-      {% for year, editions in years.items() %}
-      <details class="archive-year"{{ ' open' if loop.first else '' }}>
+      {% for year, months in years.items() %}
+      <h2 class="archive-year">{{ year }}</h2>
+      {% set newest_year = loop.first %}
+      {% for month, editions in months.items() %}
+      <details class="archive-month"{{ ' open' if newest_year and loop.first else '' }}>
         <summary>
-          <span>{{ year }}</span>
+          <span>{{ month }}<span class="visually-hidden"> {{ year }}</span></span>
           <span class="archive-count">
             {{ editions | length }} edition{{ '' if editions | length == 1 else 's' }}
           </span>
         </summary>
-        <ul>
-          {% for label in editions %}
-          <li><a href="{{ label }}.html">{{ pretty_date(label, with_year=false) }}</a></li>
+        <ul class="archive-entries">
+          {% for label, lead in editions %}
+          <li>
+            <a href="{{ label }}.html">
+              <time datetime="{{ label }}">{{ pretty_date(label, with_year=false) }}</time>
+              <span>{{ lead }}</span>
+            </a>
+          </li>
           {% endfor %}
         </ul>
       </details>
+      {% endfor %}
       {% endfor %}
     </main>
   </body>

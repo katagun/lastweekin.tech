@@ -1,90 +1,53 @@
-"""One-off generator for og.png, the social share card.
-
-The card is committed as ``src/lastweekintech/static/og.png``; this script lives
-here rather than beside the asset because ``generate_site`` publishes everything
-in the static directory, and a build script is not a site asset. It exists so it
-can be regenerated when the wordmark or tagline changes. It is deliberately NOT
-part of the pipeline and Pillow is NOT a declared dependency — run it in an
-environment that happens to have Pillow installed:
-
-    uv run python src/lastweekintech/static/make_og_image.py
-
-Fonts are looked up from a list of common system paths (macOS first, then a few
-Linux locations). If none is found the script exits rather than emitting a card
-in a fallback bitmap font.
-"""
+"""Render the two social cards using the site's own type and colors."""
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
 
-WIDTH, HEIGHT = 1200, 630
-OUTPUT = Path(__file__).resolve().parents[1] / "src" / "lastweekintech" / "static" / "og.png"
+STATIC = Path(__file__).resolve().parents[1] / "src/lastweekintech/static"
 
-TOP = (16, 20, 26)
-BOTTOM = (26, 36, 52)
-GHOST = (32, 46, 66)
-INK = (238, 242, 246)
-MUTED = (154, 168, 184)
-ACCENT = (125, 179, 240)
-
-BOLD_CANDIDATES = [
-    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-]
-REGULAR_CANDIDATES = [
-    "/System/Library/Fonts/Supplemental/Arial.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-]
-
-
-def load_font(candidates: list[str], size: int) -> ImageFont.FreeTypeFont:
-    for path in candidates:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size)
-    raise SystemExit(f"No usable font found; tried: {', '.join(candidates)}")
+CARD = """<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width:1200px; height:630px; display:grid; place-content:center; text-align:center }
+  body::after { display:none }
+  main { width:1020px; max-width:none; padding:0 }
+  .site-title { font-size:115px }
+  .masthead-note { font-size:23px; margin-bottom:38px }
+  h2 { margin:38px 0 0; padding:28px 0 0; border-top:6px double;
+       font:700 76px/1.1 var(--display); color:var(--accent); border-color:var(--ink) }
+  .standfirst { font-size:39px; max-width:none; margin:16px 0 0 }
+</style>
+<main>
+  <p class="masthead-note">__frequency__ · No trackers, no ads</p>
+  <h1 class="site-title"><span class="wordmark">LastWeekIn<span class="dot">.</span>Tech</span></h1>
+  <h2>__section__</h2>
+  <p class="standfirst">__tagline__</p>
+</main>"""
 
 
 def main() -> None:
-    image = Image.new("RGB", (WIDTH, HEIGHT), TOP)
-    draw = ImageDraw.Draw(image)
-
-    # Vertical gradient background.
-    for y in range(HEIGHT):
-        ratio = y / (HEIGHT - 1)
-        draw.line(
-            [(0, y), (WIDTH, y)],
-            fill=tuple(round(a + (b - a) * ratio) for a, b in zip(TOP, BOTTOM, strict=True)),
-        )
-
-    # Ghost numeral: the "Top 7" promise, as a watermark.
-    draw.text((980, 300), "7", font=load_font(BOLD_CANDIDATES, 520), fill=GHOST, anchor="mm")
-
-    wordmark_font = load_font(BOLD_CANDIDATES, 92)
-    tagline_font = load_font(REGULAR_CANDIDATES, 40)
-
-    draw.text((90, 200), "LastWeekIn.Tech", font=wordmark_font, fill=INK)
-    baseline = draw.textbbox((90, 200), "LastWeekIn.Tech", font=wordmark_font)[3]
-
-    draw.rectangle([90, baseline + 26, 190, baseline + 34], fill=ACCENT)
-    draw.text(
-        (90, baseline + 70),
-        "The 7 tech stories that mattered.",
-        font=tagline_font,
-        fill=MUTED,
-    )
-    draw.text(
-        (90, baseline + 124),
-        "Every Monday. No trackers, no ads.",
-        font=tagline_font,
-        fill=MUTED,
-    )
-    draw.text((90, 520), "lastweekin.tech", font=load_font(BOLD_CANDIDATES, 28), fill=ACCENT)
-
-    image.save(OUTPUT, optimize=True)
-    print(f"Wrote {OUTPUT} ({OUTPUT.stat().st_size} bytes)")
+    cards = [
+        ("", "Weekly Digest", "Every Monday", "Seven tech stories that shaped the week"),
+        ("ai", "AI Daily", "Published daily", "What changed in AI and what to watch next"),
+    ]
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1200, "height": 630}, color_scheme="light")
+        page.goto((STATIC / "404.html").as_uri())
+        for directory, section, frequency, tagline in cards:
+            page.set_content(
+                CARD
+                .replace("__frequency__", frequency)
+                .replace("__section__", section)
+                .replace("__tagline__", tagline)
+            )
+            page.evaluate("document.fonts.ready")
+            if not page.evaluate("Array.from(document.fonts).every(f => f.status !== 'error')"):
+                raise RuntimeError("Unable to load the site fonts")
+            page.screenshot(path=STATIC / directory / "og.png")
+        browser.close()
 
 
 if __name__ == "__main__":

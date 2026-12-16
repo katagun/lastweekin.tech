@@ -12,7 +12,11 @@
               {% endif %}
               {% if story.outlets | length > 1 %}
               <details class="story-coverage">
+                {% if story.outlets.values() | reject | list %}
+                <summary>Coverage by {{ story.outlets | length }} outlets</summary>
+                {% else %}
                 <summary>View {{ 'both' if story.outlets | length == 2 else 'all ' ~ story.outlets | length }} sources</summary>
+                {% endif %}
                 <ul aria-label="Covered by {{ story.outlets | length }} outlets">
                   {% for name, url in story.outlets.items() %}
                   <li>

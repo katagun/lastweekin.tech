@@ -1,5 +1,6 @@
 """Render the shared archive navigation and reuse valid dated pages."""
 
+import calendar
 import json
 import shutil
 from collections.abc import Callable
@@ -42,9 +43,11 @@ def render_edition_pages(
     template = env.get_template(template_name)
     template_key = _template_key(env, loader, template_name)
     labels = [edition[date_field] for edition in editions]
-    years: dict[str, list[str]] = {}
-    for label in labels:
-        years.setdefault(label[:4], []).append(label)
+    years: dict[str, dict[str, list[tuple[str, str]]]] = {}
+    for label, issue in zip(labels, editions, strict=True):
+        month = calendar.month_name[int(label[5:7])]
+        lead = issue["stories"][0].get("title", "") if issue["stories"] else ""
+        years.setdefault(label[:4], {}).setdefault(month, []).append((label, lead))
 
     output.mkdir(parents=True, exist_ok=True)
     archive = output / ARCHIVE_DIRNAME
@@ -52,7 +55,7 @@ def render_edition_pages(
     archive_index = archive / "index.html"
     archive_index.write_text(
         env.get_template("archive_index.html.jinja").render(
-            years=years, section=section, site_url=site_url.rstrip("/")
+            years=years, section=section, daily=date_field == "date", site_url=site_url.rstrip("/")
         ),
         encoding="utf-8",
     )
@@ -141,9 +144,12 @@ def _page_check(inputs: bytes, html: bytes) -> bytes:
     return inputs + b" " + sha256(html).hexdigest().encode() + b" -->\n"
 
 
-def copy_assets(static_dir: Path, output: Path, previous: Path) -> None:
+def copy_assets(static_dir: Path, output: Path, previous: Path, *, section: str = "") -> None:
     for asset in sorted(static_dir.glob("*")):
         if asset.is_file():
+            override = static_dir / section / asset.name
+            if section and override.is_file():
+                asset = override
             old = previous / asset.name
             target = output / asset.name
             if old.is_file() and old.read_bytes() == asset.read_bytes():

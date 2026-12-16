@@ -15,9 +15,9 @@ from lastweekintech.model_budget import ModelBudget
 from lastweekintech.openrouter import Completion
 from lastweekintech.review import Field, approved_fields
 
-FACT = "The company lowered the wholesale cost of its processors."
+FACT = "The company lowered the wholesale cost of its AI processors."
 CONTEXT = "The new price applies to shipments starting in June."
-WHY = "The company could attract buyers for its processors."
+WHY = "The company could attract buyers for its AI processors."
 WATCH = "Will retailers pass on the lower wholesale cost?"
 
 

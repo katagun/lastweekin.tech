@@ -196,3 +196,55 @@ class TestClusterArticlesOnRealHeadlines:
             ),
         )
         assert len(stories) == 2
+
+
+def test_merge_primary_incident_without_swallowing_a_separate_patch():
+    from conftest import make_story
+
+    def report(title, content):
+        return make_story(title=title, articles=[make_article(title=title, content=content)])
+
+    first = report("NemesIIS under mass exploitation", "NemesIIS is CVE-2026-142748.")
+    second = report(
+        "Microsoft issues emergency IIS fix",
+        "CVE-2026-105519 is distinct from CVE-2026-142748.",
+    )
+    repeat = report("Attack attempts within hours", "Microsoft patched CVE-2026-142748.")
+    repeat.consensus = True
+    result = pipeline._merge_event_coverage([first, second, repeat])
+    assert result == [first, second]
+    assert first.consensus and first.articles[-1] is repeat.articles[0]
+
+
+def test_joint_statement_and_reporting_share_a_slot_but_independent_news_survives():
+    from conftest import make_story
+
+    reports = [
+        (
+            "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+            "Anthropic and OpenAI will move critical systems to post-quantum cryptography "
+            "by mid-2027 after finding weaknesses in internet security.",
+        ),
+        (
+            "OpenAI and Anthropic find weaknesses in internet cryptography",
+            "The labs will move critical systems to post-quantum cryptography by mid-2027.",
+        ),
+        (
+            "Anthropic and OpenAI expand partnerships",
+            "The two companies will offer software to universities in Europe.",
+        ),
+    ]
+    candidates = [
+        make_story(title=t, articles=[make_article(title=t, content=c)]) for t, c in reports
+    ]
+    result = pipeline._merge_event_coverage(candidates)
+    assert result == [candidates[0], candidates[2]]
+    assert len(result[0].articles) == 2
+
+
+def test_distinct_identifiers_survive_even_nearly_identical_headlines():
+    articles = [
+        make_article(title=f"Critical Microsoft IIS vulnerability {cve} under attack")
+        for cve in ("CVE-2026-105519", "CVE-2026-142748")
+    ]
+    assert len(cluster(*articles)) == 2

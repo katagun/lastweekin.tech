@@ -4,7 +4,8 @@ Reuses the weekly digest's feed intake, clustering and scoring with a
 24-hour window and daily-tuned HN thresholds. Verifies linked articles before
 ranking. No mechanical category filter narrows the candidate pool (a chip
 export-control story would be tagged Hardware or Policy, not AI, so
-relevance is judged by the briefing model itself against a broad pool).
+the briefing model selects from a broad pool). Selected stories must make
+the AI connection visible in their headline or cited facts.
 ``briefer.Briefer`` selects the day's stories, writes their factual accounts
 and fills gaps in the intro and analysis from cited evidence.
 """
@@ -62,7 +63,7 @@ from lastweekintech.sources import (
     search_citations,
     verify_daily_sources,
 )
-from lastweekintech.text import article_url, display_headline, normalize_url
+from lastweekintech.text import article_url, contains_ai_terms, display_headline, normalize_url
 
 AI_DAILY_SUBDIR = "ai"
 DEFAULT_SITE_URL = "https://lastweekin.tech"
@@ -386,6 +387,7 @@ def build_ai_edition(
         copy = brief.reviewed_copy
         if (
             copy
+            and contains_ai_terms(f"{copy.headline or title} {copy.summary}")
             and copy.evidence == brief.what_happened_evidence
             and all(ref in citations for ref in copy.evidence)
         ):
@@ -596,7 +598,7 @@ def generate_ai_site(
         )
     )
     written.append(syndication.write_sitemap(shared_editions, output, section_url))
-    copy_assets(static_dir or PACKAGE_DIR / "static", output, previous)
+    copy_assets(static_dir or PACKAGE_DIR / "static", output, previous, section=AI_DAILY_SUBDIR)
     logging.info(f"Generated {len(written)} AI Daily pages in {output}")
     return written
 

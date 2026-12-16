@@ -394,6 +394,14 @@ _HEADLINE_STOPWORDS = frozenset({
 })
 
 
+_CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
+
+
+def _primary_cve(lead: str) -> str | None:
+    match = _CVE.search(lead)
+    return match[0].upper() if match else None
+
+
 class _HeadlineIndex:
     """Scores headline pairs against the vocabulary of one batch of headlines.
 
@@ -423,6 +431,8 @@ class _HeadlineIndex:
 
     def same_story(self, left: str, right: str) -> bool:
         """Decide whether two headlines describe the same event."""
+        if (a := _primary_cve(left)) and (b := _primary_cve(right)):
+            return a == b
         if fuzz.token_sort_ratio(left, right) >= NEAR_VERBATIM_SORT_THRESHOLD:
             return True
 
@@ -459,6 +469,44 @@ def _singular(word: str) -> str:
     if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
         return word[:-1]
     return word
+
+
+def _merge_event_coverage(candidates: list[Story]) -> list[Story]:
+    """Combine overlapping leads before the editor or the ranked fallback picks slots.
+
+    Compare only against the original lead of each higher-ranked candidate. A
+    secondary report mentioning two events must never bridge them into one.
+    """
+    leads: list[tuple[Story, str | None, set[str], set[str]]] = []
+    for story in candidates:
+        article = _representative_article(story)
+        body = (article.content if article else "") or ""
+        lead = f"{story.title} {body[:700]}"
+        # A patch report can cite an earlier CVE as background. Only compare
+        # the primary identifier, and respect a mismatch even on similar leads.
+        primary = _primary_cve(lead)
+        title = _keywords(story.title)
+        words = _keywords(lead)
+        for prior, identifier, headline, context in leads:
+            if primary and identifier:
+                same = primary == identifier
+            else:
+                # Require the same protagonists/topic in both headlines and
+                # substantial corroboration in the two opening paragraphs.
+                shared = words & context
+                same = (
+                    len(title & headline) >= 2
+                    and len(shared) >= 8
+                    and len(shared) >= 0.5 * min(len(words), len(context))
+                    and len(shared & (title | headline)) >= 4
+                )
+            if same:
+                prior.articles.extend(story.articles)
+                prior.consensus |= story.consensus
+                break
+        else:
+            leads.append((story, primary, title, words))
+    return [story for story, *_ in leads]
 
 
 def dedupe_articles(articles: list[Article]) -> list[Article]:
@@ -943,12 +991,13 @@ def build_digest(
         )
 
     candidates = ranked[: config.digest.candidate_pool]
-    record.candidate_stories = len(candidates)
 
     with record.stage("extract"):
         candidate_articles = [a for s in candidates for a in s.articles]
         extract_content(candidate_articles, download=download, delay=delay)
     record.record_extraction(candidate_articles)
+    candidates = _merge_event_coverage(candidates)
+    record.candidate_stories = len(candidates)
 
     with record.stage("categorize"):
         candidates = categorize_stories(candidates)

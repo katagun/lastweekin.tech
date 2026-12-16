@@ -184,6 +184,7 @@ class TestWhyItMadeTheCut:
         generate(tmp_path, [issue])
         page = html.parse(tmp_path / "index.html")
         assert "Ars Technica" in page.xpath("string(//details)")
+        assert page.xpath("string(//details/summary)") == "Coverage by 3 outlets"
         assert "The Verge" in page.xpath("string(//details)")
         assert page.xpath("//details//a/@href") == [story["url"]]
 
@@ -423,7 +424,11 @@ def test_masthead_links_to_both_latest_editions_from_home_and_archive(tmp_path, 
     make_edition, build, section, _ = archive_site
     build([make_edition("2026-12-04")], tmp_path)
     section_url = "https://example.test/" if section == Path(".") else "https://example.test/ai/"
-    for path, current in (("index.html", "page"), ("archive/2026-12-04.html", "location")):
+    for path, current in (
+        ("index.html", "page"),
+        ("archive/2026-12-04.html", "location"),
+        ("archive/index.html", "location"),
+    ):
         page = (tmp_path / section / path).read_text()
         nav = re.search(r'<nav class="section-navigation"[^>]*>(.*?)</nav>', page, re.DOTALL)
         assert nav is not None
@@ -472,3 +477,38 @@ def test_template_include_changes_invalidate_the_dated_pages(tmp_path, archive_s
     build(editions, output, template_dir=templates)
 
     assert "See every edition" in (output / section / "archive/2026-01-01.html").read_text()
+
+
+def test_archive_leads_are_escaped_and_only_latest_month_expanded(tmp_path):
+    generate(
+        tmp_path,
+        [
+            edition("2026-03-02", title="Quoted <script> & headline"),
+            edition("2026-02-23", title="Earlier lead"),
+        ],
+    )
+    page = html.parse(tmp_path / "archive/index.html")
+    assert page.xpath("//details[@open]//time/@datetime") == ["2026-03-02"]
+    assert page.xpath("//details//a/span/text()") == ["Quoted <script> & headline", "Earlier lead"]
+    assert not page.xpath("//script")
+
+
+def test_social_cards_are_section_specific_and_reusable(tmp_path):
+    generate(tmp_path, [edition()])
+    ai_daily.generate_ai_site([ai_edition("2026-08-10")], tmp_path)
+    for section in ("", "ai"):
+        card = (tmp_path / section / "og.png").read_bytes()
+        assert card == (STATIC_DIR / section / "og.png").read_bytes()
+        assert int.from_bytes(card[16:20]) == 1200 and int.from_bytes(card[20:24]) == 630
+    assert (tmp_path / "og.png").read_bytes() != (tmp_path / "ai/og.png").read_bytes()
+
+
+def test_known_source_domains_label_the_intro_and_story(tmp_path):
+    url = "https://github.com/example/project"
+    issue = edition(articles=[make_article(source="Hacker News", url=url)])
+    issue.update(intro="A new project.", intro_evidence=[{"url": url}])
+    issue["stories"][0]["summary_source_url"] = url
+    generate(tmp_path, [issue])
+    page = html.parse(tmp_path / "index.html")
+    assert page.xpath('//p[@class="intro-sources"]/a/text()') == ["GitHub"]
+    assert page.xpath('//p[@class="story-source-links"]/a/text()') == ["GitHub"]

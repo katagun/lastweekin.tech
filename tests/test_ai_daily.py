@@ -211,7 +211,7 @@ class TestBuildAiDaily:
     ):
         config = small_config(config)
         fact = "Northstar acquired Meridian for 40 million dollars."
-        title = "Northstar buys Meridian"
+        title = "Northstar buys AI firm Meridian"
         url = "https://ars.example/northstar"
         parse = feeds_for({ARS_FEED: [entry(title, url)]})
         other = "why_it_matters" if field == "watch_next" else "watch_next"
@@ -280,7 +280,7 @@ class TestBuildAiDaily:
         config = small_config(config)
         article = "https://ars.example/chip"
         unused = "https://ars.example/funding"
-        title = "Northstar acquires Meridian"
+        title = "Northstar acquires AI firm Meridian"
         fact = "Northstar acquired Meridian for 40 million dollars."
         discarded = "Borealis raised new funding to build its next accelerator."
         context = "Meridian designs accelerators for cloud providers."
@@ -346,12 +346,12 @@ class TestBuildAiDaily:
         settings.fallback_models = ["test/fallback"]
         settings.excerpt_chars = 85
         stories = {
-            "Northstar buys Meridian": (
+            "Northstar buys AI firm Meridian": (
                 "https://ars.example/meridian",
                 "Northstar acquired Meridian for 40 million dollars.",
                 "Northstar is combining two chip-design teams.",
             ),
-            "Borealis publishes model benchmarks": (
+            "Borealis publishes AI model benchmarks": (
                 "https://wired.example/borealis",
                 "Borealis published independent benchmarks for its new model.",
                 "Borealis included results from external evaluators.",
@@ -606,8 +606,8 @@ class TestBuildAiDaily:
 
     def test_hacker_news_links_on_different_subdomains_share_a_publisher_limit(self, config):
         titles = [
-            "Researchers release a new accelerator",
-            "Regulators approve a chip merger",
+            "Researchers release a new AI accelerator",
+            "Regulators approve an AI chip merger",
         ]
         pages = {
             f"https://{subdomain}.publisher.co.uk/report": title
@@ -885,13 +885,18 @@ class TestBuildAiDaily:
         )
         assert result.rejected == {"search:unconfirmed_update": 1}
 
-    def test_replay_links_only_to_an_edition_covering_the_same_article(self, config, tmp_path):
-        # Google clarified its Dec 4 story on Dec 11. Replay at the end of that UTC day.
+    @pytest.mark.parametrize("ai_update", [True, False])
+    def test_replay_links_only_to_an_edition_covering_the_same_article(
+        self, config, tmp_path, ai_update
+    ):
+        # Replay the off-topic update, then a synthetic AI follow-up to the same URL.
         archive = Path(__file__).resolve().parents[1] / "data/ai/archive"
         previous = json.loads((archive / "2026-12-04.json").read_text())
         source = next(s for s in previous["stories"] if s["source"] == "blog.google")
         change = (
-            "The upcoming change affects only certificates that chain to a root "
+            "The upcoming change affects only certificates used by AI assistants in Chrome."
+            if ai_update
+            else "The upcoming change affects only certificates that chain to a root "
             "included in the Chrome Root Store."
         )
         url = source["url"]
@@ -934,6 +939,9 @@ class TestBuildAiDaily:
                 "hits": [hn_hit(source["title"], url) | {"created_at_i": int(now.timestamp())}]
             },
         )
+        if not ai_update:
+            assert not digest.briefs
+            return
         assert ai_daily.briefing_problem(digest.briefs, config.ai_daily) is None
         current = ai_daily.build_ai_edition(digest.briefs, date=now.date().isoformat(), now=now)
         assert current["stories"][0]["follow_up"]["what_changed"] == change
@@ -975,7 +983,7 @@ class TestBuildAiDaily:
         config.ai_daily.follow_ups_enabled = version != "disabled"
         title = "Acme releases an inference accelerator"
         url = "https://publisher.com/acme"
-        fresh_title = "Nova releases a memory controller"
+        fresh_title = "Nova releases an AI memory controller"
         fresh_url = "https://other.com/nova"
         previous_summary = "Acme released an inference accelerator for internal testing."
         change = "Acme published independent benchmark results for its inference accelerator."
@@ -1237,7 +1245,7 @@ class TestGenerateAiSite:
             assert page.xpath("//details//a/@href") == [story["url"], other]
             assert page.xpath("//details//a/text()") == ["Ars Technica", "WIRED"]
             assert "missing.example" in page.xpath("string(//details)")
-            assert page.xpath("string(//summary)") == "View all 3 sources"
+            assert page.xpath("string(//summary)") == "Coverage by 3 outlets"
 
     def test_daily_preserves_short_accounts_and_breaks_up_longer_copy(self, tmp_path):
         edition = ai_edition()
