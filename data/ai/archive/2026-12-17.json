@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T15:10:58.945739+00:00",
+  "intro": "Over 200,000 downloads were recorded in the first 48 hours. The Ethereum Foundation said last week, before the paper appeared, that it has put post-quantum security ahead of everything else on its roadmap, and test networks for the upgrade are already running.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.985,
+      "what_happened": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
+      "why_it_matters": "Attackers might deliver malicious code without altering repositories.",
+      "watch_next": "",
+      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
+      "summary_source_url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "what_happened_evidence": [
+        "1-8a0c9e71a918",
+        "2-fb568601be2a"
+      ],
+      "why_it_matters_evidence": [
+        "1-8a0c9e71a918"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T14:49:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "source": "bleepingcomputer.com",
+      "sources": [
+        "bleepingcomputer.com",
+        "thehackernews.com"
+      ],
+      "source_count": 2,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 3.587,
+      "what_happened": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
+      "why_it_matters": "Hackers could create backdoor administrator accounts on unpatched FortiWeb appliances.",
+      "watch_next": "Watch whether administrators patch the vulnerable GUI.",
+      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "what_happened_evidence": [
+        "1-3dedf0292f2e",
+        "2-19e265e19b93"
+      ],
+      "why_it_matters_evidence": [
+        "1-3dedf0292f2e"
+      ],
+      "watch_next_evidence": [
+        "4-ceffd685db43"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-16T20:42:34+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T05:16:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Photoshop and Lightroom now let you switch off every generative AI tool at once",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+      "theme": "Companies",
+      "hn_points": null,
+      "score": 0.988,
+      "what_happened": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
+      "why_it_matters": "Freelance photographers could prevent unintended generative tags on editorial photos.",
+      "watch_next": "Watch whether photographers confirm the checkbox keeps generative metadata off their news images.",
+      "summary": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
+      "summary_source_url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+      "what_happened_evidence": [
+        "3-9d072020ef82",
+        "4-585e108cded3"
+      ],
+      "why_it_matters_evidence": [
+        "1-ca59dde00cfe"
+      ],
+      "watch_next_evidence": [
+        "11-3b4240b97497"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-17T14:53:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.967,
+      "what_happened": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
+      "why_it_matters": "A new algorithm could challenge elliptic curve cryptography online.",
+      "watch_next": "Watch whether cryptographers verify the subexponential running time.",
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
+      "summary_source_url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "what_happened_evidence": [
+        "1-111932aa53f3",
+        "2-e8d5e3ae70f9"
+      ],
+      "why_it_matters_evidence": [
+        "1-111932aa53f3"
+      ],
+      "watch_next_evidence": [
+        "8-bca31f09a7ad"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T14:24:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "10-c229ef95de88",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    },
+    {
+      "evidence_id": "5-1f541154168e",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+    }
+  ]
+}

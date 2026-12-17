@@ -1,47 +1,44 @@
 {
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16T13:12:56.630904+00:00",
-  "intro": "",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T15:10:58.945739+00:00",
+  "intro": "Over 200,000 downloads were recorded in the first 48 hours. The Ethereum Foundation said last week, before the paper appeared, that it has put post-quantum security ahead of everything else on its roadmap, and test networks for the upgrade are already running.",
   "stories": [
     {
       "rank": 1,
-      "title": "Gemini Decision 2: A frontier decision model",
-      "source": "blog.google",
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "source": "thehackernews.com",
       "sources": [
-        "blog.google"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-      "theme": "Capabilities",
-      "hn_points": 483,
-      "score": 5.324,
-      "what_happened": "It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens.",
-      "why_it_matters": "Better reasoning could run compliance checks over contracts.",
-      "watch_next": "Watch whether independent tests confirm the Artificial Analysis Decision Index result.",
-      "summary": "It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens.",
-      "summary_source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.985,
+      "what_happened": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
+      "why_it_matters": "Attackers might deliver malicious code without altering repositories.",
+      "watch_next": "",
+      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
+      "summary_source_url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
       "what_happened_evidence": [
-        "2-abaa46038b8e",
-        "3-141d4ea1b03c"
+        "1-8a0c9e71a918",
+        "2-fb568601be2a"
       ],
       "why_it_matters_evidence": [
-        "9-44d412b9a921"
-      ],
-      "watch_next_evidence": [
-        "2-abaa46038b8e"
+        "1-8a0c9e71a918"
       ],
       "source_verification": [
         {
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-          "publisher": "blog.google",
-          "timestamp": "2026-12-15T21:00:00+00:00",
+          "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T14:49:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-              "discovered_at": "2026-12-15T22:07:20+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -49,42 +46,58 @@
     },
     {
       "rank": 2,
-      "title": "DeepSeek V4.1 Flash gains 12 points on coding agent index",
-      "source": "x.com",
+      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "source": "bleepingcomputer.com",
       "sources": [
-        "x.com"
+        "bleepingcomputer.com",
+        "thehackernews.com"
       ],
-      "source_count": 1,
-      "url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
-      "theme": "Open Source",
-      "hn_points": 72,
-      "score": 1.702,
-      "what_happened": "DeepSeek V4.1 Flash 1214 gained 12 points on the Artificial Analysis Coding Agent Index to 49, level with Kimi K3.1 Pro as the top open weights model. It has 552B total parameters (16B active), versus 2.8T (104B active) for Kimi K3.1 Pro. The October release of the same size, DeepSeek V4.1 Flash 1017, scored 37.",
-      "why_it_matters": "",
-      "watch_next": "Watch whether independent tests verify the terminal score.",
-      "summary": "DeepSeek V4.1 Flash 1214 gained 12 points on the Artificial Analysis Coding Agent Index to 49, level with Kimi K3.1 Pro as the top open weights model. It has 552B total parameters (16B active), versus 2.8T (104B active) for Kimi K3.1 Pro. The October release of the same size, DeepSeek V4.1 Flash 1017, scored 37.",
-      "summary_source_url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
-      "source_title": "Artificial Analysis (@ArtificialAnlys) on X",
+      "source_count": 2,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 3.587,
+      "what_happened": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
+      "why_it_matters": "Hackers could create backdoor administrator accounts on unpatched FortiWeb appliances.",
+      "watch_next": "Watch whether administrators patch the vulnerable GUI.",
+      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
       "what_happened_evidence": [
-        "1-c0897ffc28fb",
-        "4-c9215459d17c",
-        "5-b89df52ea5eb"
+        "1-3dedf0292f2e",
+        "2-19e265e19b93"
+      ],
+      "why_it_matters_evidence": [
+        "1-3dedf0292f2e"
       ],
       "watch_next_evidence": [
-        "3-271f57c9957c"
+        "4-ceffd685db43"
       ],
       "source_verification": [
         {
-          "url": "https://x.com/ArtificialAnlys/status/2133008110524805444",
-          "publisher": "x.com",
-          "timestamp": "2026-12-16T01:15:37+00:00",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-16T20:42:34+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
-              "discovered_at": "2026-12-16T09:15:56+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T05:16:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -92,41 +105,42 @@
     },
     {
       "rank": 3,
-      "title": "TSMC picks Texas for $22.6 billion chip complex amid AI chip demand",
+      "title": "Photoshop and Lightroom now let you switch off every generative AI tool at once",
       "source": "techspot.com",
       "sources": [
         "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
-      "theme": "Infrastructure & Chips",
+      "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+      "theme": "Companies",
       "hn_points": null,
-      "score": 0.997,
-      "what_happened": "TSMC has chosen Brazos County, Texas, for a $22.6 billion chip fabrication complex, its latest move to build advanced semiconductor capacity in the United States. The first phase is expected to create 2,099 jobs, and Texas will contribute more than $260 million in grants. The decision comes as the company works to keep pace with demand for AI chips.",
-      "why_it_matters": "The Texas complex could strain the construction schedule.",
-      "watch_next": "",
-      "summary": "TSMC has chosen Brazos County, Texas, for a $22.6 billion chip fabrication complex, its latest move to build advanced semiconductor capacity in the United States. The first phase is expected to create 2,099 jobs, and Texas will contribute more than $260 million in grants. The decision comes as the company works to keep pace with demand for AI chips.",
-      "summary_source_url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
-      "source_title": "TSMC picks Texas for $22.6 billion chipmaking complex as AI demand surges",
+      "score": 0.988,
+      "what_happened": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
+      "why_it_matters": "Freelance photographers could prevent unintended generative tags on editorial photos.",
+      "watch_next": "Watch whether photographers confirm the checkbox keeps generative metadata off their news images.",
+      "summary": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
+      "summary_source_url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
       "what_happened_evidence": [
-        "1-8070840b16fe",
-        "2-3167ad6c9625",
-        "3-97fccc4b7d8a"
+        "3-9d072020ef82",
+        "4-585e108cded3"
       ],
       "why_it_matters_evidence": [
-        "4-64b49de492a4"
+        "1-ca59dde00cfe"
+      ],
+      "watch_next_evidence": [
+        "11-3b4240b97497"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
+          "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
           "publisher": "techspot.com",
-          "timestamp": "2026-12-16T13:08:00+00:00",
+          "timestamp": "2026-12-17T14:53:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html",
-              "discovered_at": "2026-12-16T13:13:04.121665+00:00",
+              "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -135,42 +149,57 @@
     },
     {
       "rank": 4,
-      "title": "ChatGPT's Skydive voice control mode arrives in the desktop app on MacOS",
-      "source": "theverge.com",
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "source": "thehackernews.com",
       "sources": [
-        "theverge.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-      "theme": "Companies",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.991,
-      "what_happened": "Skydive is an AI assistant that keeps quiet and gets things done through voice control in ChatGPT. Skydive is part of ChatGPT's desktop app, and it's available only for MacOS right now.",
-      "why_it_matters": "",
-      "watch_next": "",
-      "summary": "Skydive is an AI assistant that keeps quiet and gets things done through voice control in ChatGPT. Skydive is part of ChatGPT's desktop app, and it's available only for MacOS right now.",
-      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-      "source_title": "ChatGPT’s desktop voice control is a wild glimpse of the future",
+      "score": 0.967,
+      "what_happened": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
+      "why_it_matters": "A new algorithm could challenge elliptic curve cryptography online.",
+      "watch_next": "Watch whether cryptographers verify the subexponential running time.",
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
+      "summary_source_url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
       "what_happened_evidence": [
-        "4-e88cbe951e95",
-        "5-21ff69a69499"
+        "1-111932aa53f3",
+        "2-e8d5e3ae70f9"
+      ],
+      "why_it_matters_evidence": [
+        "1-111932aa53f3"
+      ],
+      "watch_next_evidence": [
+        "8-bca31f09a7ad"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-16T13:00:00+00:00",
+          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-17T14:24:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-              "discovered_at": "2026-12-16T13:13:04.121665+00:00",
+              "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
       ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "10-c229ef95de88",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    },
+    {
+      "evidence_id": "5-1f541154168e",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
     }
   ]
 }

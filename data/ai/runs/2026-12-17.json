@@ -1,0 +1,388 @@
+{
+  "week": "2026-12-17",
+  "started_at": "2026-12-17T15:10:58.946261+00:00",
+  "attempt_id": "d10c3f1ae57c441eb52672756c4b8d15",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.974,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 11.52,
+        "stage": "daily_selection",
+        "prompt_tokens": 12524,
+        "completion_tokens": 1443,
+        "reasoning_tokens": 0,
+        "cost": 0.039478,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 6.021,
+        "stage": "daily_selection",
+        "prompt_tokens": 12523,
+        "completion_tokens": 1086,
+        "reasoning_tokens": 0,
+        "cost": 0.0017953,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.744,
+        "stage": "daily_selection",
+        "prompt_tokens": 8669,
+        "completion_tokens": 1019,
+        "reasoning_tokens": 0,
+        "cost": 0.010323,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "rejected",
+        "elapsed_seconds": 5.186,
+        "stage": "daily_review",
+        "prompt_tokens": 458,
+        "completion_tokens": 488,
+        "reasoning_tokens": 465,
+        "cost": 0.0006772,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 3.736,
+        "stage": "daily_repair",
+        "prompt_tokens": 4474,
+        "completion_tokens": 581,
+        "reasoning_tokens": 0,
+        "cost": 0.0007379,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.175,
+        "stage": "daily_repair",
+        "prompt_tokens": 2927,
+        "completion_tokens": 283,
+        "reasoning_tokens": 0,
+        "cost": 0.0032565,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.828,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1637,
+        "completion_tokens": 329,
+        "reasoning_tokens": 292,
+        "cost": 0.0008039,
+        "fields_checked": 8,
+        "fields_approved": 6,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.37,
+        "stage": "note_retry",
+        "prompt_tokens": 3148,
+        "completion_tokens": 173,
+        "reasoning_tokens": 0,
+        "cost": 0.0004013,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.993,
+        "stage": "note_review",
+        "prompt_tokens": 464,
+        "completion_tokens": 250,
+        "reasoning_tokens": 228,
+        "cost": 0.0003928,
+        "fields_checked": 2,
+        "fields_approved": 2,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 158,
+  "articles_from_hn": 72,
+  "articles_before_dedupe": 245,
+  "articles_after_dedupe": 129,
+  "source_verification_rejected": {
+    "feed:outside_window": 15,
+    "feed:unavailable": 27,
+    "hacker_news:unavailable": 14,
+    "hacker_news:undated": 30,
+    "hacker_news:outside_window": 11,
+    "hacker_news:unconfirmed_update": 1,
+    "search:unavailable": 2,
+    "search:collection_page": 4,
+    "search:undated": 1,
+    "feed:unconfirmed_update": 5,
+    "collection:undated": 2,
+    "collection:collection_page": 4
+  },
+  "source_publishers": {
+    "arstechnica.com": 8,
+    "wired.com": 8,
+    "theverge.com": 10,
+    "techspot.com": 16,
+    "bleepingcomputer.com": 15,
+    "thehackernews.com": 18,
+    "androidpolice.com": 10,
+    "extremetech.com": 3,
+    "engadget.com": 20,
+    "technologyreview.com": 3,
+    "ycombinator.com": 7,
+    "bbc.co.uk": 1,
+    "thijs.net": 1,
+    "windscribe.com": 1,
+    "x.com": 1,
+    "blog.google": 2,
+    "redis.io": 1,
+    "yahoo.com": 1,
+    "bloomberglaw.com": 1,
+    "aiweekly.co": 2
+  },
+  "source_review": [
+    {
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://thestandard.com.hk/world/article/351499/Thailand-approves-flat-110-entry-fee-for-foreign-tourists",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://m.xkcd.com/3338",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://xkcd.com/3338",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pgbouncer.org/changelog.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://parl.ca/legisinfo/en/bill/45-1/c-22",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://colorado.edu/today/2026/12/15/cu-scientists-discover-first-new-land-mammal-us-8-decades",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wisdomtable.ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://web.mit.edu/people/dpolicar/writing/prose/text/thinkingMeat.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://opencode.ai/status",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://dev.meta.ai/models/muse-ember",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21142",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cabrinha.engineering/writing/why-is-youtube-buffering",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ownyourphone.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://php.net/archive/2026.php",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lists.x.org/archives/xorg-announce/2026-December/003775.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tactile.earth/cloudburst",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://annas-archive.gl",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/research/economic-index-december-2026-report",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://agus.red/DirtyWrap",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fast.ai/posts/2026-12-09-problem-finding",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://allstate.com/serviceupdate",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eastbaytimes.com/tag/artificial-intelligence",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-17",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://law360.com/mlex/artificial-intelligence",
+      "channels": "search",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [
+    {
+      "url": "https://aiweekly.co/ai-news-today",
+      "previous_date": "2026-11-01",
+      "channels": "search",
+      "reason": "collection_page"
+    }
+  ],
+  "stories": 123,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 35,
+  "extraction_succeeded": 35,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.814,
+    "consensus": 6.974,
+    "verify_sources": 21.16,
+    "rank": 0.096,
+    "exclude_repeats": 0.009,
+    "brief": 50.642,
+    "validate": 0.002
+  }
+}
