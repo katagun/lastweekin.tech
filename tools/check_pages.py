@@ -20,6 +20,7 @@ def check_section(browser: Browser, base: str, section: str) -> None:
             raise RuntimeError(f"{url} does not yet serve the deployed edition")
         for name in (
             "style.css",
+            "archive.js",
             "og.png",
             "fraunces.woff2",
             "fraunces-italic.woff2",
@@ -35,7 +36,21 @@ def check_section(browser: Browser, base: str, section: str) -> None:
         page.evaluate("Promise.all(Array.from(document.fonts, font => font.load()))")
         if not page.evaluate("document.fonts.size >= 3"):
             raise RuntimeError(f"{url} did not declare the three site fonts")
-        print(f"Verified {url} including stylesheet, share card and fonts")
+        response = page.goto(url + "archive/index.html")
+        if (
+            not response
+            or not response.ok
+            or response.body() != (root / "archive/index.html").read_bytes()
+        ):
+            raise RuntimeError(f"Stale archive at {url}")
+        page.locator("#query").wait_for(state="visible")
+        date = page.locator("#calendar time").first.get_attribute("datetime")
+        if not date:
+            raise RuntimeError(f"No archived edition at {url}")
+        page.locator("#query").fill(date)
+        if page.locator("#matches a").first.get_attribute("href") != f"{date}.html#story-1":
+            raise RuntimeError(f"Search failed at {url}")
+        print(f"Verified {url} including archive search, stylesheet, share card and fonts")
     finally:
         page.close()
 

@@ -22,7 +22,7 @@ from lastweekintech.pipeline import (
     _HostRateLimiter,
     extract_article_text,
 )
-from lastweekintech.quality import article_evidence_sentences, split_sentences
+from lastweekintech.quality import article_evidence_sentences, has_feed_markup, split_sentences
 from lastweekintech.text import article_url, normalize_url, roundup_title
 
 SourceDownload = Callable[[str], Download | str]
@@ -279,6 +279,8 @@ def _verify_page(
         return None, "undated" if date is None else "outside_window"
 
     body = extract_article_text(page.body, url) if isinstance(page, Download) else page
+    if has_feed_markup(body):
+        return None, "collection_page"
     if not body.strip():
         return None, "no_article_body"
     update = (

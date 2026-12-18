@@ -572,7 +572,7 @@ def generate_ai_site(
     output = output_dir / AI_DAILY_SUBDIR
     previous = (previous_output_dir or output_dir) / AI_DAILY_SUBDIR
     editions = _render_editions(sorted(editions, key=lambda e: e["date"], reverse=True))
-    section_url = f"{site_url.rstrip('/')}/{AI_DAILY_SUBDIR}"
+    section_url = f"{site_url.rstrip('/')}/{AI_DAILY_SUBDIR}" if site_url else ""
     written = render_edition_pages(
         editions,
         output,
@@ -582,7 +582,6 @@ def generate_ai_site(
         date_field="date",
         section="AI Daily",
         site_url=section_url,
-        metadata=_page_metadata,
     )
 
     shared_editions = [{**edition, "week": edition["date"]} for edition in editions]
@@ -601,12 +600,3 @@ def generate_ai_site(
     copy_assets(static_dir or PACKAGE_DIR / "static", output, previous, section=AI_DAILY_SUBDIR)
     logging.info(f"Generated {len(written)} AI Daily pages in {output}")
     return written
-
-
-def _page_metadata(date: str, count: int, latest: bool) -> tuple[str, str]:
-    title = "LastWeekIn.Tech — AI Daily"
-    return (
-        title if latest else f"{title}, {date}",
-        f"The {count} AI developments that mattered on {date}, "
-        "with analysis and what to watch next.",
-    )

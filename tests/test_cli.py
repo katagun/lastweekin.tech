@@ -834,7 +834,7 @@ class TestPublicationRecovery:
         assert edition in (site_dir / "feed.xml").read_text()
         assert "already published" in command(tmp_path, option, edition).output
 
-    @pytest.mark.parametrize("missing", ["feed.xml", "archive/index.html"])
+    @pytest.mark.parametrize("missing", ["feed.xml", "archive.js", "archive/index.html"])
     def test_repairs_legacy_archive_when_static_files_are_missing(
         self, tmp_path, monkeypatch, publisher, missing
     ):

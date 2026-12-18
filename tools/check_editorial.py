@@ -8,6 +8,7 @@ from typing import Any
 
 from lastweekintech.config import get_config
 from lastweekintech.pipeline import _HeadlineIndex, _primary_cve
+from lastweekintech.publication import validate_reader_copy
 from lastweekintech.quality import repeats
 from lastweekintech.text import contains_ai_terms, normalize_url
 
@@ -31,6 +32,10 @@ def issues(edition: dict[str, Any], *, daily: bool) -> list[str]:
         return [*problems, "Invalid story list"]
     if not minimum <= len(stories) <= maximum:
         problems.append(f"Unexpected story count ({len(stories)})")
+    try:
+        validate_reader_copy(edition)
+    except ValueError as exc:
+        problems.append(str(exc))
     titles = [_text(s.get("title")) for s in stories]
     accounts = [_text(s.get("what_happened" if daily else "summary")) for s in stories]
     urls = [normalize_url(_text(s.get("url"))) for s in stories]

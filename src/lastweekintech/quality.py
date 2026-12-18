@@ -607,6 +607,35 @@ _NEWSLETTER_LABEL = re.compile(
 )
 
 
+_FEED_NAVIGATION = re.compile(
+    r"(?:^|[←↩\u2039«]|(?:[.!?]\s+))\s*(?:back|return) to (?:the )?(?:live |news )?feed"
+    r"(?=\s*(?:$|[·•|\u203a»]|\d+\s+(?:stories|items|posts)))"
+    r"|\b\d+ (?:stories|story|posts?|items?) across \d+ days?\b"
+    r"(?=\s+(?:mon|tue|wed|thu|fri|sat|sun|\d+))",
+    re.I,
+)
+_FEED_STAMP = re.compile(r"\b\d{1,2}:\d\d\s*[ap]m\s*(?:[a-z]{2,5}\s+)?\d+/\d+\b", re.I)
+
+
+def has_feed_markup(text: str) -> bool:
+    """Recognize flattened feed controls, even when they run into a real sentence."""
+    lead = " ".join(normalize_text(text).split())
+    if _FEED_NAVIGATION.search(lead):
+        return True
+    # A repeated card can survive extraction without its back link or count.
+    stamps = _FEED_STAMP.finditer(lead)
+    if not next(stamps, None) or not next(stamps, None):
+        return False
+    words = lead.casefold().split()
+    seen: set[tuple[str, ...]] = set()
+    for i in range(len(words) - 7):
+        phrase = tuple(words[i : i + 8])
+        if phrase in seen:
+            return True
+        seen.add(phrase)
+    return False
+
+
 def clean_sentence(text: str) -> str:
     """Remove a leading section label without changing the citation's source text."""
     return _NEWSLETTER_LABEL.sub("", text, count=1) if _NEWSLETTER_LABEL.match(text) else text
@@ -619,6 +648,8 @@ def check_contract(summary: str | None) -> CheckResult:
         return CheckResult(CONTRACT, False, "the summary is empty")
 
     problems = []
+    if has_feed_markup(text):
+        problems.append("feed navigation or repeated listing in prose")
     if _NEWSLETTER_LABEL.search(text):
         problems.append("newsletter heading in prose")
     if re.match(r"^(?:On the latter|On the former|Even more so),", text):
@@ -719,6 +750,8 @@ def _normalized_prose(text: str) -> str:
 
 def article_evidence_sentences(excerpt: str) -> list[str]:
     """Return complete source sentences eligible to be cited by the editor."""
+    if has_feed_markup(excerpt):
+        return []
     return [
         sentence
         for sentence in split_sentences(" ".join(normalize_text(excerpt).split()))

@@ -1,5 +1,6 @@
 """Shared sentence citations for the weekly editor and AI Daily briefer."""
 
+import re
 from hashlib import sha256
 
 from lastweekintech.quality import (
@@ -63,6 +64,14 @@ def parse_claims(value: object, limit: int) -> tuple[str, tuple[str, ...]]:
     return " ".join(texts), tuple(references)
 
 
+_UNANCHORED_INTRO = re.compile(
+    r"^(?:(?:he|she|(?-i:It|it)|they|its|their|the (?:AI )?company)\b"
+    r"|in a (?:blog )?post [^,]{0,50}, the (?:AI )?company\b"
+    r"|releases? \d+(?:\.\d+)+\b)|\b(?:fix|address)(?:es|ed)? the full set\b",
+    re.I,
+)
+
+
 def supported_analysis(
     text: str,
     references: tuple[str, ...],
@@ -91,7 +100,7 @@ def supported_analysis(
         if note:
             if not analysis_claim_supported(sentence, source, watch=watch):
                 continue
-        elif not factual_claim_supported(sentence, source):
+        elif _UNANCHORED_INTRO.search(sentence) or not factual_claim_supported(sentence, source):
             continue
         if any(repeats(sentence, other) for other in (*exclude, *kept)):
             continue

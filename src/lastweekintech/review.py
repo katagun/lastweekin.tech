@@ -19,7 +19,9 @@ PROMPT = (
     "event. Reject unsupported assertions, empty speculation, repeated premises and notes "
     "that restate the summary or each other. Reject generic takeaways that would fit "
     "an unrelated story. Prefer headlines that name the actor and the change over "
-    "teasers, hype or vague verbs. Omit an ID when unsure."
+    "teasers, hype or vague verbs. Reject feed controls, repeated headlines, isolated "
+    "version lists, intros without a named subject and watch notes about events already "
+    "reported as complete. Keep model-specific claims scoped. Omit an ID when unsure."
 )
 
 

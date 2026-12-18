@@ -38,7 +38,7 @@ from lastweekintech.download import fetch_public
 from lastweekintech.evidence import source_citations, supported_analysis
 from lastweekintech.metrics import RunMetrics, summarizer_model
 from lastweekintech.publication import list_archive, save_edition_json
-from lastweekintech.quality import assess_summary, repeats, split_sentences
+from lastweekintech.quality import assess_summary, has_feed_markup, repeats, split_sentences
 from lastweekintech.site import copy_assets, render_edition_pages
 from lastweekintech.summarizer import Summarizer
 from lastweekintech.text import (
@@ -263,7 +263,8 @@ class _HostRateLimiter:
 def _download_article_text(url: str) -> str:
     """Fetch a page and return its article text."""
     result = fetch_public(url, user_agent=USER_AGENT, timeout=REQUEST_TIMEOUT)
-    return extract_article_text(result.body, result.url)
+    body = extract_article_text(result.body, result.url)
+    return "" if has_feed_markup(body) else body
 
 
 # One parse at a time, process-wide. Downloads overlap freely in the thread
@@ -1195,20 +1196,11 @@ def generate_site(
         date_field="week",
         section="Weekly Digest",
         site_url=site_url,
-        metadata=_page_metadata,
     )
     written.extend(syndication.write_syndication(editions, output_dir, site_url))
     copy_assets(static_dir or PACKAGE_DIR / "static", output_dir, previous)
     logging.info(f"Generated {len(written)} pages in {output_dir}")
     return written
-
-
-def _page_metadata(week: str, count: int, latest: bool) -> tuple[str, str]:
-    return (
-        "LastWeekIn.Tech" if latest else f"LastWeekIn.Tech — week ending {week}",
-        f"The {count} most important tech and AI stories "
-        f"of the week ending {week}, summarized with links to the original reporting.",
-    )
 
 
 def list_editions(data_dir: Path) -> list[dict[str, Any]]:

@@ -1,5 +1,6 @@
 """Tests for static site generation."""
 
+import json
 import re
 import shutil
 from pathlib import Path
@@ -492,7 +493,11 @@ def test_archive_leads_are_escaped_and_only_latest_month_expanded(tmp_path):
     page = html.parse(tmp_path / "archive/index.html")
     assert page.xpath("//details[@open]//time/@datetime") == ["2026-03-02"]
     assert page.xpath("//details//a/span/text()") == ["Quoted <script> & headline", "Earlier lead"]
-    assert not page.xpath("//script")
+    assert page.xpath("//script[not(@type)]/@src") == ["../archive.js"]
+    assert not page.xpath("//script[not(@src or @type)]")
+    assert json.loads(page.xpath('string(//script[@id="story-index"])'))[0][2] == (
+        "Quoted <script> & headline"
+    )
 
 
 def test_social_cards_are_section_specific_and_reusable(tmp_path):
@@ -560,3 +565,50 @@ def test_december_weekly_notes_sources_and_dates_reach_every_reading_surface(tmp
     assert archive.xpath('//time/span[@class="date-day"]/text()') == ["14", "7"]
     home = html.parse(tmp_path / "index.html")
     assert home.xpath('//ul[@class="recent-editions"]//span[@class="date-day"]/text()') == ["7"]
+
+
+def test_search_includes_every_story_and_links_to_the_dated_edition(tmp_path, archive_site):
+    make, build, section, _ = archive_site
+    day = "2026-12-18"
+    issue = make(day)
+    other = make(day, title="A </script><img src=x> & quoted story")
+    issue["stories"].append(other["stories"][0])
+    build([issue], tmp_path, site_url="https://example.org/news/")
+    output = tmp_path / section
+    assert (output / "archive.js").read_bytes() == (STATIC_DIR / "archive.js").read_bytes()
+    index = html.parse(output / "archive/index.html")
+    assert index.xpath('//*[@id="archive-search" and @hidden]')
+    assert index.xpath('//*[@id="calendar"]//a/@href') == [f"{day}.html"]
+    rows = json.loads(index.xpath('string(//script[@id="story-index"])'))
+    assert len(rows) == 2 and rows[1][:3] == [day, 2, other["stories"][0]["title"]]
+    assert rows[0][3] in index.xpath("//select/option/text()")
+    assert rows[0][4]
+    for path in ["index.html", "archive/index.html", f"archive/{day}.html"]:
+        doc = html.parse(output / path)
+        assert not doc.xpath('//img[@src="x"]')
+        [schema] = doc.xpath('//script[@type="application/ld+json"]/text()')
+        data = json.loads(schema)
+        assert data["@type"] == "CollectionPage"
+        assert data["url"] == doc.xpath('string(//link[@rel="canonical"]/@href)')
+        assert data["url"] == doc.xpath('string(//meta[@property="og:url"]/@content)')
+        assert data["name"] == doc.xpath("string(//title)")
+        assert data["description"] == doc.xpath('string(//meta[@name="description"]/@content)')
+        assert 0 < len(data["description"]) <= 160
+        assert doc.xpath('string(//meta[@property="og:image"]/@content)').endswith("/og.png")
+        entries = data["mainEntity"]["itemListElement"]
+        if path == "archive/index.html":
+            assert len(entries) == 1 and entries[0]["url"].endswith(f"/archive/{day}.html")
+        else:
+            assert data["datePublished"] == issue["generated_at"]
+            assert len(entries) == 2 and entries[1]["url"].endswith(f"/archive/{day}.html#story-2")
+            assert entries[1]["name"] == rows[1][2]
+            assert doc.xpath('//li[@id="story-2"]')
+            assert not doc.xpath("//script[@src]")
+
+
+def test_no_absolute_search_metadata_without_an_origin(tmp_path, archive_site):
+    make, build, section, _ = archive_site
+    build([make("2026-12-18")], tmp_path, site_url="")
+    for path in ["index.html", "archive/index.html", "archive/2026-12-18.html"]:
+        doc = html.parse(tmp_path / section / path)
+        assert not doc.xpath('//link[@rel="canonical"] | //script[@type="application/ld+json"]')
