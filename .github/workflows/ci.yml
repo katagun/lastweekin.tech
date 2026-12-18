@@ -65,7 +65,7 @@ jobs:
       - name: Load approved editions and rendered pages
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 3f3a7ffbc9e449afaf074aca33dff2b59ae08eef
+          ref: c9f86c3ea7eeb7f9e200b3d71f21aafb6b26006f
           path: visual-reference
           persist-credentials: false
           sparse-checkout: |

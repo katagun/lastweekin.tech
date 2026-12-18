@@ -372,7 +372,7 @@ To reproduce locally, use the reference commit pinned in
 
 ```sh
 reference=$(mktemp -d)
-git archive 3f3a7ffbc9e449afaf074aca33dff2b59ae08eef data public | tar -x -C "$reference"
+git archive c9f86c3ea7eeb7f9e200b3d71f21aafb6b26006f data public | tar -x -C "$reference"
 uv run --locked --group browser playwright install chromium --only-shell
 uv run --locked --group browser python tools/check_visuals.py "$reference"
 ```
