@@ -110,8 +110,17 @@ class TestExtractArticleText:
     def test_returns_empty_string_when_there_is_no_article(self):
         assert pipeline.extract_article_text("<html><body></body></html>", "https://x.test/") == ""
 
-    def test_survives_input_that_is_not_html(self):
-        assert pipeline.extract_article_text("not html at all", "https://x.test/") == ""
+    @pytest.mark.parametrize(
+        "text",
+        ["not html at all", b"not html at all", b"HTML report: 1 < 2 and 4 > 3"],
+    )
+    def test_survives_input_that_is_not_html(self, text):
+        assert pipeline.extract_article_text(text, "https://x.test/") == ""
+
+    def test_accepts_html_without_a_document_wrapper(self):
+        paragraphs = "".join(f"<p>{p}</p>" for p in self.story_paragraphs())
+        html = f"<ARTICLE>{paragraphs}</ARTICLE>"
+        assert "council voted" in pipeline.extract_article_text(html, "https://x.test/")
 
     def test_accepts_bytes_so_the_encoding_is_detected_from_the_document(self):
         html = self.page(["Le conseil a voté très longuement à ce sujet. " * 8])
