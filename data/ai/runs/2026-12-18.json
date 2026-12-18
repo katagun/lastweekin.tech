@@ -1,0 +1,351 @@
+{
+  "week": "2026-12-18",
+  "started_at": "2026-12-18T13:11:45.947204+00:00",
+  "attempt_id": "fe529ba1ebf345dc9e4ce09ed6a59dd9",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.53,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.473,
+        "stage": "daily_selection",
+        "prompt_tokens": 12394,
+        "completion_tokens": 1186,
+        "reasoning_tokens": 0,
+        "cost": 0.036648,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.711,
+        "stage": "daily_review",
+        "prompt_tokens": 1228,
+        "completion_tokens": 496,
+        "reasoning_tokens": 468,
+        "cost": 0.00090205,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 3.417,
+        "stage": "daily_repair",
+        "prompt_tokens": 4414,
+        "completion_tokens": 552,
+        "reasoning_tokens": 0,
+        "cost": 0.0007174,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.055,
+        "stage": "daily_repair",
+        "prompt_tokens": 3002,
+        "completion_tokens": 282,
+        "reasoning_tokens": 0,
+        "cost": 0.003309,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.132,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1694,
+        "completion_tokens": 274,
+        "reasoning_tokens": 233,
+        "cost": 0.00075215,
+        "fields_checked": 8,
+        "fields_approved": 7,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.694,
+        "stage": "note_retry",
+        "prompt_tokens": 1379,
+        "completion_tokens": 129,
+        "reasoning_tokens": 0,
+        "cost": 0.0002024,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 173,
+  "articles_from_hn": 74,
+  "articles_before_dedupe": 247,
+  "articles_after_dedupe": 125,
+  "source_verification_rejected": {
+    "feed:outside_window": 21,
+    "feed:unavailable": 28,
+    "hacker_news:undated": 42,
+    "hacker_news:outside_window": 10,
+    "hacker_news:unavailable": 9,
+    "hacker_news:unconfirmed_update": 2,
+    "feed:unconfirmed_update": 10
+  },
+  "source_publishers": {
+    "arstechnica.com": 10,
+    "wired.com": 14,
+    "theverge.com": 10,
+    "techspot.com": 18,
+    "bleepingcomputer.com": 11,
+    "thehackernews.com": 16,
+    "androidpolice.com": 10,
+    "extremetech.com": 2,
+    "engadget.com": 20,
+    "technologyreview.com": 3,
+    "bbc.com": 2,
+    "ajaychavda.com": 1,
+    "magnolia-ca.eu": 1,
+    "247wallst.com": 1,
+    "ycombinator.com": 3,
+    "cryptobriefing.com": 1,
+    "huggingnews.com": 1,
+    "x.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://enshittification.peng.ly",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fredrin.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://hamel.dev/blog/posts/benchmarks",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28743",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://meet.hn",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gr.inc/releases/relic",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://livingmechanisms.com/blog/piaf-in-shenzhen",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://defensesindepth.bio/mathocalypse-tracker",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://andonlabs.com/blog/astra-breaks-vending-bench-2",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pangram.com/blog/false-positive-bounty-update-2026",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://lukstei.com/dsh-plugins",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://seriot.ch/security/macos_securityd_system.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://whiteboard.build",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://docs.mistral.ai/models/mistral-5-flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://terra.security/blog/1leak-1password-autofill-leak",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://go.dev/doc/go1.28",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/conjectures",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://edwingao.com/posts/shrinking-half-life-of-an-inference-advantage",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://parand.com/i-miss-my-humans.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cloudflare.com/transparency/rss.xml",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://impulselabs.ai",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [
+    {
+      "url": "https://techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+      "previous_date": "2026-12-17",
+      "channels": "feed",
+      "reason": "verified"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "previous_date": "2026-12-17",
+      "channels": "feed",
+      "reason": "verified"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "previous_date": "2026-12-17",
+      "channels": "feed",
+      "reason": "verified"
+    }
+  ],
+  "stories": 123,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 3,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 31,
+  "extraction_succeeded": 31,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 5.273,
+    "consensus": 5.531,
+    "verify_sources": 18.879,
+    "rank": 0.099,
+    "exclude_repeats": 0.009,
+    "brief": 29.539,
+    "validate": 0.003
+  }
+}

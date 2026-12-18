@@ -1,43 +1,47 @@
 {
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T15:10:58.945739+00:00",
-  "intro": "Over 200,000 downloads were recorded in the first 48 hours. The Ethereum Foundation said last week, before the paper appeared, that it has put post-quantum security ahead of everything else on its roadmap, and test networks for the upgrade are already running.",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T13:11:45.946540+00:00",
+  "intro": "In a blog post published Thursday, the AI company said its in-house scientists used teams of \"thousands of Claude agents\" to analyze publicly available genomics data and suggest new hypotheses. Releases 1.108.33, 1.112.9, 1.113.7 and 1.114.1 fix the full set.",
   "stories": [
     {
       "rank": 1,
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "source": "thehackernews.com",
+      "title": "Anthropic offers $100 million for scientists to test Claude biology conjectures",
+      "source": "theverge.com",
       "sources": [
-        "thehackernews.com"
+        "theverge.com"
       ],
       "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "theme": "Security & Safety",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "theme": "Capabilities",
       "hn_points": null,
-      "score": 0.985,
-      "what_happened": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
-      "why_it_matters": "Attackers might deliver malicious code without altering repositories.",
-      "watch_next": "",
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills, which are nothing but modular, reusable packages of instructions, scripts, and context, written in natural language, that extend an agent's capabilities.",
-      "summary_source_url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "score": 0.992,
+      "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. The company needs human scientists to test Claude's \"conjectures\" in the real world and is offering up to $100 million in grants.",
+      "why_it_matters": "Human scientists could win grant funding to test Claude's conjectures.",
+      "watch_next": "Will scientists confirm any of Claude's conjectures in the real world?",
+      "summary": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. The company needs human scientists to test Claude's \"conjectures\" in the real world and is offering up to $100 million in grants.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "source_title": "Claude’s got thousands of biological ‘discoveries’ for scientists to check",
       "what_happened_evidence": [
-        "1-8a0c9e71a918",
-        "2-fb568601be2a"
+        "1-d64df654c40d",
+        "2-618260691d27"
       ],
       "why_it_matters_evidence": [
-        "1-8a0c9e71a918"
+        "2-618260691d27"
+      ],
+      "watch_next_evidence": [
+        "2-618260691d27"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-17T14:49:00+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-18T13:00:03+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+              "discovered_at": "2026-12-18T13:11:56.851223+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -46,57 +50,42 @@
     },
     {
       "rank": 2,
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "source": "bleepingcomputer.com",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "source": "thehackernews.com",
       "sources": [
-        "bleepingcomputer.com",
         "thehackernews.com"
       ],
-      "source_count": 2,
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
       "theme": "Security & Safety",
       "hn_points": null,
-      "score": 3.587,
-      "what_happened": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
-      "why_it_matters": "Hackers could create backdoor administrator accounts on unpatched FortiWeb appliances.",
-      "watch_next": "Watch whether administrators patch the vulnerable GUI.",
-      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. The vulnerability, tracked as CVE-2026-142383, has a CVSS severity score of 9.8 and was discovered internally by Fortinet Product Security researcher Gwendal Guegniaud using the Claude Mythos AI model.",
-      "summary_source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "score": 0.952,
+      "what_happened": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. Two of the advisories are rated critical, at 9.9 and 9.8 out of 10.",
+      "why_it_matters": "The gateway could expose provider keys held by affected companies.",
+      "watch_next": "Watch whether maintainers ship patches for the critical advisories.",
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. Two of the advisories are rated critical, at 9.9 and 9.8 out of 10.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
       "what_happened_evidence": [
-        "1-3dedf0292f2e",
-        "2-19e265e19b93"
+        "1-c817e7b1ffa6",
+        "3-3252ab372c18"
       ],
       "why_it_matters_evidence": [
-        "1-3dedf0292f2e"
+        "1-c817e7b1ffa6"
       ],
       "watch_next_evidence": [
-        "4-ceffd685db43"
+        "3-3252ab372c18"
       ],
       "source_verification": [
         {
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-16T20:42:34+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+          "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
           "publisher": "thehackernews.com",
-          "timestamp": "2026-12-17T05:16:00+00:00",
+          "timestamp": "2026-12-18T12:02:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+              "discovered_at": "2026-12-18T13:11:56.851223+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -105,42 +94,43 @@
     },
     {
       "rank": 3,
-      "title": "Photoshop and Lightroom now let you switch off every generative AI tool at once",
+      "title": "Lutnick expects indictment in AI chip smuggling case after Senate hearing",
       "source": "techspot.com",
       "sources": [
         "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
-      "theme": "Companies",
+      "url": "https://www.techspot.com/news/115029-howard-lutnick-doubts-nvidia-sold-chips-directly-megaspeed.html",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.988,
-      "what_happened": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
-      "why_it_matters": "Freelance photographers could prevent unintended generative tags on editorial photos.",
-      "watch_next": "Watch whether photographers confirm the checkbox keeps generative metadata off their news images.",
-      "summary": "Photoshop and Lightroom just received a single setting that switches off every generative AI feature in both apps. The new option lives in the Preferences menu as a checkbox labeled \"Enable generative AI features.\"",
-      "summary_source_url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+      "score": 0.944,
+      "what_happened": "US Commerce Secretary Howard Lutnick testified in a three-hour Senate Banking Committee hearing on AI chip smuggling. He expects Alice Huang to be indicted \"very soon\" and believes she did participate in chip smuggling.",
+      "why_it_matters": "Alice Huang could face an indictment tied to chip smuggling.",
+      "watch_next": "Will an indictment of Alice Huang be filed soon?",
+      "summary": "US Commerce Secretary Howard Lutnick testified in a three-hour Senate Banking Committee hearing on AI chip smuggling. He expects Alice Huang to be indicted \"very soon\" and believes she did participate in chip smuggling.",
+      "summary_source_url": "https://www.techspot.com/news/115029-howard-lutnick-doubts-nvidia-sold-chips-directly-megaspeed.html",
+      "source_title": "Howard Lutnick doubts Nvidia sold chips directly to Megaspeed, expects Alice Huang indictment \"very soon\"",
       "what_happened_evidence": [
-        "3-9d072020ef82",
-        "4-585e108cded3"
+        "1-ee1261aaf0c4",
+        "2-27267bbf18f6"
       ],
       "why_it_matters_evidence": [
-        "1-ca59dde00cfe"
+        "2-27267bbf18f6"
       ],
       "watch_next_evidence": [
-        "11-3b4240b97497"
+        "2-27267bbf18f6"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
+          "url": "https://www.techspot.com/news/115029-howard-lutnick-doubts-nvidia-sold-chips-directly-megaspeed.html",
           "publisher": "techspot.com",
-          "timestamp": "2026-12-17T14:53:00+00:00",
+          "timestamp": "2026-12-18T11:51:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115003-photoshop-now-you-switch-off-every-generative-ai.html",
-              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
+              "url": "https://www.techspot.com/news/115029-howard-lutnick-doubts-nvidia-sold-chips-directly-megaspeed.html",
+              "discovered_at": "2026-12-18T13:11:56.851223+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -149,43 +139,39 @@
     },
     {
       "rank": 4,
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "source": "thehackernews.com",
+      "title": "Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window",
+      "source": "huggingnews.com",
       "sources": [
-        "thehackernews.com"
+        "huggingnews.com"
       ],
       "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 0.967,
-      "what_happened": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
-      "why_it_matters": "A new algorithm could challenge elliptic curve cryptography online.",
-      "watch_next": "Watch whether cryptographers verify the subexponential running time.",
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it.",
-      "summary_source_url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+      "theme": "Open Source",
+      "hn_points": 309,
+      "score": 5.101,
+      "what_happened": "← Back to live feed · 1 stories across 1 day Thursday, Dec 17, 2026 1 story 1 Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window AI Dec 17, 10:19 AM EST 4/4 1 Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window AI Dec 17, 10:19 AM EST 4/4 Mistral AI added mistral-5-0-flash and mistral-5-0-nano to its API. The Flash model features a 1M token context window and supports tool use and image input. The company also distributed the models via torrent links without a formal announcement or benchmarks.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "← Back to live feed · 1 stories across 1 day Thursday, Dec 17, 2026 1 story 1 Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window AI Dec 17, 10:19 AM EST 4/4 1 Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window AI Dec 17, 10:19 AM EST 4/4 Mistral AI added mistral-5-0-flash and mistral-5-0-nano to its API. The Flash model features a 1M token context window and supports tool use and image input. The company also distributed the models via torrent links without a formal announcement or benchmarks.",
+      "summary_source_url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+      "source_title": "Mistral AI Releases Mistral 5 Flash and Nano Models With 1M Context Window | HuggingNews",
       "what_happened_evidence": [
-        "1-111932aa53f3",
-        "2-e8d5e3ae70f9"
-      ],
-      "why_it_matters_evidence": [
-        "1-111932aa53f3"
-      ],
-      "watch_next_evidence": [
-        "8-bca31f09a7ad"
+        "1-7c7c0387afc9",
+        "2-00d4547cb604",
+        "3-95abe4ef474c"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-17T14:24:00+00:00",
+          "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+          "publisher": "huggingnews.com",
+          "timestamp": "2026-12-17T15:36:47.292000+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-              "discovered_at": "2026-12-17T15:11:09.823712+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+              "discovered_at": "2026-12-17T16:05:10+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -194,12 +180,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "10-c229ef95de88",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+      "evidence_id": "4-58438524225e",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
     },
     {
-      "evidence_id": "5-1f541154168e",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+      "evidence_id": "4-dcd5c4cb788b",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
     }
   ]
 }
