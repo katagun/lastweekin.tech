@@ -3,10 +3,10 @@
 import calendar
 import json
 import shutil
-from collections.abc import Callable
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
+from textwrap import shorten
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, Template, TemplateNotFound, meta
@@ -16,6 +16,28 @@ from lastweekintech.syndication import with_safe_links
 
 _CACHE_MARKER = b"\n<!-- archive-render "
 RECENT_EDITION_COUNT = 7
+
+
+def _collection(
+    title: str, description: str, url: str, items: list[tuple[str, str]]
+) -> dict[str, Any]:
+    """Describe the visible list with permanent destinations, including on the homepage."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title,
+        "description": description,
+        "url": url,
+        "inLanguage": "en",
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": name, "url": href}
+                for i, (name, href) in enumerate(items, 1)
+            ],
+        },
+    }
 
 
 def render_edition_pages(
@@ -28,7 +50,6 @@ def render_edition_pages(
     date_field: str,
     section: str,
     site_url: str,
-    metadata: Callable[[str, int, bool], tuple[str, str]],
 ) -> list[Path]:
     """Render the homepage, archive index and dated edition pages in descending date order."""
     loader = FileSystemLoader([templates, Path(__file__).with_name("templates")])
@@ -43,28 +64,88 @@ def render_edition_pages(
     template = env.get_template(template_name)
     template_key = _template_key(env, loader, template_name)
     labels = [edition[date_field] for edition in editions]
+    site_url = site_url.rstrip("/")
+    daily = date_field == "date"
+    views = [with_safe_links(edition) for edition in editions]
+    stories = []
+    topics = set()
+    issues = []
     years: dict[str, dict[str, list[tuple[str, str]]]] = {}
-    for label, issue in zip(labels, editions, strict=True):
+    for label, issue in zip(labels, views, strict=True):
         month = calendar.month_name[int(label[5:7])]
         lead = issue["stories"][0].get("title", "") if issue["stories"] else ""
+        issues.append((f"{label} — {lead}", f"{site_url}/archive/{label}.html"))
+        for position, story in enumerate(issue["stories"], 1):
+            topic = story.get("theme" if daily else "category")
+            if not isinstance(topic, str):
+                topic = ""
+            if topic:
+                topics.add(topic)
+            outlets = list(dict.fromkeys([*story["citations"].values(), *story["outlets"]]))
+            stories.append([label, position, story["title"], topic, ", ".join(outlets)])
         years.setdefault(label[:4], {}).setdefault(month, []).append((label, lead))
 
     output.mkdir(parents=True, exist_ok=True)
     archive = output / ARCHIVE_DIRNAME
     archive.mkdir(exist_ok=True)
     archive_index = archive / "index.html"
+    archive_title = f"{section} archive — LastWeekIn.Tech"
+    archive_description = (
+        f"Search {len(stories)} stories in {len(labels)} editions of {section} by headline, "
+        "topic, source or date. Browse past editions by month."
+    )
     archive_index.write_text(
         env.get_template("archive_index.html.jinja").render(
-            years=years, section=section, daily=date_field == "date", site_url=site_url.rstrip("/")
+            years=years,
+            section=section,
+            daily=daily,
+            site_url=site_url,
+            search_index=stories,
+            topics=sorted(topics),
+            page_title=archive_title,
+            description=archive_description,
+            structured_data=_collection(
+                archive_title, archive_description, f"{site_url}/archive/index.html", issues
+            ),
         ),
         encoding="utf-8",
     )
 
     def context_for(i: int, *, is_latest: bool) -> dict[str, Any]:
-        edition = editions[i]
-        title, description = metadata(labels[i], len(edition["stories"]), is_latest)
+        edition = views[i]
+        label = labels[i]
+        dated = f"{site_url}/archive/{label}.html"
+        url = f"{site_url}/" if is_latest else dated
+        stamp = label if daily else f"week ending {label}"
+        title = (
+            f"{section} — {stamp} | LastWeekIn.Tech"
+            if not is_latest
+            else f"{section} | LastWeekIn.Tech"
+        )
+        headlines = [story["title"] for story in edition["stories"]]
+        # Prefer complete headlines to a fragment at the end of a search snippet.
+        prefix = f"{section} — {stamp}." if is_latest else f"{stamp.capitalize()} in {section}."
+        description = prefix
+        for headline in headlines[:3]:
+            candidate = description + (" " if description == prefix else " · ") + headline
+            if len(candidate) > 160:
+                if description == prefix:
+                    description = shorten(candidate, width=160, placeholder="…")
+                break
+            description = candidate
+        schema = _collection(
+            title,
+            description,
+            url,
+            [(name, f"{dated}#story-{n}") for n, name in enumerate(headlines, 1)],
+        )
+        if edition.get("generated_at"):
+            schema["datePublished"] = edition["generated_at"]
+        if edition.get("revised_at"):
+            schema["dateModified"] = edition["revised_at"]
         return {
-            "edition": with_safe_links(edition),
+            "edition": edition,
+            "structured_data": schema,
             "root": "" if is_latest else "../",
             "is_latest": is_latest,
             "site_url": site_url,

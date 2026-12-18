@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from lastweekintech.publication import validate_edition, write_json
+from lastweekintech.publication import validate_edition, validate_reader_copy, write_json
 from lastweekintech.validation import COMPLETENESS_CHECKS
 
 
@@ -34,6 +34,7 @@ def save_draft(
     exceptions: list[str] | None = None,
     generation_record: dict[str, Any] | None = None,
 ) -> str:
+    validate_reader_copy(edition)
     envelope = {"version": 1, "product": product, "validation": "passed", "edition": edition}
     if exceptions:
         if not _valid_override(product, exceptions):
@@ -80,6 +81,7 @@ def read_draft(path: Path, digest: str, *, allow_incomplete: bool = False) -> Ed
     if not isinstance(raw_edition, dict) or not raw_edition.get("generated_at"):
         raise ValueError("The draft is missing its generation timestamp.")
     edition = validate_edition(raw_edition, path, date_field)
+    validate_reader_copy(edition)
     record = draft.get("generation_record")
     if record is not None and (
         not isinstance(record, dict)

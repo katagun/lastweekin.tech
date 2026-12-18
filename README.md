@@ -62,6 +62,17 @@ the latest edition, `archive/index.html` groups editions by year and month, and
 `archive/<date>.html` is the permanent URL for a dated edition. Each site
 has its own `feed.xml` and `sitemap.xml`.
 
+The [Weekly archive](https://lastweekin.tech/archive/index.html) and
+[AI Daily archive](https://lastweekin.tech/ai/archive/index.html) search
+every headline, topic and source within that edition. Enter a date such as
+`Dec 7, 2026` or `2026-12` to narrow results. Search runs locally in the
+browser. Filters stay in the URL fragment when you open a result and go
+back. Without JavaScript, the monthly edition list remains available.
+
+Results link directly to a story on its dated page. Each edition and
+archive also includes a description, social card links and JSON-LD
+describing the visible list and its permanent destinations.
+
 The Weekly Digest opens with a short overview of several stories. Each summary
 aims for 60–90 words in two paragraphs. The editor writes **Why it matters**
 and **What to watch** for each story. The site and Atom feed omit notes that
@@ -151,7 +162,8 @@ Review the reported changes before updating the expected results.
 
 Render the Weekly Digest and AI Daily social cards with the site's self-hosted
 fonts. The browser dependency group also supports the post-deploy check, which
-compares a running site to the local `public/` tree and checks font decoding.
+compares a running site to the local `public/` tree and checks font decoding
+and archive search.
 
 ```bash
 uv run --locked --group browser playwright install chromium --only-shell
@@ -194,6 +206,11 @@ when a source's date or update could not be confirmed. The separate
 channels and verification outcome for each matching intake URL, even when
 follow-ups are disabled. Matching uses normalized URLs. Reports omit query
 strings and fragments.
+
+Both pipelines reject extracted feed navigation and repeated timestamped
+cards before they can become citations. The same checks protect fallback
+copy, draft handoffs and publication. A link to downloadable weights
+alone does not establish an open-source license.
 
 AI Daily treats structured collection pages, search results and recognizable
 newsletter editions as discovery sources. Structured lists supply links from

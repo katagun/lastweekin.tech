@@ -12,7 +12,20 @@ from typing import Any, Protocol
 
 from filelock import FileLock
 
+from lastweekintech.quality import has_feed_markup
+
 ARCHIVE_DIRNAME = "archive"
+
+
+def validate_reader_copy(edition: dict[str, Any]) -> None:
+    """Check new copy before staging, including imported drafts and fallback text."""
+    fields = ("title", "summary", "what_happened", "why", "why_it_matters", "watch_next")
+    for row in [edition, *edition.get("stories", [])]:
+        if not isinstance(row, dict):
+            raise ValueError("Malformed edition content.")
+        for key in ("intro", *fields):
+            if isinstance(value := row.get(key), str) and has_feed_markup(value):
+                raise ValueError(f"Feed navigation in {key}. Review the source before publication.")
 
 
 class SiteRenderer(Protocol):
@@ -163,6 +176,7 @@ class Publication:
             site / "feed.xml",
             site / "sitemap.xml",
             site / "style.css",
+            site / "archive.js",
             site / ARCHIVE_DIRNAME / "index.html",
             site / ARCHIVE_DIRNAME / f"{self.edition_date}.html",
         ]
@@ -174,6 +188,7 @@ class Publication:
         render: SiteRenderer,
     ) -> None:
         """Call under the edition lock. Keep recovery state until all files are in place."""
+        validate_reader_copy(edition)
         write_json(self._pending_path, edition)
         editions = [edition]
         for saved in archive:

@@ -1,0 +1,23 @@
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ description }}" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content="LastWeekIn.Tech" />
+    <meta property="og:title" content="{{ page_title }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% if site %}
+    <link rel="canonical" href="{{ site }}/{{ page_path }}" />
+    <meta property="og:url" content="{{ site }}/{{ page_path }}" />
+    <meta property="og:image" content="{{ site }}/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="{{ card_alt }}"
+    />
+    <meta name="twitter:image" content="{{ site }}/og.png" />
+    {% if structured_data %}
+    <script type="application/ld+json">{{ structured_data | tojson }}</script>
+    {% endif %}
+    {% endif %}

@@ -48,6 +48,40 @@ def load(page: Page, path: Path) -> None:
         raise RuntimeError(f"Missing stylesheet or fonts in {path}")
 
 
+def search_errors(page: Page) -> list[str]:
+    """Exercise actual story-level results and the return to month browsing."""
+    if not page.locator("#query").is_visible():
+        return ["search controls unavailable"]
+    rows = page.locator("#story-index").evaluate("el => JSON.parse(el.textContent)")
+    day, position, _, category, _ = rows[1]
+    query = page.locator("#query")
+    query.fill(day)
+    page.locator("#topic").select_option(category)
+    expected = [
+        f"{date}.html#story-{n}"
+        for date, n, _, topic, _ in rows
+        if date == day and topic == category
+    ]
+    actual = page.locator("#matches a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
+    errors = page.evaluate(LAYOUT)
+    if actual != expected or f"{day}.html#story-{position}" not in actual:
+        errors.append("incorrect dated story results")
+    query.fill("no-such-archive-story-00000")
+    if (
+        page.locator("#matches a").count()
+        or "No matches" not in page.locator("[role=status]").inner_text()
+    ):
+        errors.append("missing empty state")
+    page.locator("#archive-search button").click()
+    if (
+        query.input_value()
+        or page.locator("#topic").input_value()
+        or not page.locator("#calendar").is_visible()
+    ):
+        errors.append("clear filters failed")
+    return errors
+
+
 def compare(reference: Path, output: Path, candidate: Path) -> int:
     data = reference / "data"
     pipeline.generate_site(pipeline.list_editions(data), candidate)
@@ -68,6 +102,8 @@ def compare(reference: Path, output: Path, candidate: Path) -> int:
                     after = page.screenshot(full_page=True, animations="disabled")
                     load(page, Path("public") / path)
                     errors = page.evaluate(LAYOUT)
+                    if path.endswith("archive/index.html"):
+                        errors.extend(search_errors(page))
                     if before != after or errors:
                         failures += 1
                         output.mkdir(parents=True, exist_ok=True)
