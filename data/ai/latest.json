@@ -1,41 +1,43 @@
 {
-  "date": "2026-12-19",
-  "generated_at": "2026-12-19T13:10:38.748734+00:00",
-  "intro": "Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window. However, the company's Radeon RX 9000 GPUs have only employed it in three games so far: Crimson Desert and the last couple of Call of Duty entries.",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T13:12:16.965900+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Introducing Gemini Helium",
-      "source": "blog.google",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "source": "theverge.com",
       "sources": [
-        "blog.google"
+        "theverge.com"
       ],
       "source_count": 1,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "theme": "Companies",
-      "hn_points": 734,
-      "score": 5.118,
-      "what_happened": "Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost. At its default thinking setting, it matches Hydrogen's top intelligence score while using over 40% fewer output tokens.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.949,
+      "what_happened": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
       "why_it_matters": "",
-      "watch_next": "",
-      "summary": "Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost. At its default thinking setting, it matches Hydrogen's top intelligence score while using over 40% fewer output tokens.",
-      "summary_source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "watch_next": "Will the Clay Mathematics Institute publicly accept the result?",
+      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
       "what_happened_evidence": [
-        "2-9ad31166da32",
-        "3-c23c9cdb6b8b"
+        "1-c9b5c50224fb"
+      ],
+      "watch_next_evidence": [
+        "9-5566b1107b0f"
       ],
       "source_verification": [
         {
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-          "publisher": "blog.google",
-          "timestamp": "2026-12-18T16:00:00+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-20T11:59:15+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-              "discovered_at": "2026-12-18T16:33:12+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -43,42 +45,44 @@
     },
     {
       "rank": 2,
-      "title": "Three bugs in Anthropic's verified Rattle parser",
-      "source": "modulovalue.com",
+      "title": "OpenAI study finds humans losing track of Codex research decisions",
+      "source": "aimorningbrief.dev",
       "sources": [
-        "modulovalue.com"
+        "aimorningbrief.dev"
       ],
       "source_count": 1,
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-      "theme": "Companies",
-      "hn_points": 499,
-      "score": 5.409,
-      "what_happened": "Anthropic released it yesterday as a research preview, together with AnTT, the proof assistant its contracts and proofs are written in.",
-      "why_it_matters": "Rattle could face scrutiny over its verified parser claims.",
-      "watch_next": "Will Anthropic fix the syntax bugs in Rattle?",
-      "summary": "Anthropic released it yesterday as a research preview, together with AnTT, the proof assistant its contracts and proofs are written in.",
-      "summary_source_url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.658,
+      "what_happened": "OpenAI's internal study found Codex made 16 times more research decisions in November than in April, reporting only a bit under half of the important ones. In a test with 94 researchers, people answered just 51% of questions about the agent's most important decisions.",
+      "why_it_matters": "Researchers could lose oversight of important decisions made by agents.",
+      "watch_next": "Watch whether agents log their decisions so researchers can read them regularly.",
+      "summary": "OpenAI's internal study found Codex made 16 times more research decisions in November than in April, reporting only a bit under half of the important ones. In a test with 94 researchers, people answered just 51% of questions about the agent's most important decisions.",
+      "summary_source_url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+      "source_title": "OpenAI: Codex is making more research decisions, and humans are losing track",
       "what_happened_evidence": [
-        "2-9e1b56311333"
+        "1-d99809679149",
+        "2-1643f4f59a4c"
       ],
       "why_it_matters_evidence": [
-        "1-09198b330567"
+        "2-1643f4f59a4c"
       ],
       "watch_next_evidence": [
-        "1-09198b330567"
+        "5-7631c0aa465f"
       ],
       "source_verification": [
         {
-          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-          "publisher": "modulovalue.com",
-          "timestamp": "2026-12-18T23:00:00+00:00",
+          "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+          "publisher": "aimorningbrief.dev",
+          "timestamp": "2026-12-20T05:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-              "discovered_at": "2026-12-18T23:17:24+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "collection",
+              "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -86,43 +90,37 @@
     },
     {
       "rank": 3,
-      "title": "Meta adds Interests feature letting Muse AI agent share user preferences",
-      "source": "thehackernews.com",
+      "title": "Former OpenAI and Anthropic staff allege safety standards loosened under competitive pressure",
+      "source": "aimorningbrief.dev",
       "sources": [
-        "thehackernews.com"
+        "aimorningbrief.dev"
       ],
       "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-      "theme": "Companies",
+      "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.741,
-      "what_happened": "Meta is introducing an optional Interests feature that lets its Muse AI agent share users' interests and shopping preferences with Facebook and Instagram. The company describes Interests as a summary of a user's conversations with Muse and is rolling it out to work with partners.",
-      "why_it_matters": "Meta could use Muse interests to personalise Instagram shopping.",
-      "watch_next": "Watch whether partners receive Interests summaries as the rollout continues.",
-      "summary": "Meta is introducing an optional Interests feature that lets its Muse AI agent share users' interests and shopping preferences with Facebook and Instagram. The company describes Interests as a summary of a user's conversations with Muse and is rolling it out to work with partners.",
-      "summary_source_url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-      "source_title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "score": 0.658,
+      "what_happened": "Former OpenAI and Anthropic employees claim in sworn statements that both companies lowered their safety standards under competitive pressure. Four US states, which are already suing the big labs, are now demanding independent safety reviews.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Former OpenAI and Anthropic employees claim in sworn statements that both companies lowered their safety standards under competitive pressure. Four US states, which are already suing the big labs, are now demanding independent safety reviews.",
+      "summary_source_url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+      "source_title": "Former researchers under oath: OpenAI and Anthropic loosened safety standards because of the race",
       "what_happened_evidence": [
-        "1-2905610cc839",
-        "3-9c5ab4881e83"
-      ],
-      "why_it_matters_evidence": [
-        "1-2905610cc839"
-      ],
-      "watch_next_evidence": [
-        "3-9c5ab4881e83"
+        "1-babb01dec738",
+        "3-e71f8ced9454"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-19T06:57:00+00:00",
+          "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+          "publisher": "aimorningbrief.dev",
+          "timestamp": "2026-12-20T05:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-              "discovered_at": "2026-12-19T13:10:44.116981+00:00",
+              "channel": "collection",
+              "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -131,51 +129,46 @@
     },
     {
       "rank": 4,
-      "title": "Sony patent describes the PS6's take on DLSS Ray Reconstruction",
-      "source": "techspot.com",
+      "title": "Don't let Anthropic's fear drive us into a government-enforced AI oligopoly",
+      "source": "jacob.gold",
       "sources": [
-        "techspot.com"
+        "jacob.gold"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115035-sony-patent-describes-ps6-take-dlss-ray-reconstruction.html",
-      "theme": "Capabilities",
-      "hn_points": null,
-      "score": 0.984,
-      "what_happened": "The AI-powered denoiser significantly improves image quality in ray-tracing-heavy PC games, which are becoming more common. A recently filed US patent from Sony describes rendering technology in which a cloud-based AI trains another AI to denoise video game graphics at runtime.",
-      "why_it_matters": "",
-      "watch_next": "",
-      "summary": "The AI-powered denoiser significantly improves image quality in ray-tracing-heavy PC games, which are becoming more common. A recently filed US patent from Sony describes rendering technology in which a cloud-based AI trains another AI to denoise video game graphics at runtime.",
-      "summary_source_url": "https://www.techspot.com/news/115035-sony-patent-describes-ps6-take-dlss-ray-reconstruction.html",
+      "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+      "theme": "Companies",
+      "hn_points": 23,
+      "score": 0.716,
+      "what_happened": "One thing getting almost no attention in this debate is Anthropic's own admission that they can't reliably protect their model weights from foreign state actors.",
+      "why_it_matters": "Foreign state actors might steal model weights.",
+      "watch_next": "Watch for leaks of internal research notes.",
+      "summary": "One thing getting almost no attention in this debate is Anthropic's own admission that they can't reliably protect their model weights from foreign state actors.",
+      "summary_source_url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
       "what_happened_evidence": [
-        "2-a156df16e05f",
-        "4-a8cc18b0ebb8"
+        "2-ba7c7a90102d"
+      ],
+      "why_it_matters_evidence": [
+        "6-4a61abf2bea0"
+      ],
+      "watch_next_evidence": [
+        "9-c6d7123042cc"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115035-sony-patent-describes-ps6-take-dlss-ray-reconstruction.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-19T12:47:00+00:00",
+          "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+          "publisher": "jacob.gold",
+          "timestamp": "2026-12-19T21:10:55+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.techspot.com/news/115035-sony-patent-describes-ps6-take-dlss-ray-reconstruction.html",
-              "discovered_at": "2026-12-19T13:10:44.116981+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+              "discovered_at": "2026-12-19T21:58:28+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
       ]
-    }
-  ],
-  "intro_evidence": [
-    {
-      "evidence_id": "9-8b48b4387c3a",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-    },
-    {
-      "evidence_id": "10-3b0d54eefd2b",
-      "url": "https://www.techspot.com/news/115035-sony-patent-describes-ps6-take-dlss-ray-reconstruction.html"
     }
   ]
 }

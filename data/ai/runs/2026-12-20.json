@@ -1,0 +1,333 @@
+{
+  "week": "2026-12-20",
+  "started_at": "2026-12-20T13:12:16.966550+00:00",
+  "attempt_id": "abe0bbb90c254368ae3372ccc2ddb161",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.579,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.58,
+        "stage": "daily_selection",
+        "prompt_tokens": 13011,
+        "completion_tokens": 1248,
+        "reasoning_tokens": 0,
+        "cost": 0.038502,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.058,
+        "stage": "daily_review",
+        "prompt_tokens": 573,
+        "completion_tokens": 85,
+        "reasoning_tokens": 59,
+        "cost": 0.0002166,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.215,
+        "stage": "daily_repair",
+        "prompt_tokens": 4276,
+        "completion_tokens": 605,
+        "reasoning_tokens": 0,
+        "cost": 0.0007301,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.746,
+        "stage": "daily_repair",
+        "prompt_tokens": 2882,
+        "completion_tokens": 331,
+        "reasoning_tokens": 0,
+        "cost": 0.00340275,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.114,
+        "stage": "daily_final_review",
+        "prompt_tokens": 844,
+        "completion_tokens": 267,
+        "reasoning_tokens": 232,
+        "cost": 0.0004892,
+        "fields_checked": 6,
+        "fields_approved": 5,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.96,
+        "stage": "note_retry",
+        "prompt_tokens": 2259,
+        "completion_tokens": 170,
+        "reasoning_tokens": 0,
+        "cost": 0.0003109,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 80,
+  "articles_from_hn": 55,
+  "articles_before_dedupe": 150,
+  "articles_after_dedupe": 60,
+  "source_verification_rejected": {
+    "feed:unavailable": 28,
+    "hacker_news:undated": 28,
+    "hacker_news:unavailable": 8,
+    "hacker_news:outside_window": 12,
+    "hacker_news:unconfirmed_update": 1,
+    "search:undated": 2,
+    "search:collection_page": 5,
+    "search:unavailable": 3,
+    "feed:unconfirmed_update": 2,
+    "feed:outside_window": 1,
+    "collection:unavailable": 2,
+    "collection:undated": 1,
+    "collection:outside_window": 3,
+    "collection:unconfirmed_update": 1
+  },
+  "source_publishers": {
+    "arstechnica.com": 2,
+    "wired.com": 5,
+    "theverge.com": 6,
+    "techspot.com": 4,
+    "bleepingcomputer.com": 2,
+    "androidpolice.com": 10,
+    "engadget.com": 20,
+    "ycombinator.com": 4,
+    "chipsandcheese.com": 1,
+    "jacob.gold": 1,
+    "aimorningbrief.dev": 4,
+    "techcrunch.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://github.com/LEXUGE/robotic",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/coldniko/status/2134318279757865235",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://daniellitt.com/research-preview",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fuckdarioamodei.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sshu.sh",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://dumpclaude.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://drafts.interfluidity.com/2026/12/15/capitalism-and-inefficient-consumption/index.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "http://righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://areweoverelectronyet.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://thetimes.com/business/technology/article/hsbc-blocks-customers-from-linking-ai-tools-to-accounts-shvp989cf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mitxela.com/projects/precision_clock_xl",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://quin.fyi/posts/what-code-looks-like.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aimorningbrief.dev/brief/2026-12-20",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://theworldofai.org/ai-news",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://my2cents.ai/news/2026-12-20",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://dailyai.report/archive/2026-12-20",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://thehindubusinessline.com",
+      "channels": "search",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/gianklug/esp-dect",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 60,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.659,
+    "consensus": 6.579,
+    "verify_sources": 30.809,
+    "rank": 0.027,
+    "exclude_repeats": 0.004,
+    "brief": 23.73,
+    "validate": 0.002
+  }
+}

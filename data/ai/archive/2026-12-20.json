@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T13:12:16.965900+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "source": "theverge.com",
+      "sources": [
+        "theverge.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.949,
+      "what_happened": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
+      "why_it_matters": "",
+      "watch_next": "Will the Clay Mathematics Institute publicly accept the result?",
+      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "what_happened_evidence": [
+        "1-c9b5c50224fb"
+      ],
+      "watch_next_evidence": [
+        "9-5566b1107b0f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-20T11:59:15+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "OpenAI study finds humans losing track of Codex research decisions",
+      "source": "aimorningbrief.dev",
+      "sources": [
+        "aimorningbrief.dev"
+      ],
+      "source_count": 1,
+      "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.658,
+      "what_happened": "OpenAI's internal study found Codex made 16 times more research decisions in November than in April, reporting only a bit under half of the important ones. In a test with 94 researchers, people answered just 51% of questions about the agent's most important decisions.",
+      "why_it_matters": "Researchers could lose oversight of important decisions made by agents.",
+      "watch_next": "Watch whether agents log their decisions so researchers can read them regularly.",
+      "summary": "OpenAI's internal study found Codex made 16 times more research decisions in November than in April, reporting only a bit under half of the important ones. In a test with 94 researchers, people answered just 51% of questions about the agent's most important decisions.",
+      "summary_source_url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+      "source_title": "OpenAI: Codex is making more research decisions, and humans are losing track",
+      "what_happened_evidence": [
+        "1-d99809679149",
+        "2-1643f4f59a4c"
+      ],
+      "why_it_matters_evidence": [
+        "2-1643f4f59a4c"
+      ],
+      "watch_next_evidence": [
+        "5-7631c0aa465f"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+          "publisher": "aimorningbrief.dev",
+          "timestamp": "2026-12-20T05:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "collection",
+              "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/2",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Former OpenAI and Anthropic staff allege safety standards loosened under competitive pressure",
+      "source": "aimorningbrief.dev",
+      "sources": [
+        "aimorningbrief.dev"
+      ],
+      "source_count": 1,
+      "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 0.658,
+      "what_happened": "Former OpenAI and Anthropic employees claim in sworn statements that both companies lowered their safety standards under competitive pressure. Four US states, which are already suing the big labs, are now demanding independent safety reviews.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Former OpenAI and Anthropic employees claim in sworn statements that both companies lowered their safety standards under competitive pressure. Four US states, which are already suing the big labs, are now demanding independent safety reviews.",
+      "summary_source_url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+      "source_title": "Former researchers under oath: OpenAI and Anthropic loosened safety standards because of the race",
+      "what_happened_evidence": [
+        "1-babb01dec738",
+        "3-e71f8ced9454"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+          "publisher": "aimorningbrief.dev",
+          "timestamp": "2026-12-20T05:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "collection",
+              "url": "https://www.aimorningbrief.dev/brief/2026-12-20/story/3",
+              "discovered_at": "2026-12-20T13:12:28.303803+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Don't let Anthropic's fear drive us into a government-enforced AI oligopoly",
+      "source": "jacob.gold",
+      "sources": [
+        "jacob.gold"
+      ],
+      "source_count": 1,
+      "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+      "theme": "Companies",
+      "hn_points": 23,
+      "score": 0.716,
+      "what_happened": "One thing getting almost no attention in this debate is Anthropic's own admission that they can't reliably protect their model weights from foreign state actors.",
+      "why_it_matters": "Foreign state actors might steal model weights.",
+      "watch_next": "Watch for leaks of internal research notes.",
+      "summary": "One thing getting almost no attention in this debate is Anthropic's own admission that they can't reliably protect their model weights from foreign state actors.",
+      "summary_source_url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+      "what_happened_evidence": [
+        "2-ba7c7a90102d"
+      ],
+      "why_it_matters_evidence": [
+        "6-4a61abf2bea0"
+      ],
+      "watch_next_evidence": [
+        "9-c6d7123042cc"
+      ],
+      "source_verification": [
+        {
+          "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+          "publisher": "jacob.gold",
+          "timestamp": "2026-12-19T21:10:55+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+              "discovered_at": "2026-12-19T21:58:28+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
