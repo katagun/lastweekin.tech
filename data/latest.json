@@ -1,252 +1,210 @@
 {
-  "week": "2026-12-14",
-  "generated_at": "2026-12-14T08:17:38.491156+00:00",
-  "intro": "New York used AI to spot outdated regulations. Cryptographers want to use it to find weaknesses in encryption.",
+  "week": "2026-12-21",
+  "generated_at": "2026-12-21T08:14:09.591262+00:00",
+  "intro": "Anthropic's Claude will not help AI researchers pretrain new AI models, a move the company said would help prevent unsafe or uncontrollable advances in AI.",
   "stories": [
     {
       "rank": 1,
-      "title": "OpenAI keeps API prices steady for GPT-6.3 Astra",
-      "source": "Hacker News",
+      "title": "EU fines TikTok record $2 billion over addictive app design",
+      "source": "TechSpot",
       "sources": [
-        "Hacker News"
+        "TechSpot",
+        "WIRED"
       ],
-      "source_count": 1,
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "category": "AI",
-      "hn_points": 1753,
-      "score": 5.635,
-      "summary": "OpenAI is rolling out its new flagship model to paid ChatGPT and Codex users and to developers through its API. As with GPT-6.2 Astra, a million tokens cost $8 for input, $0.40 for cached input and $40 for output.\n\nOpenAI reported a drawback in some lower-severity tests. GPT-6.3 Astra was more likely to continue past warnings or take actions beyond what users requested.",
-      "summary_source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "why": "Output could account for most of the API bill on tasks with long responses.",
+      "source_count": 2,
+      "url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html",
+      "category": "Policy",
+      "hn_points": null,
+      "score": 3.496,
+      "summary": "The European Union fined TikTok $2 billion on Thursday over the design of its app, the largest penalty so far under the bloc's online safety law, the Digital Services Act. The European Commission found that TikTok's recommendation algorithm and endless video feed encourage compulsive use among young people and vulnerable adults, and it has ordered the company to change how its platform works.\n\nThe commission ordered TikTok to disable key addictive features such as infinite scroll, introduce effective screen-time breaks, and prevent minors from using the service at night. TikTok has until the end of May to submit a plan, and failure to comply could bring periodic penalty payments. The platform has 189 million users across the EU's 27 member states.",
+      "summary_source_url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html",
+      "why": "The European Commission could force TikTok to rework its endless video feed.",
+      "watch_next": "",
       "consensus": false,
-      "source_title": "GPT-6.3 Astra",
+      "source_urls": {
+        "WIRED": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design/",
+        "TechSpot": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html"
+      },
+      "source_title": "TikTok Hit With Record $2 Billion Fine for Addictive Design",
       "why_evidence": [
         {
-          "evidence_id": "66-b7beb51b7ea7",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
-        }
-      ],
-      "watch_next": "Watch for new evaluations of how often the model ignores warnings.",
-      "watch_next_evidence": [
-        {
-          "evidence_id": "57-f523f8fcdde3",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          "evidence_id": "3-2c8cd98383e0",
+          "url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "NemesIIS attacks reach more than 3,000 servers",
-      "source": "The Hacker News",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "source": "Hacker News",
       "sources": [
-        "Ars Technica",
-        "The Hacker News",
-        "The Register"
+        "Hacker News"
       ],
-      "source_count": 3,
-      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "category": "Security",
-      "hn_points": null,
-      "score": 3.504,
-      "summary": "Huntress reported 3,004 affected servers across about 2,724 organizations as of December 10. Microsoft patched the flaw, CVE-2026-142748, in its December security updates.\n\nThe vulnerability affects ASP.NET applications running on the .NET Framework under Microsoft’s IIS web server. CrowdStrike and Mandiant warned that installing the patch alone would leave attackers who already held stolen machine keys with access.",
-      "summary_source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "why": "Persistent access may leave organizations at risk even after they patch a server.",
+      "source_count": 1,
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "category": "AI",
+      "hn_points": 490,
+      "score": 3.41,
+      "summary": "Anthropic says its next Opus model will refuse to help with work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, a move co-founder Sam McCandlish said would help prevent unsafe or uncontrollable AI advances. Anthropic said it will still allow work on financial models, recommendation systems, and fraud prevention tools, but will try to block efforts to use Claude to improve AI models.\n\nAnthropic argued that controlling algorithmic improvements, or \"compute multipliers,\" is harder than controlling AI chip spread, and warned they could help Chinese companies catch up to top American models. Critics, including Elon Musk and Hugging Face CEO Clement Delangue, said the restrictions would slow legitimate research and concentrate power.",
+      "summary_source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "why": "Anthropic could block AI researchers from using Claude for pretraining work.",
+      "watch_next": "Watch whether other AI developers block help with pretrain work for researchers.",
       "consensus": false,
-      "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-        "Ars Technica": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
-        "The Register": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
-      },
-      "source_title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
       "why_evidence": [
         {
-          "evidence_id": "10-b42796ccda1c",
-          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+          "evidence_id": "1-007eee96a71b",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
         }
       ],
-      "watch_next": "Will reports of new NemesIIS incidents fall as the patch reaches more servers?",
       "watch_next_evidence": [
         {
-          "evidence_id": "1-e28231ef74c7",
-          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+          "evidence_id": "1-007eee96a71b",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "Trail of Bits and OpenAI report unpatched flaws in Python’s orjson library",
-      "source": "The Hacker News",
+      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "source": "Hacker News",
       "sources": [
-        "BleepingComputer",
+        "Hacker News",
         "The Hacker News"
       ],
       "source_count": 2,
-      "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "category": "Open Source",
-      "hn_points": null,
-      "score": 3.628,
-      "summary": "Trail of Bits and OpenAI disclosed flaws in orjson that could allow attackers to run code or change the data applications read. The researchers and CERT/CC reported no known attacks at the time of disclosure.\n\nThe affected versions run from 2.0.10 through 3.13.0. With no fixed release available, Trail of Bits offered a temporary fork called meteorjson for teams unable to switch libraries immediately.",
-      "summary_source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "why": "Moving to another JSON library may require teams to retest how their applications handle JSON inputs.",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "category": "Security",
+      "hn_points": 358,
+      "score": 5.437,
+      "summary": "An attacker used compromised GitHub tokens belonging to Redis to push secret-dumping workflows to nine Redis code repositories on Monday, according to two security firms, and Redis confirmed the attack on December 16. Two of the workflows reached the build-system key that signs Redis's Linux software packages, though Redis says it has found no confirmed tampering with its packages or container images so far.\n\nRedis's statement says the malicious workflows exposed credentials in its internal repositories and that the attacker separately retrieved 8.4 MB of backup data from 26 entry-level customer databases, which Redis says it has contacted directly. The company traces the intrusion to December 13, when the attacker gained access to a test-management service, and says its release review continues.",
+      "summary_source_url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+      "why": "",
+      "watch_next": "Watch whether Redis publishes more details about the attack.",
       "consensus": false,
       "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+        "The Hacker News": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+        "Hacker News": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"
       },
-      "source_title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
-      "why_evidence": [
-        {
-          "evidence_id": "3-6adc7d55afef",
-          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
-        }
-      ],
-      "watch_next": "Watch for a patched orjson release from the maintainers.",
       "watch_next_evidence": [
         {
-          "evidence_id": "3-6adc7d55afef",
-          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+          "evidence_id": "2-0f86be0bbb7a",
+          "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
         }
       ]
     },
     {
       "rank": 4,
-      "title": "Microsoft issues a second IIS fix days after Patch Tuesday",
-      "source": "TechSpot",
+      "title": "Anthropic releases open catalog of Claude-generated biology discoveries, seeks scientists' help",
+      "source": "Ars Technica",
       "sources": [
-        "TechSpot",
-        "The Hacker News"
+        "Ars Technica",
+        "WIRED"
       ],
       "source_count": 2,
-      "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
-      "category": "Security",
+      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+      "category": "AI",
       "hn_points": null,
-      "score": 3.618,
-      "summary": "Microsoft released an emergency update for CVE-2026-105519, a flaw that lets attackers bypass access restrictions in some web applications.\n\nThe December Patch Tuesday update addressed a separate vulnerability, NemesIIS. Servers with that update still need the emergency fix.",
-      "summary_source_url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html",
-      "why": "The emergency fix might force administrators to schedule a second round of IIS maintenance.",
+      "score": 3.624,
+      "summary": "Anthropic released an open catalog of hundreds of potential discoveries generated by Claude and its in-house biologists, which it calls \"Claude conjectures,\" and is offering up to $100 million in grants for outside scientists to test them in the lab. The approach differs from the frontier AI labs' handling of mathematics, and it is drawing mixed reactions from researchers uneasy about AI companies shaping research priorities.\n\nEach accepted project receives an initial $120,000 in cash plus $100,000 in Claude credits, with Anthropic's own scientists reporting preliminary evidence for four conjectures, including a new family of programmable gene editors. Scientists such as Anshul Kundaje of Stanford have questioned whether Claude has the scientific intuition needed to guide discovery, and Seth Shipman of Gladstone Institutes warned that testing these conjectures lends implicit support to Anthropic's narrative.",
+      "summary_source_url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+      "why": "The AI giant could attract scientists to review the open catalog.",
+      "watch_next": "Will scientists respond to Anthropic's request for help?",
       "consensus": false,
       "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-        "TechSpot": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+        "WIRED": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+        "Ars Technica": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
       },
-      "source_title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "source_title": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
       "why_evidence": [
         {
-          "evidence_id": "2-f65d2c191d8c",
-          "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+          "evidence_id": "2-f132c962c5d5",
+          "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
         }
       ],
-      "watch_next": "Will Microsoft include the emergency update in its next monthly release?",
       "watch_next_evidence": [
         {
-          "evidence_id": "1-57c3e3965fd7",
-          "url": "https://www.techspot.com/news/114931-microsoft-issues-emergency-iis-fix-days-after-patch.html"
+          "evidence_id": "1-5bac5361c0a0",
+          "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
         }
       ]
     },
     {
       "rank": 5,
-      "title": "Cryptographers ask OpenAI and Anthropic for access to restricted models",
+      "title": "I got a live feed of everyone's Gemini chat titles",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
       ],
       "source_count": 1,
-      "url": "https://cryptography-letter.ai",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
       "category": "AI",
-      "hn_points": 568,
-      "score": 3.441,
-      "summary": "Researchers at Stanford, MIT and Tel Aviv University are among those asking the labs to let cryptographers test their most capable AI models. Both companies restricted research into weaknesses in widely used cryptography.\n\nThe researchers argue that attackers can turn to other models, leaving defenders at a disadvantage.",
-      "summary_source_url": "https://cryptography-letter.ai",
-      "why": "Looking for vulnerabilities could uncover design flaws before new cryptography reaches production systems.",
-      "consensus": false,
-      "source_title": "A Statement from Cryptography Researchers",
-      "why_evidence": [
-        {
-          "evidence_id": "4-712ffdaa05b0",
-          "url": "https://cryptography-letter.ai"
-        }
-      ],
-      "watch_next": "Watch whether either lab grants researchers access under the proposed safeguards.",
-      "watch_next_evidence": [
-        {
-          "evidence_id": "3-dc6465650c67",
-          "url": "https://cryptography-letter.ai"
-        }
-      ]
+      "hn_points": 709,
+      "score": 4.471,
+      "summary": "A security researcher reported that Google's Gemini chat app leaked chat titles and IDs across user accounts through its Punctual update service, even when the researcher was signed out. The watch request accepted a user ID from the researcher's browser, and per-user notifications were marked as public, so events from other users' chats streamed back. Google marked the issue fixed on November 19, and the researcher confirmed in a retest on November 28 that the watch was still accepted but no conversation events came through.\n\nThe exposed data was limited to chat titles, IDs, and status updates; full prompts and replies were not included in the feed. The researcher said the title text appeared in the update path while a task was still in progress, and a stable pseudonymous identifier tied titles to the same user. Google's Vulnerability Reward Program confirmed a reward for the report.",
+      "summary_source_url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "why": "",
+      "watch_next": "",
+      "consensus": false
     },
     {
       "rank": 6,
-      "title": "OpenFace enlists volunteers to preserve open-source AI models",
-      "source": "Hacker News",
+      "title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
+      "source": "Engadget",
       "sources": [
-        "Hacker News"
+        "Engadget",
+        "Slashdot"
       ],
-      "source_count": 1,
-      "url": "https://openface.co/",
+      "source_count": 2,
+      "url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
       "category": "AI",
-      "hn_points": 1001,
-      "score": 5.575,
-      "summary": "OpenFace distributes models and datasets through BitTorrent and web mirrors. Volunteers can use its command-line tools or Python package to store and share copies.\n\nThe archive flags a model as endangered when fewer than three independent copies remain on the peer-to-peer network.",
-      "summary_source_url": "https://openface.co/",
-      "why": "Volunteer seeders could keep downloads available if the original host disappears.",
+      "hn_points": null,
+      "score": 3.949,
+      "summary": "Apple has begun adding invisible SynthID watermarks to some images created or edited with its AI tools, starting with iOS 27.2. The tools involved are Clean Up, Extend, Spatial Reframing, Image Playground and Image Wand, and the mark applies even to real photos in your library when you use them, such as removing a photobomber. SynthID comes from Google DeepMind, and it leaves the image's look unchanged.\n\nOrdinary edits like cropping or color adjustments do not add the watermark. You can check for it for free at SynthID.com, where you upload a suspect photo, and Google says the mark resists cropping, filters and lossy compression. Because a watermark appears after even a small edit and a clean result does not prove a photo is real, detection can flag edits but cannot certify authenticity.",
+      "summary_source_url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "why": "",
+      "watch_next": "",
       "consensus": false,
-      "source_title": "OpenFace – A permanent archive for open-source AI models",
-      "why_evidence": [
-        {
-          "evidence_id": "7-fa3383eb6591",
-          "url": "https://openface.co/"
-        }
-      ],
-      "watch_next": "Watch how many endangered models gain enough independent copies to leave the list.",
-      "watch_next_evidence": [
-        {
-          "evidence_id": "7-fa3383eb6591",
-          "url": "https://openface.co/"
-        }
-      ]
+      "source_urls": {
+        "Engadget": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+        "Slashdot": "https://apple.slashdot.org/story/26/12/20/2334241/ios-begins-hiding-googles-invisible-watermark-in-ai-edited-photos?utm_source=rss1.0mainlinkanon&utm_medium=feed"
+      }
     },
     {
-      "score": 0.946,
-      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
-      "summary_source_url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
-      "hn_points": null,
-      "source_count": 1,
       "rank": 7,
-      "title": "New York uses AI to flag outdated regulations",
-      "source_title": "New York Is Using AI to Clean Up ‘Policy Sludge’",
+      "title": "A Zero-Click Spyware Attack Could Use Friend Requests to Hack Your WeChat",
       "source": "WIRED",
       "sources": [
+        "The Hacker News",
+        "The Register",
         "WIRED"
       ],
-      "category": "Policy",
+      "source_count": 3,
+      "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
+      "category": "Security",
+      "hn_points": null,
+      "score": 6.511,
+      "summary": "Researchers at The Citizen Lab at the University of Toronto found that WeChat and its mainland counterpart Weixin, which together have more than 1.4 billion monthly active users according to developer Tencent, were vulnerable to a zero-click attack on Android. Attackers could remotely access the apps by sending weaponized friend requests, and the server they linked to Israeli spyware developer Candiru appeared to have been used to test the exploits or demonstrate them to customers.\n\nThe exploit chain relied on semantic and logic bugs rather than memory flaws, and the victim did not need to accept the request, only open WeChat at some point. Tencent said the impact was limited and that a server-side fix and full Android patches have been rolled out, and the researchers noted that such bugs may be harder to detect in widely used third-party apps.",
+      "summary_source_url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
+      "why": "The server could help Candiru demonstrate exploits to potential customers.",
+      "watch_next": "",
       "consensus": false,
-      "summary": "New York State has used AI to review its regulations, Governor Kathy Hochul reported. The review sought to identify outdated rules and places where multiple regulations cover the same ground.",
-      "why": "The effort may save residents money on fees for state services.",
+      "source_urls": {
+        "WIRED": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
+        "The Hacker News": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
+        "The Register": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501"
+      },
       "why_evidence": [
         {
-          "evidence_id": "2-dd4726bd15d1",
-          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
-        }
-      ],
-      "watch_next": "Will state agencies publish a list of the fees they eliminate?",
-      "watch_next_evidence": [
-        {
-          "evidence_id": "2-dd4726bd15d1",
-          "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
+          "evidence_id": "6-84c50baa607b",
+          "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/"
         }
       ]
     }
   ],
   "intro_evidence": [
     {
-      "evidence_id": "1-300f3d163add",
-      "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/"
-    },
-    {
-      "evidence_id": "4-712ffdaa05b0",
-      "url": "https://cryptography-letter.ai"
+      "evidence_id": "1-007eee96a71b",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
     }
-  ],
-  "revised_at": "2026-12-16T02:05:49.410996+00:00"
+  ]
 }

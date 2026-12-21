@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lastweekin.tech/</loc>
-    <lastmod>2026-12-16T02:05:49Z</lastmod>
+    <lastmod>2026-12-21T08:14:09Z</lastmod>
   </url>
   <url>
     <loc>https://lastweekin.tech/archive/index.html</loc>
-    <lastmod>2026-12-16T02:05:49Z</lastmod>
+    <lastmod>2026-12-21T08:14:09Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lastweekin.tech/archive/2026-12-21.html</loc>
+    <lastmod>2026-12-21T08:14:09Z</lastmod>
   </url>
   <url>
     <loc>https://lastweekin.tech/archive/2026-12-14.html</loc>
