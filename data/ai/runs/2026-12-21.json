@@ -1,0 +1,340 @@
+{
+  "week": "2026-12-21",
+  "started_at": "2026-12-21T13:13:15.442685+00:00",
+  "attempt_id": "fae35d4665c146c0b6fdc8e61708bbf2",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 8.289,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.897,
+        "stage": "daily_selection",
+        "prompt_tokens": 12669,
+        "completion_tokens": 1382,
+        "reasoning_tokens": 0,
+        "cost": 0.039158,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.295,
+        "stage": "daily_review",
+        "prompt_tokens": 948,
+        "completion_tokens": 392,
+        "reasoning_tokens": 364,
+        "cost": 0.00066,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.157,
+        "stage": "daily_repair",
+        "prompt_tokens": 5144,
+        "completion_tokens": 594,
+        "reasoning_tokens": 0,
+        "cost": 0.0008114,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.758,
+        "stage": "daily_repair",
+        "prompt_tokens": 3435,
+        "completion_tokens": 401,
+        "reasoning_tokens": 0,
+        "cost": 0.00408,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.696,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1847,
+        "completion_tokens": 461,
+        "reasoning_tokens": 412,
+        "cost": 0.0010148,
+        "fields_checked": 10,
+        "fields_approved": 9,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.223,
+        "stage": "note_retry",
+        "prompt_tokens": 1417,
+        "completion_tokens": 112,
+        "reasoning_tokens": 0,
+        "cost": 0.0001977,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 100,
+  "articles_from_hn": 56,
+  "articles_before_dedupe": 174,
+  "articles_after_dedupe": 77,
+  "source_verification_rejected": {
+    "feed:unconfirmed_update": 4,
+    "feed:outside_window": 7,
+    "feed:unavailable": 27,
+    "hacker_news:unavailable": 10,
+    "hacker_news:undated": 31,
+    "hacker_news:unconfirmed_update": 1,
+    "hacker_news:outside_window": 5,
+    "search:collection_page": 5,
+    "search:unavailable": 1,
+    "search:unconfirmed_update": 1,
+    "collection:collection_page": 1,
+    "collection:undated": 2,
+    "collection:outside_window": 5
+  },
+  "source_publishers": {
+    "arstechnica.com": 1,
+    "theverge.com": 4,
+    "techspot.com": 8,
+    "bleepingcomputer.com": 4,
+    "thehackernews.com": 5,
+    "androidpolice.com": 10,
+    "extremetech.com": 1,
+    "engadget.com": 20,
+    "technologyreview.com": 1,
+    "nonograph.com": 1,
+    "electrek.co": 1,
+    "tbsnews.net": 1,
+    "filippo.io": 1,
+    "cnbc.com": 1,
+    "ycombinator.com": 3,
+    "tokyobrief.com": 1,
+    "bnnbloomberg.ca": 2,
+    "bloomberglaw.com": 1,
+    "wired.com": 8,
+    "aitoolsrecap.com": 3
+  },
+  "source_review": [
+    {
+      "url": "https://wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://actionmeshv2.rsabathier.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mitncpulse.dev",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eecs.mit.edu/academics/iap-offerings/iap-2027",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://dw.com/en/israel-eisenkot-wont-surrender-after-violent-far-right-protests/a-80267265",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://verne.sh/goodbye-anthropic",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://peoplemakethings.com/diarize",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://petervijeh.com/projects/hacks-and-outages",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://macintog.github.io/rattle-ml-audit",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.34923",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tangenteffect.com/posts/the-chefs-won",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/wojfil/iskierka",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://app.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://octopus-os.si/experiments/silent-earth",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://luxir.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://loderunner2099.techpique.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aienews.org/digest/2026-12-21",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://aitoolsrecap.com/ai-news-today",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://aicybo.com/news/2026-12-21.html",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://adtestbench.com/news/2026-12-21",
+      "channels": "search",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://dailyaibrief.com/newsletters/daily-ai-brief/2026-12-21-openai-pauses-eim1-after-its-agents-pursue-their-own-goals-us-senate-passes-ai-chip-export-bills-and-more-daily-ai-brief-614",
+      "channels": "search",
+      "reason": "unconfirmed_update"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 76,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 31,
+  "extraction_succeeded": 31,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.1,
+    "consensus": 8.29,
+    "verify_sources": 19.242,
+    "rank": 0.042,
+    "exclude_repeats": 0.005,
+    "brief": 31.091,
+    "validate": 0.003
+  }
+}
