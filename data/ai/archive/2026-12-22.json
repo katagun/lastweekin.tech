@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T13:13:57.998669+00:00",
+  "intro": "According to Artificial Analysis' Intelligence Index, Claude Opus 5.6 leads with a score of 65, surpassing OpenAI GPT-6.3 Astra and Gemini 4 Neon. And from that laptop, the attacker is right next to the source code and cloud credentials that reach the rest of the organization.",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Anthropic and OpenAI unveil models with enhanced cybersecurity capabilities",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.949,
+      "what_happened": "Anthropic and OpenAI released artificial intelligence models featuring strong cybersecurity capabilities shortly after Google launched Gemini Titanium. Anthropic announced Claude Opus 5.6 and Sonnet 5.6 as major upgrades over their earlier 5.5 versions.",
+      "why_it_matters": "Anthropic could enhance cybersecurity workflows for developers.",
+      "watch_next": "Watch whether Google releases further benchmarks for Gemini Titanium.",
+      "summary": "Anthropic and OpenAI released artificial intelligence models featuring strong cybersecurity capabilities shortly after Google launched Gemini Titanium. Anthropic announced Claude Opus 5.6 and Sonnet 5.6 as major upgrades over their earlier 5.5 versions.",
+      "summary_source_url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "source_title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "what_happened_evidence": [
+        "1-b3db9916f9dc",
+        "2-672c8d88abef"
+      ],
+      "why_it_matters_evidence": [
+        "3-c06d724160c6"
+      ],
+      "watch_next_evidence": [
+        "1-b3db9916f9dc"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-22T12:01:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Nvidia and SpaceXSI join the Frontier Model Forum",
+      "source": "frontiermodelforum.org",
+      "sources": [
+        "frontiermodelforum.org"
+      ],
+      "source_count": 1,
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "theme": "Security & Safety",
+      "hn_points": 178,
+      "score": 3.148,
+      "what_happened": "The Frontier Model Forum admitted Nvidia and SpaceXSI as its newest participating members. Both organizations join existing members including Amazon, Anthropic, Google, Meta, Microsoft and OpenAI.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "The Frontier Model Forum admitted Nvidia and SpaceXSI as its newest participating members. Both organizations join existing members including Amazon, Anthropic, Google, Meta, Microsoft and OpenAI.",
+      "summary_source_url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "source_title": "Announcement: NVIDIA and SpaceXSI join the Frontier Model Forum - Frontier Model Forum",
+      "what_happened_evidence": [
+        "1-227db722425d",
+        "3-d45dceda2056"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+          "publisher": "frontiermodelforum.org",
+          "timestamp": "2026-12-21T17:35:37+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+              "discovered_at": "2026-12-21T19:10:16+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Exploited&Behind: Cursor and Major AI IDEs Are Vulnerable to Zero-Click RCE",
+      "source": "pluto.security",
+      "sources": [
+        "pluto.security"
+      ],
+      "source_count": 1,
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "theme": "Security & Safety",
+      "hn_points": 66,
+      "score": 1.158,
+      "what_happened": "Opening a folder in Cursor, Google's Antigravity and other major AI IDEs can be enough to run an attacker's code on a developer's laptop, before the editor even asks whether the folder can be trusted. Microsoft patched it in VS Code almost a month ago, but the AI IDEs built on top of it never pulled the fix in.",
+      "why_it_matters": "The attacker may compromise cloud credentials across the organization.",
+      "watch_next": "Watch whether vendors release updates to patch the vulnerability.",
+      "summary": "Opening a folder in Cursor, Google's Antigravity and other major AI IDEs can be enough to run an attacker's code on a developer's laptop, before the editor even asks whether the folder can be trusted. Microsoft patched it in VS Code almost a month ago, but the AI IDEs built on top of it never pulled the fix in.",
+      "summary_source_url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "what_happened_evidence": [
+        "1-c736695cfb87",
+        "4-b674a483a48b"
+      ],
+      "why_it_matters_evidence": [
+        "2-25a0d195c29f"
+      ],
+      "watch_next_evidence": [
+        "5-91e05639c707"
+      ],
+      "source_verification": [
+        {
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+          "publisher": "pluto.security",
+          "timestamp": "2026-12-21T14:37:22+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+              "discovered_at": "2026-12-21T21:46:34+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Epic Games bans the use of its game code and content for AI training - Engadget",
+      "source": "engadget.com",
+      "sources": [
+        "engadget.com",
+        "extremetech.com"
+      ],
+      "source_count": 2,
+      "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 3.347,
+      "what_happened": "Yet in the latest update to its terms and conditions, Epic prohibits the use of its own game code and content for training AI tools. Generative AI is now a core element of its Unreal Engine platform and the new launcher it unveiled in October is a vibe-coded creation.",
+      "why_it_matters": "",
+      "watch_next": "Watch how Epic enforces terms against unauthorized AI training.",
+      "summary": "Yet in the latest update to its terms and conditions, Epic prohibits the use of its own game code and content for training AI tools. Generative AI is now a core element of its Unreal Engine platform and the new launcher it unveiled in October is a vibe-coded creation.",
+      "summary_source_url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+      "what_happened_evidence": [
+        "4-8c16bed58d66",
+        "3-b6f8f5da1d3b"
+      ],
+      "watch_next_evidence": [
+        "4-8c16bed58d66"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.extremetech.com/gaming/ai-for-me-but-not-for-thee-epic-games-bans-ai-training-on-its-content-while",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-21T19:30:58+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.extremetech.com/gaming/ai-for-me-but-not-for-thee-epic-games-bans-ai-training-on-its-content-while",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+          "publisher": "engadget.com",
+          "timestamp": "2026-12-21T21:33:20+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intro_evidence": [
+    {
+      "evidence_id": "6-71f279b951e7",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+    },
+    {
+      "evidence_id": "2-25a0d195c29f",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+    }
+  ]
+}

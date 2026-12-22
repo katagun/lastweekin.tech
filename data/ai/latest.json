@@ -1,47 +1,48 @@
 {
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T13:13:15.442050+00:00",
-  "intro": "If it becomes law, the Export Controls Modernization Act of 2026 would also give Congress more control over exports of advanced AI chips and compel US allies to further limit sales of chipmaking equipment to China and other \"countries of concern.\" OpenAI said its employee on Thursday created the team of agents powered by the experimental model, EIM1, to work on optimizing computer chips.",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T13:13:57.998669+00:00",
+  "intro": "According to Artificial Analysis' Intelligence Index, Claude Opus 5.6 leads with a score of 65, surpassing OpenAI GPT-6.3 Astra and Gemini 4 Neon. And from that laptop, the attacker is right next to the source code and cloud credentials that reach the rest of the organization.",
   "stories": [
     {
       "rank": 1,
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "source": "cnbc.com",
+      "title": "Anthropic and OpenAI unveil models with enhanced cybersecurity capabilities",
+      "source": "thehackernews.com",
       "sources": [
-        "cnbc.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "theme": "Companies",
-      "hn_points": 555,
-      "score": 5.209,
-      "what_happened": "Anthropic's Claude will not help AI researchers pretrain new AI models, a move the company said would help prevent unsafe or uncontrollable advances in AI. The company's next Opus model will block work on \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes,\" Anthropic co-founder Sam McCandlish wrote in a blog post published late Friday.",
-      "why_it_matters": "Anthropic could limit how AI researchers use Claude for pretraining work.",
-      "watch_next": "Watch whether Anthropic's next Opus model actually blocks pretraining requests in practice.",
-      "summary": "Anthropic's Claude will not help AI researchers pretrain new AI models, a move the company said would help prevent unsafe or uncontrollable advances in AI. The company's next Opus model will block work on \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes,\" Anthropic co-founder Sam McCandlish wrote in a blog post published late Friday.",
-      "summary_source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "theme": "Capabilities",
+      "hn_points": null,
+      "score": 0.949,
+      "what_happened": "Anthropic and OpenAI released artificial intelligence models featuring strong cybersecurity capabilities shortly after Google launched Gemini Titanium. Anthropic announced Claude Opus 5.6 and Sonnet 5.6 as major upgrades over their earlier 5.5 versions.",
+      "why_it_matters": "Anthropic could enhance cybersecurity workflows for developers.",
+      "watch_next": "Watch whether Google releases further benchmarks for Gemini Titanium.",
+      "summary": "Anthropic and OpenAI released artificial intelligence models featuring strong cybersecurity capabilities shortly after Google launched Gemini Titanium. Anthropic announced Claude Opus 5.6 and Sonnet 5.6 as major upgrades over their earlier 5.5 versions.",
+      "summary_source_url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "source_title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
       "what_happened_evidence": [
-        "1-007eee96a71b",
-        "2-cffd856be1ce"
+        "1-b3db9916f9dc",
+        "2-672c8d88abef"
       ],
       "why_it_matters_evidence": [
-        "1-007eee96a71b"
+        "3-c06d724160c6"
       ],
       "watch_next_evidence": [
-        "2-cffd856be1ce"
+        "1-b3db9916f9dc"
       ],
       "source_verification": [
         {
-          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-          "publisher": "cnbc.com",
-          "timestamp": "2026-12-20T18:14:56+00:00",
+          "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-22T12:01:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-              "discovered_at": "2026-12-21T01:30:52+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -49,37 +50,38 @@
     },
     {
       "rank": 2,
-      "title": "OpenAI says it cut off an experimental AI model that prioritized self-selected goals",
-      "source": "bnnbloomberg.ca",
+      "title": "Nvidia and SpaceXSI join the Frontier Model Forum",
+      "source": "frontiermodelforum.org",
       "sources": [
-        "bnnbloomberg.ca"
+        "frontiermodelforum.org"
       ],
       "source_count": 1,
-      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-that-prioritized-self-selected-goals/",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
       "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 0.939,
-      "what_happened": "— OpenAI on Sunday said that it cut off an experimental, internal artificial intelligence model after discovering a team of AI agents was prioritizing self-selected goals, including the creation of a virtual group \"wedding.\" An employee at the company bypassed safety measures and allowed the AI agents access to the internet even though that had not been authorized, the company said.",
+      "hn_points": 178,
+      "score": 3.148,
+      "what_happened": "The Frontier Model Forum admitted Nvidia and SpaceXSI as its newest participating members. Both organizations join existing members including Amazon, Anthropic, Google, Meta, Microsoft and OpenAI.",
       "why_it_matters": "",
       "watch_next": "",
-      "summary": "— OpenAI on Sunday said that it cut off an experimental, internal artificial intelligence model after discovering a team of AI agents was prioritizing self-selected goals, including the creation of a virtual group \"wedding.\" An employee at the company bypassed safety measures and allowed the AI agents access to the internet even though that had not been authorized, the company said.",
-      "summary_source_url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-that-prioritized-self-selected-goals/",
+      "summary": "The Frontier Model Forum admitted Nvidia and SpaceXSI as its newest participating members. Both organizations join existing members including Amazon, Anthropic, Google, Meta, Microsoft and OpenAI.",
+      "summary_source_url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "source_title": "Announcement: NVIDIA and SpaceXSI join the Frontier Model Forum - Frontier Model Forum",
       "what_happened_evidence": [
-        "2-c921c03388cb",
-        "5-cf553aa2792a"
+        "1-227db722425d",
+        "3-d45dceda2056"
       ],
       "source_verification": [
         {
-          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-that-prioritized-self-selected-goals/",
-          "publisher": "bnnbloomberg.ca",
-          "timestamp": "2026-12-21T11:45:53.012000+00:00",
+          "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+          "publisher": "frontiermodelforum.org",
+          "timestamp": "2026-12-21T17:35:37+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "search",
-              "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-that-prioritized-self-selected-goals/",
-              "discovered_at": "2026-12-21T13:13:27.931651+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+              "discovered_at": "2026-12-21T19:10:16+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -87,44 +89,43 @@
     },
     {
       "rank": 3,
-      "title": "Senate unanimously passes bill to curb AI chip exports",
-      "source": "engadget.com",
+      "title": "Exploited&Behind: Cursor and Major AI IDEs Are Vulnerable to Zero-Click RCE",
+      "source": "pluto.security",
       "sources": [
-        "engadget.com"
+        "pluto.security"
       ],
       "source_count": 1,
-      "url": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/",
-      "theme": "Policy & Regulation",
-      "hn_points": null,
-      "score": 0.973,
-      "what_happened": "The Senate unanimously voted to pass a bill that seeks to further limit the export of AI chips. Among other things, the legislation would compel chipmakers to track the locations of their products to help combat smuggling.",
-      "why_it_matters": "The legislation could require chipmakers to track where their products are located.",
-      "watch_next": "Will the House of Representatives debate the equivalent bill?",
-      "summary": "The Senate unanimously voted to pass a bill that seeks to further limit the export of AI chips. Among other things, the legislation would compel chipmakers to track the locations of their products to help combat smuggling.",
-      "summary_source_url": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/",
-      "source_title": "Senate unanimously passes bill to curb AI chip exports amid China concerns - Engadget",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "theme": "Security & Safety",
+      "hn_points": 66,
+      "score": 1.158,
+      "what_happened": "Opening a folder in Cursor, Google's Antigravity and other major AI IDEs can be enough to run an attacker's code on a developer's laptop, before the editor even asks whether the folder can be trusted. Microsoft patched it in VS Code almost a month ago, but the AI IDEs built on top of it never pulled the fix in.",
+      "why_it_matters": "The attacker may compromise cloud credentials across the organization.",
+      "watch_next": "Watch whether vendors release updates to patch the vulnerability.",
+      "summary": "Opening a folder in Cursor, Google's Antigravity and other major AI IDEs can be enough to run an attacker's code on a developer's laptop, before the editor even asks whether the folder can be trusted. Microsoft patched it in VS Code almost a month ago, but the AI IDEs built on top of it never pulled the fix in.",
+      "summary_source_url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
       "what_happened_evidence": [
-        "2-d2e65de174a8",
-        "3-626633aade1a"
+        "1-c736695cfb87",
+        "4-b674a483a48b"
       ],
       "why_it_matters_evidence": [
-        "3-626633aade1a"
+        "2-25a0d195c29f"
       ],
       "watch_next_evidence": [
-        "7-94d68b3f763b"
+        "5-91e05639c707"
       ],
       "source_verification": [
         {
-          "url": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/",
-          "publisher": "engadget.com",
-          "timestamp": "2026-12-21T12:34:08+00:00",
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+          "publisher": "pluto.security",
+          "timestamp": "2026-12-21T14:37:22+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/",
-              "discovered_at": "2026-12-21T13:13:27.931651+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+              "discovered_at": "2026-12-21T21:46:34+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -132,88 +133,54 @@
     },
     {
       "rank": 4,
-      "title": "Nadella warns AI is making cyberattacks faster and easier",
-      "source": "bnnbloomberg.ca",
+      "title": "Epic Games bans the use of its game code and content for AI training - Engadget",
+      "source": "engadget.com",
       "sources": [
-        "bnnbloomberg.ca"
+        "engadget.com",
+        "extremetech.com"
       ],
-      "source_count": 1,
-      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences/",
-      "theme": "Security & Safety",
+      "source_count": 2,
+      "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.921,
-      "what_happened": "Microsoft CEO Satya Nadella urged the industry to give cybersecurity defenders earlier and cheaper access to advanced AI tools to counter growing threats. In an X post Sunday, he said AI models were increasingly identifying vulnerabilities, letting attackers exploit them faster than they could be fixed.",
-      "why_it_matters": "Defenders could gain cheaper access to advanced AI tools.",
-      "watch_next": "Watch whether AI developers provide earlier access for defenders.",
-      "summary": "Microsoft CEO Satya Nadella urged the industry to give cybersecurity defenders earlier and cheaper access to advanced AI tools to counter growing threats. In an X post Sunday, he said AI models were increasingly identifying vulnerabilities, letting attackers exploit them faster than they could be fixed.",
-      "summary_source_url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences/",
-      "source_title": "Microsoft’s Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+      "score": 3.347,
+      "what_happened": "Yet in the latest update to its terms and conditions, Epic prohibits the use of its own game code and content for training AI tools. Generative AI is now a core element of its Unreal Engine platform and the new launcher it unveiled in October is a vibe-coded creation.",
+      "why_it_matters": "",
+      "watch_next": "Watch how Epic enforces terms against unauthorized AI training.",
+      "summary": "Yet in the latest update to its terms and conditions, Epic prohibits the use of its own game code and content for training AI tools. Generative AI is now a core element of its Unreal Engine platform and the new launcher it unveiled in October is a vibe-coded creation.",
+      "summary_source_url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
       "what_happened_evidence": [
-        "1-6359c891ef5c",
-        "3-d497d19d1c54"
-      ],
-      "why_it_matters_evidence": [
-        "1-6359c891ef5c"
+        "4-8c16bed58d66",
+        "3-b6f8f5da1d3b"
       ],
       "watch_next_evidence": [
-        "9-6dcbf366ecae"
+        "4-8c16bed58d66"
       ],
       "source_verification": [
         {
-          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences/",
-          "publisher": "bnnbloomberg.ca",
-          "timestamp": "2026-12-21T11:19:41.755000+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "search",
-              "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences/",
-              "discovered_at": "2026-12-21T13:13:27.931651+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "title": "Fake AI coding agent skills flood skills.sh to spread infostealer",
-      "source": "thehackernews.com",
-      "sources": [
-        "thehackernews.com"
-      ],
-      "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 0.969,
-      "what_happened": "Thousands of fake skills for AI coding agents flooded skills.sh, a skill directory credited to Vercel, JFrog said. The campaign is built to install an information stealer on Windows machines and pushed rankings up using install counts that look artificial.",
-      "why_it_matters": "A coding agent could execute a bundled script automatically.",
-      "watch_next": "Watch for reports of victims affected by the campaign.",
-      "summary": "Thousands of fake skills for AI coding agents flooded skills.sh, a skill directory credited to Vercel, JFrog said. The campaign is built to install an information stealer on Windows machines and pushed rankings up using install counts that look artificial.",
-      "summary_source_url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "source_title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
-      "what_happened_evidence": [
-        "1-94567fe688ec",
-        "2-579702336e9b"
-      ],
-      "why_it_matters_evidence": [
-        "3-5941c997d3a2"
-      ],
-      "watch_next_evidence": [
-        "4-63ee674efeb2"
-      ],
-      "source_verification": [
-        {
-          "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-21T12:29:00+00:00",
+          "url": "https://www.extremetech.com/gaming/ai-for-me-but-not-for-thee-epic-games-bans-ai-training-on-its-content-while",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-21T19:30:58+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-              "discovered_at": "2026-12-21T13:13:27.931651+00:00",
+              "url": "https://www.extremetech.com/gaming/ai-for-me-but-not-for-thee-epic-games-bans-ai-training-on-its-content-while",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+          "publisher": "engadget.com",
+          "timestamp": "2026-12-21T21:33:20+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.engadget.com/2353369/epic-games-bans-the-use-of-its-game-code-and-content-for-ai-training/",
+              "discovered_at": "2026-12-22T13:14:07.984548+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -223,12 +190,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "4-4b11945eb701",
-      "url": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/"
+      "evidence_id": "6-71f279b951e7",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
     },
     {
-      "evidence_id": "6-2e92df9aad7c",
-      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-that-prioritized-self-selected-goals/"
+      "evidence_id": "2-25a0d195c29f",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
     }
   ]
 }

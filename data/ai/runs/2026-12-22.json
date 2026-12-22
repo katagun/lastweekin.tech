@@ -1,0 +1,360 @@
+{
+  "week": "2026-12-22",
+  "started_at": "2026-12-22T13:13:57.999284+00:00",
+  "attempt_id": "014cc28bd8fb43229b76b8f15731d17f",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.699,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 9.307,
+        "stage": "daily_selection",
+        "prompt_tokens": 13038,
+        "completion_tokens": 1206,
+        "reasoning_tokens": 0,
+        "cost": 0.038136,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 5.466,
+        "stage": "daily_selection",
+        "prompt_tokens": 13037,
+        "completion_tokens": 817,
+        "reasoning_tokens": 0,
+        "cost": 0.0017122,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 13.798,
+        "stage": "daily_selection",
+        "prompt_tokens": 9121,
+        "completion_tokens": 1325,
+        "reasoning_tokens": 0,
+        "cost": 0.0118095,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.524,
+        "stage": "daily_review",
+        "prompt_tokens": 630,
+        "completion_tokens": 192,
+        "reasoning_tokens": 166,
+        "cost": 0.0003564,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 4.003,
+        "stage": "daily_repair",
+        "prompt_tokens": 4618,
+        "completion_tokens": 632,
+        "reasoning_tokens": 0,
+        "cost": 0.0007778,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.154,
+        "stage": "daily_repair",
+        "prompt_tokens": 2997,
+        "completion_tokens": 445,
+        "reasoning_tokens": 0,
+        "cost": 0.0039165,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.924,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1316,
+        "completion_tokens": 421,
+        "reasoning_tokens": 384,
+        "cost": 0.00083405,
+        "fields_checked": 7,
+        "fields_approved": 6,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.64,
+        "stage": "note_retry",
+        "prompt_tokens": 2336,
+        "completion_tokens": 132,
+        "reasoning_tokens": 0,
+        "cost": 0.0002996,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 153,
+  "articles_from_hn": 82,
+  "articles_before_dedupe": 235,
+  "articles_after_dedupe": 122,
+  "source_verification_rejected": {
+    "feed:unconfirmed_update": 5,
+    "feed:outside_window": 15,
+    "feed:unavailable": 26,
+    "hacker_news:undated": 43,
+    "hacker_news:unavailable": 14,
+    "hacker_news:outside_window": 6,
+    "hacker_news:unconfirmed_update": 2
+  },
+  "source_publishers": {
+    "arstechnica.com": 12,
+    "theverge.com": 10,
+    "techspot.com": 15,
+    "bleepingcomputer.com": 10,
+    "thehackernews.com": 12,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 20,
+    "technologyreview.com": 3,
+    "ycombinator.com": 8,
+    "pluto.security": 1,
+    "electrek.co": 1,
+    "frontiermodelforum.org": 1,
+    "github.com": 1,
+    "micjm.com": 1,
+    "antigravity.google": 1,
+    "wired.com": 10,
+    "tomshardware.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://wired.com/story/the-best-android-tablets",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://developer.bosch-homecomfortgroup.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://xlii.space/eng/little-gift-inboxctl",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/AdamBoulton/dacia-api",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://zotero.org/blog/zotero-11",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://colorado.edu/today/2026/04/06/simple-shot-shows-promise-reverse-osteoarthritis-within-weeks",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jason.today/radiance-sweeping-post",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://strangemodels.com/handwriting",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://kevinnbass.github.io/anthropic-network-money-congress",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://kimi.ai/blog/kimi-k3-2-flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://bikenyc.netlify.app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/fightforaunion/status/2133935825884741963",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthwopic.com/constitution-2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mesmer.tools/free-tools/tts-generator",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gamemaker.io/en/blog/gamemaker-team-update",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://iacr.org/policy/ai_statement.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://spacex.com/launches/starship-flight-16",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://support.apple.com/en-us/150285",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jonat.li/writing/share-your-traces",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://google.github.io/GNM",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://commontraces.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 118,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 34,
+  "extraction_succeeded": 34,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.19,
+    "consensus": 5.699,
+    "verify_sources": 17.6,
+    "rank": 0.094,
+    "exclude_repeats": 0.008,
+    "brief": 47.89,
+    "validate": 0.003
+  }
+}
