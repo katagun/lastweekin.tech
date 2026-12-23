@@ -1,0 +1,374 @@
+{
+  "week": "2026-12-23",
+  "started_at": "2026-12-23T13:12:40.046777+00:00",
+  "attempt_id": "2b5a2346494748d18e925b9547098692",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.942,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 9.935,
+        "stage": "daily_selection",
+        "prompt_tokens": 12445,
+        "completion_tokens": 832,
+        "reasoning_tokens": 0,
+        "cost": 0.03321,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 3.802,
+        "stage": "daily_selection",
+        "prompt_tokens": 12444,
+        "completion_tokens": 601,
+        "reasoning_tokens": 0,
+        "cost": 0.0015449,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 10.196,
+        "stage": "daily_selection",
+        "prompt_tokens": 8589,
+        "completion_tokens": 1137,
+        "reasoning_tokens": 0,
+        "cost": 0.0107055,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.936,
+        "stage": "daily_review",
+        "prompt_tokens": 808,
+        "completion_tokens": 541,
+        "reasoning_tokens": 516,
+        "cost": 0.0008108,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.097,
+        "stage": "daily_repair",
+        "prompt_tokens": 4528,
+        "completion_tokens": 514,
+        "reasoning_tokens": 0,
+        "cost": 0.0007098,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.463,
+        "stage": "daily_repair",
+        "prompt_tokens": 3043,
+        "completion_tokens": 424,
+        "reasoning_tokens": 0,
+        "cost": 0.00387225,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.157,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1217,
+        "completion_tokens": 323,
+        "reasoning_tokens": 290,
+        "cost": 0.0006917,
+        "fields_checked": 7,
+        "fields_approved": 5,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.191,
+        "stage": "note_retry",
+        "prompt_tokens": 2401,
+        "completion_tokens": 242,
+        "reasoning_tokens": 0,
+        "cost": 0.0003611,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.732,
+        "stage": "note_review",
+        "prompt_tokens": 440,
+        "completion_tokens": 87,
+        "reasoning_tokens": 65,
+        "cost": 0.0001924,
+        "fields_checked": 2,
+        "fields_approved": 2,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 143,
+  "articles_from_hn": 121,
+  "articles_before_dedupe": 264,
+  "articles_after_dedupe": 125,
+  "source_verification_rejected": {
+    "feed:outside_window": 8,
+    "feed:unavailable": 25,
+    "hacker_news:undated": 53,
+    "hacker_news:unavailable": 24,
+    "hacker_news:outside_window": 19,
+    "hacker_news:unconfirmed_update": 4,
+    "feed:unconfirmed_update": 5
+  },
+  "source_publishers": {
+    "arstechnica.com": 11,
+    "wired.com": 11,
+    "theverge.com": 9,
+    "techspot.com": 19,
+    "bleepingcomputer.com": 8,
+    "thehackernews.com": 11,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 20,
+    "technologyreview.com": 1,
+    "ycombinator.com": 12,
+    "reclaimthenet.org": 2,
+    "notebookcheck.net": 1,
+    "propublica.org": 1,
+    "eff.org": 1,
+    "buttondown.com": 1,
+    "blog.google": 1,
+    "404media.co": 1
+  },
+  "source_review": [
+    {
+      "url": "https://endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://whynothugo.nl/journal/2022/10/21/how-the-clipboard-works",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pzlgames.com/games/rarewords",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tech.marksblogg.com/ms-buildings-2026-11.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/otthe/elda",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://doubleai.com/research/compression-and-mechanistic-intervention",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://aurorasilicon.org/blog/aurora-beta",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://news.arizona.edu/news/can-decoding-doggie-dna-explain-how-genes-influence-personality",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/hanoverr56/status/2135361927698071914",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://plicara.ai/essays/bitter-lesson-still-upon-us",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/21/reflecting-on-2026",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jaronpate.com/writing/2026/letting-go",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sites.stat.columbia.edu/gelman/research/published/bell.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cia.gov/legacy/museum/artifact/insectothopter",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pcjs.org/blog/2026/12/21",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://rh.deese.org/posts/apollo-8-flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tellviolet.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03914",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://silkcompute.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mistral.ai/pricing",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://bbc.com/news/articles/ck5yy3p0py7qo",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://cen.acs.org/education/graduate-education/nsf-fast-track-phd-stem/104/web/2026/12",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://bookedos.dev",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 123,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 0,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 32,
+  "extraction_succeeded": 32,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.197,
+    "consensus": 1.943,
+    "verify_sources": 18.814,
+    "rank": 0.102,
+    "exclude_repeats": 0.012,
+    "brief": 46.584,
+    "validate": 0.003
+  }
+}
