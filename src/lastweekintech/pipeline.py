@@ -286,6 +286,16 @@ def extract_article_text(html: str | bytes, url: str | None = None) -> str:
     not an article — a PDF, a plain text file, a JavaScript-rendered shell —
     which the caller stores as no content rather than treating as a failure.
     """
+    # Trafilatura 2.4 can turn plain text containing "html" into a paragraph.
+    # Look for a tag while preserving the original bytes for encoding detection.
+    if isinstance(html, bytes):
+        # UTF-16 and UTF-32 pad ASCII markup with zero bytes.
+        has_tag = re.search(rb"<[A-Za-z][^<>]*>", html.replace(b"\0", b"")) is not None
+    else:
+        has_tag = re.search(r"<[A-Za-z][^<>]*>", html) is not None
+    if not has_tag:
+        return ""
+
     try:
         with _PARSE_LOCK:
             body = trafilatura.extract(html, url=url, **_EXTRACT_OPTIONS) or ""
