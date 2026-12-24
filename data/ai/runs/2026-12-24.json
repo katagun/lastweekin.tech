@@ -1,0 +1,351 @@
+{
+  "week": "2026-12-24",
+  "started_at": "2026-12-24T13:12:49.911094+00:00",
+  "attempt_id": "31cc4a29f14c49898f8a3a8af971ade2",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.472,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 10.975,
+        "stage": "daily_selection",
+        "prompt_tokens": 13065,
+        "completion_tokens": 1125,
+        "reasoning_tokens": 0,
+        "cost": 0.03738,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.757,
+        "stage": "daily_review",
+        "prompt_tokens": 373,
+        "completion_tokens": 134,
+        "reasoning_tokens": 110,
+        "cost": 0.0002354,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 4.728,
+        "stage": "daily_repair",
+        "prompt_tokens": 4219,
+        "completion_tokens": 676,
+        "reasoning_tokens": 0,
+        "cost": 0.0007599,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.511,
+        "stage": "daily_repair",
+        "prompt_tokens": 2759,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "cost": 0.00302925,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.635,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1201,
+        "completion_tokens": 339,
+        "reasoning_tokens": 310,
+        "cost": 0.0007069,
+        "fields_checked": 6,
+        "fields_approved": 4,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.263,
+        "stage": "note_retry",
+        "prompt_tokens": 3718,
+        "completion_tokens": 276,
+        "reasoning_tokens": 0,
+        "cost": 0.0005098,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 1.907,
+        "stage": "note_review",
+        "prompt_tokens": 356,
+        "completion_tokens": 117,
+        "reasoning_tokens": 99,
+        "cost": 0.0002116,
+        "fields_checked": 1,
+        "fields_approved": 1,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 131,
+  "articles_from_hn": 75,
+  "articles_before_dedupe": 216,
+  "articles_after_dedupe": 110,
+  "source_verification_rejected": {
+    "feed:unconfirmed_update": 1,
+    "feed:outside_window": 9,
+    "feed:unavailable": 25,
+    "hacker_news:undated": 30,
+    "hacker_news:outside_window": 10,
+    "hacker_news:unavailable": 19,
+    "hacker_news:unconfirmed_update": 4,
+    "search:collection_page": 2,
+    "search:undated": 2,
+    "collection:undated": 1,
+    "collection:outside_window": 2
+  },
+  "source_publishers": {
+    "arstechnica.com": 13,
+    "theverge.com": 10,
+    "techspot.com": 17,
+    "bleepingcomputer.com": 9,
+    "thehackernews.com": 9,
+    "androidpolice.com": 10,
+    "extremetech.com": 5,
+    "engadget.com": 13,
+    "technologyreview.com": 4,
+    "rechtspraak.nl": 1,
+    "ycombinator.com": 6,
+    "micjm.com": 1,
+    "hexagonmath.org": 1,
+    "cnbc.com": 1,
+    "baseten.co": 1,
+    "construction-physics.com": 1,
+    "alladvancedai.com": 1,
+    "wired.com": 6,
+    "aiweekly.co": 1
+  },
+  "source_review": [
+    {
+      "url": "https://wired.com/gallery/best-prepaid-phone-plans",
+      "channels": "feed",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://uitspraken.rechtspraak.nl/details",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lovethatforyou.blog/article/fabraix-playground-prize-not-paid",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://martinfowler.com/fragments/2026-12-21.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/choblin29/status/2135375741286338975",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fermionresearch.com/research/neutrino-2",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://runbeyondreality.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sciencedaily.com/releases/2026/07/260714225538.htm",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://judiciary.uk/guidance-and-resources/artificial-intelligence",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://spacex.com/updates",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "http://righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://gpumart.com/listings",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tiller.fyi/gorilla-arms",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.okturtles.org/2026/12/chelonia-bounty",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://quin.fyi/posts/skymall.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://adriankrebs.ch/hn-lab-sentiment",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://eieio.games/shellvetica",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://anthropic.com/research/oss-scanner-dec-2026",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://mattmahoney.net/dc/calgary.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://compilecad.com/claude-3d-builds",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://yle.fi/a/74-20263893",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://evmole.com/every-ethereum-contract-decompiled",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/erfanzar/inferrex",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sunfield.dev/alexandria",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 107,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 10,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 33,
+  "extraction_succeeded": 33,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.531,
+    "consensus": 4.473,
+    "verify_sources": 17.228,
+    "rank": 0.095,
+    "exclude_repeats": 0.009,
+    "brief": 28.846,
+    "validate": 0.003
+  }
+}

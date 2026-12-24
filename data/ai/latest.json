@@ -1,46 +1,44 @@
 {
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T13:12:40.046132+00:00",
-  "intro": "The interest comes as Nvidia pulls back from China under growing US scrutiny, leaving some of the world's largest data center operators in need of another supplier.",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T13:12:49.910413+00:00",
+  "intro": "If Meta fails to comply with the ruling, it faces fines of €100,000 ($107,000) per day starting January 18, up to €10 million. After Meta released its Llama 3 model in 2024, sales of the books that most closely tracked Llama's answers dropped by 60 percent relative to books that were less similar to Llama's answer content.",
   "stories": [
     {
       "rank": 1,
-      "title": "Intel could land $22 billion in AI chip sales as Nvidia retreats from China",
-      "source": "techspot.com",
+      "title": "PaperCut warns hackers use AI tools to exploit NG and MF servers",
+      "source": "bleepingcomputer.com",
       "sources": [
-        "techspot.com"
+        "bleepingcomputer.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115079-intel-could-land-22-billion-ai-chip-sales.html",
-      "theme": "Infrastructure & Chips",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.969,
-      "what_happened": "Intel is attempting to secure a major portion of China's artificial intelligence hardware market using its upcoming air-cooled Crescent Island accelerator. Major Chinese technology firms have reportedly made nonbinding commitments exceeding two million chips that could reach twenty-two billion dollars in total value.",
-      "why_it_matters": "Intel could expand accelerator shipments across China.",
-      "watch_next": "Watch whether customers convert nonbinding commitments into binding sales.",
-      "summary": "Intel is attempting to secure a major portion of China's artificial intelligence hardware market using its upcoming air-cooled Crescent Island accelerator. Major Chinese technology firms have reportedly made nonbinding commitments exceeding two million chips that could reach twenty-two billion dollars in total value.",
-      "summary_source_url": "https://www.techspot.com/news/115079-intel-could-land-22-billion-ai-chip-sales.html",
+      "score": 0.993,
+      "what_happened": "PaperCut warned that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The vendor received private reports about the flaws from security intelligence groups and Anthropic and has developed patches.",
+      "why_it_matters": "PaperCut could push administrators to patch internet-facing servers faster.",
+      "watch_next": "",
+      "summary": "PaperCut warned that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The vendor received private reports about the flaws from security intelligence groups and Anthropic and has developed patches.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "source_title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
       "what_happened_evidence": [
-        "1-8efb60ffbe80",
-        "2-11a0311d3cdc"
+        "1-8409f07f4fe1",
+        "3-f9ea19dd5879"
       ],
       "why_it_matters_evidence": [
-        "1-8efb60ffbe80"
-      ],
-      "watch_next_evidence": [
-        "2-11a0311d3cdc"
+        "1-8409f07f4fe1"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115079-intel-could-land-22-billion-ai-chip-sales.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-23T12:28:00+00:00",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-24T13:02:50+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115079-intel-could-land-22-billion-ai-chip-sales.html",
-              "discovered_at": "2026-12-23T13:12:45.307696+00:00",
+              "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -49,39 +47,55 @@
     },
     {
       "rank": 2,
-      "title": "How we got Gemini back to the frontier",
-      "source": "blog.google",
+      "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns - Engadget",
+      "source": "engadget.com",
       "sources": [
-        "blog.google"
+        "engadget.com",
+        "theverge.com"
       ],
-      "source_count": 1,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "theme": "Companies",
-      "hn_points": 454,
-      "score": 5.255,
-      "what_happened": "Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs.",
-      "why_it_matters": "Paid Google AI Ultra subscriptions could give Google more revenue from Gemini users.",
+      "source_count": 2,
+      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
+      "theme": "Policy & Regulation",
+      "hn_points": null,
+      "score": 3.98,
+      "what_happened": "A court in the Netherlands ruled that Meta must immediately stop selling its smart glasses in the country over privacy concerns. The Amsterdam District Court also barred the company from storing recordings of people who live in the country or using that footage to train its AI models.",
+      "why_it_matters": "Meta might face daily fines after the compliance deadline.",
       "watch_next": "",
-      "summary": "Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs.",
-      "summary_source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "summary": "A court in the Netherlands ruled that Meta must immediately stop selling its smart glasses in the country over privacy concerns. The Amsterdam District Court also barred the company from storing recordings of people who live in the country or using that footage to train its AI models.",
+      "summary_source_url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
       "what_happened_evidence": [
-        "3-c32618677d9c"
+        "2-96ca59b5c079",
+        "3-d4ba2b9ecdf9"
       ],
       "why_it_matters_evidence": [
-        "3-c32618677d9c"
+        "5-911e0332a9b6"
       ],
       "source_verification": [
         {
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-          "publisher": "blog.google",
-          "timestamp": "2026-12-22T19:20:00+00:00",
+          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-24T12:34:55+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-              "discovered_at": "2026-12-22T19:47:35+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
+          "publisher": "engadget.com",
+          "timestamp": "2026-12-24T12:44:45+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
+              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }
@@ -89,57 +103,39 @@
     },
     {
       "rank": 3,
-      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
       "source": "theverge.com",
       "sources": [
-        "engadget.com",
         "theverge.com"
       ],
-      "source_count": 2,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-      "theme": "Policy & Regulation",
+      "source_count": 1,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "theme": "Industry & Economics",
       "hn_points": null,
-      "score": 3.75,
-      "what_happened": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Grammarly disabled Expert Review in March, following The Verge's reporting.",
-      "why_it_matters": "Superhuman could face tighter scrutiny over AI feature names.",
-      "watch_next": "Watch for the formation of an advisory panel to guide future expert involvement.",
-      "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Grammarly disabled Expert Review in March, following The Verge's reporting.",
-      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "score": 0.997,
+      "what_happened": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\"",
+      "why_it_matters": "Meta could face penalties for downloading pirated book libraries.",
+      "watch_next": "",
+      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\"",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
       "what_happened_evidence": [
-        "1-2927609a4b65",
-        "3-9c9c865136cc"
+        "1-a342c7bda9eb",
+        "2-c8245ad42668"
       ],
       "why_it_matters_evidence": [
-        "1-2927609a4b65"
-      ],
-      "watch_next_evidence": [
-        "8-68d22122d0df"
+        "11-6a5d3470df8b"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
           "publisher": "theverge.com",
-          "timestamp": "2026-12-22T22:54:35+00:00",
+          "timestamp": "2026-12-24T13:08:03+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-              "discovered_at": "2026-12-23T13:12:45.307696+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
-          "publisher": "engadget.com",
-          "timestamp": "2026-12-23T07:12:08+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool/",
-              "discovered_at": "2026-12-23T13:12:45.307696+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -148,39 +144,39 @@
     },
     {
       "rank": 4,
-      "title": "The year wearables got creepy",
-      "source": "theverge.com",
+      "title": "This Free Browser Extension Removes AI Summaries From Google and Bing",
+      "source": "extremetech.com",
       "sources": [
-        "theverge.com"
+        "extremetech.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap",
-      "theme": "Companies",
+      "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.991,
-      "what_happened": "Meta's Ray-Ban glasses entered 2026 with momentum. The year wearables got creepy Perv glasses, always-listening devices — 2026 was the year of more invasive, dubiously helpful AI wearables.",
-      "why_it_matters": "",
-      "watch_next": "Will Meta release facial recognition on its smart glasses after the hidden code surfaced?",
-      "summary": "Meta's Ray-Ban glasses entered 2026 with momentum. The year wearables got creepy Perv glasses, always-listening devices — 2026 was the year of more invasive, dubiously helpful AI wearables.",
-      "summary_source_url": "https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap",
+      "score": 0.949,
+      "what_happened": "The Electronic Frontier Foundation (EFF) has released a free browser extension that removes AI summaries from Google and Bing search results. It comes just a few days after the US Federal Trade Commission announced a $1 billion settlement with Google, requiring the company to give schools and parents a way for kids to search without AI.",
+      "why_it_matters": "Google could break the browser workaround.",
+      "watch_next": "",
+      "summary": "The Electronic Frontier Foundation (EFF) has released a free browser extension that removes AI summaries from Google and Bing search results. It comes just a few days after the US Federal Trade Commission announced a $1 billion settlement with Google, requiring the company to give schools and parents a way for kids to search without AI.",
+      "summary_source_url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
       "what_happened_evidence": [
-        "1-7e40e537e616",
-        "3-0cba664a18a8"
+        "1-afa1b1ce0c23",
+        "2-cad3bd931dfb"
       ],
-      "watch_next_evidence": [
-        "5-e94291633b15"
+      "why_it_matters_evidence": [
+        "9-dd0f244ce787"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-23T13:00:00+00:00",
+          "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
+          "publisher": "extremetech.com",
+          "timestamp": "2026-12-24T12:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap",
-              "discovered_at": "2026-12-23T13:12:45.307696+00:00",
+              "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
+              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -190,8 +186,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "3-7e7c3aab8387",
-      "url": "https://www.techspot.com/news/115079-intel-could-land-22-billion-ai-chip-sales.html"
+      "evidence_id": "5-911e0332a9b6",
+      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/"
+    },
+    {
+      "evidence_id": "10-0954ca9dcaca",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
     }
   ]
 }
