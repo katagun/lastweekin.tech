@@ -1,44 +1,40 @@
 {
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T13:12:49.910413+00:00",
-  "intro": "If Meta fails to comply with the ruling, it faces fines of €100,000 ($107,000) per day starting January 18, up to €10 million. After Meta released its Llama 3 model in 2024, sales of the books that most closely tracked Llama's answers dropped by 60 percent relative to books that were less similar to Llama's answer content.",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T13:14:34.376379+00:00",
+  "intro": "Nvidia itself has been weighing shorter stacks for Rubin Ultra, the AI GPU it plans to launch in the second half of 2027.",
   "stories": [
     {
       "rank": 1,
-      "title": "PaperCut warns hackers use AI tools to exploit NG and MF servers",
-      "source": "bleepingcomputer.com",
+      "title": "Trump will let AI chip export bill become law but warns it could trigger World War III",
+      "source": "techspot.com",
       "sources": [
-        "bleepingcomputer.com"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "theme": "Security & Safety",
+      "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 0.993,
-      "what_happened": "PaperCut warned that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The vendor received private reports about the flaws from security intelligence groups and Anthropic and has developed patches.",
-      "why_it_matters": "PaperCut could push administrators to patch internet-facing servers faster.",
+      "score": 0.945,
+      "what_happened": "Big quote: A bill that would tighten controls on exports of advanced AI chips is set to become law at the end of the year without President Trump's signature. Trump said on Sunday that he would let the Export Controls Modernization Act go forward, even though he had privately warned lawmakers that it made a Chinese attack on Taiwan \"inevitable\" and could lead to World War III.",
+      "why_it_matters": "",
       "watch_next": "",
-      "summary": "PaperCut warned that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The vendor received private reports about the flaws from security intelligence groups and Anthropic and has developed patches.",
-      "summary_source_url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "source_title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "summary": "Big quote: A bill that would tighten controls on exports of advanced AI chips is set to become law at the end of the year without President Trump's signature. Trump said on Sunday that he would let the Export Controls Modernization Act go forward, even though he had privately warned lawmakers that it made a Chinese attack on Taiwan \"inevitable\" and could lead to World War III.",
+      "summary_source_url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
       "what_happened_evidence": [
-        "1-8409f07f4fe1",
-        "3-f9ea19dd5879"
-      ],
-      "why_it_matters_evidence": [
-        "1-8409f07f4fe1"
+        "1-53a58273bd4a",
+        "2-a503fdff1f12"
       ],
       "source_verification": [
         {
-          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-24T13:02:50+00:00",
+          "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-28T11:55:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
+              "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
+              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -47,54 +43,40 @@
     },
     {
       "rank": 2,
-      "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns - Engadget",
-      "source": "engadget.com",
+      "title": "SK Hynix beats Samsung to HBM4E mass production with shorter eight-layer stacks",
+      "source": "techspot.com",
       "sources": [
-        "engadget.com",
-        "theverge.com"
+        "techspot.com"
       ],
-      "source_count": 2,
-      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
-      "theme": "Policy & Regulation",
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
+      "theme": "Infrastructure & Chips",
       "hn_points": null,
-      "score": 3.98,
-      "what_happened": "A court in the Netherlands ruled that Meta must immediately stop selling its smart glasses in the country over privacy concerns. The Amsterdam District Court also barred the company from storing recordings of people who live in the country or using that footage to train its AI models.",
-      "why_it_matters": "Meta might face daily fines after the compliance deadline.",
+      "score": 0.964,
+      "what_happened": "The company says it has begun mass-producing HBM4E ahead of schedule, starting with a version that's just eight layers tall. Each of those eight-layer stacks holds 32GB, compared to 48GB for the 12-layer version. But SK Hynix says this is where demand is heading, since customers need more stacks to go around as they build more AI accelerators.",
+      "why_it_matters": "Customers could secure more stacks for the AI accelerators they build.",
       "watch_next": "",
-      "summary": "A court in the Netherlands ruled that Meta must immediately stop selling its smart glasses in the country over privacy concerns. The Amsterdam District Court also barred the company from storing recordings of people who live in the country or using that footage to train its AI models.",
-      "summary_source_url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
+      "summary": "The company says it has begun mass-producing HBM4E ahead of schedule, starting with a version that's just eight layers tall. Each of those eight-layer stacks holds 32GB, compared to 48GB for the 12-layer version. But SK Hynix says this is where demand is heading, since customers need more stacks to go around as they build more AI accelerators.",
+      "summary_source_url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
       "what_happened_evidence": [
-        "2-96ca59b5c079",
-        "3-d4ba2b9ecdf9"
+        "2-42371a5e1940",
+        "4-05ae65653d69",
+        "5-7045d7d72315"
       ],
       "why_it_matters_evidence": [
-        "5-911e0332a9b6"
+        "5-7045d7d72315"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-24T12:34:55+00:00",
+          "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-28T12:23:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
-              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
-          "publisher": "engadget.com",
-          "timestamp": "2026-12-24T12:44:45+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
-              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
+              "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
+              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -103,40 +85,40 @@
     },
     {
       "rank": 3,
-      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-      "source": "theverge.com",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "source": "deepmind.google",
       "sources": [
-        "theverge.com"
+        "deepmind.google"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-      "theme": "Industry & Economics",
-      "hn_points": null,
-      "score": 0.997,
-      "what_happened": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\"",
-      "why_it_matters": "Meta could face penalties for downloading pirated book libraries.",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "theme": "Security & Safety",
+      "hn_points": 179,
+      "score": 3.05,
+      "what_happened": "Dedicated cryptanalysis safeguards for Gemini Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer.",
+      "why_it_matters": "Gemini could be blocked from helping break widely used cryptographic schemes.",
       "watch_next": "",
-      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\"",
-      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "summary": "Dedicated cryptanalysis safeguards for Gemini Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer.",
+      "summary_source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "what_happened_evidence": [
-        "1-a342c7bda9eb",
-        "2-c8245ad42668"
+        "1-c345e47df7ee",
+        "2-cb79640bd4e6"
       ],
       "why_it_matters_evidence": [
-        "11-6a5d3470df8b"
+        "6-f806f6d6f589"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-24T13:08:03+00:00",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "publisher": "deepmind.google",
+          "timestamp": "2026-12-27T14:50:31.082052+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+              "discovered_at": "2026-12-27T15:01:07+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -144,39 +126,37 @@
     },
     {
       "rank": 4,
-      "title": "This Free Browser Extension Removes AI Summaries From Google and Bing",
-      "source": "extremetech.com",
+      "title": "2026 was the year that AI changed security forever",
+      "source": "arstechnica.com",
       "sources": [
-        "extremetech.com"
+        "arstechnica.com"
       ],
       "source_count": 1,
-      "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
-      "theme": "Policy & Regulation",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.949,
-      "what_happened": "The Electronic Frontier Foundation (EFF) has released a free browser extension that removes AI summaries from Google and Bing search results. It comes just a few days after the US Federal Trade Commission announced a $1 billion settlement with Google, requiring the company to give schools and parents a way for kids to search without AI.",
-      "why_it_matters": "Google could break the browser workaround.",
+      "score": 0.99,
+      "what_happened": "In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn't have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed.",
+      "why_it_matters": "",
       "watch_next": "",
-      "summary": "The Electronic Frontier Foundation (EFF) has released a free browser extension that removes AI summaries from Google and Bing search results. It comes just a few days after the US Federal Trade Commission announced a $1 billion settlement with Google, requiring the company to give schools and parents a way for kids to search without AI.",
-      "summary_source_url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
+      "summary": "In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn't have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed.",
+      "summary_source_url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
       "what_happened_evidence": [
-        "1-afa1b1ce0c23",
-        "2-cad3bd931dfb"
-      ],
-      "why_it_matters_evidence": [
-        "9-dd0f244ce787"
+        "2-3fa83b3e60de",
+        "3-dfe93ca3b5f0",
+        "4-47045479df6e"
       ],
       "source_verification": [
         {
-          "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
-          "publisher": "extremetech.com",
-          "timestamp": "2026-12-24T12:00:00+00:00",
+          "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+          "publisher": "arstechnica.com",
+          "timestamp": "2026-12-28T13:00:38+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.extremetech.com/internet/this-free-browser-extension-removes-ai-summaries-from-google-and-bing",
-              "discovered_at": "2026-12-24T13:12:59.037070+00:00",
+              "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -186,12 +166,8 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "5-911e0332a9b6",
-      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/"
-    },
-    {
-      "evidence_id": "10-0954ca9dcaca",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+      "evidence_id": "13-23dc05109239",
+      "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html"
     }
   ]
 }
