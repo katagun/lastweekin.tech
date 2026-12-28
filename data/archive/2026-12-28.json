@@ -1,0 +1,180 @@
+{
+  "week": "2026-12-28",
+  "generated_at": "2026-12-28T08:13:52.523328+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Google finds year-old backdoor in Debian and Ubuntu Anacron packages",
+      "source": "BleepingComputer",
+      "sources": [
+        "BleepingComputer",
+        "The Hacker News"
+      ],
+      "source_count": 2,
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "category": "Security",
+      "hn_points": null,
+      "score": 3.614,
+      "summary": "Google security researchers, including Charlie Schaezlein, discovered a backdoor planted a year ago in Debian's Anacron packages that could let attackers with limited access to a Linux system gain root privileges. The backdoor, tracked as CVE-2026-159651, affects Anacron versions 2.3-46 through 2.3-53 in Debian's unstable, testing, and experimental branches, and also shipped with Ubuntu 26.10 and Kali Linux.\n\nDebian 13 (Trixie) ships with Anacron version 2.3-43, which predates the backdoor and is unaffected. Debian removed the backdoor in version 2.3-53.1, and users of affected versions should upgrade and check their systems for signs of compromise, though it is unclear whether the backdoor was used in attacks.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "why": "Threat actors could abuse elevated privileges on Linux systems.",
+      "watch_next": "",
+      "consensus": false,
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+      },
+      "source_title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "why_evidence": [
+        {
+          "evidence_id": "1-23568b04284e",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "source": "The Hacker News",
+      "sources": [
+        "BleepingComputer",
+        "The Hacker News"
+      ],
+      "source_count": 2,
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "category": "Hardware",
+      "hn_points": null,
+      "score": 3.444,
+      "summary": "Microsoft has warned that Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit. An attacker who can intercept a session signed with AES-GMAC could forge session traffic and read, change, or delete files the signed-in user can access, without an account on the server. The flaw, tracked as CVE-2026-126983 and rated 7.4 on the CVSS scale, affects Windows 11 versions 23H2 through 26H2 and Windows Server 2022 and 2025.\n\nMicrosoft says a security update is in development and has listed three temporary options for administrators. Systems running SMB over RDMA should use only one of them, requiring SMB encryption, because a separate older bug can crash Windows when signing algorithms other than AES-GMAC are used on those systems. The company also noted the flaw has been publicly disclosed but not exploited, and no attack reports have surfaced.",
+      "summary_source_url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "why": "Windows 11 and Windows Server could expose file-sharing traffic to tampering.",
+      "watch_next": "Watch whether Microsoft releases a patch for the SMB signing flaw.",
+      "consensus": false,
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+      },
+      "why_evidence": [
+        {
+          "evidence_id": "1-a3ee3e6dbbdf",
+          "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+        }
+      ],
+      "watch_next_evidence": [
+        {
+          "evidence_id": "1-a3ee3e6dbbdf",
+          "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "source": "The Hacker News",
+      "sources": [
+        "BleepingComputer",
+        "The Hacker News"
+      ],
+      "source_count": 2,
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "category": "Security",
+      "hn_points": null,
+      "score": 3.438,
+      "summary": "A critical flaw in MongoDB Ops Manager, tracked as CVE-2026-155101, lets an unauthenticated attacker set the password of another local console account, including the Global Owner, the most privileged account in the management console. MongoDB says the flaw affects installations that allow self-registration, which it describes as the default. Versions 8.0.0 through 8.0.28 and 9.0.0 through 9.0.2 are affected, and the company says 8.0.29 and 9.0.3 contain the fix, so administrators should update to one of those builds.\n\nMongoDB traces the flaw to inconsistent handling of uppercase and lowercase Unicode characters in the password reset feature, which allows a look-alike account name to take over the Global Owner's password. The vendor rates it critical, with CVSS 4.0 at 9.3 and CVSS 3.1 at 9.8. Its warning covers full administrative control, read and modify access across every organization and project, and lockout of the real owner. Public proof-of-concept exploit code has since been published, though it has not been verified and no exploitation has been reported.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "why": "A critical flaw in MongoDB Ops Manager could expose the Global Owner account.",
+      "watch_next": "",
+      "consensus": false,
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+      },
+      "why_evidence": [
+        {
+          "evidence_id": "1-98909ee90054",
+          "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "category": "AI",
+      "hn_points": 1182,
+      "score": 5.762,
+      "summary": "Open-weight models under 40 billion parameters are on track to reach Claude Fable 5-level performance around mid-2027, according to Epoch's analysis, and could run on a 48GB Mac such as a $3,299 MacBook Pro. Meta's Muse Glimmer 1.5 (30 billion parameters, released December 18, 2026) set the under-40-billion record with an ECI score of 156.3, near Claude Opus 4.6 and Gemini 3.1 Pro. Since January 2024, these small models have improved more slowly than the overall frontier, trailing it by an average of 11.2 months.\n\nSmall open models are much closer to the frontier on agentic coding and STEM reasoning, roughly five to seven months behind, but lag about 28 months on offline factual recall (SimpleQA Verified). Epoch tested Muse Glimmer 1.5, Inkling 2 Mini, and Qwen4 35B-A3B on a 48GB MacBook Pro (M5 Pro), where all three sustained at least 256,000 tokens of context and completed a coding task within an hour.",
+      "summary_source_url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "why": "",
+      "watch_next": "",
+      "consensus": false
+    },
+    {
+      "rank": 5,
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "category": "AI",
+      "hn_points": 401,
+      "score": 2.893,
+      "summary": "Epoch's analysis estimates that Nvidia's AI chips used 4.1–6.6% of the world's EUV lithography capacity in 2025 and an estimated 5.8–8.9% in 2026, with exposures growing an estimated 72% between those years. TSMC, SK hynix and Samsung are the only manufacturers the analysis identifies as using EUV scanners for Nvidia's chips, and memory accounted for about 58% of those exposures in 2026.\n\nThe shares depend heavily on assumptions that Nvidia and its suppliers do not publish, including chip yields, HBM supplier shares and the number of EUV layers on Nvidia's custom processes. Memory's share could be as low as 44% or as high as 66% within the stated ranges. Because each scanner's output is modeled alongside the number of scanners in use, the comparison covers all EUV capacity worldwide rather than the capacity actually available to Nvidia, so its true share of available capacity is higher.",
+      "summary_source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "why": "",
+      "watch_next": "Watch how exposures based on forecasts of Nvidia's chip sales compare with actual sales.",
+      "consensus": false,
+      "watch_next_evidence": [
+        {
+          "evidence_id": "5-ce8e7d1f4091",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "category": "AI",
+      "hn_points": 548,
+      "score": 3.603,
+      "summary": "",
+      "summary_source_url": "",
+      "why": "",
+      "watch_next": "",
+      "consensus": false
+    },
+    {
+      "rank": 7,
+      "title": "Inference Cooperative offers member-governed AI chat and API access for dues",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://docs.inference.coop/",
+      "category": "AI",
+      "hn_points": 429,
+      "score": 2.762,
+      "summary": "The Inference Cooperative is a member-governed project offering more ethical AI inference, with members paying sliding-scale dues for AI chat and API access through shared, cooperatively governed infrastructure. The project is fiscally sponsored by Metagov, a nonprofit, and funded through its Open Collective.\n\nMembers can find details on the available models, how their data is handled, API access, pricing and the charter that governs membership. Support and feature requests are handled through an issue tracker.",
+      "summary_source_url": "https://docs.inference.coop/",
+      "why": "",
+      "watch_next": "",
+      "consensus": false,
+      "source_title": "Inference Cooperative"
+    }
+  ]
+}

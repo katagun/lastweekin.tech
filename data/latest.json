@@ -1,210 +1,180 @@
 {
-  "week": "2026-12-21",
-  "generated_at": "2026-12-21T08:14:09.591262+00:00",
-  "intro": "Anthropic's Claude will not help AI researchers pretrain new AI models, a move the company said would help prevent unsafe or uncontrollable advances in AI.",
+  "week": "2026-12-28",
+  "generated_at": "2026-12-28T08:13:52.523328+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "EU fines TikTok record $2 billion over addictive app design",
-      "source": "TechSpot",
+      "title": "Google finds year-old backdoor in Debian and Ubuntu Anacron packages",
+      "source": "BleepingComputer",
       "sources": [
-        "TechSpot",
-        "WIRED"
+        "BleepingComputer",
+        "The Hacker News"
       ],
       "source_count": 2,
-      "url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html",
-      "category": "Policy",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "category": "Security",
       "hn_points": null,
-      "score": 3.496,
-      "summary": "The European Union fined TikTok $2 billion on Thursday over the design of its app, the largest penalty so far under the bloc's online safety law, the Digital Services Act. The European Commission found that TikTok's recommendation algorithm and endless video feed encourage compulsive use among young people and vulnerable adults, and it has ordered the company to change how its platform works.\n\nThe commission ordered TikTok to disable key addictive features such as infinite scroll, introduce effective screen-time breaks, and prevent minors from using the service at night. TikTok has until the end of May to submit a plan, and failure to comply could bring periodic penalty payments. The platform has 189 million users across the EU's 27 member states.",
-      "summary_source_url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html",
-      "why": "The European Commission could force TikTok to rework its endless video feed.",
+      "score": 3.614,
+      "summary": "Google security researchers, including Charlie Schaezlein, discovered a backdoor planted a year ago in Debian's Anacron packages that could let attackers with limited access to a Linux system gain root privileges. The backdoor, tracked as CVE-2026-159651, affects Anacron versions 2.3-46 through 2.3-53 in Debian's unstable, testing, and experimental branches, and also shipped with Ubuntu 26.10 and Kali Linux.\n\nDebian 13 (Trixie) ships with Anacron version 2.3-43, which predates the backdoor and is unaffected. Debian removed the backdoor in version 2.3-53.1, and users of affected versions should upgrade and check their systems for signs of compromise, though it is unclear whether the backdoor was used in attacks.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "why": "Threat actors could abuse elevated privileges on Linux systems.",
       "watch_next": "",
       "consensus": false,
       "source_urls": {
-        "WIRED": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design/",
-        "TechSpot": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html"
+        "The Hacker News": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
       },
-      "source_title": "TikTok Hit With Record $2 Billion Fine for Addictive Design",
+      "source_title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
       "why_evidence": [
         {
-          "evidence_id": "3-2c8cd98383e0",
-          "url": "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html"
+          "evidence_id": "1-23568b04284e",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "source": "Hacker News",
+      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "source": "The Hacker News",
       "sources": [
-        "Hacker News"
+        "BleepingComputer",
+        "The Hacker News"
       ],
-      "source_count": 1,
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "category": "AI",
-      "hn_points": 490,
-      "score": 3.41,
-      "summary": "Anthropic says its next Opus model will refuse to help with work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, a move co-founder Sam McCandlish said would help prevent unsafe or uncontrollable AI advances. Anthropic said it will still allow work on financial models, recommendation systems, and fraud prevention tools, but will try to block efforts to use Claude to improve AI models.\n\nAnthropic argued that controlling algorithmic improvements, or \"compute multipliers,\" is harder than controlling AI chip spread, and warned they could help Chinese companies catch up to top American models. Critics, including Elon Musk and Hugging Face CEO Clement Delangue, said the restrictions would slow legitimate research and concentrate power.",
-      "summary_source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "why": "Anthropic could block AI researchers from using Claude for pretraining work.",
-      "watch_next": "Watch whether other AI developers block help with pretrain work for researchers.",
+      "source_count": 2,
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "category": "Hardware",
+      "hn_points": null,
+      "score": 3.444,
+      "summary": "Microsoft has warned that Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit. An attacker who can intercept a session signed with AES-GMAC could forge session traffic and read, change, or delete files the signed-in user can access, without an account on the server. The flaw, tracked as CVE-2026-126983 and rated 7.4 on the CVSS scale, affects Windows 11 versions 23H2 through 26H2 and Windows Server 2022 and 2025.\n\nMicrosoft says a security update is in development and has listed three temporary options for administrators. Systems running SMB over RDMA should use only one of them, requiring SMB encryption, because a separate older bug can crash Windows when signing algorithms other than AES-GMAC are used on those systems. The company also noted the flaw has been publicly disclosed but not exploited, and no attack reports have surfaced.",
+      "summary_source_url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "why": "Windows 11 and Windows Server could expose file-sharing traffic to tampering.",
+      "watch_next": "Watch whether Microsoft releases a patch for the SMB signing flaw.",
       "consensus": false,
+      "source_urls": {
+        "The Hacker News": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+      },
       "why_evidence": [
         {
-          "evidence_id": "1-007eee96a71b",
-          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+          "evidence_id": "1-a3ee3e6dbbdf",
+          "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
         }
       ],
       "watch_next_evidence": [
         {
-          "evidence_id": "1-007eee96a71b",
-          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+          "evidence_id": "1-a3ee3e6dbbdf",
+          "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
-      "source": "Hacker News",
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "source": "The Hacker News",
       "sources": [
-        "Hacker News",
+        "BleepingComputer",
         "The Hacker News"
       ],
       "source_count": 2,
-      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
       "category": "Security",
-      "hn_points": 358,
-      "score": 5.437,
-      "summary": "An attacker used compromised GitHub tokens belonging to Redis to push secret-dumping workflows to nine Redis code repositories on Monday, according to two security firms, and Redis confirmed the attack on December 16. Two of the workflows reached the build-system key that signs Redis's Linux software packages, though Redis says it has found no confirmed tampering with its packages or container images so far.\n\nRedis's statement says the malicious workflows exposed credentials in its internal repositories and that the attacker separately retrieved 8.4 MB of backup data from 26 entry-level customer databases, which Redis says it has contacted directly. The company traces the intrusion to December 13, when the attacker gained access to a test-management service, and says its release review continues.",
-      "summary_source_url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
-      "why": "",
-      "watch_next": "Watch whether Redis publishes more details about the attack.",
+      "hn_points": null,
+      "score": 3.438,
+      "summary": "A critical flaw in MongoDB Ops Manager, tracked as CVE-2026-155101, lets an unauthenticated attacker set the password of another local console account, including the Global Owner, the most privileged account in the management console. MongoDB says the flaw affects installations that allow self-registration, which it describes as the default. Versions 8.0.0 through 8.0.28 and 9.0.0 through 9.0.2 are affected, and the company says 8.0.29 and 9.0.3 contain the fix, so administrators should update to one of those builds.\n\nMongoDB traces the flaw to inconsistent handling of uppercase and lowercase Unicode characters in the password reset feature, which allows a look-alike account name to take over the Global Owner's password. The vendor rates it critical, with CVSS 4.0 at 9.3 and CVSS 3.1 at 9.8. Its warning covers full administrative control, read and modify access across every organization and project, and lockout of the real owner. Public proof-of-concept exploit code has since been published, though it has not been verified and no exploitation has been reported.",
+      "summary_source_url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "why": "A critical flaw in MongoDB Ops Manager could expose the Global Owner account.",
+      "watch_next": "",
       "consensus": false,
       "source_urls": {
-        "The Hacker News": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
-        "Hacker News": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"
+        "The Hacker News": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+        "BleepingComputer": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
       },
-      "watch_next_evidence": [
+      "why_evidence": [
         {
-          "evidence_id": "2-0f86be0bbb7a",
-          "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+          "evidence_id": "1-98909ee90054",
+          "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
         }
       ]
     },
     {
       "rank": 4,
-      "title": "Anthropic releases open catalog of Claude-generated biology discoveries, seeks scientists' help",
-      "source": "Ars Technica",
-      "sources": [
-        "Ars Technica",
-        "WIRED"
-      ],
-      "source_count": 2,
-      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-      "category": "AI",
-      "hn_points": null,
-      "score": 3.624,
-      "summary": "Anthropic released an open catalog of hundreds of potential discoveries generated by Claude and its in-house biologists, which it calls \"Claude conjectures,\" and is offering up to $100 million in grants for outside scientists to test them in the lab. The approach differs from the frontier AI labs' handling of mathematics, and it is drawing mixed reactions from researchers uneasy about AI companies shaping research priorities.\n\nEach accepted project receives an initial $120,000 in cash plus $100,000 in Claude credits, with Anthropic's own scientists reporting preliminary evidence for four conjectures, including a new family of programmable gene editors. Scientists such as Anshul Kundaje of Stanford have questioned whether Claude has the scientific intuition needed to guide discovery, and Seth Shipman of Gladstone Institutes warned that testing these conjectures lends implicit support to Anthropic's narrative.",
-      "summary_source_url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-      "why": "The AI giant could attract scientists to review the open catalog.",
-      "watch_next": "Will scientists respond to Anthropic's request for help?",
-      "consensus": false,
-      "source_urls": {
-        "WIRED": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-        "Ars Technica": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
-      },
-      "source_title": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
-      "why_evidence": [
-        {
-          "evidence_id": "2-f132c962c5d5",
-          "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
-        }
-      ],
-      "watch_next_evidence": [
-        {
-          "evidence_id": "1-5bac5361c0a0",
-          "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "title": "I got a live feed of everyone's Gemini chat titles",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
       "source": "Hacker News",
       "sources": [
         "Hacker News"
       ],
       "source_count": 1,
-      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "category": "AI",
-      "hn_points": 709,
-      "score": 4.471,
-      "summary": "A security researcher reported that Google's Gemini chat app leaked chat titles and IDs across user accounts through its Punctual update service, even when the researcher was signed out. The watch request accepted a user ID from the researcher's browser, and per-user notifications were marked as public, so events from other users' chats streamed back. Google marked the issue fixed on November 19, and the researcher confirmed in a retest on November 28 that the watch was still accepted but no conversation events came through.\n\nThe exposed data was limited to chat titles, IDs, and status updates; full prompts and replies were not included in the feed. The researcher said the title text appeared in the update path while a task was still in progress, and a stable pseudonymous identifier tied titles to the same user. Google's Vulnerability Reward Program confirmed a reward for the report.",
-      "summary_source_url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "hn_points": 1182,
+      "score": 5.762,
+      "summary": "Open-weight models under 40 billion parameters are on track to reach Claude Fable 5-level performance around mid-2027, according to Epoch's analysis, and could run on a 48GB Mac such as a $3,299 MacBook Pro. Meta's Muse Glimmer 1.5 (30 billion parameters, released December 18, 2026) set the under-40-billion record with an ECI score of 156.3, near Claude Opus 4.6 and Gemini 3.1 Pro. Since January 2024, these small models have improved more slowly than the overall frontier, trailing it by an average of 11.2 months.\n\nSmall open models are much closer to the frontier on agentic coding and STEM reasoning, roughly five to seven months behind, but lag about 28 months on offline factual recall (SimpleQA Verified). Epoch tested Muse Glimmer 1.5, Inkling 2 Mini, and Qwen4 35B-A3B on a 48GB MacBook Pro (M5 Pro), where all three sustained at least 256,000 tokens of context and completed a coding task within an hour.",
+      "summary_source_url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "why": "",
       "watch_next": "",
       "consensus": false
     },
     {
-      "rank": 6,
-      "title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
-      "source": "Engadget",
+      "rank": 5,
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "source": "Hacker News",
       "sources": [
-        "Engadget",
-        "Slashdot"
+        "Hacker News"
       ],
-      "source_count": 2,
-      "url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "source_count": 1,
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
       "category": "AI",
-      "hn_points": null,
-      "score": 3.949,
-      "summary": "Apple has begun adding invisible SynthID watermarks to some images created or edited with its AI tools, starting with iOS 27.2. The tools involved are Clean Up, Extend, Spatial Reframing, Image Playground and Image Wand, and the mark applies even to real photos in your library when you use them, such as removing a photobomber. SynthID comes from Google DeepMind, and it leaves the image's look unchanged.\n\nOrdinary edits like cropping or color adjustments do not add the watermark. You can check for it for free at SynthID.com, where you upload a suspect photo, and Google says the mark resists cropping, filters and lossy compression. Because a watermark appears after even a small edit and a clean result does not prove a photo is real, detection can flag edits but cannot certify authenticity.",
-      "summary_source_url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "hn_points": 401,
+      "score": 2.893,
+      "summary": "Epoch's analysis estimates that Nvidia's AI chips used 4.1–6.6% of the world's EUV lithography capacity in 2025 and an estimated 5.8–8.9% in 2026, with exposures growing an estimated 72% between those years. TSMC, SK hynix and Samsung are the only manufacturers the analysis identifies as using EUV scanners for Nvidia's chips, and memory accounted for about 58% of those exposures in 2026.\n\nThe shares depend heavily on assumptions that Nvidia and its suppliers do not publish, including chip yields, HBM supplier shares and the number of EUV layers on Nvidia's custom processes. Memory's share could be as low as 44% or as high as 66% within the stated ranges. Because each scanner's output is modeled alongside the number of scanners in use, the comparison covers all EUV capacity worldwide rather than the capacity actually available to Nvidia, so its true share of available capacity is higher.",
+      "summary_source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "why": "",
+      "watch_next": "Watch how exposures based on forecasts of Nvidia's chip sales compare with actual sales.",
+      "consensus": false,
+      "watch_next_evidence": [
+        {
+          "evidence_id": "5-ce8e7d1f4091",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "source": "Hacker News",
+      "sources": [
+        "Hacker News"
+      ],
+      "source_count": 1,
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "category": "AI",
+      "hn_points": 548,
+      "score": 3.603,
+      "summary": "",
+      "summary_source_url": "",
       "why": "",
       "watch_next": "",
-      "consensus": false,
-      "source_urls": {
-        "Engadget": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
-        "Slashdot": "https://apple.slashdot.org/story/26/12/20/2334241/ios-begins-hiding-googles-invisible-watermark-in-ai-edited-photos?utm_source=rss1.0mainlinkanon&utm_medium=feed"
-      }
+      "consensus": false
     },
     {
       "rank": 7,
-      "title": "A Zero-Click Spyware Attack Could Use Friend Requests to Hack Your WeChat",
-      "source": "WIRED",
+      "title": "Inference Cooperative offers member-governed AI chat and API access for dues",
+      "source": "Hacker News",
       "sources": [
-        "The Hacker News",
-        "The Register",
-        "WIRED"
+        "Hacker News"
       ],
-      "source_count": 3,
-      "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
-      "category": "Security",
-      "hn_points": null,
-      "score": 6.511,
-      "summary": "Researchers at The Citizen Lab at the University of Toronto found that WeChat and its mainland counterpart Weixin, which together have more than 1.4 billion monthly active users according to developer Tencent, were vulnerable to a zero-click attack on Android. Attackers could remotely access the apps by sending weaponized friend requests, and the server they linked to Israeli spyware developer Candiru appeared to have been used to test the exploits or demonstrate them to customers.\n\nThe exploit chain relied on semantic and logic bugs rather than memory flaws, and the victim did not need to accept the request, only open WeChat at some point. Tencent said the impact was limited and that a server-side fix and full Android patches have been rolled out, and the researchers noted that such bugs may be harder to detect in widely used third-party apps.",
-      "summary_source_url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
-      "why": "The server could help Candiru demonstrate exploits to potential customers.",
+      "source_count": 1,
+      "url": "https://docs.inference.coop/",
+      "category": "AI",
+      "hn_points": 429,
+      "score": 2.762,
+      "summary": "The Inference Cooperative is a member-governed project offering more ethical AI inference, with members paying sliding-scale dues for AI chat and API access through shared, cooperatively governed infrastructure. The project is fiscally sponsored by Metagov, a nonprofit, and funded through its Open Collective.\n\nMembers can find details on the available models, how their data is handled, API access, pricing and the charter that governs membership. Support and feature requests are handled through an issue tracker.",
+      "summary_source_url": "https://docs.inference.coop/",
+      "why": "",
       "watch_next": "",
       "consensus": false,
-      "source_urls": {
-        "WIRED": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
-        "The Hacker News": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
-        "The Register": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501"
-      },
-      "why_evidence": [
-        {
-          "evidence_id": "6-84c50baa607b",
-          "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/"
-        }
-      ]
-    }
-  ],
-  "intro_evidence": [
-    {
-      "evidence_id": "1-007eee96a71b",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      "source_title": "Inference Cooperative"
     }
   ]
 }
