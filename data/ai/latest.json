@@ -1,40 +1,63 @@
 {
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T13:14:34.376379+00:00",
-  "intro": "Nvidia itself has been weighing shorter stacks for Rubin Ultra, the AI GPU it plans to launch in the second half of 2027.",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T13:13:21.690711+00:00",
+  "intro": "In an updated Claude Support article, Anthropic said the module was a \"fraud prevention test\" that ran between December 15th and December 27th on fewer than 10 percent of Free, Pro, Max, and Ultra accounts. OpenAI's support documentation says it handles only a subset of SwiftUI, Apple's framework for building app interfaces.",
   "stories": [
     {
       "rank": 1,
-      "title": "Trump will let AI chip export bill become law but warns it could trigger World War III",
-      "source": "techspot.com",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "source": "bleepingcomputer.com",
       "sources": [
-        "techspot.com"
+        "bleepingcomputer.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
-      "theme": "Policy & Regulation",
-      "hn_points": null,
-      "score": 0.945,
-      "what_happened": "Big quote: A bill that would tighten controls on exports of advanced AI chips is set to become law at the end of the year without President Trump's signature. Trump said on Sunday that he would let the Export Controls Modernization Act go forward, even though he had privately warned lawmakers that it made a Chinese attack on Taiwan \"inevitable\" and could lead to World War III.",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "theme": "Security & Safety",
+      "hn_points": 165,
+      "score": 3.543,
+      "what_happened": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.",
       "why_it_matters": "",
-      "watch_next": "",
-      "summary": "Big quote: A bill that would tighten controls on exports of advanced AI chips is set to become law at the end of the year without President Trump's signature. Trump said on Sunday that he would let the Export Controls Modernization Act go forward, even though he had privately warned lawmakers that it made a Chinese attack on Taiwan \"inevitable\" and could lead to World War III.",
-      "summary_source_url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
+      "watch_next": "Watch whether Mistral discloses how attackers reached the Vibe sandboxes.",
+      "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
       "what_happened_evidence": [
-        "1-53a58273bd4a",
-        "2-a503fdff1f12"
+        "1-76484a63d0c5",
+        "2-a92d9b743c9a"
+      ],
+      "watch_next_evidence": [
+        "2-a92d9b743c9a"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-28T11:55:00+00:00",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-28T15:45:22+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115123-trump-ai-chip-export-bill-become-law-but.html",
-              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
+              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "timestamp_basis": "intake_observed"
+            },
+            {
+              "channel": "hacker_news",
+              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+              "discovered_at": "2026-12-28T18:06:20+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-29T08:14:58+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -43,81 +66,46 @@
     },
     {
       "rank": 2,
-      "title": "SK Hynix beats Samsung to HBM4E mass production with shorter eight-layer stacks",
-      "source": "techspot.com",
+      "title": "Anthropic removes Claude Desktop module that silently gathered device information",
+      "source": "theverge.com",
       "sources": [
-        "techspot.com"
+        "theverge.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
-      "theme": "Infrastructure & Chips",
-      "hn_points": null,
-      "score": 0.964,
-      "what_happened": "The company says it has begun mass-producing HBM4E ahead of schedule, starting with a version that's just eight layers tall. Each of those eight-layer stacks holds 32GB, compared to 48GB for the 12-layer version. But SK Hynix says this is where demand is heading, since customers need more stacks to go around as they build more AI accelerators.",
-      "why_it_matters": "Customers could secure more stacks for the AI accelerators they build.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "theme": "Companies",
+      "hn_points": 133,
+      "score": 3.132,
+      "what_happened": "Anthropic removed an intrusive module from the Claude Desktop app after backlash that described the inspection feature as spyware. The undisclosed Umber Finch module was uncovered by developer WildVariable, who found it ran 153 native system queries and generated a report with 136 data fields.",
+      "why_it_matters": "Users may update their Claude Desktop app to purge inactive code.",
       "watch_next": "",
-      "summary": "The company says it has begun mass-producing HBM4E ahead of schedule, starting with a version that's just eight layers tall. Each of those eight-layer stacks holds 32GB, compared to 48GB for the 12-layer version. But SK Hynix says this is where demand is heading, since customers need more stacks to go around as they build more AI accelerators.",
-      "summary_source_url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
+      "summary": "Anthropic removed an intrusive module from the Claude Desktop app after backlash that described the inspection feature as spyware. The undisclosed Umber Finch module was uncovered by developer WildVariable, who found it ran 153 native system queries and generated a report with 136 data fields.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source_title": "Anthropic removes Claude feature that silently scanned your devices",
       "what_happened_evidence": [
-        "2-42371a5e1940",
-        "4-05ae65653d69",
-        "5-7045d7d72315"
+        "1-e2e631a90f5e",
+        "2-34f4f396c411"
       ],
       "why_it_matters_evidence": [
-        "5-7045d7d72315"
+        "8-8943e96a82fd"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-28T12:23:00+00:00",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-29T11:11:29+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html",
-              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
               "timestamp_basis": "intake_observed"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "source": "deepmind.google",
-      "sources": [
-        "deepmind.google"
-      ],
-      "source_count": 1,
-      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "theme": "Security & Safety",
-      "hn_points": 179,
-      "score": 3.05,
-      "what_happened": "Dedicated cryptanalysis safeguards for Gemini Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer.",
-      "why_it_matters": "Gemini could be blocked from helping break widely used cryptographic schemes.",
-      "watch_next": "",
-      "summary": "Dedicated cryptanalysis safeguards for Gemini Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer.",
-      "summary_source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "what_happened_evidence": [
-        "1-c345e47df7ee",
-        "2-cb79640bd4e6"
-      ],
-      "why_it_matters_evidence": [
-        "6-f806f6d6f589"
-      ],
-      "source_verification": [
-        {
-          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-          "publisher": "deepmind.google",
-          "timestamp": "2026-12-27T14:50:31.082052+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
+            },
             {
               "channel": "hacker_news",
-              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-              "discovered_at": "2026-12-27T15:01:07+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+              "discovered_at": "2026-12-29T11:12:53+00:00",
               "timestamp_basis": "hn_submission"
             }
           ]
@@ -125,38 +113,78 @@
       ]
     },
     {
-      "rank": 4,
-      "title": "2026 was the year that AI changed security forever",
-      "source": "arstechnica.com",
+      "rank": 3,
+      "title": "OpenAI's Codex lets you create iPhone apps without owning a Mac, with one catch",
+      "source": "techspot.com",
       "sources": [
-        "arstechnica.com"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-      "theme": "Security & Safety",
+      "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
+      "theme": "Capabilities",
       "hn_points": null,
-      "score": 0.99,
-      "what_happened": "In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn't have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed.",
-      "why_it_matters": "",
+      "score": 0.948,
+      "what_happened": "OpenAI is now offering a workaround with an update to Codex Cloud, its cloud-based coding service, that lets users describe an iOS app in plain language and try a working preview on the iPhone itself. The update moves the early stages of app development onto the phone, although a finished native app still has to pass through a Mac before it can be installed.",
+      "why_it_matters": "Developers may encounter incomplete preview displays when utilizing unsupported SwiftUI features.",
       "watch_next": "",
-      "summary": "In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn't have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed.",
-      "summary_source_url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "summary": "OpenAI is now offering a workaround with an update to Codex Cloud, its cloud-based coding service, that lets users describe an iOS app in plain language and try a working preview on the iPhone itself. The update moves the early stages of app development onto the phone, although a finished native app still has to pass through a Mac before it can be installed.",
+      "summary_source_url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
       "what_happened_evidence": [
-        "2-3fa83b3e60de",
-        "3-dfe93ca3b5f0",
-        "4-47045479df6e"
+        "2-9e97e9f94c4c",
+        "3-7b73d1929cd1"
+      ],
+      "why_it_matters_evidence": [
+        "14-9ef711e710ef"
       ],
       "source_verification": [
         {
-          "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-          "publisher": "arstechnica.com",
-          "timestamp": "2026-12-28T13:00:38+00:00",
+          "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-29T11:58:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-              "discovered_at": "2026-12-28T13:14:43.348344+00:00",
+              "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
+              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.959,
+      "what_happened": "Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job.",
+      "summary_source_url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "what_happened_evidence": [
+        "2-311e60ca19b2",
+        "3-eda24b15eb7c"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-29T12:15:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -166,8 +194,12 @@
   ],
   "intro_evidence": [
     {
-      "evidence_id": "13-23dc05109239",
-      "url": "https://www.techspot.com/news/115122-sk-hynix-beats-samsung-hbm4e-mass-production-shorter.html"
+      "evidence_id": "5-c3f6cd0cd896",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+    },
+    {
+      "evidence_id": "13-f905f841daf6",
+      "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html"
     }
   ]
 }

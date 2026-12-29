@@ -1,0 +1,332 @@
+{
+  "week": "2026-12-29",
+  "started_at": "2026-12-29T13:13:21.691373+00:00",
+  "attempt_id": "a2903b6454dc47b285399010585849b2",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.541,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.362,
+        "stage": "daily_selection",
+        "prompt_tokens": 12181,
+        "completion_tokens": 1094,
+        "reasoning_tokens": 0,
+        "cost": 0.035302,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.214,
+        "stage": "daily_review",
+        "prompt_tokens": 928,
+        "completion_tokens": 303,
+        "reasoning_tokens": 278,
+        "cost": 0.0005492,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.83,
+        "stage": "daily_repair",
+        "prompt_tokens": 4454,
+        "completion_tokens": 529,
+        "reasoning_tokens": 0,
+        "cost": 0.0007099,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.741,
+        "stage": "daily_repair",
+        "prompt_tokens": 3014,
+        "completion_tokens": 294,
+        "reasoning_tokens": 0,
+        "cost": 0.003363,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 6.19,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1233,
+        "completion_tokens": 366,
+        "reasoning_tokens": 337,
+        "cost": 0.0007473,
+        "fields_checked": 6,
+        "fields_approved": 4,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.324,
+        "stage": "note_retry",
+        "prompt_tokens": 4003,
+        "completion_tokens": 301,
+        "reasoning_tokens": 0,
+        "cost": 0.0005508,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 140,
+  "articles_from_hn": 81,
+  "articles_before_dedupe": 225,
+  "articles_after_dedupe": 114,
+  "source_verification_rejected": {
+    "feed:outside_window": 6,
+    "feed:unavailable": 27,
+    "hacker_news:outside_window": 14,
+    "hacker_news:undated": 37,
+    "hacker_news:unavailable": 17,
+    "hacker_news:unconfirmed_update": 2,
+    "hacker_news:collection_page": 1,
+    "search:unavailable": 1,
+    "feed:unconfirmed_update": 2,
+    "collection:outside_window": 4
+  },
+  "source_publishers": {
+    "arstechnica.com": 7,
+    "wired.com": 9,
+    "theverge.com": 8,
+    "techspot.com": 18,
+    "bleepingcomputer.com": 11,
+    "thehackernews.com": 17,
+    "androidpolice.com": 10,
+    "extremetech.com": 3,
+    "engadget.com": 20,
+    "technologyreview.com": 2,
+    "semafor.com": 1,
+    "ycombinator.com": 5,
+    "stratosphereips.org": 1,
+    "bsky.app": 1,
+    "bloomberglaw.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/zksecurityXYZ/status/2137707657607979038",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://comptroller.texas.gov/about/media-center/news/20261228-texas-comptroller-huffines-asks-israel-to-buy-its-bonds-back-1798489019203",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://facebookresearch.github.io/DeFormer",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://vcac-app.vercel.app/login",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openuncensored.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://yanirnulman.com/humane",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://media.ccc.de/v/40c3-3515-the-future-of-electronics-is-european-a-sovereign-factory-in-hamburg",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://inference.coop",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://blog.gitea.com/release-of-29.0.0",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lwn.net/Articles/1111617",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://petervijeh.com/projects/cuba-strike",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nsarchive.gwu.edu/briefing-book/cuba/2026-11-17/cias-covert-playbook-cuba-amtrunk-precedent",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://moritz.so/thoughts/hollywood-might-be-doomed",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://edison-land.github.io/fraude",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://source.dev/journal/beyond-the-git-bottleneck",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://de-claude.net",
+      "channels": "hacker_news",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://yacht-simulator.up.railway.app",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://max.engineer/miyoo-flip-crpgs",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://journals.plos.org/plosntds/article",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://imdb.com/title/tt0120885",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://qbasically.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://cannyrun.com/evidence/why-you-cant-get-into-big-marathons",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://temp-transfer.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openssh.org/releasenotes.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/UltraHDBluray/status/2137667244918227144",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 111,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 15,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 33,
+  "extraction_succeeded": 33,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.699,
+    "consensus": 6.541,
+    "verify_sources": 16.844,
+    "rank": 0.103,
+    "exclude_repeats": 0.004,
+    "brief": 28.733,
+    "validate": 0.003
+  }
+}
