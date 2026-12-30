@@ -1,63 +1,73 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T13:13:21.690711+00:00",
-  "intro": "In an updated Claude Support article, Anthropic said the module was a \"fraud prevention test\" that ran between December 15th and December 27th on fewer than 10 percent of Free, Pro, Max, and Ultra accounts. OpenAI's support documentation says it handles only a subset of SwiftUI, Apple's framework for building app interfaces.",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T13:12:25.708878+00:00",
+  "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
       "source": "bleepingcomputer.com",
       "sources": [
-        "bleepingcomputer.com"
+        "bleepingcomputer.com",
+        "thehackernews.com",
+        "wtop.com"
       ],
-      "source_count": 1,
-      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source_count": 3,
+      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
       "theme": "Security & Safety",
-      "hn_points": 165,
-      "score": 3.543,
-      "what_happened": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.",
+      "hn_points": null,
+      "score": 6.979,
+      "what_happened": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
       "why_it_matters": "",
-      "watch_next": "Watch whether Mistral discloses how attackers reached the Vibe sandboxes.",
-      "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.",
-      "summary_source_url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "watch_next": "Watch whether law enforcement identifies the attacker behind the intrusion.",
+      "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
       "what_happened_evidence": [
-        "1-76484a63d0c5",
-        "2-a92d9b743c9a"
+        "1-e0fd817ff57b",
+        "3-25228b3d27cc"
       ],
       "watch_next_evidence": [
-        "2-a92d9b743c9a"
+        "7-7f8d5a3a8042"
       ],
       "source_verification": [
         {
-          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
           "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-28T15:45:22+00:00",
+          "timestamp": "2026-12-29T15:00:16+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
               "timestamp_basis": "intake_observed"
-            },
-            {
-              "channel": "hacker_news",
-              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-              "discovered_at": "2026-12-28T18:06:20+00:00",
-              "timestamp_basis": "hn_submission"
             }
           ]
         },
         {
-          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-29T08:14:58+00:00",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-29T16:11:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
+          "publisher": "wtop.com",
+          "timestamp": "2026-12-30T12:42:12+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "search",
+              "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -66,47 +76,40 @@
     },
     {
       "rank": 2,
-      "title": "Anthropic removes Claude Desktop module that silently gathered device information",
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
       "source": "theverge.com",
       "sources": [
         "theverge.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "theme": "Companies",
-      "hn_points": 133,
-      "score": 3.132,
-      "what_happened": "Anthropic removed an intrusive module from the Claude Desktop app after backlash that described the inspection feature as spyware. The undisclosed Umber Finch module was uncovered by developer WildVariable, who found it ran 153 native system queries and generated a report with 136 data fields.",
-      "why_it_matters": "Users may update their Claude Desktop app to purge inactive code.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "theme": "Infrastructure & Chips",
+      "hn_points": null,
+      "score": 0.991,
+      "what_happened": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
+      "why_it_matters": "Neoclouds could struggle to rent compute to AI developers.",
       "watch_next": "",
-      "summary": "Anthropic removed an intrusive module from the Claude Desktop app after backlash that described the inspection feature as spyware. The undisclosed Umber Finch module was uncovered by developer WildVariable, who found it ran 153 native system queries and generated a report with 136 data fields.",
-      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "source_title": "Anthropic removes Claude feature that silently scanned your devices",
+      "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
       "what_happened_evidence": [
-        "1-e2e631a90f5e",
-        "2-34f4f396c411"
+        "1-a66134700c27",
+        "5-280ae4818635"
       ],
       "why_it_matters_evidence": [
-        "8-8943e96a82fd"
+        "1-a66134700c27"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
           "publisher": "theverge.com",
-          "timestamp": "2026-12-29T11:11:29+00:00",
+          "timestamp": "2026-12-30T13:00:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
               "timestamp_basis": "intake_observed"
-            },
-            {
-              "channel": "hacker_news",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-              "discovered_at": "2026-12-29T11:12:53+00:00",
-              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -114,39 +117,40 @@
     },
     {
       "rank": 3,
-      "title": "OpenAI's Codex lets you create iPhone apps without owning a Mac, with one catch",
-      "source": "techspot.com",
+      "title": "RPG Stealer macOS malware targets credentials for Claude Code, Codex and Copilot",
+      "source": "thehackernews.com",
       "sources": [
-        "techspot.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
-      "theme": "Capabilities",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.948,
-      "what_happened": "OpenAI is now offering a workaround with an update to Codex Cloud, its cloud-based coding service, that lets users describe an iOS app in plain language and try a working preview on the iPhone itself. The update moves the early stages of app development onto the phone, although a finished native app still has to pass through a Mac before it can be installed.",
-      "why_it_matters": "Developers may encounter incomplete preview displays when utilizing unsupported SwiftUI features.",
+      "score": 0.937,
+      "what_happened": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
+      "why_it_matters": "The malware may compromise sensitive developer credentials across infected devices.",
       "watch_next": "",
-      "summary": "OpenAI is now offering a workaround with an update to Codex Cloud, its cloud-based coding service, that lets users describe an iOS app in plain language and try a working preview on the iPhone itself. The update moves the early stages of app development onto the phone, although a finished native app still has to pass through a Mac before it can be installed.",
-      "summary_source_url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
+      "summary": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
+      "summary_source_url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "source_title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
       "what_happened_evidence": [
-        "2-9e97e9f94c4c",
-        "3-7b73d1929cd1"
+        "1-a188dc061690",
+        "2-c44d6cc05718"
       ],
       "why_it_matters_evidence": [
-        "14-9ef711e710ef"
+        "2-c44d6cc05718"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-29T11:58:00+00:00",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-30T11:42:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
-              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -155,51 +159,41 @@
     },
     {
       "rank": 4,
-      "title": "A Defensive Framework to Mitigate Agentic Attacks",
-      "source": "thehackernews.com",
+      "title": "Meta AI chief told startup founders AI will do their jobs better – then called humans \"so stupid\"",
+      "source": "techspot.com",
       "sources": [
-        "thehackernews.com"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
-      "theme": "Security & Safety",
+      "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+      "theme": "Companies",
       "hn_points": null,
-      "score": 0.959,
-      "what_happened": "Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job.",
+      "score": 0.918,
+      "what_happened": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
       "why_it_matters": "",
       "watch_next": "",
-      "summary": "Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job.",
-      "summary_source_url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "summary": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
+      "summary_source_url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
       "what_happened_evidence": [
-        "2-311e60ca19b2",
-        "3-eda24b15eb7c"
+        "2-ff563e0316c1",
+        "3-c0fa40b68e82"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-29T12:15:00+00:00",
+          "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-30T11:15:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
-              "discovered_at": "2026-12-29T13:13:32.054626+00:00",
+              "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
         }
       ]
-    }
-  ],
-  "intro_evidence": [
-    {
-      "evidence_id": "5-c3f6cd0cd896",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
-    },
-    {
-      "evidence_id": "13-f905f841daf6",
-      "url": "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html"
     }
   ]
 }

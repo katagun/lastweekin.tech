@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T13:12:25.708878+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+      "source": "bleepingcomputer.com",
+      "sources": [
+        "bleepingcomputer.com",
+        "thehackernews.com",
+        "wtop.com"
+      ],
+      "source_count": 3,
+      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 6.979,
+      "what_happened": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether law enforcement identifies the attacker behind the intrusion.",
+      "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "summary_source_url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "what_happened_evidence": [
+        "1-e0fd817ff57b",
+        "3-25228b3d27cc"
+      ],
+      "watch_next_evidence": [
+        "7-7f8d5a3a8042"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "publisher": "bleepingcomputer.com",
+          "timestamp": "2026-12-29T15:00:16+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-29T16:11:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        },
+        {
+          "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
+          "publisher": "wtop.com",
+          "timestamp": "2026-12-30T12:42:12+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "search",
+              "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "source": "theverge.com",
+      "sources": [
+        "theverge.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "theme": "Infrastructure & Chips",
+      "hn_points": null,
+      "score": 0.991,
+      "what_happened": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
+      "why_it_matters": "Neoclouds could struggle to rent compute to AI developers.",
+      "watch_next": "",
+      "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
+      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "what_happened_evidence": [
+        "1-a66134700c27",
+        "5-280ae4818635"
+      ],
+      "why_it_matters_evidence": [
+        "1-a66134700c27"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+          "publisher": "theverge.com",
+          "timestamp": "2026-12-30T13:00:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "RPG Stealer macOS malware targets credentials for Claude Code, Codex and Copilot",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.937,
+      "what_happened": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
+      "why_it_matters": "The malware may compromise sensitive developer credentials across infected devices.",
+      "watch_next": "",
+      "summary": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
+      "summary_source_url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "source_title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "what_happened_evidence": [
+        "1-a188dc061690",
+        "2-c44d6cc05718"
+      ],
+      "why_it_matters_evidence": [
+        "2-c44d6cc05718"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2026-12-30T11:42:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Meta AI chief told startup founders AI will do their jobs better – then called humans \"so stupid\"",
+      "source": "techspot.com",
+      "sources": [
+        "techspot.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+      "theme": "Companies",
+      "hn_points": null,
+      "score": 0.918,
+      "what_happened": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
+      "summary_source_url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+      "what_happened_evidence": [
+        "2-ff563e0316c1",
+        "3-c0fa40b68e82"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-30T11:15:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "week": "2026-12-30",
+  "started_at": "2026-12-30T13:12:25.709451+00:00",
+  "attempt_id": "f89b9419d0f542dc9e039c08440ea378",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.39,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 9.57,
+        "stage": "daily_selection",
+        "prompt_tokens": 12709,
+        "completion_tokens": 1156,
+        "reasoning_tokens": 0,
+        "cost": 0.036978,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.231,
+        "stage": "daily_review",
+        "prompt_tokens": 368,
+        "completion_tokens": 76,
+        "reasoning_tokens": 52,
+        "cost": 0.0001648,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.7,
+        "stage": "daily_repair",
+        "prompt_tokens": 4637,
+        "completion_tokens": 563,
+        "reasoning_tokens": 0,
+        "cost": 0.0007452,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.428,
+        "stage": "daily_repair",
+        "prompt_tokens": 3078,
+        "completion_tokens": 238,
+        "reasoning_tokens": 0,
+        "cost": 0.003201,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 4.371,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1309,
+        "completion_tokens": 357,
+        "reasoning_tokens": 330,
+        "cost": 0.0007555,
+        "fields_checked": 6,
+        "fields_approved": 3,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.058,
+        "stage": "note_retry",
+        "prompt_tokens": 4154,
+        "completion_tokens": 246,
+        "reasoning_tokens": 0,
+        "cost": 0.0005384,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 103,
+  "articles_from_hn": 77,
+  "articles_before_dedupe": 183,
+  "articles_after_dedupe": 85,
+  "source_verification_rejected": {
+    "feed:outside_window": 6,
+    "feed:unavailable": 26,
+    "hacker_news:undated": 40,
+    "hacker_news:unavailable": 15,
+    "hacker_news:outside_window": 7,
+    "hacker_news:collection_page": 1,
+    "hacker_news:unconfirmed_update": 1,
+    "feed:unconfirmed_update": 1
+  },
+  "source_publishers": {
+    "arstechnica.com": 4,
+    "wired.com": 7,
+    "theverge.com": 10,
+    "techspot.com": 16,
+    "bleepingcomputer.com": 9,
+    "thehackernews.com": 7,
+    "androidpolice.com": 10,
+    "extremetech.com": 4,
+    "technologyreview.com": 3,
+    "nickafter60.bearblog.dev": 1,
+    "soullessmusic.com": 1,
+    "dbreunig.com": 1,
+    "ycombinator.com": 4,
+    "marlerblog.com": 1,
+    "mattducharme.dev": 1,
+    "groundlevel-ai.com": 1,
+    "github.com": 1,
+    "blog.google": 1,
+    "wtop.com": 1,
+    "fortune.com": 1,
+    "dawn.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://adriankrebs.ch/blog/holiday-shutdowns",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42643",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://trinkle23897.github.io/beating-neural-nets",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/VictorTaelin/status/2138069426578805175",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://assemblee-nationale.fr",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://1password.community/developers-76/cli-authorization-should-grant-only-the-requested-environment-vault-or-item-not-the-whole-account-26621",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://streaming.media.ccc.de/40c3/relive/d9a83535-ae20-5d7c-bef6-634fcabc78d6",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://chatgpt.com/c/6b343271-c0f4-83ea-b266-516231a77273",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://boppreh.com/strings",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wedesoft.de/simulation/2026/12/13/simulation-of-gravitation",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://burkeholland.github.io/posts/im-done-with-software",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://claude.ai/share/ea7650b0-06db-4957-8d22-c571a39f8829",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://openwall.com/lists/oss-security/2026/12/29/9",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://tech.marksblogg.com/american-solar-farms-v3.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://sbcl.org/news.html",
+      "channels": "hacker_news",
+      "reason": "collection_page"
+    },
+    {
+      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pentester.ca/blog/troomi",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://johncodes.com/archive/2026/12-29-im-angry",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://github.com/kpdyer/dualcoll",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://theblazehen.github.io/texfont",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://380kv.eu",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fosscomics.com/posts/18.%20The%20Birth%20of%20386BSD",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 83,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 9,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 32,
+  "extraction_succeeded": 32,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 4.71,
+    "consensus": 4.39,
+    "verify_sources": 13.901,
+    "rank": 0.032,
+    "exclude_repeats": 0.002,
+    "brief": 24.404,
+    "validate": 0.002
+  }
+}
