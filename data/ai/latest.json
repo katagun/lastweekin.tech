@@ -1,73 +1,46 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T13:12:25.708878+00:00",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T13:12:24.322278+00:00",
   "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-      "source": "bleepingcomputer.com",
+      "title": "Congress to grill Musk, Altman, Zuckerberg, and other tech CEOs over AI safety",
+      "source": "techspot.com",
       "sources": [
-        "bleepingcomputer.com",
-        "thehackernews.com",
-        "wtop.com"
+        "techspot.com"
       ],
-      "source_count": 3,
-      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-      "theme": "Security & Safety",
+      "source_count": 1,
+      "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
+      "theme": "Policy & Regulation",
       "hn_points": null,
-      "score": 6.979,
-      "what_happened": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
-      "why_it_matters": "",
-      "watch_next": "Watch whether law enforcement identifies the attacker behind the intrusion.",
-      "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
-      "summary_source_url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "score": 0.972,
+      "what_happened": "More than four years after ChatGPT's release, Congress has passed almost nothing governing the safety of the AI models that followed it. In February the House Energy and Commerce Committee will question Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg and Elon Musk.",
+      "why_it_matters": "Developers might explain risks tied to their technology.",
+      "watch_next": "Watch whether the committee advances the Trahan-Obernolte audit bill after the hearing.",
+      "summary": "More than four years after ChatGPT's release, Congress has passed almost nothing governing the safety of the AI models that followed it. In February the House Energy and Commerce Committee will question Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg and Elon Musk.",
+      "summary_source_url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
       "what_happened_evidence": [
-        "1-e0fd817ff57b",
-        "3-25228b3d27cc"
+        "1-db0ecebd20bd",
+        "2-8cc473ffdac0"
+      ],
+      "why_it_matters_evidence": [
+        "6-3d9f25d79bdd"
       ],
       "watch_next_evidence": [
-        "7-7f8d5a3a8042"
+        "4-a6385770029d"
       ],
       "source_verification": [
         {
-          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-          "publisher": "bleepingcomputer.com",
-          "timestamp": "2026-12-29T15:00:16+00:00",
+          "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-31T12:32:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-29T16:11:00+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
-              "timestamp_basis": "intake_observed"
-            }
-          ]
-        },
-        {
-          "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
-          "publisher": "wtop.com",
-          "timestamp": "2026-12-30T12:42:12+00:00",
-          "timestamp_basis": "page_published",
-          "discoveries": [
-            {
-              "channel": "search",
-              "url": "https://wtop.com/national/2026/12/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
+              "discovered_at": "2026-12-31T13:12:31.418011+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -76,39 +49,40 @@
     },
     {
       "rank": 2,
-      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
-      "source": "theverge.com",
+      "title": "Nvidia shifts business model as chip smuggling remedy may sideline neoclouds",
+      "source": "techspot.com",
       "sources": [
-        "theverge.com"
+        "techspot.com"
       ],
       "source_count": 1,
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
       "theme": "Infrastructure & Chips",
       "hn_points": null,
       "score": 0.991,
-      "what_happened": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
-      "why_it_matters": "Neoclouds could struggle to rent compute to AI developers.",
+      "what_happened": "Neoclouds have been crucial to Nvidia's AI boom effort, but the GPU giant is shifting its business model in response to new regulations. Jensen Huang's proposed remedy for smuggling AI chips into China could deprioritize neoclouds and significantly alter the AI business.",
+      "why_it_matters": "Neoclouds could lose priority access to Nvidia GPU supply.",
       "watch_next": "",
-      "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among others, according to Pitchbook data.",
-      "summary_source_url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "summary": "Neoclouds have been crucial to Nvidia's AI boom effort, but the GPU giant is shifting its business model in response to new regulations. Jensen Huang's proposed remedy for smuggling AI chips into China could deprioritize neoclouds and significantly alter the AI business.",
+      "summary_source_url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
+      "source_title": "Nvidia built the neoclouds, and now it may rent the hardware to them instead",
       "what_happened_evidence": [
-        "1-a66134700c27",
-        "5-280ae4818635"
+        "1-fd85d5d579a6",
+        "3-10a3251c11f6"
       ],
       "why_it_matters_evidence": [
-        "1-a66134700c27"
+        "1-fd85d5d579a6"
       ],
       "source_verification": [
         {
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
-          "publisher": "theverge.com",
-          "timestamp": "2026-12-30T13:00:00+00:00",
+          "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
+          "publisher": "techspot.com",
+          "timestamp": "2026-12-31T12:59:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
+              "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
+              "discovered_at": "2026-12-31T13:12:31.418011+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -117,41 +91,40 @@
     },
     {
       "rank": 3,
-      "title": "RPG Stealer macOS malware targets credentials for Claude Code, Codex and Copilot",
-      "source": "thehackernews.com",
+      "title": "2027 inflation comes early: Gemini Flash API prices double Jan 1 | Hacker News",
+      "source": "ycombinator.com",
       "sources": [
-        "thehackernews.com"
+        "ycombinator.com"
       ],
       "source_count": 1,
-      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-      "theme": "Security & Safety",
-      "hn_points": null,
-      "score": 0.937,
-      "what_happened": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
-      "why_it_matters": "The malware may compromise sensitive developer credentials across infected devices.",
-      "watch_next": "",
-      "summary": "Researchers disclosed a macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater. According to Jamf Threat Labs, it can steal credentials for AI coding tools including Claude Code, Codex, and GitHub Copilot.",
-      "summary_source_url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-      "source_title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "url": "https://news.ycombinator.com/item?id=51130664",
+      "theme": "Industry & Economics",
+      "hn_points": 25,
+      "score": 1.282,
+      "what_happened": "On January 1 paid API prices for Gemini 3.8 Flash and 3.6 Flash rise 100%, with input going from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority prices also double, as do the Gemini 3.8 TTS models.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether Flash-Lite pricing changes after the Flash doubling takes effect.",
+      "summary": "On January 1 paid API prices for Gemini 3.8 Flash and 3.6 Flash rise 100%, with input going from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority prices also double, as do the Gemini 3.8 TTS models.",
+      "summary_source_url": "https://news.ycombinator.com/item?id=51130664",
       "what_happened_evidence": [
-        "1-a188dc061690",
-        "2-c44d6cc05718"
+        "2-50f447b1bfe9",
+        "3-3fa1237ae4cc"
       ],
-      "why_it_matters_evidence": [
-        "2-c44d6cc05718"
+      "watch_next_evidence": [
+        "7-7ea2b6fcb3a4"
       ],
       "source_verification": [
         {
-          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-          "publisher": "thehackernews.com",
-          "timestamp": "2026-12-30T11:42:00+00:00",
-          "timestamp_basis": "page_published",
+          "url": "https://news.ycombinator.com/item?id=51130664",
+          "publisher": "ycombinator.com",
+          "timestamp": "2026-12-31T09:58:59+00:00",
+          "timestamp_basis": "hn_original_post",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://news.ycombinator.com/item?id=51130664",
+              "discovered_at": "2026-12-31T09:58:59+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
@@ -159,37 +132,40 @@
     },
     {
       "rank": 4,
-      "title": "Meta AI chief told startup founders AI will do their jobs better – then called humans \"so stupid\"",
-      "source": "techspot.com",
+      "title": "California Outlaws Free AI Tools That Won't Secretly Tag Your Pictures",
+      "source": "reclaimthenet.org",
       "sources": [
-        "techspot.com"
+        "reclaimthenet.org"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
-      "theme": "Companies",
-      "hn_points": null,
-      "score": 0.918,
-      "what_happened": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
+      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "theme": "Policy & Regulation",
+      "hn_points": 131,
+      "score": 2.412,
+      "what_happened": "A California law effective January 1 requires websites to stop offering downloads of AI image, video and audio makers that leave no hidden mark in their output. AB 853, signed by Governor Gavin Newsom in October 2025, says a GenAI system hosting platform shall not knowingly make available a system that does not place disclosures.",
       "why_it_matters": "",
-      "watch_next": "",
-      "summary": "But the founders who heard Meta's AI chief speak at one this summer were told that AI will end up doing that job better than they can. In a leaked recording of the talk, Alexandr Wang also used the R-word to describe humans before calling them \"so stupid.\"",
-      "summary_source_url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
+      "watch_next": "Watch whether hosting platforms scan model weights for latent disclosures.",
+      "summary": "A California law effective January 1 requires websites to stop offering downloads of AI image, video and audio makers that leave no hidden mark in their output. AB 853, signed by Governor Gavin Newsom in October 2025, says a GenAI system hosting platform shall not knowingly make available a system that does not place disclosures.",
+      "summary_source_url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
       "what_happened_evidence": [
-        "2-ff563e0316c1",
-        "3-c0fa40b68e82"
+        "1-2a1574416867",
+        "2-85885034cc2e"
+      ],
+      "watch_next_evidence": [
+        "4-c704854dd7a0"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-30T11:15:00+00:00",
+          "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+          "publisher": "reclaimthenet.org",
+          "timestamp": "2026-12-30T18:41:36+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "feed",
-              "url": "https://www.techspot.com/news/115162-meta-ai-chief-told-startup-founders-ai-do.html",
-              "discovered_at": "2026-12-30T13:12:34.892221+00:00",
-              "timestamp_basis": "intake_observed"
+              "channel": "hacker_news",
+              "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+              "discovered_at": "2026-12-31T08:00:01+00:00",
+              "timestamp_basis": "hn_submission"
             }
           ]
         }
