@@ -1,46 +1,42 @@
 {
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T13:12:24.322278+00:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T13:12:10.006514+00:00",
   "intro": "",
   "stories": [
     {
       "rank": 1,
-      "title": "Congress to grill Musk, Altman, Zuckerberg, and other tech CEOs over AI safety",
-      "source": "techspot.com",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "source": "thehackernews.com",
       "sources": [
-        "techspot.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
-      "theme": "Policy & Regulation",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.972,
-      "what_happened": "More than four years after ChatGPT's release, Congress has passed almost nothing governing the safety of the AI models that followed it. In February the House Energy and Commerce Committee will question Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg and Elon Musk.",
-      "why_it_matters": "Developers might explain risks tied to their technology.",
-      "watch_next": "Watch whether the committee advances the Trahan-Obernolte audit bill after the hearing.",
-      "summary": "More than four years after ChatGPT's release, Congress has passed almost nothing governing the safety of the AI models that followed it. In February the House Energy and Commerce Committee will question Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg and Elon Musk.",
-      "summary_source_url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
+      "score": 0.889,
+      "what_happened": "\"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial intelligence (AI) company said.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether Sift permanently deletes the shared artifact titles.",
+      "summary": "\"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial intelligence (AI) company said.",
+      "summary_source_url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
       "what_happened_evidence": [
-        "1-db0ecebd20bd",
-        "2-8cc473ffdac0"
-      ],
-      "why_it_matters_evidence": [
-        "6-3d9f25d79bdd"
+        "2-74781da637da"
       ],
       "watch_next_evidence": [
-        "4-a6385770029d"
+        "5-bff0b3ddc375"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-31T12:32:00+00:00",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2027-01-01T10:32:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115181-congress-grill-musk-altman-zuckerberg-other-tech-ceos.html",
-              "discovered_at": "2026-12-31T13:12:31.418011+00:00",
+              "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -49,40 +45,35 @@
     },
     {
       "rank": 2,
-      "title": "Nvidia shifts business model as chip smuggling remedy may sideline neoclouds",
-      "source": "techspot.com",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "source": "thehackernews.com",
       "sources": [
-        "techspot.com"
+        "thehackernews.com"
       ],
       "source_count": 1,
-      "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
-      "theme": "Infrastructure & Chips",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "theme": "Security & Safety",
       "hn_points": null,
-      "score": 0.991,
-      "what_happened": "Neoclouds have been crucial to Nvidia's AI boom effort, but the GPU giant is shifting its business model in response to new regulations. Jensen Huang's proposed remedy for smuggling AI chips into China could deprioritize neoclouds and significantly alter the AI business.",
-      "why_it_matters": "Neoclouds could lose priority access to Nvidia GPU supply.",
+      "score": 0.922,
+      "what_happened": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+      "why_it_matters": "",
       "watch_next": "",
-      "summary": "Neoclouds have been crucial to Nvidia's AI boom effort, but the GPU giant is shifting its business model in response to new regulations. Jensen Huang's proposed remedy for smuggling AI chips into China could deprioritize neoclouds and significantly alter the AI business.",
-      "summary_source_url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
-      "source_title": "Nvidia built the neoclouds, and now it may rent the hardware to them instead",
+      "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+      "summary_source_url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
       "what_happened_evidence": [
-        "1-fd85d5d579a6",
-        "3-10a3251c11f6"
-      ],
-      "why_it_matters_evidence": [
-        "1-fd85d5d579a6"
+        "1-0f5e7a1f1e69"
       ],
       "source_verification": [
         {
-          "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
-          "publisher": "techspot.com",
-          "timestamp": "2026-12-31T12:59:00+00:00",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2027-01-01T11:20:00+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "feed",
-              "url": "https://www.techspot.com/news/115173-nvidia-built-neoclouds-now-may-rent-hardware-them.html",
-              "discovered_at": "2026-12-31T13:12:31.418011+00:00",
+              "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
               "timestamp_basis": "intake_observed"
             }
           ]
@@ -91,39 +82,35 @@
     },
     {
       "rank": 3,
-      "title": "2027 inflation comes early: Gemini Flash API prices double Jan 1 | Hacker News",
-      "source": "ycombinator.com",
+      "title": "9,502 programming languages in one self-reproducing loop",
+      "source": "ghuntley.com",
       "sources": [
-        "ycombinator.com"
+        "ghuntley.com"
       ],
       "source_count": 1,
-      "url": "https://news.ycombinator.com/item?id=51130664",
-      "theme": "Industry & Economics",
-      "hn_points": 25,
-      "score": 1.282,
-      "what_happened": "On January 1 paid API prices for Gemini 3.8 Flash and 3.6 Flash rise 100%, with input going from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority prices also double, as do the Gemini 3.8 TTS models.",
+      "url": "https://ghuntley.com/quine/",
+      "theme": "Capabilities",
+      "hn_points": 173,
+      "score": 2.913,
+      "what_happened": "More than a world record, it proves something bigger: LLMs can program in every programming language that exists right now.",
       "why_it_matters": "",
-      "watch_next": "Watch whether Flash-Lite pricing changes after the Flash doubling takes effect.",
-      "summary": "On January 1 paid API prices for Gemini 3.8 Flash and 3.6 Flash rise 100%, with input going from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority prices also double, as do the Gemini 3.8 TTS models.",
-      "summary_source_url": "https://news.ycombinator.com/item?id=51130664",
+      "watch_next": "",
+      "summary": "More than a world record, it proves something bigger: LLMs can program in every programming language that exists right now.",
+      "summary_source_url": "https://ghuntley.com/quine/",
       "what_happened_evidence": [
-        "2-50f447b1bfe9",
-        "3-3fa1237ae4cc"
-      ],
-      "watch_next_evidence": [
-        "7-7ea2b6fcb3a4"
+        "2-756b949e8c13"
       ],
       "source_verification": [
         {
-          "url": "https://news.ycombinator.com/item?id=51130664",
-          "publisher": "ycombinator.com",
-          "timestamp": "2026-12-31T09:58:59+00:00",
-          "timestamp_basis": "hn_original_post",
+          "url": "https://ghuntley.com/quine/",
+          "publisher": "ghuntley.com",
+          "timestamp": "2026-12-31T13:54:38+00:00",
+          "timestamp_basis": "page_published",
           "discoveries": [
             {
               "channel": "hacker_news",
-              "url": "https://news.ycombinator.com/item?id=51130664",
-              "discovered_at": "2026-12-31T09:58:59+00:00",
+              "url": "https://ghuntley.com/quine/",
+              "discovered_at": "2026-12-31T13:55:13+00:00",
               "timestamp_basis": "hn_submission"
             }
           ]
@@ -132,40 +119,40 @@
     },
     {
       "rank": 4,
-      "title": "California Outlaws Free AI Tools That Won't Secretly Tag Your Pictures",
-      "source": "reclaimthenet.org",
+      "title": "For smart home tinkerers, Tuya's OTTO is a talking robot you build",
+      "source": "androidpolice.com",
       "sources": [
-        "reclaimthenet.org"
+        "androidpolice.com"
       ],
       "source_count": 1,
-      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
-      "theme": "Policy & Regulation",
-      "hn_points": 131,
-      "score": 2.412,
-      "what_happened": "A California law effective January 1 requires websites to stop offering downloads of AI image, video and audio makers that leave no hidden mark in their output. AB 853, signed by Governor Gavin Newsom in October 2025, says a GenAI system hosting platform shall not knowingly make available a system that does not place disclosures.",
-      "why_it_matters": "",
-      "watch_next": "Watch whether hosting platforms scan model weights for latent disclosures.",
-      "summary": "A California law effective January 1 requires websites to stop offering downloads of AI image, video and audio makers that leave no hidden mark in their output. AB 853, signed by Governor Gavin Newsom in October 2025, says a GenAI system hosting platform shall not knowingly make available a system that does not place disclosures.",
-      "summary_source_url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+      "theme": "Open Source",
+      "hn_points": null,
+      "score": 0.704,
+      "what_happened": "Tuya Smart, an AI cloud platform company founded in 2014, is bringing a desk robot you build yourself to CES 2027. Behind it is TuyaOpen, Tuya's open-source AIoT (artificial intelligence of things) framework for building AI agent hardware.",
+      "why_it_matters": "TuyaOpen could accelerate open-source AIoT hardware development workflows.",
+      "watch_next": "",
+      "summary": "Tuya Smart, an AI cloud platform company founded in 2014, is bringing a desk robot you build yourself to CES 2027. Behind it is TuyaOpen, Tuya's open-source AIoT (artificial intelligence of things) framework for building AI agent hardware.",
+      "summary_source_url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
       "what_happened_evidence": [
-        "1-2a1574416867",
-        "2-85885034cc2e"
+        "1-a0a7d5d12a0e",
+        "3-ddac0904e574"
       ],
-      "watch_next_evidence": [
-        "4-c704854dd7a0"
+      "why_it_matters_evidence": [
+        "3-ddac0904e574"
       ],
       "source_verification": [
         {
-          "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
-          "publisher": "reclaimthenet.org",
-          "timestamp": "2026-12-30T18:41:36+00:00",
+          "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+          "publisher": "androidpolice.com",
+          "timestamp": "2027-01-01T06:05:17+00:00",
           "timestamp_basis": "page_published",
           "discoveries": [
             {
-              "channel": "hacker_news",
-              "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
-              "discovered_at": "2026-12-31T08:00:01+00:00",
-              "timestamp_basis": "hn_submission"
+              "channel": "feed",
+              "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
+              "timestamp_basis": "intake_observed"
             }
           ]
         }

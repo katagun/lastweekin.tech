@@ -1,0 +1,360 @@
+{
+  "week": "2027-01-01",
+  "started_at": "2027-01-01T13:12:10.007180+00:00",
+  "attempt_id": "5126c06652764b32a410d2f5c89eb3d6",
+  "product": "ai_daily",
+  "status": "published",
+  "error_type": "",
+  "validation_reasons": [],
+  "model_attempts": {
+    "consensus": [
+      {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "outcome": "rejected",
+        "elapsed_seconds": 1.585,
+        "stage": "",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "cost": null,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ],
+    "briefer": [
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-sonnet-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 10.029,
+        "stage": "daily_selection",
+        "prompt_tokens": 11836,
+        "completion_tokens": 1138,
+        "reasoning_tokens": 0,
+        "cost": 0.035052,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 8.675,
+        "stage": "daily_selection",
+        "prompt_tokens": 11835,
+        "completion_tokens": 1883,
+        "reasoning_tokens": 0,
+        "cost": 0.002125,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 5.436,
+        "stage": "daily_selection",
+        "prompt_tokens": 8181,
+        "completion_tokens": 813,
+        "reasoning_tokens": 0,
+        "cost": 0.018369,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "rejected",
+        "elapsed_seconds": 5.816,
+        "stage": "daily_review",
+        "prompt_tokens": 338,
+        "completion_tokens": 330,
+        "reasoning_tokens": 307,
+        "cost": 0.0004636,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 2.86,
+        "stage": "daily_repair",
+        "prompt_tokens": 4626,
+        "completion_tokens": 546,
+        "reasoning_tokens": 0,
+        "cost": 0.0007356,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "google/gemini-3.7-flash",
+        "outcome": "accepted",
+        "elapsed_seconds": 2.756,
+        "stage": "daily_repair",
+        "prompt_tokens": 3118,
+        "completion_tokens": 304,
+        "reasoning_tokens": 0,
+        "cost": 0.006957,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": true
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-5.6-luna",
+        "outcome": "accepted",
+        "elapsed_seconds": 3.113,
+        "stage": "daily_final_review",
+        "prompt_tokens": 1227,
+        "completion_tokens": 353,
+        "reasoning_tokens": 330,
+        "cost": 0.0007302,
+        "fields_checked": 7,
+        "fields_approved": 2,
+        "fallback": false
+      },
+      {
+        "provider": "https://openrouter.ai/api/v1",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "elapsed_seconds": 3.242,
+        "stage": "note_retry",
+        "prompt_tokens": 4119,
+        "completion_tokens": 426,
+        "reasoning_tokens": 0,
+        "cost": 0.0006249,
+        "fields_checked": null,
+        "fields_approved": null,
+        "fallback": false
+      }
+    ]
+  },
+  "articles_from_feeds": 93,
+  "articles_from_hn": 79,
+  "articles_before_dedupe": 172,
+  "articles_after_dedupe": 56,
+  "source_verification_rejected": {
+    "feed:outside_window": 5,
+    "feed:unavailable": 21,
+    "hacker_news:undated": 35,
+    "hacker_news:outside_window": 17,
+    "hacker_news:unconfirmed_update": 1,
+    "hacker_news:unavailable": 14,
+    "feed:unconfirmed_update": 23
+  },
+  "source_publishers": {
+    "arstechnica.com": 2,
+    "wired.com": 3,
+    "theverge.com": 1,
+    "techspot.com": 9,
+    "bleepingcomputer.com": 4,
+    "thehackernews.com": 8,
+    "androidpolice.com": 10,
+    "extremetech.com": 1,
+    "engadget.com": 5,
+    "technologyreview.com": 1,
+    "ycombinator.com": 5,
+    "businessinsider.com": 1,
+    "coredump.cx": 1,
+    "carothers.name": 1,
+    "benjaminhelfand.com": 1,
+    "cbc.ca": 1,
+    "scitechdaily.com": 1,
+    "ghuntley.com": 1
+  },
+  "source_review": [
+    {
+      "url": "https://github.com/ianchitdas/Cadence",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://henrygetz.github.io/PhotoBomb3D",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nerfcheck.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://pathguided.com/reports/workhorses",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "channels": "hacker_news",
+      "reason": "unconfirmed_update"
+    },
+    {
+      "url": "https://bcmullins.github.io/research-from-1926",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://opengamemaster.com",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/31/unkernel",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://rose-hulman.edu/~bryan/googleFinalVersionFixed.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://twitter.com/danintheory/status/2138766014485864878",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://security.plaud.ai/notice",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://historyproblems.com/about",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://fil-c.org/forks",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://journal.stuffwithstuff.com/2026/12/31/no-one-knows-whats-coming",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://orlp.net/blog/anchorsort",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://thelastshelf.org",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://youtube.com/watch",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://river.ai/river-1-base",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://glasses.google",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://awfulaitools.com/blog",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://nimony.org/version_6_0_0.html",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://lwn.net/Articles/1117144",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://dr-knz.net/ha",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://vivianvoss.net/blog/freebsd-2038",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/71902",
+      "channels": "hacker_news",
+      "reason": "undated"
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+      "channels": "hacker_news",
+      "reason": "undated"
+    }
+  ],
+  "archived_source_matches": [],
+  "stories": 56,
+  "multi_source_stories": 0,
+  "max_sources": 0,
+  "repeats_dropped": 0,
+  "repeats_restored": 0,
+  "consensus_stories": 0,
+  "consensus_matched": 0,
+  "candidate_stories": 30,
+  "candidate_articles": 30,
+  "extraction_succeeded": 30,
+  "extraction_failed": 0,
+  "categories": {},
+  "ai_before_promotion": 0,
+  "ai_promoted": 0,
+  "ai_published": 0,
+  "selection_adjustments": [],
+  "editor_used": false,
+  "editor_model": "",
+  "editor_overridden": 0,
+  "editor_completion_tokens": null,
+  "editor_reasoning_tokens": null,
+  "editor_max_tokens": 0,
+  "summaries": 0,
+  "summaries_failed": 0,
+  "stage_seconds": {
+    "fetch": 3.029,
+    "consensus": 1.585,
+    "verify_sources": 15.504,
+    "rank": 0.02,
+    "exclude_repeats": 0.005,
+    "brief": 42.019,
+    "validate": 0.003
+  }
+}

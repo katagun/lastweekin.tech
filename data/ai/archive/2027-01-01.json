@@ -1,0 +1,162 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T13:12:10.006514+00:00",
+  "intro": "",
+  "stories": [
+    {
+      "rank": 1,
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.889,
+      "what_happened": "\"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial intelligence (AI) company said.",
+      "why_it_matters": "",
+      "watch_next": "Watch whether Sift permanently deletes the shared artifact titles.",
+      "summary": "\"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial intelligence (AI) company said.",
+      "summary_source_url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "what_happened_evidence": [
+        "2-74781da637da"
+      ],
+      "watch_next_evidence": [
+        "5-bff0b3ddc375"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2027-01-01T10:32:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "source": "thehackernews.com",
+      "sources": [
+        "thehackernews.com"
+      ],
+      "source_count": 1,
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "theme": "Security & Safety",
+      "hn_points": null,
+      "score": 0.922,
+      "what_happened": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+      "summary_source_url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "what_happened_evidence": [
+        "1-0f5e7a1f1e69"
+      ],
+      "source_verification": [
+        {
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+          "publisher": "thehackernews.com",
+          "timestamp": "2027-01-01T11:20:00+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "9,502 programming languages in one self-reproducing loop",
+      "source": "ghuntley.com",
+      "sources": [
+        "ghuntley.com"
+      ],
+      "source_count": 1,
+      "url": "https://ghuntley.com/quine/",
+      "theme": "Capabilities",
+      "hn_points": 173,
+      "score": 2.913,
+      "what_happened": "More than a world record, it proves something bigger: LLMs can program in every programming language that exists right now.",
+      "why_it_matters": "",
+      "watch_next": "",
+      "summary": "More than a world record, it proves something bigger: LLMs can program in every programming language that exists right now.",
+      "summary_source_url": "https://ghuntley.com/quine/",
+      "what_happened_evidence": [
+        "2-756b949e8c13"
+      ],
+      "source_verification": [
+        {
+          "url": "https://ghuntley.com/quine/",
+          "publisher": "ghuntley.com",
+          "timestamp": "2026-12-31T13:54:38+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "hacker_news",
+              "url": "https://ghuntley.com/quine/",
+              "discovered_at": "2026-12-31T13:55:13+00:00",
+              "timestamp_basis": "hn_submission"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "For smart home tinkerers, Tuya's OTTO is a talking robot you build",
+      "source": "androidpolice.com",
+      "sources": [
+        "androidpolice.com"
+      ],
+      "source_count": 1,
+      "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+      "theme": "Open Source",
+      "hn_points": null,
+      "score": 0.704,
+      "what_happened": "Tuya Smart, an AI cloud platform company founded in 2014, is bringing a desk robot you build yourself to CES 2027. Behind it is TuyaOpen, Tuya's open-source AIoT (artificial intelligence of things) framework for building AI agent hardware.",
+      "why_it_matters": "TuyaOpen could accelerate open-source AIoT hardware development workflows.",
+      "watch_next": "",
+      "summary": "Tuya Smart, an AI cloud platform company founded in 2014, is bringing a desk robot you build yourself to CES 2027. Behind it is TuyaOpen, Tuya's open-source AIoT (artificial intelligence of things) framework for building AI agent hardware.",
+      "summary_source_url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+      "what_happened_evidence": [
+        "1-a0a7d5d12a0e",
+        "3-ddac0904e574"
+      ],
+      "why_it_matters_evidence": [
+        "3-ddac0904e574"
+      ],
+      "source_verification": [
+        {
+          "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+          "publisher": "androidpolice.com",
+          "timestamp": "2027-01-01T06:05:17+00:00",
+          "timestamp_basis": "page_published",
+          "discoveries": [
+            {
+              "channel": "feed",
+              "url": "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/",
+              "discovered_at": "2027-01-01T13:12:14.742983+00:00",
+              "timestamp_basis": "intake_observed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
